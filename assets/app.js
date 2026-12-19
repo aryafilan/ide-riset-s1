@@ -77,7 +77,7 @@ function ideaDetail(d) {
   development.append(element("h2","Mengapa Penting"),element("p",d.importance),element("h2","Potensi Temuan"),element("p",d.potential),element("h2","Luaran Minimum"),element("p",d.minimum_output));
   const related=parents.get(d.id)||[];
   if(related.length){
-    research.append(element("h2","Berasal dari Penelitian"));
+    research.append(element("h2","Dikembangkan dari Penelitian"));
     related.forEach(r=>{const p=element("p");p.append(link(r.title+" — "+r.author+" ("+r.year+")","#"+r.id));research.append(p);});
   }
   development.append(link("Baca ide lengkap →","#ide/"+d.id));
@@ -86,13 +86,13 @@ function ideaDetail(d) {
 function historyDetail(d) {
   const detail=element("div",null,"history-detail");
   const research=element("section");
-  research.append(element("h2","Penelitian yang Telah Dilakukan"),element("p",d.summary));
+  research.append(element("h2","Ringkasan Penelitian"),element("p",d.summary));
   const urls=element("div",null,"history-source-links");
   d.sources.forEach((u,i)=>urls.append(link(d.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u)));
   research.append(urls);
   const development=element("section");
   development.append(element("h2","Arah Pengembangan"));
-  if(!d.extensions.length) development.append(element("p","Belum ada ide pengembangan yang dicatat."));
+  if(!d.extensions.length) development.append(element("p","Belum ada ide lanjutan untuk penelitian ini."));
   else{
     const props=element("div",null,"history-proposal-list");
     d.extensions.forEach(p=>{
@@ -118,7 +118,7 @@ function entryNode(entry) {
   d.fields.forEach(f=>fields.append(element("span",FIELD[f]||f,"history-field")));
   const n=entry.kind==="history"?d.extensions.filter(p=>p.status==="open").length:0;
   const label=element("span",STATUS[state]+(n?" ("+n+")":""),"history-status "+state);
-  label.title={new:"Usulan penelitian yang belum dikerjakan",developable:"Penelitian terdahulu dengan arah pengembangan terbuka",completed:"Penelitian terdahulu tanpa arah pengembangan terbuka",archived:"Ide yang diarsipkan"}[state];
+  label.title={new:"Ide baru yang belum pernah diteliti",developable:"Penelitian terdahulu yang masih bisa dilanjutkan",completed:"Penelitian terdahulu yang belum punya arah lanjutan",archived:"Ide yang sudah diarsipkan"}[state];
   row.append(title,author,fields,label,prefs.pinButton(d.id,d.title),element("span",d.summary,"history-preview"));
   prefs.bindCardSummary(row,()=>openCard(entry));
   box.append(row,entry.kind==="idea"?ideaDetail(d):historyDetail(d));return box;
@@ -150,8 +150,8 @@ function render() {
   }
   message.hidden=true;
   results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" ide baru · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" selesai"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
-  if(!entries.length)showMessage("Belum ada penelitian terdaftar","Ide dan riwayat penelitian akan muncul setelah dicatat oleh pengelola.");
-  else if(!filtered.length)showMessage(pinnedOnly?"Tidak ada judul dipin yang cocok":"Tidak ada penelitian yang cocok",pinnedOnly?"Pin judul yang menarik atau ubah filter untuk melihatnya di sini.":"Coba ubah kata kunci atau reset filter.");
+  if(!entries.length)showMessage("Belum ada judul yang tercatat","Ide dan riwayat penelitian akan tampil di sini setelah ditambahkan pengelola.");
+  else if(!filtered.length)showMessage(pinnedOnly?"Tidak ada judul dipin yang cocok":"Tidak ada penelitian yang cocok",pinnedOnly?"Pin dulu judul yang menarik, atau ubah filter.":"Coba kata kunci lain atau hapus filter.");
 }
 function chooseField(field) {
   selectedField=field;
@@ -177,11 +177,11 @@ function fetchList(path,key) {
 }
 Promise.allSettled([fetchList("catalog.json","ideas"),fetchList("history/catalog.json","records")]).then(([a,b])=>{
   if(a.status==="rejected" && b.status==="rejected") {
-    stat.textContent="Katalog tidak tersedia";results.textContent="Gagal memuat data";showMessage("Katalog belum dapat dimuat","Coba muat ulang halaman atau baca langsung melalui repositori.",true);return;
+    stat.textContent="Katalog tidak tersedia";results.textContent="Gagal memuat data";showMessage("Katalog gagal dimuat","Muat ulang halaman, atau buka datanya langsung di GitHub.",true);return;
   }
   ideas=a.status==="fulfilled"?a.value:[];records=b.status==="fulfilled"?b.value:[];
   if(a.status==="rejected" || b.status==="rejected"){
-    const warning=byId("load-warning");warning.hidden=false;warning.textContent=(a.status==="rejected"?"Data ide baru":"Data riwayat penelitian")+" belum berhasil dimuat. Daftar ini belum lengkap; coba muat ulang.";
+    const warning=byId("load-warning");warning.hidden=false;warning.textContent=(a.status==="rejected"?"Data ide baru":"Data riwayat penelitian")+" gagal dimuat, jadi daftar ini belum lengkap. Coba muat ulang halaman.";
   }
   buildEntries();loaded=true;refreshCounts();render();route();
 });
@@ -366,7 +366,7 @@ function openReader(idea) {
     })
     .catch(()=>{
       if(token!==readerToken || !reader.open)return;
-      const p=element("p","Uraian lengkap belum dapat dimuat. ","reader-loading");p.append(link("Baca berkas sumber ↗",REPO+"/blob/main/"+idea.path.split("/").map(encodeURIComponent).join("/")));readerBody.replaceChildren(p);
+      const p=element("p","Uraian lengkap gagal dimuat. ","reader-loading");p.append(link("Baca berkas sumber ↗",REPO+"/blob/main/"+idea.path.split("/").map(encodeURIComponent).join("/")));readerBody.replaceChildren(p);
     });
 }
 function openHistoryReader(record) {

@@ -46,7 +46,7 @@ function recordNode(record) {
 function recordDetail(record) {
   const detail=el("div",null,"history-detail");
   const research=el("section");
-  research.append(el("h2","Penelitian yang Telah Dilakukan"),el("p",record.summary));
+  research.append(el("h2","Ringkasan Penelitian"),el("p",record.summary));
   const urls=el("div",null,"history-source-links");
   record.sources.forEach((u,i)=>urls.append(link(record.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u)));
   research.append(urls);
@@ -54,7 +54,7 @@ function recordDetail(record) {
   const development=el("section");
   development.append(el("h2","Arah Pengembangan"));
   if (record.extensions.length===0) {
-    development.append(el("p","Belum ada ide pengembangan yang dicatat. Penelitian dapat dibuka kembali ketika muncul pertanyaan lanjutan."));
+    development.append(el("p","Belum ada ide lanjutan untuk penelitian ini. Bagian ini akan diperbarui jika muncul pertanyaan baru."));
   } else {
     const props=el("div",null,"history-proposal-list");
     record.extensions.forEach(p=>{
@@ -98,7 +98,7 @@ function render() {
     });
   }
   message.hidden=shown.length!==0;
-  message.textContent=records.length===0?"Belum ada riwayat penelitian terdaftar.":"Tidak ada penelitian yang cocok dengan filter.";
+  message.textContent=records.length===0?"Belum ada riwayat penelitian yang tercatat.":"Tidak ada penelitian yang cocok. Coba ubah filter.";
   count.textContent=shown.length+" dari "+records.length+" penelitian";
 }
 function syncPinFilter(){prefs.updatePinFilter(pinFilter,records.filter(r=>prefs.hasPin(r.id)).length,pinnedOnly);}
@@ -164,5 +164,5 @@ fetch("history/catalog.json",{cache:"no-cache"})
   })
   .catch(()=>{
     loaded=false;stats.textContent="Riwayat tidak tersedia";count.textContent="Gagal memuat data";
-    message.hidden=false;message.replaceChildren(el("span","Riwayat belum dapat dimuat. "),link("Lihat data pada GitHub ↗","https://github.com/aryafilan/ide-riset-s1/blob/main/history/catalog.json"));
+    message.hidden=false;message.replaceChildren(el("span","Riwayat gagal dimuat. "),link("Lihat data pada GitHub ↗","https://github.com/aryafilan/ide-riset-s1/blob/main/history/catalog.json"));
   });
