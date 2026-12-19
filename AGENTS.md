@@ -54,10 +54,14 @@ Publik dapat mengusulkan ide melalui issue berlabel `usulan-ide` (form di `.gith
 
 ## 8. Riwayat Bimbingan dan Ide Lanjutan
 
-Baca [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md). Riwayat penelitian terdahulu tersimpan terpisah pada `history/catalog.json` dan tampil di `history.html`. Catat hanya karya yang relevan dengan bidang pemilik dan sumber bibliografisnya. Jangan menetapkan urutan pembimbing berdasarkan topik. Nama penulis publik dan tahun penelitian boleh dicantumkan sebagai metadata bibliografis; jangan mengunggah workbook atau data pribadi.
+Baca [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md). Riwayat penelitian terdahulu tersimpan terpisah pada `history/catalog.json` tetapi **tampil bersama ide baru di halaman utama `index.html`** (tautan lama `history.html` tetap tersedia). Catat hanya karya yang relevan dengan bidang pemilik dan sumber bibliografisnya. Jangan menetapkan urutan pembimbing berdasarkan topik. Nama penulis publik dan tahun penelitian boleh dicantumkan sebagai metadata bibliografis; jangan mengunggah workbook atau data pribadi.
 
 Jika ide baru berkaitan langsung dengan judul lama, tambahkan arah pengembangan pada `extensions` dengan ID stabil dan status `open`. Judul lama secara otomatis menjadi **Bisa Dikembangkan**; apabila semua arah ditutup atau belum tersedia, tampilkan **Selesai**. Jangan memaksakan pengembangan. Buat dan tautkan ide S1 lengkap hanya bila pemilik meminta atau arah tersebut memang hendak diajukan sebagai ide skripsi, bukan saat sekadar mencatat potensi. Pertahankan catatan arah yang ditutup dan jangan menghapus karya asli. Jalankan validator riwayat serta katalog saat melakukan perubahan terkait.
 
-## 9. Hirarki dan Perawatan
+## 9. Tampilan Publik dan Status
+
+Halaman utama harus menampilkan kedua katalog dalam satu daftar kompak, seluruh judul secara default. Gunakan label **Ide Baru** untuk ide S1 `draft`/`ready`, **Arsip** untuk `archived`, serta **Bisa Dikembangkan** dan **Selesai** untuk riwayat sesuai aturan di atas. Jangan menampilkan tingkat kesulitan, termasuk filter, badge, pengurutan, atau penilaian tingkat pada pembaca ide; metadata `difficulty` yang sudah ada boleh tetap dipakai untuk kalibrasi internal dan validasi. Hindari memberi bias kepada mahasiswa dalam memilih topik. Pencarian harus mencakup judul, kata kunci, kategori, substansi/ringkasan, nama penulis karya terdahulu, dan arah pengembangan. Pertahankan tautan detail lama dan jangan menduplikasi data riwayat ke katalog ide.
+
+## 10. Hirarki dan Perawatan
 
 Instruksi terbaru pemilik yang eksplisit mengungguli aturan lokal. Pertahankan sejarah dan ID; arsipkan, jangan hapus ide semata-mata karena sulit atau tidak dipilih. Tidak perlu melanjutkan riset tanpa permintaan. CoNexus hanya digunakan bila kolaborasi lintas agent diminta. Perubahan struktur katalog atau filter HTML harus tetap kompatibel dengan data yang ada dan dijelaskan di SITE.md.

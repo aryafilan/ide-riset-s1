@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Katalog terbuka ide skripsi matematika S1: teori graf, kombinatorika, optimasi, dan fuzzy.">
+  <meta name="description" content="Katalog terbuka ide skripsi dan riwayat penelitian matematika S1: graf, kombinatorika, optimasi, fuzzy, dan aljabar.">
   <meta name="theme-color" content="#ffffff">
   <title>Bank Ide Riset S1 · Matematika</title>
-  <link rel="stylesheet" href="assets/style.css?v=2">
-  <script src="assets/app.js" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/history.css?v=2">
+  <script src="assets/app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke katalog</a>
@@ -15,7 +16,7 @@
     <div class="container header-inner">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">∴</span> Bank Ide Riset S1</a>
       <nav aria-label="Navigasi utama">
-        <a href="history.html">Riwayat Bimbingan</a>
+        <a href="./" class="nav-current" aria-current="page">Katalog</a>
         <a href="https://github.com/aryafilan/ide-riset-s1/blob/main/RESEARCH-GUIDELINES.md">Panduan</a>
         <a class="repo-link" href="https://github.com/aryafilan/ide-riset-s1">GitHub ↗</a>
       </nav>
@@ -33,15 +34,17 @@
         <button type="button" class="field" data-field="kombinatorika" aria-pressed="false"><span>Kombinatorika</span><span data-count="kombinatorika">—</span></button>
         <button type="button" class="field" data-field="optimasi" aria-pressed="false"><span>Optimasi</span><span data-count="optimasi">—</span></button>
         <button type="button" class="field" data-field="fuzzy" aria-pressed="false"><span>Fuzzy</span><span data-count="fuzzy">—</span></button>
+        <button type="button" class="field" data-field="aljabar" aria-pressed="false"><span>Aljabar</span><span data-count="aljabar">—</span></button>
       </div>
       <div class="filters">
-        <label class="search-label"><span class="sr-only">Cari ide</span><input id="search" type="search" placeholder="Judul, objek, atau kata kunci"></label>
-        <label class="select-label"><span>Kesulitan</span><select id="difficulty"><option value="all">Semua tingkat</option><option value="dasar">Dasar</option><option value="menengah">Menengah</option><option value="lanjut">Lanjut</option></select></label>
-        <label class="select-label"><span>Status</span><select id="status"><option value="active">Aktif</option><option value="ready">Siap didiskusikan</option><option value="draft">Ide awal</option><option value="archived">Arsip</option><option value="all">Semua status</option></select></label>
+        <label class="search-label"><span class="sr-only">Cari penelitian</span><input id="search" type="search" placeholder="Cari judul, kata kunci, penulis, atau pengembangan"></label>
+        <label class="select-label"><span>Status</span><select id="status"><option value="all">Semua status</option><option value="new">Ide Baru</option><option value="developable">Bisa Dikembangkan</option><option value="completed">Selesai</option><option value="archived">Arsip</option></select></label>
+        <label class="select-label"><span>Tahun</span><select id="year"><option value="all">Semua tahun</option><option value="unresearched">Belum diteliti</option></select></label>
         <button type="button" class="reset" id="reset">Reset filter</button>
       </div>
       <p id="result-count" class="result-count" role="status">Memuat data…</p>
-      <div id="cards" class="cards"></div>
+      <p id="load-warning" class="notice" role="alert" hidden></p>
+      <div id="cards" class="history-table unified-table" aria-label="Daftar penelitian dan ide"></div>
       <noscript><p class="notice">JavaScript diperlukan untuk mencari dan memfilter. Baca <a href="https://github.com/aryafilan/ide-riset-s1/tree/main/ideas">berkas ide pada GitHub</a>.</p></noscript>
       <section class="notice" id="message" hidden></section>
     </section>
@@ -63,6 +66,6 @@
       <p class="reader-note">Ide adalah titik awal diskusi dengan pembimbing, bukan judul yang disetujui, jaminan kebaruan, atau hasil penelitian.</p>
     </div>
   </dialog>
-  <footer class="site-footer container">Katalog terbuka · dikelola oleh aryafilan</footer>
+  <footer class="site-footer container">Katalog terbuka · dikelola oleh aryafilan. Status Selesai berarti belum ada arah pengembangan terbuka.</footer>
 </body>
 </html>

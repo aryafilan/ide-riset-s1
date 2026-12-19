@@ -40,7 +40,7 @@ Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan men
 
 ## Skema Data
 
-`history/catalog.json` adalah sumber utama data riwayat dan diakses langsung oleh `history.html`; struktur:
+`history/catalog.json` adalah sumber utama data riwayat dan dibaca bersama `catalog.json` pada halaman utama `index.html`. Halaman lama `history.html` tetap berfungsi hanya untuk riwayat; struktur:
 
 ```json
 {

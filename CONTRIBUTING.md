@@ -49,7 +49,7 @@ Semua field contoh di atas wajib di setiap entri. Nilai yang diterima:
 | --- | --- |
 | `primary_field` | `graf`, `kombinatorika`, `optimasi`, `fuzzy` |
 | `fields` | Array kategori unik, termasuk primary_field; kategori utama diletakkan pertama. |
-| `difficulty` | `dasar`, `menengah`, `lanjut` |
+| `difficulty` | `dasar`, `menengah`, `lanjut` (metadata kalibrasi internal saja; jangan tampilkan sebagai label, filter, atau urutan pada situs publik) |
 | `status` | `draft`, `ready`, `archived` |
 | `data` | `tidak-diperlukan`, `sintetis`, `terbuka`, `perlu-izin`, `belum-dipastikan` |
 | `tags` | Kata kunci yang relevan, unik; array boleh kosong. |
@@ -61,7 +61,7 @@ Tulis ringkasan dan empat bidang uraian singkat untuk dibaca langsung pada HTML,
 - Jika masukan baru memperdalam ide yang ada, revisi berkas dan satu entri JSON dengan ID sama. Perbarui tanggal `updated` dan riwayat revisi.
 - Masukan yang benar-benar berbeda memakai ID baru. Hubungkan ide yang relevan pada bagian catatan.
 - Arsipkan ide dengan status `archived` dan catat alasannya pada Markdown; jangan menghapus atau mengganti ID secara diam-diam.
-- `ideas/README.md` berfungsi sebagai pintu masuk, bukan daftar manual kedua. Jangan menduplikasi seluruh daftar pada README. Katalog HTML dibangkitkan di browser dari JSON.
+- `ideas/README.md` berfungsi sebagai pintu masuk, bukan daftar manual kedua. Jangan menduplikasi seluruh daftar pada README. Katalog HTML dibangkitkan di browser dari dua sumber JSON: `catalog.json` untuk ide dan `history/catalog.json` untuk penelitian terdahulu. Jangan duplikasi data di antara keduanya.
 - Untuk setiap commit, jalankan `python scripts/validate_catalog.py` dari root. Script memeriksa bentuk katalog, ID, metadata, tanggal, kecocokan berkas, serta heading wajib; tidak membuktikan kebenaran ilmiah.
 - Jika validator tidak dapat dijalankan, lakukan pemeriksaan manual dan jelaskan keterbatasan. Jangan menghapus materi pemilik tanpa persetujuan.
 

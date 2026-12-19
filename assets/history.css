@@ -61,3 +61,17 @@
   .site-header nav { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .history-topic::before { transition: none; } }
+
+/* Unified list shares the historical rows for compact comparison. */
+.history-status.new { background: #e3edf8; color: #254b73; }
+.history-status.archived { background: #ecefee; color: #505a55; }
+.unified-table .history-topic { font-weight: 630; }
+.unified-table .new-record .history-author { color: var(--muted); }
+.unified-table .history-detail section > h2:not(:first-child) { margin-top: 10px; }
+.unified-table .history-detail section > a { display: inline-block; margin-top: 5px; }
+.unified-table .history-detail .history-fields { margin-top: 8px; }
+#load-warning { margin: 0 0 8px; color: #824f11; }
+@media (max-width: 620px) {
+  .unified-table .history-author { font-size: .82rem; }
+  .unified-table .history-status { max-width: 125px; }
+}

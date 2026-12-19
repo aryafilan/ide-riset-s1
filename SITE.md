@@ -1,16 +1,16 @@
 # Antarmuka Publik
 
-Situs berupa HTML/CSS/JavaScript statis tanpa framework dan tanpa langkah build. Root `index.html` membaca `catalog.json` dan menampilkan jumlah ide aktif, kategori, pencarian, filter tingkat kesulitan/status, serta uraian ringkas. Jika katalog kosong, tampilkan kondisi kosong yang jujur.
+Situs berupa HTML/CSS/JavaScript statis tanpa framework dan tanpa langkah build. Root `index.html` membaca `catalog.json` dan `history/catalog.json` bersama, menampilkan seluruh judul pada satu daftar ringkas dengan kolom Judul, Penulis/Tahun, Bidang, dan Status. Klik judul untuk membuka uraian; ide lengkap dapat dibuka melalui pembaca Markdown. Pencarian mencakup judul, kata kunci, nama penulis, ringkasan/objek, kategori dan usulan pengembangan. Filter bidang, status, dan tahun tersedia; filter serta label tingkat kesulitan tidak ditampilkan. Jika salah satu sumber gagal dimuat, tampilkan peringatan bahwa daftar parsial, bukan angka yang menyesatkan.
 
 ## Pembaca Ide
 
-Setiap kartu membuka uraian lengkap langsung di situs pada alamat `#ide/S1-xxxx` (dapat dibagikan). Pembaca mengambil berkas Markdown dari `path` di katalog, merendernya dengan pengurai kecil di `assets/app.js` (judul, paragraf, daftar, tabel, kutipan, kode, tautan), lalu membangun daftar isi dari heading `##`. Tabel `| Metadata |` tidak ditampilkan karena metadata sudah tampil sebagai lencana. Semua teks Markdown di-escape; HTML mentah di Markdown tidak dieksekusi.
+Setiap baris ide menyediakan tautan uraian lengkap langsung di situs pada alamat `#ide/S1-xxxx` (dapat dibagikan). Pembaca mengambil berkas Markdown dari `path` di katalog, merendernya dengan pengurai kecil di `assets/app.js` (judul, paragraf, daftar, tabel, kutipan, kode, tautan), lalu membangun daftar isi dari heading `##`. Tabel `| Metadata |` tidak ditampilkan karena metadata yang relevan sudah tampil sebagai lencana; klasifikasi kesulitan sengaja disembunyikan. Semua teks Markdown di-escape; HTML mentah di Markdown tidak dieksekusi.
 
 Rumus `$...$` dan `$$...$$` dirender KaTeX dari cdn.jsdelivr.net, satu-satunya sumber eksternal, dan hanya dimuat saat pembaca dibuka. Jika CDN gagal, rumus tetap tampil sebagai teks TeX. Karena itu tulis Markdown ide hanya dengan fitur yang didukung: hindari HTML mentah, catatan kaki, dan daftar bersarang lebih dari satu tingkat.
 
 ## Riwayat Bimbingan
 
-`history.html` menampilkan karya mahasiswa yang telah dikerjakan secara historis, dengan judul, penulis, tahun, bidang, ringkasan berdasarkan abstrak, sumber E-Theses, dan usulan pengembangan. Data dibaca dari `history/catalog.json`; pencarian dan filter dikelola oleh `assets/history.js`. Riwayat dapat dibagikan melalui `history.html#RB-<eprint>`. Status **Selesai** atau **Bisa Dikembangkan** dihitung otomatis dari keberadaan arah `open`, bukan dari status penyelesaian skripsi. Pemasukan dan pemutakhiran data mengikuti [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md).
+Halaman utama menampilkan karya mahasiswa yang telah dikerjakan secara historis bersama ide baru; `history.html` tetap tersedia sebagai tampilan riwayat saja untuk kompatibilitas tautan lama, dengan judul, penulis, tahun, bidang, ringkasan berdasarkan abstrak, sumber E-Theses, dan usulan pengembangan. Data dibaca dari `history/catalog.json`; pencarian dan filter utama dikelola oleh `assets/app.js`, sementara tampilan riwayat lama oleh `assets/history.js`. Riwayat dapat dibagikan melalui `#RB-<eprint>` pada halaman utama atau tautan lama `history.html#RB-<eprint>`. Ide aktif `draft` dan `ready` tampil sebagai **Ide Baru**; `archived` tampil sebagai **Arsip**. Status **Selesai** atau **Bisa Dikembangkan** dihitung otomatis dari keberadaan arah `open`, bukan dari status penyelesaian skripsi. Pemasukan dan pemutakhiran data mengikuti [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md).
 
 ## Menjalankan Lokal
 
@@ -34,7 +34,7 @@ Alamat lazim project Pages: https://aryafilan.github.io/ide-riset-s1/ . Alamat i
 
 ## Prinsip Tampilan
 
-Katalog harus ringkas dan berorientasi pada isi. Tampilkan judul, kategori, pencarian, filter, dan ide segera setelah header yang kecil. Jangan menambahkan hero, ilustrasi dekoratif besar, banner promosi, atau bagian pengantar yang mengulang fungsi katalog. Gunakan tombol serta kontrol yang ringkas namun tetap terbaca dan mudah digunakan pada layar kecil. Gunakan ruang layar terutama untuk daftar ide; pada pembaca ide, pertahankan keterbacaan uraian ilmiah.
+Katalog harus ringkas dan berorientasi pada isi. Tampilkan judul, kategori, pencarian, filter, serta seluruh penelitian segera setelah header yang kecil. Jangan menambahkan hero, ilustrasi dekoratif besar, banner promosi, atau bagian pengantar yang mengulang fungsi katalog. Gunakan tombol serta kontrol yang ringkas namun tetap terbaca dan mudah digunakan pada layar kecil. Gunakan ruang layar terutama untuk daftar ide; pada pembaca ide, pertahankan keterbacaan uraian ilmiah.
 
 ## Pemeliharaan
 

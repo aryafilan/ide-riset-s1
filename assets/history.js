@@ -69,12 +69,16 @@ function recordNode(record) {
   box.append(detail);
   return box;
 }
+function normalize(value) {
+  return String(value ?? "").toLocaleLowerCase("id").normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/['’‘`ʼ]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+}
 function matches(record) {
   if (field.value!=="all" && !record.fields.includes(field.value)) return false;
   if (year.value!=="all" && String(record.year)!==year.value) return false;
   if (state.value!=="all" && statusOf(record)!==state.value) return false;
-  const haystack=[record.title,record.author,record.year,record.summary,...record.fields.map(f=>FIELDS[f]),...record.extensions.flatMap(x=>[x.title,x.proposal])].join(" ").toLocaleLowerCase("id");
-  return search.value.toLocaleLowerCase("id").trim().split(/\s+/).filter(Boolean).every(term=>haystack.includes(term));
+  const haystack=normalize([record.id,record.title,record.author,record.year,record.summary,...(record.tags||[]),...record.fields.map(f=>FIELDS[f]),...record.extensions.flatMap(x=>[x.title,x.proposal])].join(" "));
+  return normalize(search.value).split(/\s+/).filter(Boolean).every(term=>haystack.includes(term));
 }
 function render() {
   if(!loaded) return;

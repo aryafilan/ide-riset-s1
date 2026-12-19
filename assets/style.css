@@ -151,3 +151,5 @@ body:has(dialog[open]) { overflow: hidden; }
   .reader-body { padding: 8px 18px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+@media (max-width: 620px) { .section-title { flex-wrap: wrap; } }

@@ -1,20 +1,14 @@
 "use strict";
 const REPO = "https://github.com/aryafilan/ide-riset-s1";
-const FIELD = {graf: "Teori Graf", kombinatorika: "Kombinatorika", optimasi: "Optimasi", fuzzy: "Fuzzy"};
-const DIFFICULTY = {dasar: "Dasar", menengah: "Menengah", lanjut: "Lanjut"};
-const STATUS = {draft: "Ide awal", ready: "Siap didiskusikan", archived: "Arsip"};
-const DATA = {"tidak-diperlukan": "Tidak diperlukan", sintetis: "Sintetis", terbuka: "Terbuka", "perlu-izin": "Perlu izin", "belum-dipastikan": "Belum dipastikan"};
-const fieldOptions = document.getElementById("field-options");
-const search = document.getElementById("search");
-const difficulty = document.getElementById("difficulty");
-const status = document.getElementById("status");
-const cards = document.getElementById("cards");
-const message = document.getElementById("message");
-const results = document.getElementById("result-count");
-const stat = document.getElementById("active-stat");
-let ideas = [];
-let selectedField = "all";
-let loaded = false;
+const FIELD = {graf:"Teori Graf",kombinatorika:"Kombinatorika",optimasi:"Optimasi",fuzzy:"Fuzzy",aljabar:"Aljabar"};
+const STATUS = {new:"Ide Baru",developable:"Bisa Dikembangkan",completed:"Selesai",archived:"Arsip"};
+const ORIGINS = {agent:"Usulan agent",pemilik:"Usulan pengelola",abstrak:"Berawal dari saran pada abstrak"};
+const DATA = {"tidak-diperlukan":"Tidak diperlukan",sintetis:"Sintetis",terbuka:"Terbuka","perlu-izin":"Perlu izin","belum-dipastikan":"Belum dipastikan"};
+const byId = id => document.getElementById(id);
+const fieldOptions = byId("field-options");
+const search = byId("search"), status = byId("status"), year = byId("year");
+const cards = byId("cards"), message = byId("message"), results = byId("result-count"), stat = byId("active-stat");
+let ideas = [], records = [], entries = [], parents = new Map(), selectedField = "all", loaded = false;
 
 function element(tag, text, className) {
   const el = document.createElement(tag);
@@ -22,101 +16,165 @@ function element(tag, text, className) {
   if (className) el.className = className;
   return el;
 }
-function showMessage(title, description, link = false) {
-  message.replaceChildren(element("h3", title), element("p", description));
-  if (link) {
-    const p = element("p"), a = element("a", "Buka folder ide pada GitHub ↗");
-    a.href = REPO + "/tree/main/ideas"; p.append(a); message.append(p);
-  }
-  message.hidden = false;
+function link(label,href) {
+  const a = element("a",label); a.href=href; return a;
 }
-function matches(idea) {
-  if (selectedField !== "all" && !idea.fields.includes(selectedField)) return false;
-  if (difficulty.value !== "all" && idea.difficulty !== difficulty.value) return false;
-  if (status.value === "active" && idea.status === "archived") return false;
-  if (status.value !== "active" && status.value !== "all" && idea.status !== status.value) return false;
-  const haystack = [idea.id, idea.title, idea.summary, idea.object, idea.importance, idea.potential, idea.minimum_output, ...idea.tags, ...idea.fields.map(f => FIELD[f])].join(" ").toLocaleLowerCase("id");
-  return search.value.trim().toLocaleLowerCase("id").split(/\s+/).filter(Boolean).every(term => haystack.includes(term));
-}
-function makeCard(idea) {
-  const card = element("article", null, "card");
-  const meta = element("div", null, "card-meta");
-  meta.append(element("span", idea.id, "card-id"), element("span", FIELD[idea.primary_field], "badge"), element("span", STATUS[idea.status], "badge " + idea.status), element("span", DIFFICULTY[idea.difficulty], "tag"));
-  card.append(meta, element("h3", idea.title), element("p", idea.summary));
-  if (idea.tags.length) {
-    const tags = element("ul");
-    tags.setAttribute("aria-label", "Kata kunci");
-    idea.tags.forEach(tag => tags.append(element("li", tag, "tag")));
-    card.append(tags);
+function showMessage(title, description, showLinks=false) {
+  message.replaceChildren(element("h3",title),element("p",description));
+  if (showLinks) {
+    const p=element("p"); p.append(link("Ide di GitHub ↗",REPO+"/tree/main/ideas"),document.createTextNode(" · "),link("Riwayat di GitHub ↗",REPO+"/blob/main/history/catalog.json")); message.append(p);
   }
-  const details = element("details"), summary = element("summary", "Objek, alasan, dan potensi");
-  const list = element("dl");
-  [["Objek penelitian",idea.object],["Mengapa penting",idea.importance],["Potensi temuan",idea.potential],["Luaran minimum",idea.minimum_output],["Data",DATA[idea.data]]].forEach(([label,value]) => {
-    list.append(element("dt",label),element("dd",value));
+  message.hidden=false;
+}
+function statusOf(entry) {
+  if (entry.kind==="idea") return entry.data.status==="archived" ? "archived" : "new";
+  return entry.data.extensions.some(p=>p.status==="open") ? "developable" : "completed";
+}
+function normalize(value) {
+  return String(value ?? "").toLocaleLowerCase("id").normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/['’‘`ʼ]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+}
+function buildEntries() {
+  parents = new Map();
+  records.forEach(record => record.extensions.forEach(p => {
+    if(p.idea_id) { if(!parents.has(p.idea_id)) parents.set(p.idea_id,[]); parents.get(p.idea_id).push(record); }
+  }));
+  entries = [
+    ...ideas.map(data=>({kind:"idea",data})),
+    ...records.map(data=>({kind:"history",data}))
+  ].map(entry=>{
+    const d=entry.data;
+    const related=entry.kind==="idea" ? (parents.get(d.id)||[]) : [];
+    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.importance,d.potential,d.minimum_output,
+      ...(d.tags||[]),...d.fields.map(f=>FIELD[f]||f),...d.fields,
+      ...(d.extensions||[]).flatMap(p=>[p.id,p.title,p.proposal]),...related.flatMap(r=>[r.title,r.author,r.year,r.summary])];
+    return {...entry,haystack:normalize(text.join(" "))};
   });
-  details.append(summary,list);
-  card.append(details);
-  const footer = element("div", null, "card-footer");
-  const link = element("a", "Baca ide lengkap →", "read-link");
-  link.href = "#ide/" + idea.id;
-  footer.append(element("span", "Diperbarui " + idea.updated), link);
-  card.append(footer);
-  return card;
+  const rank={new:0,developable:1,completed:2,archived:3};
+  entries.sort((a,b)=>rank[statusOf(a)]-rank[statusOf(b)] ||
+    (b.data.year||0)-(a.data.year||0) || b.data.updated.localeCompare(a.data.updated) || a.data.title.localeCompare(b.data.title,"id"));
+}
+function matches(entry) {
+  const d=entry.data;
+  if(selectedField!=="all" && !d.fields.includes(selectedField)) return false;
+  if(status.value!=="all" && statusOf(entry)!==status.value) return false;
+  if(year.value!=="all" && (year.value==="unresearched" ? entry.kind!=="idea" : entry.kind!=="history" || String(d.year)!==year.value)) return false;
+  return normalize(search.value).split(/\s+/).filter(Boolean).every(term=>entry.haystack.includes(term));
+}
+function ideaDetail(d) {
+  const detail=element("div",null,"history-detail idea-detail");
+  const research=element("section");
+  research.append(element("h2","Gagasan Penelitian"),element("p",d.summary),element("h2","Objek Penelitian"),element("p",d.object));
+  if(d.tags.length) {
+    const tags=element("div",null,"history-fields");
+    tags.setAttribute("aria-label","Kata kunci");
+    d.tags.forEach(t=>tags.append(element("span",t,"history-field"))); research.append(tags);
+  }
+  const development=element("section");
+  development.append(element("h2","Mengapa Penting"),element("p",d.importance),element("h2","Potensi Temuan"),element("p",d.potential),element("h2","Luaran Minimum"),element("p",d.minimum_output));
+  const related=parents.get(d.id)||[];
+  if(related.length){
+    research.append(element("h2","Berasal dari Penelitian"));
+    related.forEach(r=>{const p=element("p");p.append(link(r.title+" — "+r.author+" ("+r.year+")","#"+r.id));research.append(p);});
+  }
+  development.append(link("Baca ide lengkap →","#ide/"+d.id));
+  detail.append(research,development);return detail;
+}
+function historyDetail(d) {
+  const detail=element("div",null,"history-detail");
+  const research=element("section");
+  research.append(element("h2","Penelitian yang Telah Dilakukan"),element("p",d.summary));
+  const urls=element("div",null,"history-source-links");
+  d.sources.forEach((u,i)=>urls.append(link(d.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u)));
+  urls.append(link("Tautan penelitian","#"+d.id));research.append(urls);
+  const development=element("section");
+  development.append(element("h2","Arah Pengembangan"));
+  if(!d.extensions.length) development.append(element("p","Belum ada ide pengembangan yang dicatat."));
+  else{
+    const props=element("div",null,"history-proposal-list");
+    d.extensions.forEach(p=>{
+      const prop=element("article",null,"history-proposal "+p.status);
+      prop.append(element("h3",p.title),element("p",p.proposal),element("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
+      if(p.status==="closed" && p.closed_reason) prop.append(element("p","Alasan: "+p.closed_reason));
+      if(p.idea_id) prop.append(link("Baca ide skripsi lengkap →","#ide/"+encodeURIComponent(p.idea_id)));
+      if(p.result_record_id) prop.append(link("Lihat penelitian lanjutan →","#"+encodeURIComponent(p.result_record_id)));
+      props.append(prop);
+    });
+    development.append(props);
+  }
+  detail.append(research,development);return detail;
+}
+function entryNode(entry) {
+  const d=entry.data, state=statusOf(entry);
+  const box=element("details",null,"history-record "+(entry.kind==="idea"?"new-record":"past-record"));box.id=d.id;
+  const row=element("summary");
+  const title=element("span",null,"history-topic");title.append(element("span",d.title));
+  const author=element("span",entry.kind==="history"?d.author:"—","history-author");
+  if(entry.kind==="history") author.append(element("span",String(d.year),"history-year"));
+  else author.append(element("span","Belum diteliti","history-year"));
+  const fields=element("span",null,"history-fields");
+  d.fields.forEach(f=>fields.append(element("span",FIELD[f]||f,"history-field")));
+  const n=entry.kind==="history"?d.extensions.filter(p=>p.status==="open").length:0;
+  const label=element("span",STATUS[state]+(n?" ("+n+")":""),"history-status "+state);
+  label.title={new:"Usulan penelitian yang belum dikerjakan",developable:"Penelitian terdahulu dengan arah pengembangan terbuka",completed:"Penelitian terdahulu tanpa arah pengembangan terbuka",archived:"Ide yang diarsipkan"}[state];
+  row.append(title,author,fields,label);
+  box.append(row,entry.kind==="idea"?ideaDetail(d):historyDetail(d));return box;
 }
 function refreshCounts() {
-  const active = ideas.filter(idea => idea.status !== "archived");
-  stat.textContent = active.length + " ide aktif";
-  for (const field of ["all", ...Object.keys(FIELD)]) {
-    document.querySelector('[data-count="' + field + '"]').textContent = String(field === "all" ? active.length : active.filter(idea => idea.fields.includes(field)).length);
+  const n=state=>entries.filter(e=>statusOf(e)===state).length;
+  stat.textContent=entries.length+" judul";
+  stat.title=n("new")+" ide baru · "+n("developable")+" bisa dikembangkan · "+n("completed")+" selesai"+(n("archived")?" · "+n("archived")+" arsip":"");
+  for(const f of ["all",...Object.keys(FIELD)]) {
+    const node=document.querySelector('[data-count="'+f+'"]');
+    if(node) node.textContent=String(f==="all"?entries.length:entries.filter(e=>e.data.fields.includes(f)).length);
   }
+  [...year.querySelectorAll("option[data-history-year]")].forEach(o=>o.remove());
+  [...new Set(records.map(r=>r.year))].sort((a,b)=>b-a).forEach(y=>{
+    const o=element("option",String(y));o.value=String(y);o.dataset.historyYear="true";year.append(o);
+  });
 }
 function render() {
-  if (!loaded) return;
-  const filtered = ideas.filter(matches).sort((a,b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id));
-  cards.replaceChildren(...filtered.map(makeCard));
-  message.hidden = true;
-  results.textContent = filtered.length + " ide ditampilkan";
-  if (ideas.length === 0) showMessage("Belum ada ide terdaftar", "Katalog ini masih dalam tahap penyusunan. Ide penelitian akan muncul setelah dicatat oleh pengelola.");
-  else if (filtered.length === 0) showMessage("Tidak ada ide yang cocok", "Coba ubah kata kunci atau reset filter untuk melihat ide lain.");
-}
-fieldOptions.addEventListener("click", event => {
-  const button = event.target.closest("button[data-field]");
-  if (!button) return;
-  selectedField = button.dataset.field;
-  for (const item of fieldOptions.querySelectorAll("button")) {
-    const active = item === button;
-    item.classList.toggle("selected", active);
-    item.setAttribute("aria-pressed", String(active));
+  if(!loaded) return;
+  const expanded=new Set([...cards.querySelectorAll("details[open]")].map(n=>n.id));
+  const filtered=entries.filter(matches);
+  cards.replaceChildren();
+  if(filtered.length){
+    const heading=element("div",null,"history-headings");
+    heading.append(element("span","Judul Penelitian"),element("span","Penulis · Tahun"),element("span","Bidang"),element("span","Status"));
+    cards.append(heading);
+    filtered.forEach(entry=>{const node=entryNode(entry);if(expanded.has(node.id))node.open=true;cards.append(node);});
   }
-  render();
+  message.hidden=true;
+  results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" ide baru · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" selesai"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
+  if(!entries.length)showMessage("Belum ada penelitian terdaftar","Ide dan riwayat penelitian akan muncul setelah dicatat oleh pengelola.");
+  else if(!filtered.length)showMessage("Tidak ada penelitian yang cocok","Coba ubah kata kunci atau reset filter.");
+}
+function chooseField(field) {
+  selectedField=field;
+  for(const item of fieldOptions.querySelectorAll("button")) {
+    const active=item.dataset.field===field;item.classList.toggle("selected",active);item.setAttribute("aria-pressed",String(active));
+  }
+}
+function resetInputs() {search.value="";status.value="all";year.value="all";chooseField("all");}
+fieldOptions.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-field]");if(!button)return;chooseField(button.dataset.field);render();
 });
-search.addEventListener("input", render);
-difficulty.addEventListener("change", render);
-status.addEventListener("change", render);
-document.getElementById("reset").addEventListener("click", () => {
-  search.value = "";
-  difficulty.value = "all";
-  status.value = "active";
-  fieldOptions.querySelector('button[data-field="all"]').click();
-  search.focus();
+search.addEventListener("input",render);status.addEventListener("change",render);year.addEventListener("change",render);
+byId("reset").addEventListener("click",()=>{resetInputs();render();search.focus();});
+function fetchList(path,key) {
+  return fetch(path,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(data=>{if(data.schema_version!==1||!Array.isArray(data[key]))throw new Error("Format katalog tidak didukung");return data[key];});
+}
+Promise.allSettled([fetchList("catalog.json","ideas"),fetchList("history/catalog.json","records")]).then(([a,b])=>{
+  if(a.status==="rejected" && b.status==="rejected") {
+    stat.textContent="Katalog tidak tersedia";results.textContent="Gagal memuat data";showMessage("Katalog belum dapat dimuat","Coba muat ulang halaman atau baca langsung melalui repositori.",true);return;
+  }
+  ideas=a.status==="fulfilled"?a.value:[];records=b.status==="fulfilled"?b.value:[];
+  if(a.status==="rejected" || b.status==="rejected"){
+    const warning=byId("load-warning");warning.hidden=false;warning.textContent=(a.status==="rejected"?"Data ide baru":"Data riwayat penelitian")+" belum berhasil dimuat. Daftar ini belum lengkap; coba muat ulang.";
+  }
+  buildEntries();loaded=true;refreshCounts();render();route();
 });
-fetch("catalog.json", {cache:"no-cache"})
-  .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-  .then(data => {
-    if (data.schema_version !== 1 || !Array.isArray(data.ideas)) throw new Error("Format katalog tidak didukung");
-    ideas = data.ideas;
-    loaded = true;
-    refreshCounts();
-    render();
-    route();
-  })
-  .catch(() => {
-    loaded = false;
-    cards.replaceChildren();
-    stat.textContent = "Katalog tidak tersedia";
-    results.textContent = "Gagal memuat data";
-    showMessage("Katalog belum dapat dimuat", "Coba muat ulang halaman atau baca langsung melalui repositori.", true);
-  });
 
 /* ---------- Pembaca ide di dalam situs ----------
    Rute: #ide/S1-0001. Markdown dibaca dari berkas yang sama (ideas/*.md),
@@ -246,8 +304,7 @@ function badge(text, cls) { return element("span", text, cls); }
 function openReader(idea) {
   if (!reader.open) { lastFocus = document.activeElement; reader.showModal(); }
   const meta = element("div", null, "card-meta");
-  meta.append(badge(idea.id, "card-id"), badge(FIELD[idea.primary_field], "badge"), badge(STATUS[idea.status], "badge " + idea.status),
-    badge(DIFFICULTY[idea.difficulty], "tag"), badge("Data: " + DATA[idea.data], "tag"));
+  meta.append(badge(idea.id, "card-id"), badge(FIELD[idea.primary_field], "badge"), badge(STATUS[statusOf({kind:"idea",data:idea})], "badge " + idea.status), badge("Data: " + DATA[idea.data], "tag"));
   idea.fields.slice(1).forEach(f => meta.append(badge("+ " + FIELD[f], "tag")));
   const title = element("h2", idea.title); title.id = "reader-title";
   const sub = element("p", "Dibuat " + idea.created + " · diperbarui " + idea.updated, "reader-dates");
@@ -279,8 +336,13 @@ function route() {
   if (!loaded) return;
   const m = location.hash.match(/^#ide\/(S1-\d{4,})$/);
   const idea = m && ideas.find(x => x.id === m[1]);
-  if (idea) openReader(idea);
-  else closeReader();
+  if (idea) { openReader(idea); return; }
+  closeReader();
+  const id=location.hash.slice(1);
+  if(!/^RB-\d+$/.test(id) || !records.some(r=>r.id===id)) return;
+  let item=byId(id);
+  if(!item){resetInputs();render();item=byId(id);}
+  if(item){item.open=true;item.scrollIntoView({block:"start",behavior:"auto"});}
 }
 window.addEventListener("hashchange", route);
 reader.addEventListener("close", () => {
