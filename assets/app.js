@@ -47,7 +47,7 @@ function buildEntries() {
   ].map(entry=>{
     const d=entry.data;
     const related=entry.kind==="idea" ? (parents.get(d.id)||[]) : [];
-    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.importance,d.potential,d.minimum_output,
+    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.method,d.result,d.importance,d.potential,d.minimum_output,
       ...(d.tags||[]),...d.fields.map(f=>FIELD[f]||f),...d.fields,
       ...(d.extensions||[]).flatMap(p=>[p.id,p.title,p.proposal]),...related.flatMap(r=>[r.title,r.author,r.year,r.summary])];
     return {...entry,haystack:normalize(text.join(" "))};
@@ -86,7 +86,12 @@ function ideaDetail(d) {
 function historyDetail(d) {
   const detail=element("div",null,"history-detail");
   const research=element("section");
-  research.append(element("h2","Ringkasan Penelitian"),element("p",d.summary));
+  research.append(element("h2","Gagasan Penelitian"),element("p",d.summary),element("h2","Objek Penelitian"),element("p",d.object),element("h2","Metode"),element("p",d.method),element("h2","Hasil yang Dilaporkan"),element("p",d.result));
+  if((d.tags||[]).length){
+    const tags=element("div",null,"history-fields");
+    tags.setAttribute("aria-label","Kata kunci");
+    d.tags.forEach(t=>tags.append(element("span",t,"history-field"))); research.append(tags);
+  }
   const urls=element("div",null,"history-source-links");
   d.sources.forEach((u,i)=>{
     const a=link(d.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u);
@@ -100,7 +105,10 @@ function historyDetail(d) {
     const props=element("div",null,"history-proposal-list");
     d.extensions.forEach(p=>{
       const prop=element("article",null,"history-proposal "+p.status);
-      prop.append(element("h3",p.title),element("p",p.proposal),element("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
+      prop.append(element("h3",p.title),element("p",p.proposal));
+      if(p.importance) prop.append(element("h4","Mengapa Penting"),element("p",p.importance));
+      if(p.minimum_output) prop.append(element("h4","Luaran Minimum"),element("p",p.minimum_output));
+      prop.append(element("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
       if(p.status==="closed" && p.closed_reason) prop.append(element("p","Alasan: "+p.closed_reason));
       if(p.idea_id) prop.append(link("Baca ide skripsi lengkap →","#ide/"+encodeURIComponent(p.idea_id)));
       if(p.result_record_id) prop.append(link("Lihat penelitian lanjutan →","#"+encodeURIComponent(p.result_record_id)));

@@ -9,8 +9,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {"graf", "kombinatorika", "optimasi", "fuzzy", "aljabar"}
 ORIGINS = {"agent", "pemilik", "abstrak"}
-RECORD_KEYS = {"id", "title", "author", "year", "primary_field", "fields", "summary", "sources", "source_group", "extensions", "updated"}
-EXT_KEYS = {"id", "title", "proposal", "origin", "status", "idea_id", "created", "updated"}
+RECORD_KEYS = {"id", "title", "author", "year", "primary_field", "fields", "summary", "object", "method", "result", "tags", "sources", "source_group", "extensions", "updated"}
+EXT_KEYS = {"id", "title", "proposal", "importance", "minimum_output", "origin", "status", "idea_id", "created", "updated"}
 OPTIONAL_EXT = {"closed_reason", "result_record_id"}
 errors = []
 def check(test, message):
@@ -66,8 +66,9 @@ def main():
         check(ident[3:] not in excluded_eprints,f"{prefix}: excluded by owner from supervision history")
         check(ident not in seen_ids,f"{prefix}: duplicate ID")
         seen_ids.add(ident)
-        for k in ("title","author","summary"):
+        for k in ("title","author","summary","object","method","result"):
             check(valid_text(r[k]),f"{prefix}: empty/invalid {k}")
+        check(isinstance(r["tags"],list) and all(valid_text(t) for t in r["tags"]) and len(set(r["tags"]))==len(r["tags"]),f"{prefix}: invalid tags")
         check(type(r["year"]) is int and 1900<=r["year"]<=2100,f"{prefix}: invalid year")
         if valid_text(r["title"]) and valid_text(r["author"]) and type(r["year"]) is int:
             work=(key(r["title"]),key(r["author"]),r["year"])
@@ -99,7 +100,7 @@ def main():
             if not check(isinstance(eid,str) and re.fullmatch(re.escape(ident)+r"-P[0-9]{2,}",eid) and int(eid.rsplit("P",1)[1])>=1,f"{prefix}: bad extension id"):
                 continue
             check(eid not in seen_ext,f"{eid}: duplicate extension id");seen_ext.add(eid)
-            check(valid_text(e["title"]) and valid_text(e["proposal"]),f"{eid}: missing description")
+            check(all(valid_text(e[k]) for k in ("title","proposal","importance","minimum_output")),f"{eid}: missing description")
             check(e["origin"] in ORIGINS,f"{eid}: origin invalid")
             check(e["status"] in {"open","closed"},f"{eid}: invalid status")
             if e["status"]=="closed":

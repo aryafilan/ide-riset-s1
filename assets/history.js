@@ -46,7 +46,12 @@ function recordNode(record) {
 function recordDetail(record) {
   const detail=el("div",null,"history-detail");
   const research=el("section");
-  research.append(el("h2","Ringkasan Penelitian"),el("p",record.summary));
+  research.append(el("h2","Gagasan Penelitian"),el("p",record.summary),el("h2","Objek Penelitian"),el("p",record.object),el("h2","Metode"),el("p",record.method),el("h2","Hasil yang Dilaporkan"),el("p",record.result));
+  if((record.tags||[]).length){
+    const tags=el("div",null,"history-fields");
+    tags.setAttribute("aria-label","Kata kunci");
+    record.tags.forEach(t=>tags.append(el("span",t,"history-field"))); research.append(tags);
+  }
   const urls=el("div",null,"history-source-links");
   record.sources.forEach((u,i)=>{
     const a=link(record.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u);
@@ -62,7 +67,10 @@ function recordDetail(record) {
     const props=el("div",null,"history-proposal-list");
     record.extensions.forEach(p=>{
       const prop=el("article",null,"history-proposal "+p.status);
-      prop.append(el("h3",p.title),el("p",p.proposal),el("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
+      prop.append(el("h3",p.title),el("p",p.proposal));
+      if(p.importance) prop.append(el("h4","Mengapa Penting"),el("p",p.importance));
+      if(p.minimum_output) prop.append(el("h4","Luaran Minimum"),el("p",p.minimum_output));
+      prop.append(el("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
       if(p.status==="closed" && p.closed_reason) prop.append(el("p","Alasan: "+p.closed_reason));
       if(p.idea_id) prop.append(link("Baca ide skripsi lengkap ↗","./#ide/"+encodeURIComponent(p.idea_id)));
       if(p.result_record_id) prop.append(link("Lihat penelitian lanjutan ↗","#"+encodeURIComponent(p.result_record_id)));
@@ -82,7 +90,7 @@ function matches(record) {
   if (field.value!=="all" && !record.fields.includes(field.value)) return false;
   if (year.value!=="all" && String(record.year)!==year.value) return false;
   if (state.value!=="all" && statusOf(record)!==state.value) return false;
-  const haystack=normalize([record.id,record.title,record.author,record.year,record.summary,...(record.tags||[]),...record.fields.map(f=>FIELDS[f]),...record.extensions.flatMap(x=>[x.title,x.proposal])].join(" "));
+  const haystack=normalize([record.id,record.title,record.author,record.year,record.summary,record.object,record.method,record.result,...(record.tags||[]),...record.fields.map(f=>FIELDS[f]),...record.extensions.flatMap(x=>[x.title,x.proposal])].join(" "));
   return normalize(search.value).split(/\s+/).filter(Boolean).every(term=>haystack.includes(term));
 }
 function render() {

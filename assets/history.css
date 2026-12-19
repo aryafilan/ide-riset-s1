@@ -164,3 +164,4 @@
 .reader.history-reader .history-detail h2 { font-size: 1.05rem; }
 .reader.history-reader .history-detail p { line-height: 1.55; font-size: .97rem; }
 @media (max-width: 620px) { .reader.history-reader .history-detail { padding: 12px 14px; gap: 14px; } }
+.history-proposal h4 { font-size: .74rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; opacity: .72; margin: 10px 0 2px; }

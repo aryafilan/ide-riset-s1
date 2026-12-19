@@ -63,7 +63,11 @@ Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan men
       "year": 2025,
       "primary_field": "graf",
       "fields": ["graf", "aljabar"],
-      "summary": "Ringkasan berlandaskan abstrak, bukan usulan.",
+      "summary": "Gagasan penelitian: pertanyaan atau tujuan yang dikerjakan, berdasarkan abstrak.",
+      "object": "Objek penelitian: kelas graf, ring/grup, model, atau data yang dikaji.",
+      "method": "Metode atau langkah utama yang dipakai.",
+      "result": "Hasil yang dilaporkan abstrak (rumus/angka hanya jika jelas); sebutkan bila abstrak terpotong.",
+      "tags": ["kata kunci", "lain"],
       "sources": ["https://etheses.uin-malang.ac.id/id/eprint/12345"],
       "source_group": "utama",
       "extensions": [
@@ -71,6 +75,8 @@ Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan men
           "id": "RB-12345-P01",
           "title": "Judul arah pengembangan",
           "proposal": "Pertanyaan dan rencana pengembangan yang konkret.",
+          "importance": "Mengapa arah ini penting atau menarik.",
+          "minimum_output": "Luaran minimum yang realistis untuk skripsi S1.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -85,6 +91,8 @@ Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan men
 ```
 
 ID contoh tidak merupakan karya nyata. Bidang yang didukung: `graf`, `kombinatorika`, `optimasi`, `fuzzy`, `aljabar`. `fields` unik, bidang utama di posisi pertama. Sumber diisi dengan tautan bibliografis E-Theses; satu karya dapat memiliki lebih dari satu URL bila ada duplikasi. `source_group` adalah `utama` atau `varian-nama` (asal indeks) atau `tambahan` untuk impor karya baru yang telah dipublikasikan. `id` tetap berdasarkan salah satu ID sumber E-Theses.
+
+Setiap penelitian ditampilkan selengkap kartu ide baru: Gagasan Penelitian (`summary`), Objek Penelitian (`object`), Metode (`method`), Hasil yang Dilaporkan (`result`), dan kata kunci (`tags`). Semua isinya diparafrasekan dari abstrak E-Theses dengan bahasa yang mudah dipahami mahasiswa. Cantumkan rumus atau angka hanya jika tertulis jelas dan konsisten di abstrak; jika abstrak terpotong, notasinya hilang, atau versi bahasanya berbeda, katakan demikian dan jangan menebak. Setiap arah pengembangan memuat `title`, `proposal`, `importance` (Mengapa Penting), dan `minimum_output` (Luaran Minimum).
 
 `extensions` dapat kosong. `idea_id` bernilai null sampai diarahkan ke entri S1 yang ada di katalog. `closed_reason` wajib untuk arah tertutup; `result_record_id` opsional menunjuk penelitian lanjutan dalam riwayat. Gunakan tanggal ISO zona Asia/Jakarta. Jangan mengunggah data sumber nonpublik atau identitas mahasiswa selain nama penulis bibliografis yang memang menjadi bagian karya ilmiah publik.
 

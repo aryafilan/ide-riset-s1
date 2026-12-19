@@ -11,7 +11,16 @@
         "optimasi",
         "kombinatorika"
       ],
-      "summary": "Solusi awal acak dibandingkan dengan solusi awal greedy Shortest Processing Time (SPT) pada Simulated Annealing untuk job shop scheduling, diuji dengan data FT06. Solusi awal SPT membuat algoritma lebih cepat konvergen, tetapi kualitas solusi akhirnya tidak berbeda signifikan.",
+      "summary": "Seberapa besar sumbangan solusi awal yang “pintar” terhadap kinerja Simulated Annealing pada job shop scheduling? Solusi awal acak dibandingkan dengan solusi awal greedy berbasis aturan Shortest Processing Time (SPT), dengan tujuan meminimalkan makespan.",
+      "object": "Job Shop Scheduling Problem dengan benchmark FT06 (enam pekerjaan, enam mesin).",
+      "method": "Simulated Annealing dengan suhu awal 100, laju pendinginan 0.95, suhu minimum 0.1, dan 10 iterasi per suhu. Masing-masing jenis solusi awal dijalankan 30 kali, lalu dibandingkan dari makespan, kestabilan, kecepatan konvergensi, dan frekuensi solusi terbaik dengan uji Mann-Whitney U.",
+      "result": "Solusi awal SPT memberi rata-rata makespan yang lebih baik, hasil yang lebih stabil, dan konvergensi yang lebih cepat serta konsisten. Namun kualitas solusi akhirnya tidak berbeda signifikan, yang oleh penulis dikaitkan dengan kemampuan eksplorasi SA.",
+      "tags": [
+        "job shop scheduling",
+        "simulated annealing",
+        "SPT",
+        "makespan"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/86496"
       ],
@@ -21,6 +30,8 @@
           "id": "RB-86496-P01",
           "title": "Apakah keunggulan solusi awal SA bergantung pada ukuran masalah?",
           "proposal": "Ulangi perbandingan pada beberapa benchmark JSSP kecil dengan jumlah evaluasi yang sama. Bandingkan solusi awal SPT, acak, dan satu aturan tambahan dari sisi makespan, kecepatan konvergensi, dan selisihnya dari solusi acuan.",
+          "importance": "Pada FT06, keunggulan solusi awal SPT hanya terlihat pada kecepatan dan kestabilan, bukan pada kualitas akhir. Perlu diketahui apakah hal itu tetap berlaku ketika masalahnya lebih besar dan ruang pencariannya lebih luas.",
+          "minimum_output": "Tabel makespan, kecepatan konvergensi, dan selisih dari solusi acuan untuk tiap jenis solusi awal pada beberapa benchmark, beserta uji statistik yang sesuai.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -41,7 +52,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Nearest Neighbor Crossover (NNX) standar dibandingkan dengan versi multi-parent tiga induk untuk TSP pada benchmark pr1002. Versi multi-parent menghasilkan rute rata-rata yang lebih pendek, sedangkan NNX standar lebih konsisten.",
+      "summary": "Apakah crossover dengan tiga induk dapat memperbaiki algoritma genetika untuk TSP? Nearest Neighbor Crossover (NNX) dikembangkan menjadi versi multi-parent (MPNNX) lalu dibandingkan dengan versi standarnya.",
+      "object": "Traveling Salesman Problem pada dataset pr1002 dari TSPLIB (1.002 kota).",
+      "method": "Algoritma genetika dengan operator NNX dan MPNNX, masing-masing dijalankan 35 kali dengan Python di Google Colaboratory, lalu dibandingkan dengan uji Mann-Whitney U.",
+      "result": "MPNNX menghasilkan rata-rata panjang rute 1.955.529,184 dan minimum 1.480.099,216, lebih pendek daripada NNX (rata-rata 2.392.412,232, minimum 1.611.346,468), dengan p-value 0,0000046. Meski begitu, hasil NNX lebih konsisten antarpercobaan.",
+      "tags": [
+        "TSP",
+        "algoritma genetika",
+        "crossover",
+        "multi-parent"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/87100/"
       ],
@@ -51,6 +71,8 @@
           "id": "RB-87100-P01",
           "title": "Berapa banyak induk yang paling stabil untuk crossover TSP?",
           "proposal": "Bandingkan crossover dua induk dan tiga induk (boleh ditambah varian lain jika waktu cukup) dengan jumlah evaluasi yang sama pada beberapa benchmark berukuran kecil sampai menengah. Analisis kualitas rute dan seberapa bervariasi hasilnya.",
+          "importance": "Versi tiga induk lebih baik rata-ratanya tetapi kurang konsisten. Pilihan banyak induk yang tepat perlu mempertimbangkan keduanya, dan bisa saja berbeda untuk ukuran masalah yang berbeda.",
+          "minimum_output": "Perbandingan kualitas dan variasi hasil untuk dua dan tiga induk pada beberapa benchmark, dengan jumlah evaluasi yang sama dan uji statistik.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -71,7 +93,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Penelitian ini menguji perbandingan jumlah employed bee dan onlooker bee pada Artificial Bee Colony untuk TSP. Dalam skenario yang diuji, rasio tersebut berpengaruh signifikan, dan rasio 1:9 memberi hasil terbaik.",
+      "summary": "Bagaimana perbandingan jumlah employed bee dan onlooker bee memengaruhi kemampuan Artificial Bee Colony menemukan rute terpendek TSP, dan rasio mana yang paling baik?",
+      "object": "TSP pada tiga graf lengkap berbobot acak dengan 50, 100, dan 200 titik.",
+      "method": "Eksperimen kuantitatif dengan lima rasio (1:9, 3:7, 1:1, 7:3, 9:1), masing-masing dijalankan 20 kali, lalu dianalisis dengan ANOVA dan uji lanjut (post-hoc).",
+      "result": "Rasio lebah berpengaruh signifikan terhadap panjang rute (signifikansi ANOVA 0,000). Rasio 1:9 memberi hasil terbaik, yang dikaitkan dengan banyaknya onlooker bee yang memperkuat eksploitasi.",
+      "tags": [
+        "artificial bee colony",
+        "TSP",
+        "metaheuristik",
+        "rasio lebah"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/85511"
       ],
@@ -81,6 +112,8 @@
           "id": "RB-85511-P01",
           "title": "Apakah rasio lebah terbaik tetap sama untuk jenis TSP yang berbeda?",
           "proposal": "Jaga total koloni dan jumlah evaluasi tetap, lalu bandingkan beberapa rasio lebah pada TSP dengan ukuran dan sebaran koordinat yang berbeda. Nilai dari panjang rute dan variasi hasilnya.",
+          "importance": "Rasio 1:9 terbaik pada graf acak berbobot. Belum diketahui apakah rasio yang sama tetap unggul untuk sebaran titik yang berbeda, misalnya titik yang mengelompok.",
+          "minimum_output": "Tabel panjang rute dan variasi hasil untuk beberapa rasio pada beberapa jenis TSP, serta kesimpulan tentang kestabilan rasio terbaik.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -101,7 +134,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Rute distribusi Kantor Pos Malang dimodelkan sebagai asymmetric traveling salesman problem (ATSP), lalu Nearest Neighbor biasa dibandingkan dengan Multi-Start Nearest Neighbor. Mencoba berbagai titik awal ternyata menghasilkan rute yang lebih pendek daripada rute yang dipakai saat itu maupun Nearest Neighbor biasa.",
+      "summary": "Bisakah rute distribusi Kantor Pos Cabang Malang diperbaiki dengan Multi-Start Nearest Neighbor, yaitu Nearest Neighbor yang memulai pencarian dari banyak titik awal?",
+      "object": "Rute distribusi barang Kantor Pos Cabang Malang, dimodelkan sebagai Asymmetric TSP karena jarak pergi dan pulang bisa berbeda.",
+      "method": "Nearest Neighbor biasa dibandingkan dengan Multi-Start Nearest Neighbor, dan keduanya dibandingkan dengan rute yang dipakai saat itu.",
+      "result": "Rute yang dipakai saat itu sepanjang 184.5 km, Nearest Neighbor biasa menghasilkan 192.1 km, dan Multi-Start Nearest Neighbor memberi rute terbaik sepanjang 182.2 km.",
+      "tags": [
+        "ATSP",
+        "nearest neighbor",
+        "multi-start",
+        "rute distribusi"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/86976"
       ],
@@ -111,6 +153,8 @@
           "id": "RB-86976-P01",
           "title": "Seberapa penting pemilihan titik awal pada Multi-Start Nearest Neighbor?",
           "proposal": "Coba semua titik awal pada ATSP sintetis dengan tingkat asimetri yang berbeda. Ukur panjang rute dan waktu komputasinya, dan gunakan solusi optimal eksak sebagai pembanding untuk kasus kecil.",
+          "importance": "Multi-Start Nearest Neighbor memperbaiki rute dengan mencoba banyak titik awal, tetapi biayanya ikut naik. Perlu diketahui seberapa besar manfaatnya dibandingkan biaya, dan bagaimana pengaruh asimetri jarak.",
+          "minimum_output": "Hasil untuk semua titik awal pada beberapa tingkat asimetri, perbandingan dengan solusi optimal untuk kasus kecil, dan rekomendasi kapan multi-start layak dipakai.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -130,7 +174,16 @@
         "optimasi",
         "kombinatorika"
       ],
-      "summary": "Diversity penalty ditambahkan pada sistem rekomendasi film multikriteria berbasis greedy dengan data MovieLens. Hasilnya menunjukkan tarik-ulur antara Precision@K dan keragaman rekomendasi untuk nilai lambda dan bobot kriteria yang berbeda.",
+      "summary": "Bagaimana merancang rekomendasi film multikriteria yang tetap akurat tetapi juga beragam? Algoritma greedy diberi diversity penalty, lalu pengaruh bobot kriteria dan parameter lambda dianalisis.",
+      "object": "Rekomendasi film dengan dataset MovieLens untuk 610 pengguna, memakai empat kriteria: kecocokan genre, rata-rata rating dengan peluruhan waktu, popularitas, dan kebaruan film.",
+      "method": "Greedy dengan diversity penalty, dievaluasi memakai Genre Match Ratio, Intra-List Diversity (ILD), dan Precision@K.",
+      "result": "Precision@K tertinggi (0,082) tercapai pada λ = 0,05 dengan bobot popularitas 0,50. ILD tertinggi (0,993) tercapai pada λ = 0,50 dengan bobot genre 0,55. Ada tarik-ulur yang jelas antara akurasi dan keragaman.",
+      "tags": [
+        "sistem rekomendasi",
+        "greedy",
+        "diversity penalty",
+        "MovieLens"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/85388"
       ],
@@ -140,6 +193,8 @@
           "id": "RB-85388-P01",
           "title": "Seperti apa kurva tarik-ulur antara akurasi dan keragaman rekomendasi?",
           "proposal": "Coba serangkaian nilai lambda dengan pembagian data latih dan uji yang sama pada data terbuka. Cari konfigurasi yang tidak kalah di kedua sisi sekaligus, berdasarkan Precision@K dan intra-list diversity.",
+          "importance": "Penelitian asal menemukan tarik-ulur akurasi dan keragaman. Kurva tarik-ulur yang lengkap membantu memilih konfigurasi sesuai kebutuhan, bukan hanya satu titik terbaik.",
+          "minimum_output": "Grafik tarik-ulur Precision@K terhadap keragaman untuk berbagai nilai lambda, beserta daftar konfigurasi yang tidak didominasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -159,7 +214,15 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Penelitian ini menentukan bentuk graf pembagi nol atas modul Z_pq, Z_p², dan Z_4p beserta bilangan kromatiknya. Dua keluarga pertama berstruktur bipartit, sedangkan keluarga Z_p² berupa graf lengkap; rumus bilangan kromatiknya juga diberikan.",
+      "summary": "Seperti apa bentuk graf pembagi nol dari beberapa modul atas Z, dan berapa bilangan kromatiknya?",
+      "object": "Graf pembagi nol dari modul Z_pq, Z_p², dan Z_4p atas ring Z, dengan p dan q bilangan prima lebih dari 2.",
+      "method": "Menentukan himpunan pembagi nol setiap modul, menyajikan hubungannya sebagai graf, mengenali pola grafnya, lalu menerapkan teorema-teorema yang relevan.",
+      "result": "Graf dari Z_pq dan Z_4p berbentuk bipartit dengan bilangan kromatik 2, sedangkan graf dari Z_p² berupa graf lengkap dengan bilangan kromatik p − 1.",
+      "tags": [
+        "graf pembagi nol",
+        "modul",
+        "bilangan kromatik"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/82412"
       ],
@@ -169,6 +232,8 @@
           "id": "RB-82412-P01",
           "title": "Pewarnaan graf pembagi nol modul untuk keluarga modulus lain",
           "proposal": "Pakai definisi ketetanggaan yang sama dengan naskah aslinya, lalu pilih satu keluarga modulus yang belum dibahas. Enumerasi graf-graf kecilnya, uji batas bawah dari clique, dan susun pewarnaannya. Pastikan dulu bahwa keluarga tersebut memang belum dibahas di naskah.",
+          "importance": "Rumus bilangan kromatik sudah ada untuk tiga keluarga modul. Keluarga lain bisa memperlihatkan apakah pola bipartit dan graf lengkap tetap muncul atau ada bentuk baru.",
+          "minimum_output": "Bentuk graf dan bilangan kromatik untuk satu keluarga modulus baru beserta bukti (batas bawah dari clique dan konstruksi pewarnaan).",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -189,7 +254,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Pengaruh parameter pengendali intensitas feromon dan visibilitas pada Ant System diuji pada beberapa graf dengan tingkat keterhubungan berbeda. Dalam skenario penelitian, perubahan parameter itu tidak berpengaruh signifikan terhadap panjang rute.",
+      "summary": "Apakah mengubah parameter intensitas feromon dan visibilitas memengaruhi kemampuan Ant System menemukan lintasan terpendek?",
+      "object": "Ant System (ACO) pada tiga graf dengan tingkat keterhubungan berbeda.",
+      "method": "Setiap graf diuji tiga kali dengan berbagai kombinasi parameter sehingga diperoleh 1.089 data rute, lalu dianalisis dengan uji normalitas dan uji Kruskal-Wallis.",
+      "result": "Perubahan intensitas feromon dan visibilitas tidak berpengaruh signifikan terhadap panjang lintasan optimal. Penulis menyimpulkan ACO cukup tahan terhadap variasi parameter pada kondisi tertentu.",
+      "tags": [
+        "ant colony optimization",
+        "feromon",
+        "visibilitas",
+        "lintasan terpendek"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/75675"
       ],
@@ -199,6 +273,8 @@
           "id": "RB-75675-P01",
           "title": "Bagaimana bentuk graf dan parameter Ant System saling memengaruhi?",
           "proposal": "Rancang eksperimen terkontrol untuk melihat interaksi alpha dan beta pada graf dengan kepadatan atau sebaran bobot yang berbeda. Laporkan besar pengaruh dan kestabilan hasilnya, bukan hanya signifikan atau tidak.",
+          "importance": "Penelitian asal tidak menemukan pengaruh signifikan. Bisa jadi pengaruh parameter baru terlihat pada graf dengan karakter tertentu, sehingga interaksinya dengan bentuk graf perlu diuji.",
+          "minimum_output": "Rancangan eksperimen terkontrol, tabel besar pengaruh untuk setiap kombinasi parameter dan jenis graf, serta interpretasinya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -219,7 +295,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Penguapan feromon pada ACO dianalisis untuk distribusi susu dengan matriks jarak 13 lokasi. Hubungan antara rho dan kualitas rute ternyata lemah, sehingga rho bukan satu-satunya penentu kualitas solusi.",
+      "summary": "Bagaimana laju penguapan feromon memengaruhi rute distribusi susu yang dihasilkan Ant Colony Optimization?",
+      "object": "Rute distribusi produk susu Jabmilk ke 13 toko Jabmart di Kabupaten Malang; jarak diambil dari Google Maps dan disusun sebagai graf tak berarah.",
+      "method": "Simulasi ACO dengan α = 1 dan β = 2, sementara laju penguapan ρ divariasikan dari 0.1 sampai 1 selama 13 iterasi, lalu dianalisis dengan korelasi Spearman.",
+      "result": "Nilai ρ memang mengubah rute yang dihasilkan, tetapi korelasinya dengan panjang rute terpendek hanya lemah dan negatif.",
+      "tags": [
+        "ant colony optimization",
+        "penguapan feromon",
+        "distribusi",
+        "rute terpendek"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/76304"
       ],
@@ -229,6 +314,8 @@
           "id": "RB-76304-P01",
           "title": "Lebih baik mana: penguapan feromon tetap atau adaptif?",
           "proposal": "Bandingkan rho yang tetap dengan rho yang berubah seiring iterasi pada TSP sintetis, dengan parameter lain dan jumlah perhitungan yang sama. Periksa apakah perbaikannya konsisten pada beberapa kelas graf.",
+          "importance": "Hubungan ρ tetap dengan kualitas rute ternyata lemah. Penguapan yang berubah seiring iterasi sering dipakai dalam praktik, jadi layak diuji apakah memberi perbaikan yang konsisten.",
+          "minimum_output": "Perbandingan rho tetap dan adaptif pada beberapa kelas graf, dengan jumlah perhitungan yang sama dan uji statistik.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -249,12 +336,34 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Tiga nilai penguapan feromon pada ACO dibandingkan untuk rute pengiriman ke sepuluh kantor pos. Rho 0.5 menghasilkan rute terpendek, tetapi menurut ANOVA perbedaan antarnilai tidak signifikan.",
+      "summary": "Bagaimana variasi parameter penguapan feromon (ρ) memengaruhi rute pengiriman paket terpendek di Kantor Pos Malang?",
+      "object": "Jarak antar sepuluh lokasi kantor pos di Malang.",
+      "method": "Ant Colony Optimization disimulasikan dengan ρ = 0.3, 0.5, dan 0.7, lalu signifikansi perbedaannya diuji dengan ANOVA satu arah.",
+      "result": "Rute terpendek 177.70 km diperoleh pada ρ = 0.5, dibandingkan 180 km pada ρ = 0.3 dan 183 km pada ρ = 0.7. Namun ANOVA (F hitung 0.7539 < F tabel 3.8853) menunjukkan perbedaannya tidak signifikan.",
+      "tags": [
+        "ant colony optimization",
+        "parameter rho",
+        "rute pengiriman",
+        "ANOVA"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/76803"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-76803-P01",
+          "title": "Apakah nilai ρ terbaik tetap sama jika ukuran masalah bertambah?",
+          "proposal": "Ulangi perbandingan nilai ρ pada beberapa graf sintetis dengan banyak lokasi yang berbeda (misalnya 10, 30, dan 60 titik), dengan jumlah semut dan iterasi yang sama. Catat panjang rute dan sebaran hasil dari banyak percobaan, bukan hanya rute terbaik.",
+          "importance": "Pada sepuluh lokasi, perbedaan antarnilai ρ tidak signifikan. Bisa jadi perbedaan baru muncul saat masalahnya lebih besar, dan itu penting untuk memilih parameter di kasus nyata.",
+          "minimum_output": "Tabel dan grafik panjang rute untuk setiap nilai ρ dan ukuran graf, uji statistik yang sesuai, serta kesimpulan kapan pilihan ρ mulai berpengaruh.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -266,7 +375,16 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Fuzzy Associative Memory (FAM) dengan encoding correlation-product dan defuzzifikasi winner-take-all diterapkan pada data gizi balita. Akurasinya 77.55% pada data yang digunakan.",
+      "summary": "Bisakah Fuzzy Associative Memory (FAM) dipakai sebagai cara alternatif untuk mendeteksi balita yang berisiko stunting?",
+      "object": "Data sekunder 53 balita dari Bulan Penimbangan Februari 2023 di Kelurahan Lowokwaru, Kota Malang, dengan variabel berat badan, tinggi badan, berat lahir, dan panjang lahir.",
+      "method": "Setiap variabel difuzzifikasi ke himpunan rendah, sedang, dan tinggi; aturan dibentuk dengan encoding correlation-product untuk membangun sistem FAM; keluarannya ditentukan dengan defuzzifikasi winner-take-all.",
+      "result": "Sistem FAM mengklasifikasikan status gizi balita dengan akurasi 77,55%. Penulis menyarankan menambah variabel dan memperbaiki fungsi keanggotaan untuk meningkatkan akurasi.",
+      "tags": [
+        "fuzzy associative memory",
+        "stunting",
+        "klasifikasi",
+        "logika fuzzy"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/82297"
       ],
@@ -276,6 +394,8 @@
           "id": "RB-82297-P01",
           "title": "Apakah bentuk fungsi keanggotaan memengaruhi klasifikasi FAM?",
           "proposal": "Gunakan aturan dan pembagian data yang sama, lalu bandingkan dua bentuk fungsi keanggotaan pada data sintetis atau data terbuka tanpa identitas. Laporkan akurasi, balanced accuracy, dan kestabilan klasifikasinya.",
+          "importance": "Penulis asal menyarankan perbaikan fungsi keanggotaan untuk menaikkan akurasi. Pengujian terkontrol memastikan apakah bentuk fungsi keanggotaan memang berpengaruh.",
+          "minimum_output": "Perbandingan dua bentuk fungsi keanggotaan dengan aturan yang sama, dilaporkan dalam akurasi, balanced accuracy, dan kestabilan klasifikasi.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
@@ -294,7 +414,15 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Penelitian teoretis tentang definisi dan sifat kekontinuan fungsi fuzzy pada ruang dengan tiga topologi fuzzy, disertai pembuktian teorema-teoremanya.",
+      "summary": "Apakah fungsi fuzzy pada ruang topologi-tri memenuhi sifat kekontinuan, dan bagaimana membuktikan teorema-teorema yang terkait?",
+      "object": "Fungsi fuzzy pada ruang topologi-tri (X, τ₁, τ₂, τ₃) dengan X himpunan tak kosong.",
+      "method": "Kajian teoretis melalui pembuktian formal teorema-teorema yang relevan.",
+      "result": "Fungsi fuzzy pada ruang topologi-tri terbukti memenuhi sifat kekontinuan menurut definisi yang dipakai, yang ditunjukkan melalui rangkaian pembuktian.",
+      "tags": [
+        "topologi fuzzy",
+        "kekontinuan",
+        "topologi-tri"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/76088"
       ],
@@ -304,6 +432,8 @@
           "id": "RB-76088-P01",
           "title": "Contoh dan contoh penyangkal hubungan kekontinuan pada tiga topologi",
           "proposal": "Ambil ruang fuzzy berhingga yang kecil dan tuliskan ketiga topologinya secara eksplisit. Kelompokkan pemetaan menurut definisi kekontinuan yang dipakai naskah, lalu uji implikasi yang belum dibahas. Cek ulang definisi di naskah sebelum mulai.",
+          "importance": "Hasil kekontinuan pada topologi-tri bersifat umum. Contoh berhingga yang eksplisit membantu memahami definisi dan menunjukkan implikasi mana yang tidak berlaku.",
+          "minimum_output": "Contoh ruang fuzzy berhingga dengan tiga topologi, klasifikasi pemetaan menurut kekontinuannya, dan sedikitnya satu contoh penyangkal yang dibuktikan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -323,7 +453,16 @@
         "fuzzy",
         "optimasi"
       ],
-      "summary": "Fuzzy Weight Product berbasis bilangan fuzzy segitiga (TFN) dibandingkan dengan versi berbasis derajat keanggotaan untuk menentukan prioritas pajak hiburan dengan tiga kriteria. Pendekatan TFN memberi keluaran yang lebih bervariasi dan lebih sensitif.",
+      "summary": "Mana yang lebih baik untuk memeringkat tunggakan pajak hiburan: Fuzzy Weight Product berbasis bilangan fuzzy segitiga (TFN) atau berbasis derajat keanggotaan?",
+      "object": "165 objek pajak hiburan di Kabupaten Malang dengan data sekunder tahun 2020–2024.",
+      "method": "Fuzzy Weight Product dengan tahapan normalisasi, pembobotan fuzzy, konversi ke bilangan fuzzy, perhitungan preferensi, dan perangkingan. Pendekatan TFN memodelkan ketidakpastian bobot dengan nilai bawah, tengah, dan atas; pendekatan derajat keanggotaan memakai nilai linguistik dan fungsi keanggotaan.",
+      "result": "Kedua pendekatan dapat mengelompokkan dan memprioritaskan objek pajak secara sistematis, tetapi pendekatan TFN memberi keluaran yang lebih bervariasi dan lebih mampu membedakan tingkat prioritas.",
+      "tags": [
+        "fuzzy weighted product",
+        "TFN",
+        "pajak hiburan",
+        "pengambilan keputusan"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/76126"
       ],
@@ -333,6 +472,8 @@
           "id": "RB-76126-P01",
           "title": "Seberapa stabil peringkat Fuzzy Weighted Product saat ketidakpastian berubah?",
           "proposal": "Susun data keputusan sintetis dengan lebar dan kemiringan TFN yang dikendalikan. Biarkan normalisasi dan bobot tetap, lalu ukur perubahan peringkat teratas dan korelasi peringkat ketika representasi atau metode defuzzifikasi diganti.",
+          "importance": "Pendekatan TFN memberi keluaran yang lebih bervariasi. Perlu diketahui seberapa peka peringkatnya ketika tingkat ketidakpastian atau cara defuzzifikasi diubah.",
+          "minimum_output": "Data sintetis yang terkendali, ukuran perubahan peringkat teratas dan korelasi peringkat, serta interpretasi kapan peringkat tetap stabil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -353,7 +494,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Cheapest Insertion Heuristic dipakai untuk membentuk rute awal TSP, lalu diperbaiki dengan Tabu Search pada rute pengambilan retribusi parkir. Uji Wilcoxon menunjukkan jarak tempuh menjadi lebih pendek setelah perbaikan.",
+      "summary": "Bisakah rute yang dibentuk Cheapest Insertion Heuristic (CIH) diperbaiki lagi dengan Tabu Search, sehingga jarak tempuh pengambilan retribusi parkir menjadi lebih pendek?",
+      "object": "Titik-titik pengambilan retribusi parkir Dinas Perhubungan Kota Malang di Kecamatan Sukun, dengan jarak dari Google Maps.",
+      "method": "CIH membentuk rute awal dengan menyisipkan titik yang menambah jarak paling kecil, lalu Tabu Search memperbaikinya dengan daftar tabu untuk menghindari optimum lokal. Jarak sebelum dan sesudah perbaikan dibandingkan dengan uji Wilcoxon karena data tidak berdistribusi normal.",
+      "result": "Gabungan CIH dan Tabu Search menghasilkan rute yang secara signifikan lebih pendek daripada CIH saja.",
+      "tags": [
+        "TSP",
+        "cheapest insertion",
+        "tabu search",
+        "retribusi parkir"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/74995"
       ],
@@ -363,6 +513,8 @@
           "id": "RB-74995-P01",
           "title": "Operator lingkungan mana yang paling cocok untuk Tabu Search setelah CIH?",
           "proposal": "Bandingkan dua operator lingkungan, misalnya 2-opt dan swap, dari solusi awal CIH yang sama dan dengan jumlah evaluasi yang sama. Ukur selisih dari solusi optimal pada kasus kecil, serta kualitas dan waktu pada kasus yang lebih besar.",
+          "importance": "Kinerja Tabu Search sangat bergantung pada cara menyusun tetangga solusi. Perbandingan operator memberi pedoman yang lebih jelas daripada sekadar menyatakan Tabu Search memperbaiki rute.",
+          "minimum_output": "Perbandingan dua operator lingkungan dari solusi awal yang sama, dilaporkan dalam selisih dari optimum, panjang rute, dan waktu komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -382,7 +534,16 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Pembobotan ulang Johnson diterapkan agar algoritma Dijkstra dapat dipakai pada dua graf berarah yang memiliki bobot negatif. Jarak yang diperoleh sama dengan hasil Bellman–Ford.",
+      "summary": "Bagaimana agar algoritma Dijkstra tetap bisa dipakai pada graf yang memiliki bobot negatif, tanpa mengorbankan ketepatan lintasan terpendeknya?",
+      "object": "Dua graf berarah acak dengan 31 titik yang dibangkitkan dengan model Erdős–Rényi.",
+      "method": "Pembobotan ulang ala Johnson: Bellman-Ford dipakai untuk membuat semua bobot menjadi nonnegatif, lalu Dijkstra dijalankan pada graf hasil pembobotan ulang.",
+      "result": "Setelah pembobotan ulang, semua bobot menjadi nonnegatif sehingga Dijkstra dapat dipakai, dan lintasan terpendek yang dihasilkan sama dengan hasil Bellman-Ford.",
+      "tags": [
+        "Dijkstra",
+        "Johnson",
+        "bobot negatif",
+        "lintasan terpendek"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/76006"
       ],
@@ -392,6 +553,8 @@
           "id": "RB-76006-P01",
           "title": "Seberapa efisien algoritma Johnson pada graf berarah berbobot negatif?",
           "proposal": "Bangkitkan graf tanpa siklus negatif secara terkontrol, lalu bandingkan Johnson, Bellman–Ford yang diulang, dan Floyd–Warshall pada data yang sama. Pastikan semua jarak cocok, termasuk pasangan titik yang tidak terhubung.",
+          "importance": "Pembobotan ulang Johnson terbukti benar pada dua graf. Langkah berikutnya adalah memahami kapan metode ini lebih efisien daripada alternatifnya.",
+          "minimum_output": "Perbandingan ketiga algoritma pada graf dengan ukuran dan kepadatan berbeda, dengan verifikasi kesamaan jarak dan pengukuran waktu.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -412,7 +575,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Algoritma genetika dengan dan tanpa elitism dibandingkan untuk menyusun rute 15 tempat wisata di Batu dan sekitarnya. Dengan elitism, rute terbaik lebih pendek dan rata-rata jaraknya sedikit lebih rendah.",
+      "summary": "Seberapa besar pengaruh elitism terhadap kemampuan algoritma genetika menemukan rute terpendek?",
+      "object": "Rute kunjungan ke 15 destinasi wisata teratas di Batu dan sekitarnya.",
+      "method": "Perhitungan manual dibantu program Python, lalu dilanjutkan uji statistik. Simulasi dijalankan 100 kali dengan 50 iterasi.",
+      "result": "Dengan elitism diperoleh rute 65.12 km, sedangkan tanpa elitism 80.32 km. Dari 100 kali percobaan, rata-ratanya 72.445 km dengan elitism dan 73.505 km tanpa elitism.",
+      "tags": [
+        "algoritma genetika",
+        "elitism",
+        "rute wisata",
+        "TSP"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/76847"
       ],
@@ -422,6 +594,8 @@
           "id": "RB-76847-P01",
           "title": "Berapa proporsi individu elit yang ideal pada algoritma genetika untuk TSP?",
           "proposal": "Ubah hanya proporsi individu elit, dengan ukuran populasi dan jumlah evaluasi yang sama. Bandingkan kualitas rute, keragaman populasi, dan kecenderungan macet pada beberapa ukuran graf.",
+          "importance": "Elitism terbukti membantu, tetapi proporsi elit yang terlalu besar dapat membuat populasi cepat seragam. Proporsi yang seimbang perlu diketahui.",
+          "minimum_output": "Tabel kualitas rute, keragaman populasi, dan tanda-tanda stagnasi untuk beberapa proporsi elit dan ukuran graf.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -442,7 +616,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Setiap kemungkinan titik awal Cheapest Insertion Heuristic dicoba untuk rute bus sekolah di Kota Malang, lalu kualitas rutenya dikaitkan dengan beberapa ukuran centrality. Pada kasus ini, eigenvector centrality paling informatif.",
+      "summary": "Bagaimana memilih titik awal Cheapest Insertion Heuristic supaya rute bus sekolah lebih pendek, dan ukuran graf apa yang bisa membantu memilihnya?",
+      "object": "Rute bus sekolah gratis di Kota Malang, dengan data jarak antarsekolah dari Dinas Perhubungan dan Pemerintah Kota Malang.",
+      "method": "Setiap pasangan titik awal dicoba, lalu panjang rute yang dihasilkan dikorelasikan dengan jarak antartitik awal, eksentrisitas, betweenness, eigenvector, dan closeness centrality.",
+      "result": "Pemilihan titik awal menjadi lebih efektif bila memperhatikan eigenvector centrality, yang memiliki hubungan paling kuat dengan panjang rute. Nilai korelasinya tidak tercantum jelas di abstrak.",
+      "tags": [
+        "cheapest insertion",
+        "centrality",
+        "bus sekolah",
+        "rute terpendek"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/65184"
       ],
@@ -452,6 +635,8 @@
           "id": "RB-65184-P01",
           "title": "Bisakah centrality meramalkan pasangan titik awal CIH yang bagus?",
           "proposal": "Perluas pengujian ke graf sintetis atau benchmark dengan ukuran yang dikendalikan. Bandingkan peringkat pasangan titik berdasarkan centrality dengan hasil semua pasangan titik awal, lalu ukur korelasinya, selisih panjang rute, dan biaya memilihnya.",
+          "importance": "Jika centrality benar-benar bisa meramalkan titik awal yang baik, kita tidak perlu mencoba semua pasangan titik awal. Hal ini perlu diuji di luar satu kasus bus sekolah.",
+          "minimum_output": "Korelasi antara peringkat centrality dan kualitas rute pada beberapa graf, serta perbandingan biaya memilih titik awal dengan dan tanpa centrality.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -471,7 +656,16 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Matriks detour dari graf invers grup quaternion diperumum disusun, lalu energi detour-nya dihitung dari nilai eigen. Rumusnya diperoleh untuk parameter n pada keluarga graf tersebut.",
+      "summary": "Bagaimana rumus energi detour graf invers dari grup quaternion diperumum?",
+      "object": "Graf invers Γ_S(Q_4n) dari grup quaternion diperumum Q_4n, yaitu grup nonabelian berorde 4n, untuk n ≥ 2.",
+      "method": "Analisis aljabar dan teori graf: menyusun matriks detour, menghitung nilai eigennya, lalu menjumlahkan nilai mutlaknya sebagai energi detour.",
+      "result": "Energi detour graf tersebut adalah E_DD(Γ_S(Q_4n)) = 32n² − 16n + 2 untuk n ≥ 2.",
+      "tags": [
+        "energi detour",
+        "graf invers",
+        "grup quaternion diperumum",
+        "spektrum graf"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/70673"
       ],
@@ -481,6 +675,8 @@
           "id": "RB-70673-P01",
           "title": "Bagaimana sebaran spektrum detour pada graf invers?",
           "proposal": "Cek dulu rumus energi detour yang dilaporkan untuk nilai n kecil. Setelah itu, kelompokkan nilai eigen dan multiplisitasnya menurut struktur graf, lalu uji polanya secara analitis pada satu keluarga terbatas.",
+          "importance": "Rumus energi detour sudah diketahui. Memahami sebaran nilai eigennya menjelaskan dari mana rumus itu muncul dan dapat dipakai untuk keluarga graf lain.",
+          "minimum_output": "Verifikasi rumus untuk n kecil, tabel nilai eigen dan multiplisitasnya, serta dugaan atau bukti pola spektrum untuk satu keluarga.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -501,12 +697,33 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Distribusi barang di Surabaya Timur dimodelkan sebagai graf, lalu rutenya dicari dengan Ant Colony Optimization. Abstrak yang tersedia menjelaskan penyusunan matriks jarak dan pentingnya inisialisasi, tetapi bagian hasil akhirnya terpotong.",
+      "summary": "Bagaimana menentukan rute pengiriman terpendek PT Wings Surya di Surabaya Timur dengan Ant Colony Optimization?",
+      "object": "Distribusi barang PT Wings Surya di Surabaya Timur: sampel titik pengiriman, matriks ketetanggaan, dan jarak antarlokasi.",
+      "method": "Ant Colony Optimization, dengan penekanan bahwa penetapan parameter di awal sangat berpengaruh.",
+      "result": "Abstrak di E-Theses terpotong sebelum bagian hasil, jadi panjang rute dan hasil akhirnya tidak dapat diringkas di sini.",
+      "tags": [
+        "ant colony optimization",
+        "rute pengiriman",
+        "distribusi barang"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/71263"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-71263-P01",
+          "title": "Bagaimana pengaruh inisialisasi parameter ACO terhadap rute distribusi?",
+          "proposal": "Ambil kasus distribusi dengan banyak titik sedang (data terbuka atau sintetis), lalu jalankan ACO dengan beberapa kombinasi α, β, ρ, dan banyak semut. Bandingkan panjang rute dan kestabilannya dengan rute dari heuristik sederhana seperti Nearest Neighbor.",
+          "importance": "Penelitian asalnya menekankan bahwa parameter awal sangat berpengaruh, tetapi hasil akhirnya tidak terbaca dari abstrak. Pengujian yang sistematis memberi pedoman praktis memilih parameter.",
+          "minimum_output": "Tabel hasil untuk setiap kombinasi parameter, pembanding heuristik sederhana, dan rekomendasi rentang parameter yang memberi rute stabil.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -518,7 +735,16 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Kabupaten/kota di Indonesia dikelompokkan berdasarkan prevalensi stunting menggunakan Fuzzy Possibilistic C-Means. Hasilnya tiga klaster dengan karakteristik berbeda, dievaluasi dengan Modified Partition Coefficient.",
+      "summary": "Bagaimana pengelompokan kabupaten/kota di Indonesia berdasarkan prevalensi balita stunting jika memakai Fuzzy Possibilistic C-Means (FPCM), dan seberapa baik klasternya?",
+      "object": "Kabupaten/kota di Indonesia dengan data prevalensi balita stunting.",
+      "method": "Fuzzy Possibilistic C-Means, pengembangan dari FCM dan PCM, dengan validitas klaster diukur memakai Modified Partition Coefficient (MPC).",
+      "result": "Terbentuk tiga klaster: prevalensi sedang, prevalensi rendah dengan akses kesehatan baik, dan prevalensi tinggi dengan tantangan kesehatan serta sanitasi yang besar. Nilai MPC 0,70261 menunjukkan pengelompokan yang baik.",
+      "tags": [
+        "fuzzy possibilistic c-means",
+        "klasterisasi",
+        "stunting",
+        "MPC"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/71220"
       ],
@@ -528,6 +754,8 @@
           "id": "RB-71220-P01",
           "title": "Seberapa stabil FPCM terhadap banyak klaster dan pencilan?",
           "proposal": "Gunakan data sintetis berlabel dengan pencilan yang dikendalikan. Bandingkan FCM dan FPCM dengan inisialisasi berulang dan beberapa pilihan banyak klaster, menggunakan MPC dan ukuran seberapa baik klaster aslinya ditemukan kembali.",
+          "importance": "FPCM dirancang agar lebih tahan terhadap pencilan daripada FCM. Pengujian dengan data yang klaster aslinya diketahui menunjukkan apakah klaim itu terbukti.",
+          "minimum_output": "Perbandingan FCM dan FPCM pada data sintetis berlabel, dengan MPC dan ukuran pemulihan klaster untuk beberapa tingkat pencilan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -547,12 +775,34 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks konektivitas eksentrik Ediz ditentukan untuk graf annihilator ring Z_p^m, dengan terlebih dahulu membentuk graf, menghitung derajat, dan eksentrisitasnya. Rumusnya berlaku untuk p prima dan m bilangan bulat positif.",
+      "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz untuk graf annihilator dari ring bilangan bulat modulo p^m?",
+      "object": "Graf annihilator ring Z_(p^m) dengan p prima dan m bilangan bulat positif; titiknya adalah pembagi nol tak nol, dan dua titik x, y bertetangga jika ann(x) ∪ ann(y) ≠ ann(xy).",
+      "method": "Membentuk graf, menghitung derajat dan eksentrisitas setiap titik, menghitung indeksnya untuk beberapa kasus, menyusun dugaan rumus umum, lalu membuktikannya.",
+      "result": "Diperoleh rumus ξ^E_c(AG(Z_(p^m))) = p^(3m−3) − 5p^(2m−2) + 8p^(m−1) − 4.",
+      "tags": [
+        "graf annihilator",
+        "indeks Ediz",
+        "eksentrisitas",
+        "ring modulo"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/70679/"
       ],
       "source_group": "varian-nama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-70679-P01",
+          "title": "Pola eksentrisitas graf annihilator untuk modulus dengan dua faktor prima",
+          "proposal": "Pilih keluarga Z_(p^m q) atau Z_(pq) setelah memeriksa literatur, bentuk graf annihilatornya untuk beberapa nilai kecil dengan bantuan komputasi (misalnya SageMath), lalu kelompokkan titik menurut derajat dan eksentrisitas sebelum merumuskan indeks Ediz secara umum.",
+          "importance": "Pada Z_(p^m), struktur pembagi nolnya bertingkat menurut pangkat p. Modulus dengan dua faktor prima memberi struktur yang berbeda, sehingga cara mengelompokkan titik dan bentuk rumusnya ikut berubah; ini latihan yang baik untuk memahami asal-usul rumus, bukan sekadar mengganti angka.",
+          "minimum_output": "Tabel derajat dan eksentrisitas untuk kasus kecil, dugaan rumus yang dicek secara komputasi, dan bukti untuk keluarga yang dipilih.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -565,12 +815,34 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Modifikasi algoritma Floyd–Warshall diterapkan untuk mencari rute mobil pemadam kebakaran di Banyuwangi dari pos ke lokasi kejadian. Pada kasus yang diuji, jarak tempuhnya menjadi lebih pendek.",
+      "summary": "Bagaimana algoritma Floyd-Warshall yang dimodifikasi dapat dipakai untuk mencari rute terpendek mobil pemadam kebakaran di Banyuwangi?",
+      "object": "Pos pemadam kebakaran dan lokasi-lokasi kejadian di Banyuwangi yang dimodelkan sebagai graf berbobot jarak.",
+      "method": "Floyd-Warshall untuk menghitung jarak minimum antarsemua pasangan titik, dipadukan dengan langkah pemrograman dinamis untuk memilih rute terpendek.",
+      "result": "Pengujian menunjukkan rata-rata efektivitas jarak tempuh sebesar 3.45%, sehingga penulis menilai algoritma ini efektif menghasilkan jarak yang lebih pendek.",
+      "tags": [
+        "Floyd-Warshall",
+        "pemadam kebakaran",
+        "rute terpendek",
+        "graf"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/70235"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-70235-P01",
+          "title": "Waktu tempuh, bukan hanya jarak, untuk rute darurat",
+          "proposal": "Bentuk graf jalan yang sama, tetapi beri bobot berupa perkiraan waktu tempuh (misalnya berdasarkan jenis jalan atau jam sibuk). Bandingkan rute terpendek berdasarkan jarak dengan rute tercepat berdasarkan waktu, lalu ukur seberapa sering keduanya berbeda.",
+          "importance": "Untuk kendaraan darurat, yang paling penting adalah waktu tiba. Rute terpendek belum tentu yang tercepat.",
+          "minimum_output": "Graf berbobot waktu, perbandingan rute jarak dan rute waktu untuk sejumlah pasangan pos dan lokasi, serta analisis kapan keduanya berbeda.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -584,12 +856,33 @@
         "aljabar",
         "kombinatorika"
       ],
-      "summary": "Pelabelan L(2,1) disusun pada graf koprima dari grup bilangan bulat modulo m, dengan tujuan menemukan label terbesar yang sekecil mungkin. Rumusnya diperoleh untuk keluarga graf yang dikaji.",
+      "summary": "Bagaimana bentuk pelabelan L(2,1) pada graf koprima dari grup bilangan bulat modulo m, dan berapa label terbesar yang paling kecil yang mungkin?",
+      "object": "Graf koprima dari grup Z_m; penelitian ini bersifat teoretis tanpa data empiris.",
+      "method": "Menentukan bentuk graf koprima Z_m, lalu memberi label pada titik-titiknya mengikuti aturan L(2,1): titik bertetangga berbeda label sedikitnya 2, dan titik berjarak dua berbeda sedikitnya 1.",
+      "result": "Diperoleh rumus nilai λ_(2,1) untuk keluarga graf yang dikaji. Penulisan modulus pada abstrak berbeda antara versi bahasa Indonesia dan Inggris, jadi rumus persisnya perlu dicek di naskah lengkap.",
+      "tags": [
+        "pelabelan L(2,1)",
+        "graf koprima",
+        "grup modulo"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/65932"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-65932-P01",
+          "title": "Pelabelan L(2,1) graf koprima untuk bentuk modulus yang lebih umum",
+          "proposal": "Tetapkan dulu keluarga modulus yang benar-benar dikaji di naskah. Lalu pilih bentuk lain, misalnya m = pq atau m = p^k, hitung λ_(2,1) untuk nilai kecil dengan pencarian komputasi, dan cari pola yang bisa dibuktikan dengan batas bawah dan konstruksi pelabelan.",
+          "importance": "Graf koprima strukturnya ditentukan oleh faktor prima m. Melihat bagaimana λ_(2,1) berubah ketika faktorisasi m berubah memberi pemahaman yang lebih utuh daripada satu keluarga saja.",
+          "minimum_output": "Nilai λ_(2,1) untuk beberapa m kecil, dugaan pola, dan bukti (batas bawah dan konstruksi) untuk satu keluarga modulus.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -601,7 +894,16 @@
       "fields": [
         "graf"
       ],
-      "summary": "Centrality jaringan umpan sepak bola versi statis dan dinamis dibandingkan pada pertandingan Indonesia melawan Australia. Pemain yang menonjol ternyata berbeda di kedua versi, dan uji Wilcoxon menunjukkan perbedaan yang signifikan.",
+      "summary": "Apakah cara menghitung centrality, statis atau dinamis, mengubah siapa pemain kunci dalam jaringan umpan sepak bola?",
+      "object": "Data umpan pada pertandingan Indonesia melawan Australia di babak 16 besar Piala Asia AFC 2023.",
+      "method": "Model jaringan statis (satu potret) dibandingkan dengan model dinamis (agregat dari waktu ke waktu); nilai centrality pemain dibandingkan dengan uji Wilcoxon.",
+      "result": "Metode statis menempatkan Souttar dan E. Baggott sebagai pemain kunci, sedangkan metode dinamis menonjolkan G. Jones dan E. Baggott. Uji Wilcoxon menunjukkan perbedaan yang signifikan antara kedua metode.",
+      "tags": [
+        "centrality",
+        "jaringan umpan",
+        "jaringan temporal",
+        "sepak bola"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/70760/"
       ],
@@ -611,6 +913,8 @@
           "id": "RB-70760-P01",
           "title": "Bagaimana panjang jendela waktu memengaruhi centrality jaringan temporal?",
           "proposal": "Bentuk jaringan temporal dari data umpan yang tersedia publik atau dari simulasi. Ubah hanya panjang jendela waktunya, lalu ukur seberapa stabil peringkat centrality dan seberapa sering pemain yang menonjol berganti.",
+          "importance": "Penelitian asal menunjukkan metode statis dan dinamis memberi pemain kunci yang berbeda. Panjang jendela waktu adalah pilihan penting pada metode dinamis yang belum diuji.",
+          "minimum_output": "Peringkat centrality untuk beberapa panjang jendela waktu, ukuran kestabilannya, dan interpretasi pergantian pemain yang menonjol.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -629,7 +933,16 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "C-Means dan Fuzzy C-Means dibandingkan untuk mengelompokkan 26 puskesmas berdasarkan indikator stunting. Hasil kedua metode berbeda; pada FCM bahkan ada satu kategori yang kosong setelah ambang keanggotaan 0.5 diterapkan.",
+      "summary": "Apakah C-Means dan Fuzzy C-Means memberi pengelompokan puskesmas yang sama jika didasarkan pada faktor risiko stunting?",
+      "object": "26 puskesmas dengan tujuh indikator: cakupan pelayanan kesehatan ibu, jumlah BBLR, ASI eksklusif, imunisasi dasar lengkap, serta persentase balita gizi kurang, stunting, dan wasting.",
+      "method": "C-Means (pengelompokan tegas, nonhierarki) dibandingkan dengan Fuzzy C-Means yang berbasis derajat keanggotaan.",
+      "result": "C-Means menghasilkan 8 puskesmas kerentanan tinggi, 14 sedang, dan 4 rendah. Fuzzy C-Means menghasilkan 15 rendah dan 11 tinggi, sementara satu klaster kosong karena derajat keanggotaannya di bawah ambang 0,5.",
+      "tags": [
+        "c-means",
+        "fuzzy c-means",
+        "stunting",
+        "puskesmas"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/69895"
       ],
@@ -639,6 +952,8 @@
           "id": "RB-69895-P01",
           "title": "Bagaimana ambang keanggotaan memengaruhi cara membaca klaster fuzzy?",
           "proposal": "Coba beberapa aturan untuk menetapkan label tegas, misalnya keanggotaan terbesar dan ambang tertentu, pada data sintetis. Amati objek yang ambigu, klaster yang kosong, dan bagaimana tafsiran klasternya berubah.",
+          "importance": "Pada penelitian asal, ambang 0,5 membuat satu klaster kosong. Aturan pelabelan menentukan kesimpulan yang ditarik, jadi pengaruhnya perlu dipahami.",
+          "minimum_output": "Perbandingan beberapa aturan pelabelan pada data sintetis, dengan catatan objek ambigu, klaster kosong, dan perubahan tafsiran.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -658,13 +973,35 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks Randić, sum-connectivity, dan koindeksnya ditentukan pada graf total ring Z_2p, dengan mengelompokkan derajat titik serta pasangan titik yang bertetangga dan tidak bertetangga. Di repositori ada dua rekaman dengan judul, penulis, tahun, dan abstrak yang sama.",
+      "summary": "Bagaimana bentuk umum indeks Randić dan sum-connectivity, beserta koindeksnya, pada graf total dari ring Z_2p?",
+      "object": "Graf total ring komutatif Z_2p, dengan perhitungan kasus untuk p = 3, 5, 7, dan 11.",
+      "method": "Menggambar graf total, menentukan derajat setiap titik dan pasangan titik yang bertetangga maupun tidak, menghitung indeks dan koindeksnya, mencari pola, lalu merumuskannya sebagai teorema.",
+      "result": "Diperoleh teorema bentuk umum indeks dan koindeks Randić serta sum-connectivity untuk graf total Z_2p dengan p prima. Rumus eksplisitnya tidak tercantum di abstrak. Di repositori ada dua rekaman dengan judul, penulis, tahun, dan abstrak yang sama.",
+      "tags": [
+        "indeks Randić",
+        "sum-connectivity",
+        "koindeks",
+        "graf total"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/71351",
         "https://etheses.uin-malang.ac.id/id/eprint/71349"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-71351-P01",
+          "title": "Hubungan indeks dan koindeks pada graf total",
+          "proposal": "Setelah rumus indeks dan koindeks untuk Z_2p tersedia, selidiki apakah ada hubungan umum di antara keduanya (misalnya melalui graf komplemen) yang bisa dibuktikan tanpa menghitung ulang dari awal. Uji hubungan itu pada keluarga lain seperti Z_3p secara komputasi.",
+          "importance": "Koindeks dihitung dari pasangan titik yang tidak bertetangga, jadi ia berkaitan erat dengan komplemen graf. Hubungan umum seperti ini lebih bermakna daripada sekadar menambah satu rumus baru.",
+          "minimum_output": "Pernyataan dan bukti hubungan indeks–koindeks, verifikasi komputasi pada dua keluarga ring, dan contoh perhitungan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -677,7 +1014,15 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus Additively Weighted Harary index diturunkan untuk graf pembagi nol ring Z_p³, berdasarkan pembagi nol tak nol, derajat titik, dan jarak.",
+      "summary": "Bagaimana rumus Additively Weighted Harary index untuk graf pembagi nol dari ring bilangan bulat modulo p³?",
+      "object": "Graf pembagi nol ring Z_(p³) dengan p bilangan prima.",
+      "method": "Analisis matematis: menentukan himpunan pembagi nol tak nol, menghitung derajat titik, dan menghitung jarak antartitik.",
+      "result": "Penelitian menurunkan rumus indeks tersebut, tetapi abstrak di E-Theses terpotong sehingga rumusnya tidak dapat dikutip di sini.",
+      "tags": [
+        "graf pembagi nol",
+        "indeks Harary",
+        "ring modulo"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/60512"
       ],
@@ -687,6 +1032,8 @@
           "id": "RB-60512-P01",
           "title": "Hubungan kelas pembagi nol dengan sebaran jarak pada ring pangkat prima",
           "proposal": "Mulai dari Z_p³ dan Z_p⁴ untuk beberapa bilangan prima. Kelompokkan titik berdasarkan keterbagian oleh p, hitung banyak pasangan titik menurut derajat dan jaraknya, lalu cek indeks berbobotnya dengan rumus hasil pengelompokan itu.",
+          "importance": "Abstrak penelitian asal terpotong sehingga rumusnya tidak terbaca. Pendekatan berbasis kelas pembagi nol dapat memverifikasi rumus lama sekaligus memperluasnya ke Z_p⁴.",
+          "minimum_output": "Klasifikasi titik menurut keterbagian oleh p, verifikasi rumus untuk Z_p³, dan rumus untuk Z_p⁴ beserta bukti.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -705,7 +1052,16 @@
       "fields": [
         "graf"
       ],
-      "summary": "Jaringan kata kunci dibangun dari 2.000 artikel tentang topological index, lalu dianalisis dengan degree, eigenvector, betweenness, closeness, dan modularity. Kata kunci Wiener index dan molecular graphs muncul sebagai titik yang paling penting.",
+      "summary": "Kata kunci apa yang paling berpengaruh dalam penelitian tentang indeks topologi, dan seberapa kuat jaringan kata kunci itu terbentuk?",
+      "object": "Relasi kata kunci dari 2.000 artikel terindeks Scopus hasil pencarian “topological index”.",
+      "method": "Jaringan kata kunci dianalisis dengan degree, eigenvector, betweenness, dan closeness centrality, serta modularity.",
+      "result": "Jaringan yang terbentuk memiliki 225 titik dan 5.109 sisi. “Wiener index” menjadi kata kunci paling sentral, sedangkan “molecular graphs” menjadi penghubung utama yang menyebarkan gagasan paling efisien.",
+      "tags": [
+        "bibliometrik",
+        "centrality",
+        "modularity",
+        "indeks topologi"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/52584"
       ],
@@ -715,6 +1071,8 @@
           "id": "RB-52584-P01",
           "title": "Bagaimana komunitas kata kunci indeks topologi berubah dari waktu ke waktu?",
           "proposal": "Ambil data dari sumber bibliografi terbuka dengan kueri yang dicatat jelas, lalu bentuk dua atau tiga jaringan berdasarkan periode terbit. Uji kestabilan centrality dan komunitas terhadap ambang ko-okurensi dan cara menyeragamkan istilah.",
+          "importance": "Penelitian asal hanya melihat satu potret jaringan. Membagi data menurut periode memperlihatkan bagaimana topik penelitian indeks topologi bergeser.",
+          "minimum_output": "Dua atau tiga jaringan kata kunci per periode, perbandingan centrality dan komunitasnya, serta uji kestabilan terhadap ambang dan normalisasi istilah.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -734,12 +1092,34 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus F-index ditentukan untuk graf Jacobson ring Z_3p dengan p prima, p ≥ 5, berdasarkan derajat titik dan pola ketetanggaannya. Hasilnya berupa rumus umum.",
+      "summary": "Bagaimana rumus umum F-index pada graf Jacobson dari ring bilangan bulat modulo 3p?",
+      "object": "Graf Jacobson ring Z_3p dengan p prima, p ≥ 5; titiknya adalah unsur di luar radikal Jacobson, dan dua titik x, y bertetangga jika 1 − xy bukan unit.",
+      "method": "Mengidentifikasi derajat titik dan pola ketetanggaan graf, lalu menjumlahkan pangkat tiga derajat untuk memperoleh F-index.",
+      "result": "Diperoleh F(I_Z3p) = (2p − 2)(p + 1)³ + (p − 3)·3³ + 2(p − 1)³ + 2⁴.",
+      "tags": [
+        "F-index",
+        "graf Jacobson",
+        "ring modulo",
+        "indeks topologi"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/58048"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-58048-P01",
+          "title": "Indeks berbasis derajat pada graf Jacobson untuk Z_pq",
+          "proposal": "Gunakan klasifikasi derajat yang sama untuk ring Z_pq dengan dua prima berbeda. Tentukan dulu kelas-kelas derajat titik secara umum, lalu turunkan beberapa indeks berbasis derajat sekaligus (F-index, Zagreb pertama, dan Zagreb kedua) dari klasifikasi itu.",
+          "importance": "Setelah pola derajat diketahui, banyak indeks dapat dihitung dari satu klasifikasi yang sama. Pendekatan ini lebih efisien dan menunjukkan bahwa yang penting adalah memahami struktur derajatnya.",
+          "minimum_output": "Klasifikasi derajat yang terbukti, rumus beberapa indeks untuk Z_pq, dan verifikasi komputasi untuk beberapa pasangan prima kecil.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -751,7 +1131,16 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "FAM digunakan untuk memperkirakan curah hujan di Kota Malang dari suhu, kelembapan, tekanan udara, dan kecepatan angin. Pada pengujian yang dilakukan, MAPE-nya 15%.",
+      "summary": "Seberapa akurat Fuzzy Associative Memory (FAM) untuk memperkirakan curah hujan di Kota Malang?",
+      "object": "Curah hujan Kota Malang dengan variabel input suhu, kelembapan, tekanan udara, dan kecepatan angin.",
+      "method": "Fuzzy Associative Memory, gabungan logika fuzzy dan jaringan saraf tiruan, dengan fungsi keanggotaan, matriks input dan output, serta satu aturan untuk setiap data.",
+      "result": "Hasil peramalan memiliki galat MAPE sebesar 15%, yang oleh penulis dinilai cukup baik.",
+      "tags": [
+        "fuzzy associative memory",
+        "curah hujan",
+        "peramalan",
+        "MAPE"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/56152"
       ],
@@ -761,6 +1150,8 @@
           "id": "RB-56152-P01",
           "title": "Seberapa baik FAM memprediksi data curah hujan periode berikutnya?",
           "proposal": "Gunakan data curah hujan terbuka: bentuk aturan dari periode awal, lalu uji pada periode sesudahnya. Bandingkan beberapa variasi fungsi keanggotaan dan satu pembanding sederhana dengan MAE dan RMSE. Hindari MAPE jika ada nilai aktual nol.",
+          "importance": "Pada data runtun waktu, menguji model dengan data dari periode yang sama dengan data latih dapat memberi kesan terlalu baik. Pemisahan menurut waktu memberi gambaran yang lebih jujur.",
+          "minimum_output": "Hasil prediksi pada periode uji, perbandingan dengan pembanding sederhana, dan galat MAE serta RMSE.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -780,7 +1171,16 @@
         "fuzzy",
         "optimasi"
       ],
-      "summary": "Fuzzy Multi-Criteria Decision Making berbasis SAW dengan sebelas kriteria diterapkan pada seleksi beasiswa. Keputusannya 85.45% sesuai dengan hasil seleksi yang dijadikan pembanding.",
+      "summary": "Bagaimana Fuzzy Multi-Criteria Decision Making berbasis Simple Additive Weighting dapat membantu memilih penerima beasiswa secara lebih tepat?",
+      "object": "Pelamar beasiswa Bank Indonesia dengan sebelas kriteria, antara lain IPK, prestasi dari tingkat internasional sampai kabupaten/kota, pekerjaan ayah, penghasilan ibu, jumlah tanggungan, luas rumah, PBB, dan tagihan listrik.",
+      "method": "FMCDM dengan SAW: fungsi keanggotaan fuzzy, tabel rating kecocokan, matriks keputusan, normalisasi, dan agregasi.",
+      "result": "Hasil perangkingan dibagi ke empat kelompok (lolos mutlak, lolos bersyarat, tidak lolos tetapi dipertimbangkan, dan gagal mutlak), lalu disederhanakan menjadi lolos atau tidak lolos dengan kecocokan 85,45% terhadap hasil seleksi bagian kemahasiswaan.",
+      "tags": [
+        "fuzzy SAW",
+        "FMCDM",
+        "seleksi beasiswa",
+        "pengambilan keputusan"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/59456"
       ],
@@ -790,6 +1190,8 @@
           "id": "RB-59456-P01",
           "title": "Seberapa besar pengaruh bobot dan aturan kategori pada Fuzzy SAW?",
           "proposal": "Gunakan alternatif sintetis dengan kriteria umum. Ubah bobot dan ambang kategori secara terkendali, lalu ukur seberapa sering peringkat bergeser dan seberapa konsisten kategorinya. Jangan menggunakan data pelamar asli.",
+          "importance": "Keputusan beasiswa berdampak pada orang. Perlu diketahui seberapa besar keputusan berubah hanya karena bobot atau ambang kategori diubah sedikit.",
+          "minimum_output": "Tabel perubahan peringkat dan kategori untuk berbagai bobot dan ambang pada data sintetis, serta kesimpulan tentang kestabilan keputusan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -809,12 +1211,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus Atom-Bond Connectivity versi keempat dicari untuk graf annihilator ring Z_pq dengan p dan q prima, melalui studi literatur dan pembuktian rumus.",
+      "summary": "Bagaimana rumus umum indeks Atom-Bond Connectivity versi keempat pada graf annihilator ring Z_pq?",
+      "object": "Graf annihilator AG(Z_pq) dengan p dan q bilangan prima.",
+      "method": "Studi literatur dari buku dan jurnal ilmiah, lalu penurunan dan pembuktian rumus.",
+      "result": "Diperoleh ABC₄(AG(Z_pq)) = (p − 1)(q − 1)·√[(2(p − 1)(q − 1) − 2) / ((p − 1)²(q − 1)²)].",
+      "tags": [
+        "indeks ABC",
+        "graf annihilator",
+        "ring modulo"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/59216"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-59216-P01",
+          "title": "Membandingkan versi-versi indeks ABC pada graf annihilator",
+          "proposal": "Hitung indeks ABC klasik dan versi keempat untuk AG(Z_pq), lalu bandingkan perilakunya ketika p dan q membesar. Periksa apakah salah satu bisa dinyatakan atau dibatasi oleh yang lain untuk keluarga ini.",
+          "importance": "Indeks ABC punya beberapa versi dengan definisi berbeda. Membandingkannya pada keluarga graf yang strukturnya sudah diketahui membantu memahami apa yang sebenarnya diukur setiap versi.",
+          "minimum_output": "Rumus ABC klasik untuk AG(Z_pq), tabel perbandingan dengan versi keempat, dan pernyataan hubungan atau batas yang terbukti.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -827,12 +1250,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus indeks jumlah jarak eksentrik diturunkan untuk graf invers grup quaternion diperumum, berdasarkan pola ketetanggaan, jarak, dan eksentrisitasnya.",
+      "summary": "Bagaimana rumus indeks jumlah jarak eksentrik pada graf invers grup quaternion diperumum?",
+      "object": "Graf invers dari grup quaternion diperumum berorde 4n, n ≥ 2.",
+      "method": "Menentukan pola ketetanggaan, jarak, dan eksentrisitas titik-titik graf, lalu menurunkan rumus umumnya.",
+      "result": "Penelitian menghasilkan rumus umum indeks jumlah jarak eksentrik untuk keluarga graf tersebut. Rumus eksplisitnya tidak tercantum di abstrak.",
+      "tags": [
+        "jumlah jarak eksentrik",
+        "graf invers",
+        "grup quaternion diperumum"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/50448"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-50448-P01",
+          "title": "Indeks jarak lain pada graf invers grup quaternion diperumum",
+          "proposal": "Manfaatkan data jarak dan eksentrisitas yang sudah dihitung untuk menurunkan indeks jarak lain, misalnya indeks Wiener dan total eksentrisitas. Bandingkan pertumbuhan ketiga indeks terhadap n dan verifikasi secara komputasi.",
+          "importance": "Perhitungan jarak dan eksentrisitas adalah bagian tersulit; setelah tersedia, beberapa indeks dapat diturunkan sekaligus dan dibandingkan.",
+          "minimum_output": "Tabel jarak dan eksentrisitas untuk n kecil, rumus dua indeks tambahan beserta bukti, dan verifikasi komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -845,7 +1289,16 @@
         "fuzzy",
         "optimasi"
       ],
-      "summary": "Fuzzy SAW dan Rank Order Centroid digabungkan untuk memeringkat indikator kemiskinan di Jawa Timur. Ada 24 skenario pembobotan yang diuji, lalu dicari alternatif yang paling sering menjadi prioritas.",
+      "summary": "Bagaimana hasil penggabungan Fuzzy Simple Additive Weighting (FSAW) dan Rank Order Centroid (ROC) sebagai pendukung keputusan untuk menilai kemiskinan di Jawa Timur?",
+      "object": "Kabupaten/kota di Jawa Timur dengan kriteria angka harapan hidup, angka melek huruf, pengeluaran per kapita, dan jumlah penduduk.",
+      "method": "FSAW dengan bobot kriteria dari ROC dan bilangan fuzzy segitiga sebagai fungsi keanggotaan. Variasi urutan bobot menghasilkan 24 aturan.",
+      "result": "Dari 24 hasil, alternatif yang paling sering menjadi prioritas adalah Kabupaten Sampang dan Kabupaten Pamekasan, yang menurut penulis paling layak menerima bantuan pemerintah.",
+      "tags": [
+        "fuzzy SAW",
+        "rank order centroid",
+        "kemiskinan",
+        "sistem pendukung keputusan"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/51972"
       ],
@@ -855,6 +1308,8 @@
           "id": "RB-51972-P01",
           "title": "Seberapa peka peringkat terhadap urutan kriteria pada ROC?",
           "proposal": "Untuk jumlah kriteria yang sedikit, coba semua kemungkinan urutan dengan matriks keputusan yang tetap. Hitung seberapa sering tiap alternatif menempati peringkat pertama dan seberapa peka posisinya, lalu bandingkan dengan satu cara pembobotan lain.",
+          "importance": "Pada ROC, bobot ditentukan oleh urutan kepentingan kriteria. Penelitian asal sudah memakai 24 urutan; analisis yang lebih rinci menunjukkan alternatif mana yang benar-benar stabil di peringkat atas.",
+          "minimum_output": "Frekuensi peringkat pertama dan ukuran sensitivitas setiap alternatif untuk semua urutan, serta perbandingan dengan satu cara pembobotan lain.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -874,12 +1329,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bentuk indeks Veerabhadraiah–Lokesha reciprocal status ditentukan pada komplemen graf total diperumum ring Z_2p, dengan H berupa himpunan pembagi nol atau himpunan unit. Perhitungannya memakai jarak dan reciprocal status.",
+      "summary": "Bagaimana bentuk umum indeks Veerabhadraiah–Lokesha reciprocal status (VLRS) pada komplemen graf total diperumum ring Z_2p?",
+      "object": "Komplemen graf total diperumum ring Z_2p dengan p prima, p ≥ 3; himpunan H diambil sebagai himpunan pembagi nol atau himpunan unit.",
+      "method": "Menentukan himpunan pembagi nol dan unit, menghitung jarak antartitik dan reciprocal status setiap titik, lalu menurunkan indeks VLRS.",
+      "result": "Diperoleh bentuk umum indeks VLRS untuk kedua pilihan H. Rumus eksplisitnya tidak tercantum di abstrak.",
+      "tags": [
+        "indeks reciprocal status",
+        "graf total diperumum",
+        "komplemen graf"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/59272"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-59272-P01",
+          "title": "Pengaruh pilihan himpunan H pada graf total diperumum",
+          "proposal": "Bandingkan secara sistematis struktur komplemen graf total diperumum ketika H berupa himpunan pembagi nol dan ketika H berupa himpunan unit: derajat, diameter, dan keterhubungan. Jelaskan mengapa rumus indeksnya berbeda dan uji pada Z_3p secara komputasi.",
+          "importance": "Penelitian asal sudah memisahkan dua pilihan H. Menjelaskan perbedaan strukturnya membuat hasil rumus lebih bermakna dan membuka jalan ke keluarga ring lain.",
+          "minimum_output": "Perbandingan sifat struktural kedua graf, penjelasan perbedaan rumus, dan verifikasi pada satu keluarga ring tambahan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -892,7 +1368,16 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Indikator kemiskinan di Jawa Timur dianalisis dengan agglomerative hierarchical clustering dan urutan parsial pada graf Hasse. Metode single linkage dipilih dan menghasilkan lima klaster.",
+      "summary": "Daerah mana di Jawa Timur yang memiliki indikator kemiskinan serupa jika dikelompokkan dengan klasterisasi hierarki dan urutan parsial graf Hasse?",
+      "object": "Indikator kemiskinan kabupaten/kota di Jawa Timur, antara lain rasio Gini, indeks kedalaman kemiskinan, tingkat pengangguran terbuka, dan angka harapan hidup.",
+      "method": "Uji multikolinearitas, jarak Euclid, agglomerative hierarchical clustering (single dan complete linkage), lalu urutan parsial dengan graf Hasse.",
+      "result": "Single linkage memberi hasil terbaik dengan lima klaster. Klaster 5 menonjol pada rasio Gini, klaster 4 pada indeks kedalaman kemiskinan, dan klaster 1 pada pengangguran terbuka serta angka harapan hidup.",
+      "tags": [
+        "klasterisasi hierarki",
+        "graf Hasse",
+        "urutan parsial",
+        "kemiskinan"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/37747"
       ],
@@ -902,6 +1387,8 @@
           "id": "RB-37747-P01",
           "title": "Bagaimana standardisasi data memengaruhi urutan parsial multikriteria?",
           "proposal": "Gunakan indikator sintetis dengan relasi dominasi yang didefinisikan jelas. Bandingkan pengaruh standardisasi terhadap bentuk graf Hasse, kestabilan klaster, dan banyaknya alternatif yang tidak dapat dibandingkan.",
+          "importance": "Urutan parsial bergantung pada skala data. Standardisasi yang berbeda bisa mengubah relasi dominasi dan klaster yang terbentuk.",
+          "minimum_output": "Perbandingan graf Hasse dan klaster untuk beberapa cara standardisasi, beserta banyak pasangan alternatif yang tidak dapat dibandingkan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -921,12 +1408,34 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus Degree Distance dan Gutman Index ditentukan untuk graf total ring Z_2p, berdasarkan jarak dan derajat setiap pasangan titik.",
+      "summary": "Bagaimana bentuk umum Degree Distance Index dan Gutman Index pada graf total ring Z_2p?",
+      "object": "Graf total T(Γ(Z_2p)) dari ring Z_2p dengan p prima, p ≥ 3.",
+      "method": "Studi pustaka, lalu menghitung jarak dan derajat setiap pasangan titik untuk menurunkan rumus.",
+      "result": "Diperoleh DD(T(Γ(Z_2p))) = 6p³ − 4p² dan Gut(T(Γ(Z_2p))) = 3p⁴ − 2p³.",
+      "tags": [
+        "degree distance",
+        "indeks Gutman",
+        "graf total",
+        "ring komutatif"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/37380"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-37380-P01",
+          "title": "Indeks jarak-derajat pada graf total Z_3p",
+          "proposal": "Gunakan langkah yang sama, yaitu klasifikasi pasangan titik menurut derajat dan jarak, untuk ring Z_3p. Periksa apakah diameter dan pola derajat masih sesederhana pada Z_2p, lalu turunkan kedua indeks dan cek dengan komputasi.",
+          "importance": "Pada Z_2p, struktur graf totalnya sangat teratur. Z_3p memiliki lebih banyak kelas unsur, sehingga terlihat apakah metodenya masih bekerja ketika strukturnya lebih kaya.",
+          "minimum_output": "Klasifikasi pasangan titik untuk Z_3p, rumus DD dan Gutman beserta bukti, dan verifikasi komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -939,12 +1448,34 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Floyd–Warshall diterapkan untuk membantu memilih rute pemeliharaan sebelas menara BTS di Tangerang, lalu rute yang dihasilkan dibandingkan dengan rute acuan dalam 30 percobaan.",
+      "summary": "Bagaimana mencari rute terpendek bagi petugas yang mengunjungi beberapa menara BTS dengan algoritma Floyd-Warshall?",
+      "object": "Menara BTS milik PT Citra Akses Indonusa: delapan di Kabupaten Tangerang dan tiga di Kota Tangerang.",
+      "method": "Floyd-Warshall untuk mencari rute terpendek dari titik awal melewati menara-menara terpilih, lalu dibandingkan dengan rute Google Maps dalam 30 percobaan acak.",
+      "result": "Rata-rata efektivitas rute yang dihasilkan sebesar 25.54% dibandingkan rute dari Google Maps.",
+      "tags": [
+        "Floyd-Warshall",
+        "menara BTS",
+        "rute terpendek",
+        "graf"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/36987"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-36987-P01",
+          "title": "Urutan kunjungan optimal, bukan hanya lintasan antarpasangan",
+          "proposal": "Floyd-Warshall memberi jarak terpendek antarpasangan titik, tetapi urutan mengunjungi semua menara adalah masalah TSP. Gunakan matriks jarak Floyd-Warshall sebagai masukan, lalu cari urutan kunjungan dengan heuristik (misalnya Nearest Neighbor dan 2-opt) dan bandingkan dengan solusi eksak untuk sebelas titik.",
+          "importance": "Petugas biasanya mengunjungi banyak menara dalam satu perjalanan, jadi urutan kunjungan menentukan total jarak.",
+          "minimum_output": "Matriks jarak, rute kunjungan dari dua heuristik, solusi optimal untuk sebelas titik, dan selisih panjang rutenya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -957,12 +1488,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus indeks dan koindeks eksentrisitas Zagreb pertama dan kedua ditentukan pada graf total ring Z_2p, melalui studi literatur dan analisis struktur graf.",
+      "summary": "Bagaimana rumus umum indeks dan koindeks eksentrisitas Zagreb pertama dan kedua pada graf total ring Z_2p?",
+      "object": "Graf total ring komutatif Z_2p dengan p prima, p ≥ 3.",
+      "method": "Studi literatur dari buku dan jurnal ilmiah, lalu analisis struktur graf untuk menurunkan rumus.",
+      "result": "Diperoleh rumus indeks dan koindeks eksentrisitas Zagreb pertama dan kedua dalam p. Penulisan rumus di abstrak memuat salah ketik, jadi rumus persisnya sebaiknya dilihat di naskah lengkap.",
+      "tags": [
+        "indeks eksentrisitas Zagreb",
+        "koindeks",
+        "graf total"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/38676"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-38676-P01",
+          "title": "Indeks eksentrisitas Zagreb pada graf total Z_pq",
+          "proposal": "Tentukan eksentrisitas setiap titik graf total Z_pq (dua prima berbeda) dengan memeriksa jaraknya ke semua titik lain, lalu turunkan indeks dan koindeks eksentrisitas Zagreb. Cocokkan dengan perhitungan komputasi.",
+          "importance": "Pada Z_2p hampir semua titik memiliki eksentrisitas yang sama. Pada Z_pq polanya bisa lebih beragam, sehingga indeks berbasis eksentrisitas lebih informatif.",
+          "minimum_output": "Tabel eksentrisitas, rumus indeks dan koindeks beserta bukti, dan verifikasi komputasi untuk beberapa pasangan prima.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -975,12 +1527,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Penelitian ini menentukan bentuk graf koprima dari grup matriks upper unitriangular 2×2 modulo prima, beserta rumus indeks eksentrisitas Zagreb pertama dan kedua.",
+      "summary": "Seperti apa graf koprima dari grup matriks upper unitriangular 2×2 modulo prima, dan berapa indeks eksentrisitas Zagreb pertama dan keduanya?",
+      "object": "Graf koprima Γ(G_p), dengan G_p grup perkalian matriks upper unitriangular 2×2 atas bilangan bulat modulo p, p prima, p ≥ 3.",
+      "method": "Penelitian kepustakaan: menentukan bentuk graf koprima, lalu menghitung eksentrisitas titik dan indeksnya.",
+      "result": "Bentuk graf koprima Γ(G_p) berhasil ditentukan, beserta rumus indeks eksentrisitas Zagreb pertama dan kedua dalam p.",
+      "tags": [
+        "graf koprima",
+        "matriks upper unitriangular",
+        "indeks eksentrisitas Zagreb"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/34794"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-34794-P01",
+          "title": "Graf koprima grup matriks unitriangular berukuran lebih besar",
+          "proposal": "Lanjutkan ke grup matriks upper unitriangular 3×3 modulo p yang tidak abelian. Tentukan orde unsur-unsurnya dengan bantuan komputasi, bentuk graf koprimanya untuk p kecil, lalu cari pola strukturnya sebelum menghitung indeks.",
+          "importance": "Grup 2×2 masih abelian dan strukturnya sederhana. Versi 3×3 adalah grup Heisenberg yang tidak abelian, sehingga graf koprimanya bisa lebih menarik.",
+          "minimum_output": "Deskripsi graf koprima untuk p kecil, dugaan pola struktur, dan rumus satu indeks untuk keluarga tersebut.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -993,7 +1566,15 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks Gini derajat ditentukan untuk graf unit ring Z_3p berdasarkan elemen unit dan pola derajatnya. Rumus yang diperoleh memiliki kasus khusus untuk bilangan prima kecil.",
+      "summary": "Bagaimana rumus indeks Gini derajat pada graf unit ring bilangan bulat modulo 3p?",
+      "object": "Graf unit G(Z_3p) dengan p prima.",
+      "method": "Menentukan unsur unit Z_3p dan derajat setiap titik graf unit, lalu menghitung indeks Gini derajatnya.",
+      "result": "Indeks Gini derajatnya 0 untuk p = 2 dan 1/24 untuk p = 3, sedangkan untuk p > 3 diperoleh rumus dalam p. Penulisan pecahan untuk kasus p > 3 di abstrak kurang jelas pengelompokannya.",
+      "tags": [
+        "indeks Gini derajat",
+        "graf unit",
+        "ring modulo"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/43094"
       ],
@@ -1003,6 +1584,8 @@
           "id": "RB-43094-P01",
           "title": "Sebaran derajat graf unit untuk keluarga modulus lain",
           "proposal": "Setelah memeriksa literatur, pilih satu keluarga lain, misalnya Z_pq, dan tentukan kelas-kelas derajatnya. Bandingkan Gini derajat dan proporsi setiap kelas, baik secara eksak maupun komputasi.",
+          "importance": "Indeks Gini derajat mengukur ketimpangan derajat. Keluarga modulus lain dengan pola derajat yang lebih beragam membuat indeks ini lebih informatif.",
+          "minimum_output": "Klasifikasi derajat untuk keluarga yang dipilih, rumus indeks Gini derajat beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1022,12 +1605,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks Narumi–Katayama dikaji pada graf pangkat grup siklik Z_2p. Derajat titik dihitung untuk beberapa bilangan prima, lalu polanya dirumuskan secara umum.",
+      "summary": "Bagaimana indeks Narumi–Katayama graf pangkat dari grup siklik Z_2p?",
+      "object": "Graf pangkat Γ(Z_2p) dari grup siklik, dengan perhitungan awal untuk p = 2, 3, 5, 7, dan 11.",
+      "method": "Menghitung indeks untuk beberapa nilai p, menentukan derajat setiap titik, menyusun dugaan, lalu merumuskan bentuk umumnya.",
+      "result": "Diperoleh NK(Γ(Z_2p)) = (2p − 1)^p untuk p = 2 dan (2p − 1)^p·(2p − 2)^(p−1) untuk p ≥ 3.",
+      "tags": [
+        "indeks Narumi-Katayama",
+        "graf pangkat",
+        "grup siklik"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/43223"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-43223-P01",
+          "title": "Graf pangkat grup siklik dengan orde berfaktor lebih banyak",
+          "proposal": "Kaji graf pangkat Z_n untuk n = p², pq, atau 2pq. Tentukan kelas-kelas derajat titik dari struktur subgrup Z_n, lalu turunkan indeks Narumi–Katayama dan bandingkan dengan pola pada Z_2p.",
+          "importance": "Derajat titik pada graf pangkat ditentukan oleh orde unsur dan subgrup siklik. Mengamati n dengan faktorisasi berbeda menunjukkan bagaimana struktur subgrup tercermin pada indeks.",
+          "minimum_output": "Klasifikasi derajat untuk keluarga n yang dipilih, rumus indeks beserta bukti, dan verifikasi komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1040,12 +1644,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks Zagreb pertama dan kedua ditentukan untuk graf equal square grup quaternion diperumum, dengan memanfaatkan isomorfismenya dengan gabungan graf lengkap. Rumusnya dibedakan menurut paritas parameter.",
+      "summary": "Bagaimana rumus indeks Zagreb pertama dan kedua pada graf equal square dari grup quaternion diperumum?",
+      "object": "Graf equal square ES(Q_4n): titiknya unsur-unsur Q_4n (orde 4n, n ≥ 2), dan dua titik x, y bertetangga jika x² = y².",
+      "method": "Menunjukkan bahwa ES(Q_4n) isomorfik dengan gabungan graf lengkap dan graf bipartit lengkap, dengan bentuk berbeda untuk n genap dan ganjil, lalu menurunkan rumus indeks Zagreb dari struktur tersebut.",
+      "result": "Diperoleh rumus M₁ dan M₂ yang dipisahkan menurut paritas n, misalnya untuk n ganjil M₁ = 2n(2n − 1)² + 2n.",
+      "tags": [
+        "indeks Zagreb",
+        "graf equal square",
+        "grup quaternion diperumum"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/43342"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-43342-P01",
+          "title": "Graf equal square pada grup dihedral",
+          "proposal": "Terapkan definisi equal square yang sama pada grup dihedral D_2n. Tentukan kelas unsur yang kuadratnya sama, buktikan bentuk grafnya (gabungan graf lengkap atau bentuk lain), lalu bandingkan struktur dan indeks Zagreb-nya dengan hasil pada Q_4n.",
+          "importance": "Grup dihedral dan grup quaternion diperumum sama-sama berorde genap dengan subgrup siklik besar, tetapi perilaku kuadrat unsurnya berbeda. Perbandingan ini memperlihatkan bagaimana struktur grup menentukan bentuk graf.",
+          "minimum_output": "Teorema bentuk graf equal square D_2n, rumus indeks Zagreb, dan perbandingan dengan Q_4n.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1058,7 +1683,15 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Jumlah jarak eksentrik dihitung untuk digraf Cayley grup dihedral menggunakan eksentrisitas dan jumlah jarak setiap titik. Rumusnya dipisahkan untuk parameter genap dan ganjil.",
+      "summary": "Bagaimana rumus jumlah jarak eksentrik pada digraf Cayley dari grup dihedral?",
+      "object": "Digraf Cayley Cay(D_2n) dari grup dihedral D_2n.",
+      "method": "Menghitung eksentrisitas dan jumlah jarak setiap titik, lalu menggabungkannya menjadi jumlah jarak eksentrik.",
+      "result": "Diperoleh ξ^ds(Cay(D_2n)) = (n⁴ + 5n³ − n² − 5n)/2 untuk n ganjil, n ≥ 3, dan (n⁴ + 6n³ + 4n² − 8n)/2 untuk n genap, n ≥ 4.",
+      "tags": [
+        "jumlah jarak eksentrik",
+        "digraf Cayley",
+        "grup dihedral"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/43046"
       ],
@@ -1068,6 +1701,8 @@
           "id": "RB-43046-P01",
           "title": "Bagaimana himpunan pembangkit memengaruhi jarak pada digraf Cayley?",
           "proposal": "Pilih satu grup dihedral berukuran kecil sampai menengah, lalu bandingkan beberapa himpunan pembangkit yang menghasilkan digraf terhubung kuat. Ukur sebaran jarak dan eksentrisitasnya. Pastikan konvensi jarak berarah sudah jelas sebelum menghitung indeks.",
+          "importance": "Rumus jumlah jarak eksentrik bergantung pada himpunan pembangkit yang dipilih. Membandingkan beberapa pilihan menunjukkan seberapa besar struktur digraf ditentukan oleh pembangkitnya.",
+          "minimum_output": "Tabel jarak dan eksentrisitas untuk beberapa himpunan pembangkit, serta perbandingan indeksnya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1087,7 +1722,16 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Algoritma Kruskal dan Prim dibandingkan untuk mencari pohon merentang minimum dalam penghematan panjang kabel listrik. Keduanya menghasilkan total bobot yang sama dan lebih kecil daripada jaringan acuan.",
+      "summary": "Berapa panjang kabel minimum yang sebenarnya dibutuhkan jaringan listrik penyulang, dan apakah Kruskal dan Prim memberi hasil yang sama?",
+      "object": "Jaringan listrik penyulang Sunan Ampel di Kota Pasuruan dengan panjang kabel awal 16.833 m.",
+      "method": "Algoritma Kruskal dan Prim untuk mencari pohon merentang minimum, dihitung dengan MATLAB.",
+      "result": "Kedua algoritma menghasilkan panjang minimum yang sama, yaitu 15.417 m, lebih pendek daripada jaringan awal. Waktu komputasi Prim (0.389 detik) sedikit lebih cepat daripada Kruskal (0.394 detik).",
+      "tags": [
+        "pohon merentang minimum",
+        "Kruskal",
+        "Prim",
+        "jaringan listrik"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/36928"
       ],
@@ -1097,6 +1741,8 @@
           "id": "RB-36928-P01",
           "title": "Seberapa peka pohon merentang minimum terhadap perubahan bobot sisi?",
           "proposal": "Gunakan graf sintetis dengan bobot yang semuanya berbeda dan yang ada kembarnya. Hapus satu sisi atau ubah bobotnya, lalu ukur perubahan total biaya dan banyak sisi yang berganti. Pastikan setiap hasil yang dibandingkan memang pohon merentang yang sah.",
+          "importance": "Pohon merentang minimum dipakai untuk merencanakan jaringan nyata yang bobotnya bisa berubah. Kepekaan terhadap perubahan bobot menunjukkan seberapa tahan rancangan tersebut.",
+          "minimum_output": "Hasil perubahan biaya dan banyak sisi yang berganti untuk berbagai perubahan bobot, serta interpretasi sisi-sisi yang paling kritis.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1116,12 +1762,34 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Floyd–Warshall diterapkan untuk menyusun matriks jarak terpendek antarobjek wisata di Malang Raya sebagai acuan pemilihan rute.",
+      "summary": "Bagaimana menentukan rute terpendek menuju beberapa objek wisata di Malang Raya dengan algoritma Floyd-Warshall?",
+      "object": "Objek-objek wisata di Malang Raya yang dimodelkan sebagai graf berbobot jarak.",
+      "method": "Floyd-Warshall, yang membandingkan semua kemungkinan lintasan untuk setiap pasangan titik.",
+      "result": "Penelitian menghasilkan matriks jarak terpendek antarobjek wisata yang dapat dijadikan acuan pemilihan rute.",
+      "tags": [
+        "Floyd-Warshall",
+        "rute wisata",
+        "matriks jarak",
+        "graf"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/40827"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-40827-P01",
+          "title": "Dari matriks jarak ke rencana kunjungan satu hari",
+          "proposal": "Gunakan matriks jarak terpendek sebagai dasar, lalu tambahkan batasan waktu kunjungan dan jam buka sehingga menjadi masalah penjadwalan rute (orienteering atau TSP dengan jendela waktu sederhana). Selesaikan dengan heuristik dan bandingkan dengan solusi eksak untuk kasus kecil.",
+          "importance": "Wisatawan jarang hanya butuh jarak antardua tempat; mereka butuh urutan kunjungan yang muat dalam satu hari.",
+          "minimum_output": "Model rute dengan batas waktu, implementasi heuristik, perbandingan dengan solusi eksak pada kasus kecil, dan contoh rencana kunjungan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1135,7 +1803,16 @@
         "optimasi",
         "kombinatorika"
       ],
-      "summary": "Bentrok jadwal ujian skripsi dimodelkan sebagai graf berdasarkan dosen penguji yang sama, lalu algoritma greedy dipakai untuk menyusun jadwal secara otomatis dengan data masukan yang bisa diperbarui.",
+      "summary": "Bagaimana menyusun jadwal ujian skripsi Program Studi Matematika secara otomatis supaya tidak ada dosen yang jadwalnya bentrok?",
+      "object": "Jadwal ujian skripsi dengan susunan dewan penguji (dua pembimbing, penguji utama, dan ketua penguji), dengan data masukan dari berkas Excel.",
+      "method": "Bentrok dimodelkan sebagai graf: titik mewakili mahasiswa, dan dua titik bertetangga jika dewan pengujinya memiliki sedikitnya satu anggota yang sama. Titik-titik lalu diwarnai (diberi slot) dengan algoritma greedy yang diimplementasikan dalam Python.",
+      "result": "Dihasilkan sistem dinamis yang membantu menyusun jadwal secara otomatis dan memudahkan perubahan jadwal.",
+      "tags": [
+        "pewarnaan graf",
+        "greedy",
+        "penjadwalan ujian",
+        "Python"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/37146"
       ],
@@ -1145,6 +1822,8 @@
           "id": "RB-37146-P01",
           "title": "Strategi pewarnaan graf mana yang paling cocok untuk jadwal ujian?",
           "proposal": "Bentuk graf konflik sintetis dari susunan dosen penguji rekaan, lalu bandingkan beberapa urutan greedy dan strategi saturasi (DSatur). Cek apakah masih ada bentrok dan berapa slot yang dibutuhkan. Utamakan pengujian tanpa data mahasiswa asli.",
+          "importance": "Greedy dengan urutan sembarang bisa memakai lebih banyak slot daripada perlu. Membandingkan strategi pewarnaan menunjukkan berapa slot yang sebenarnya bisa dihemat.",
+          "minimum_output": "Perbandingan banyak slot dan pengecekan bentrok untuk beberapa strategi pewarnaan pada graf konflik sintetis.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1164,12 +1843,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bilangan dominasi ditentukan untuk graf pembagi nol ring Z_4p. Nilainya 1 untuk p = 2 dan 2 untuk bilangan prima yang lebih besar.",
+      "summary": "Berapa bilangan dominasi graf pembagi nol dari ring bilangan bulat modulo 4p?",
+      "object": "Graf pembagi nol Γ(Z_4p) dengan p bilangan prima.",
+      "method": "Menentukan pembagi nol dan ketetanggaannya, lalu mencari himpunan dominasi terkecil dan membuktikan nilainya.",
+      "result": "γ(Γ(Z_4p)) = 1 untuk p = 2 dan γ(Γ(Z_4p)) = 2 untuk p > 2.",
+      "tags": [
+        "bilangan dominasi",
+        "graf pembagi nol",
+        "ring modulo"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/33679"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-33679-P01",
+          "title": "Jenis dominasi lain pada graf pembagi nol Z_4p",
+          "proposal": "Gunakan struktur graf yang sudah diketahui untuk menentukan bilangan dominasi total, dominasi terhubung, atau dominasi lokasi pada Γ(Z_4p). Bandingkan dengan bilangan dominasi biasa dan jelaskan kapan nilainya sama atau berbeda.",
+          "importance": "Variasi dominasi mengukur syarat yang lebih ketat, misalnya himpunan pendominasi harus terhubung atau dapat membedakan setiap titik. Hasilnya memberi gambaran struktur yang lebih rinci.",
+          "minimum_output": "Nilai dua jenis dominasi beserta bukti (batas bawah dan konstruksi), dan perbandingan dengan bilangan dominasi biasa.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1182,12 +1882,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bilangan dominasi total ditentukan untuk graf tidak komutatif dari grup quaternion diperumum. Nilainya 2 untuk seluruh keluarga yang dikaji.",
+      "summary": "Berapa bilangan dominasi total pada graf tidak komutatif dari grup quaternion diperumum?",
+      "object": "Graf tidak komutatif Γ(Q_4n) dari grup quaternion diperumum Q_4n, n ≥ 2.",
+      "method": "Mengidentifikasi unsur-unsur yang tidak saling komutatif, membentuk grafnya, mencari himpunan dominasi total, lalu menyusun dan membuktikan dugaan.",
+      "result": "Bilangan dominasi totalnya γ_t(Γ(Q_4n)) = 2 untuk semua n ≥ 2.",
+      "tags": [
+        "dominasi total",
+        "graf tidak komutatif",
+        "grup quaternion diperumum"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/32847"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-32847-P01",
+          "title": "Dominasi total pada graf tidak komutatif grup dihedral",
+          "proposal": "Lakukan langkah yang sama untuk grup dihedral D_2n: tentukan unsur yang tidak komutatif, bentuk grafnya, dan cari bilangan dominasi totalnya untuk n ganjil dan genap. Bandingkan dengan hasil pada Q_4n.",
+          "importance": "Pusat grup dihedral berbeda untuk n ganjil dan genap, sehingga graf tidak komutatifnya juga berbeda. Ini menguji apakah nilai 2 pada Q_4n merupakan pola umum atau kebetulan struktural.",
+          "minimum_output": "Nilai dominasi total untuk D_2n beserta bukti, dan perbandingan dengan hasil Q_4n.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1200,7 +1921,16 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Pewarnaan titik dikaji pada graf dual dari graf berlian, yang merupakan graf planar. Bilangan kromatiknya 3 untuk n = 2 dan n ≥ 4, serta 4 untuk n = 3.",
+      "summary": "Berapa bilangan kromatik titik pada graf dual dari graf berlian?",
+      "object": "Graf berlian Br_n dan graf dualnya Br_n* sebagai graf planar.",
+      "method": "Membentuk graf dual dari gambar planar graf berlian, lalu menentukan pewarnaan titik minimum dan membuktikannya.",
+      "result": "Bilangan kromatik titik Br_n* adalah 3 untuk n = 2 dan n ≥ 4, serta 4 untuk n = 3.",
+      "tags": [
+        "pewarnaan titik",
+        "bilangan kromatik",
+        "graf dual",
+        "graf berlian"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/32660"
       ],
@@ -1210,6 +1940,8 @@
           "id": "RB-32660-P01",
           "title": "Bagaimana variasi bentuk graf planar memengaruhi pewarnaan dualnya?",
           "proposal": "Tetapkan satu cara menggambar (embedding) planar dan satu variasi graf berlian yang jelas, lalu bentuk graf dual untuk beberapa ukuran. Cari clique atau siklus ganjil sebagai batas bawah dan susun pewarnaannya. Perhatikan kasus sisi jembatan dan gelang pada graf dual.",
+          "importance": "Bilangan kromatik dual graf berlian sudah diketahui untuk satu keluarga. Variasi bentuk planarnya menguji apakah pola 3 dan 4 warna tetap muncul.",
+          "minimum_output": "Graf dual untuk variasi yang dipilih, bilangan kromatiknya beserta bukti, dan pembahasan kasus khusus seperti sisi jembatan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1229,7 +1961,16 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Algoritma A-Star dengan nilai heuristik dipakai untuk mencari rute wisata di Kota Malang, lalu hasilnya dibandingkan dengan rute acuan pada beberapa contoh destinasi.",
+      "summary": "Bagaimana algoritma A-Star dapat menentukan rute terpendek dan urutan kunjungan ke beberapa tempat wisata di Kota Malang?",
+      "object": "Sekitar 43 destinasi wisata di Kota Malang, dengan satu titik awal dan beberapa destinasi terpilih.",
+      "method": "A-Star dengan nilai heuristik berupa jarak dari setiap titik ke tujuan; destinasi berikutnya dipilih di setiap langkah. Hasilnya dibandingkan dengan rute Google Maps.",
+      "result": "Dalam 30 percobaan, rute A-Star rata-rata 44.17% lebih pendek daripada rute Google Maps.",
+      "tags": [
+        "A-Star",
+        "heuristik",
+        "rute wisata",
+        "lintasan terpendek"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/32489"
       ],
@@ -1239,6 +1980,8 @@
           "id": "RB-32489-P01",
           "title": "Seberapa besar pengaruh fungsi heuristik pada pencarian lintasan A-Star?",
           "proposal": "Bandingkan heuristik nol dengan heuristik jarak yang terbukti admissible pada graf grid berbobot nonnegatif. Cocokkan jaraknya dengan hasil Dijkstra, lalu ukur banyak titik yang dikunjungi dan waktu prosesnya.",
+          "importance": "Hasil A-Star sangat dipengaruhi pilihan heuristiknya. Membandingkan heuristik pada graf yang terkendali menunjukkan apa yang sebenarnya dihemat oleh A-Star.",
+          "minimum_output": "Perbandingan jarak, banyak titik yang dikunjungi, dan waktu proses untuk beberapa heuristik, dengan Dijkstra sebagai pembanding.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1258,12 +2001,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus indeks konektivitas eksentrik Ediz diturunkan untuk graf Jacobson ring Z_2p, berdasarkan jumlah derajat tetangga dan eksentrisitas.",
+      "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz pada graf Jacobson ring Z_2p?",
+      "object": "Graf Jacobson I_(Z_2p) dengan p prima, p ≥ 3.",
+      "method": "Membentuk graf Jacobson, menghitung indeksnya untuk beberapa kasus, menyusun dugaan, lalu membuktikannya.",
+      "result": "Diperoleh ξ^ad(I_(Z_2p)) = (p³ − p² + p − 3)/2 + (p² + p − 6)/3 untuk p prima, p ≥ 3.",
+      "tags": [
+        "indeks Ediz",
+        "graf Jacobson",
+        "eksentrisitas"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/28335"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-28335-P01",
+          "title": "Indeks Ediz pada graf Jacobson Z_3p",
+          "proposal": "Bentuk graf Jacobson Z_3p untuk beberapa prima kecil, tentukan kelas titik menurut derajat dan eksentrisitas, lalu turunkan indeks Ediz secara umum. Bandingkan pola kelas titiknya dengan Z_2p.",
+          "importance": "Indeks Ediz bergantung pada jumlah derajat tetangga dan eksentrisitas, dua besaran yang sangat dipengaruhi struktur radikal Jacobson. Z_3p memberi struktur yang cukup berbeda untuk diamati.",
+          "minimum_output": "Klasifikasi titik untuk Z_3p, rumus indeks beserta bukti, dan verifikasi komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1276,7 +2040,15 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Pola pelabelan harmonis genap sejati disusun pada graf Petersen diperumum, dan konstruksinya dibuktikan untuk n ganjil, n ≥ 3.",
+      "summary": "Apakah graf Petersen diperumum dapat diberi pelabelan harmonis genap sejati, dan bagaimana rumus umum pelabelannya?",
+      "object": "Graf Petersen diperumum GP(n,1).",
+      "method": "Memberi notasi pada titik dan sisi, mencoba pelabelan, mencari pola yang sesuai, menyusun rumus umum, lalu membuktikannya.",
+      "result": "Graf GP(n,1) dengan n ganjil, n ≥ 3, terbukti merupakan graf harmonis genap sejati.",
+      "tags": [
+        "pelabelan harmonis genap sejati",
+        "graf Petersen diperumum",
+        "pelabelan graf"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/28991"
       ],
@@ -1286,6 +2058,8 @@
           "id": "RB-28991-P01",
           "title": "Pelabelan pada graf Petersen diperumum dengan parameter genap",
           "proposal": "Cek dulu definisi dan batasan pasangan parameter di naskah. Lakukan enumerasi untuk n genap yang kecil dengan pencarian terkontrol, lalu cari konstruksi umum atau contoh penyangkal yang bisa dijelaskan.",
+          "importance": "Pelabelan harmonis genap sejati sudah terbukti untuk n ganjil. Kasus n genap belum diketahui dan bisa memberi konstruksi baru atau justru contoh penyangkal.",
+          "minimum_output": "Hasil enumerasi untuk n genap kecil, lalu konstruksi umum yang terbukti atau contoh penyangkal yang dijelaskan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1305,7 +2079,16 @@
         "optimasi",
         "kombinatorika"
       ],
-      "summary": "Algoritma genetika dan model penjadwalan dipakai untuk mengurangi bentrok waktu dan ruang dalam penyusunan jadwal kuliah program studi.",
+      "summary": "Bagaimana algoritma genetika dapat dipakai untuk menyusun jadwal kuliah, dan bagaimana kaitannya dengan model penjadwalan Yazdani?",
+      "object": "Penjadwalan mata kuliah di Jurusan Matematika UIN Maulana Malik Ibrahim Malang.",
+      "method": "Algoritma genetika dengan perhitungan nilai fitness untuk meminimalkan bentrok jadwal, memakai operator crossover dan mutasi, serta penerapan model Yazdani.",
+      "result": "Dihasilkan aplikasi penjadwalan kuliah berbasis algoritma genetika yang menerapkan model Yazdani. Penulis menyebut aplikasi ini masih dapat dilanjutkan dan disempurnakan sesuai kebutuhan.",
+      "tags": [
+        "algoritma genetika",
+        "penjadwalan kuliah",
+        "fitness",
+        "crossover"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/25236"
       ],
@@ -1315,6 +2098,8 @@
           "id": "RB-25236-P01",
           "title": "Bagaimana fungsi penalti memengaruhi solusi jadwal kuliah?",
           "proposal": "Gunakan data jadwal sintetis atau yang sudah dianonimkan. Pisahkan pelanggaran kendala wajib dari preferensi yang sifatnya opsional, lalu bandingkan beberapa bobot penalti dan seberapa sering jadwal yang layak berhasil ditemukan.",
+          "importance": "Kualitas jadwal dari algoritma genetika sangat dipengaruhi cara menghitung penalti. Memisahkan kendala wajib dan preferensi membuat hasilnya lebih dapat dipertanggungjawabkan.",
+          "minimum_output": "Fungsi penalti yang terdokumentasi, perbandingan beberapa bobot penalti, dan tingkat keberhasilan menemukan jadwal yang layak.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1335,12 +2120,33 @@
         "aljabar",
         "kombinatorika"
       ],
-      "summary": "Banyak automorfisme graf identitas gelanggang bilangan bulat modulo dikaji untuk keluarga Z_2p dan Z_3p, dengan mencari pola bijeksinya lalu membuktikan rumusnya.",
+      "summary": "Bagaimana pola banyak automorfisme graf identitas dari ring bilangan bulat modulo 2p dan 3p?",
+      "object": "Graf identitas pada himpunan unit Z_2p dan Z_3p dengan p prima.",
+      "method": "Menentukan unsur dan unit ring, menggambar graf identitasnya, mencari bijeksi pada himpunan titik yang mempertahankan ketetanggaan, menyusun dugaan pola, lalu membuktikannya secara umum.",
+      "result": "Diperoleh rumus banyak automorfisme graf identitas untuk Z_2p dan Z_3p dalam bentuk perkalian pangkat dua dan faktorial. Notasi rumus di abstrak kurang jelas, jadi bentuk persisnya perlu dicek di naskah lengkap.",
+      "tags": [
+        "automorfisme graf",
+        "graf identitas",
+        "ring modulo"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/22530"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-22530-P01",
+          "title": "Grup automorfisme graf identitas, bukan hanya ukurannya",
+          "proposal": "Tentukan struktur grup automorfisme graf identitas Z_2p, misalnya sebagai hasil kali langsung atau wreath product dari grup-grup kecil. Cocokkan ordenya dengan rumus banyak automorfisme yang sudah ada, lalu cek dengan perangkat lunak teori grup.",
+          "importance": "Banyaknya automorfisme hanya ukuran grup. Mengetahui struktur grupnya menjelaskan dari mana rumus itu berasal dan membuka jalan ke keluarga ring lain.",
+          "minimum_output": "Deskripsi struktur grup automorfisme beserta bukti, kecocokan dengan rumus lama, dan verifikasi komputasi untuk p kecil.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1353,12 +2159,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Eksentrisitas total dan indeks konektivitas eksentrik dikaji pada graf non-nilradical gelanggang komutatif dengan unsur kesatuan. Abstrak yang tersedia tidak lengkap, jadi hasil spesifiknya belum dapat diringkas.",
+      "summary": "Bagaimana eksentrisitas total dan indeks konektivitas eksentrik pada graf non-nilradical dari ring komutatif dengan unsur kesatuan?",
+      "object": "Graf non-nilradical dari ring komutatif dengan unsur kesatuan.",
+      "method": "Abstrak di E-Theses hanya memuat kalimat pembuka, jadi langkah penelitiannya tidak dapat diringkas.",
+      "result": "Abstrak di E-Theses terpotong setelah kalimat pertama, sehingga hasilnya tidak dapat diringkas di sini.",
+      "tags": [
+        "eksentrisitas total",
+        "indeks konektivitas eksentrik",
+        "graf non-nilradical"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/19445"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-19445-P01",
+          "title": "Mengkaji ulang dan melengkapi eksentrisitas graf non-nilradical",
+          "proposal": "Baca naskah lengkapnya untuk mengetahui keluarga ring dan hasil yang sudah diperoleh. Lalu verifikasi rumus yang ada secara komputasi untuk beberapa ring kecil, dan lengkapi untuk keluarga ring yang belum dibahas.",
+          "importance": "Karena abstraknya tidak lengkap, langkah pertama yang jujur adalah memastikan apa yang sudah terbukti sebelum memperluasnya.",
+          "minimum_output": "Ringkasan hasil yang sudah ada, verifikasi komputasi, dan rumus untuk satu keluarga ring tambahan beserta bukti.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1371,12 +2198,34 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus eksentrisitas total dan indeks konektivitas eksentrik ditentukan untuk komplemen graf konjugasi grup dihedral, berdasarkan kelas konjugasi, derajat, dan eksentrisitas. Rumusnya dipisahkan untuk parameter genap dan ganjil.",
+      "summary": "Berapa eksentrisitas total dan indeks konektivitas eksentrik pada komplemen graf konjugasi dari grup dihedral?",
+      "object": "Komplemen graf konjugasi dari grup dihedral D_2n, n ≥ 3.",
+      "method": "Menentukan unsur-unsur yang saling konjugat untuk membentuk graf konjugasi dan komplemennya, lalu menghitung eksentrisitas dan derajat titik.",
+      "result": "Eksentrisitas total bernilai 4n − 1 untuk n ganjil dan 4n − 2 untuk n genap. Indeks konektivitas eksentriknya 6n² − 6n + 3 untuk n ganjil dan 7n² − 8n + 6 untuk n genap.",
+      "tags": [
+        "eksentrisitas total",
+        "indeks konektivitas eksentrik",
+        "graf konjugasi",
+        "grup dihedral"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/17522"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-17522-P01",
+          "title": "Komplemen graf konjugasi pada grup quaternion diperumum",
+          "proposal": "Tentukan kelas konjugasi grup quaternion diperumum Q_4n, bentuk graf konjugasi dan komplemennya, lalu hitung eksentrisitas total dan indeks konektivitas eksentrik. Bandingkan pola ganjil-genapnya dengan hasil pada grup dihedral.",
+          "importance": "Pada grup dihedral, hasilnya bergantung pada paritas n karena struktur kelas konjugasinya. Grup quaternion diperumum punya kelas konjugasi yang mirip tetapi tidak sama, sehingga perbandingannya informatif.",
+          "minimum_output": "Deskripsi kelas konjugasi, rumus kedua indeks beserta bukti, dan perbandingan dengan grup dihedral.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1389,12 +2238,34 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Graf komutatif grup quaternion diperumum dianalisis dari sisi hubungan saling komutatif, pola derajat, sifat Euler, dan bilangan dominasi. Bilangan dominasinya 1.",
+      "summary": "Seperti apa graf komutatif dari grup quaternion diperumum: bagaimana derajat titiknya, apakah graf Euler, dan berapa bilangan dominasinya?",
+      "object": "Graf komutatif grup quaternion diperumum Q_4n (orde 4n, n ≥ 2): dua titik bertetangga jika unsur-unsurnya saling komutatif.",
+      "method": "Bekerja dari presentasi grup Q_4n untuk menentukan pasangan unsur yang saling komutatif, lalu menghitung derajat titik dan sifat-sifat grafnya.",
+      "result": "Titik a^(2n) dan a^n berderajat 4n − 1, titik a^i lainnya berderajat 2n − 1, dan titik a^i b berderajat 3. Graf ini bukan graf Euler, dan bilangan dominasinya 1.",
+      "tags": [
+        "graf komutatif",
+        "grup quaternion diperumum",
+        "bilangan dominasi",
+        "graf Euler"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/20941"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-20941-P01",
+          "title": "Sifat Hamilton dan pewarnaan graf komutatif Q_4n",
+          "proposal": "Dengan pola derajat yang sudah diketahui, selidiki apakah graf komutatif Q_4n merupakan graf Hamilton dan berapa bilangan kromatiknya. Gunakan struktur subgrup siklik ⟨a⟩ yang membentuk graf lengkap sebagai titik awal.",
+          "importance": "Sifat Euler dan dominasi sudah diketahui. Sifat Hamilton dan pewarnaan melengkapi gambaran struktur graf dengan alat yang berbeda.",
+          "minimum_output": "Pembuktian sifat Hamilton (atau contoh penyangkal), nilai bilangan kromatik beserta bukti, dan contoh untuk n kecil.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1407,7 +2278,16 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Floyd–Warshall dipakai untuk mencari lintasan terpendek dalam kunjungan wisata di Kota Batu. Penulis menyarankan perbandingan dengan algoritma lain sebagai kelanjutan.",
+      "summary": "Bagaimana mencari rute terpendek yang efektif dan efisien untuk mengunjungi tempat-tempat wisata di Kota Batu dengan algoritma Floyd-Warshall?",
+      "object": "Tempat-tempat wisata di Kota Batu, dengan data jarak primer dari Google Maps yang disusun menjadi graf berbobot.",
+      "method": "Algoritma Floyd-Warshall yang diterapkan secara iteratif pada graf untuk mencari lintasan terpendek.",
+      "result": "Rute terpendek untuk mengunjungi beberapa tempat wisata di Kota Batu sepanjang 27 km. Penulis menyarankan agar Floyd-Warshall dibandingkan dengan algoritma lain.",
+      "tags": [
+        "Floyd-Warshall",
+        "rute wisata",
+        "lintasan terpendek",
+        "Kota Batu"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/18906"
       ],
@@ -1417,6 +2297,8 @@
           "id": "RB-18906-P01",
           "title": "Floyd–Warshall atau Dijkstra untuk mencari rute?",
           "proposal": "Gunakan graf berbobot nonnegatif yang sama, dan bedakan kebutuhan dari satu titik asal dengan kebutuhan semua pasangan titik. Pastikan jarak kedua algoritma sama, lalu bandingkan waktu dan memorinya pada beberapa ukuran dan kepadatan graf.",
+          "importance": "Penulis asal sendiri menyarankan perbandingan dengan algoritma lain. Pilihan algoritma yang tepat bergantung pada kebutuhan: satu titik asal atau semua pasangan titik.",
+          "minimum_output": "Perbandingan jarak, waktu, dan memori kedua algoritma pada beberapa ukuran dan kepadatan graf, serta rekomendasi penggunaan.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
@@ -1436,12 +2318,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks jarak derajat dan resiproknya ditentukan pada graf unit gelanggang komutatif dengan unsur kesatuan, dengan mengelompokkan elemen unit, derajat, dan jarak. Notasi rumus hasil pada salinan abstrak tidak lengkap.",
+      "summary": "Bagaimana rumus indeks jarak derajat dan resiproknya pada graf unit ring bilangan bulat modulo prima?",
+      "object": "Graf unit dari ring Z_p dengan p prima.",
+      "method": "Menentukan unsur unit Z_p, aturan ketetanggaan, lalu derajat dan jarak setiap titik.",
+      "result": "Penelitian menurunkan rumus kedua indeks, tetapi rumus dan definisinya hilang pada salinan abstrak di E-Theses, sehingga tidak dapat dikutip di sini.",
+      "tags": [
+        "indeks jarak derajat",
+        "graf unit",
+        "ring modulo"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/20254"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-20254-P01",
+          "title": "Indeks jarak derajat pada graf unit Z_pq",
+          "proposal": "Mulai dari rumus untuk Z_p yang ada di naskah lengkap. Lalu bentuk graf unit Z_pq untuk beberapa pasangan prima kecil, kelompokkan titik menurut derajat dan jarak, dan turunkan kedua indeks secara umum.",
+          "importance": "Graf unit Z_p sangat sederhana karena semua unsur tak nol adalah unit. Pada Z_pq muncul pembagi nol, sehingga pola derajat dan jaraknya lebih menarik.",
+          "minimum_output": "Klasifikasi titik untuk Z_pq, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1454,12 +2357,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks jumlah jarak eksentrik ditentukan untuk komplemen graf konjugasi grup dihedral, berdasarkan kelas konjugasi, jarak, dan eksentrisitas.",
+      "summary": "Bagaimana indeks jumlah jarak eksentrik pada komplemen graf konjugasi dari grup dihedral?",
+      "object": "Komplemen graf konjugasi grup dihedral, dibentuk dari unsur-unsur grup dan kelas konjugasinya.",
+      "method": "Mengidentifikasi unsur grup, menentukan kelas konjugasi, membentuk graf konjugasi dan komplemennya, menghitung jumlah jarak dan eksentrisitas titik, lalu menurunkan indeks dan menyatakannya sebagai teorema.",
+      "result": "Penelitian menghasilkan rumus indeks jumlah jarak eksentrik untuk keluarga graf ini. Rumus eksplisitnya tidak tercantum di abstrak.",
+      "tags": [
+        "jumlah jarak eksentrik",
+        "graf konjugasi",
+        "grup dihedral"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/24604"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-24604-P01",
+          "title": "Beberapa indeks jarak dari satu perhitungan pada graf konjugasi",
+          "proposal": "Komplemen graf konjugasi grup dihedral juga dikaji di penelitian lain dalam riwayat ini (eksentrisitas total dan indeks Ediz). Satukan perhitungan jarak dan eksentrisitas, lalu turunkan indeks Wiener dan indeks jumlah jarak eksentrik secara konsisten, serta periksa kecocokan semua rumus dengan komputasi.",
+          "importance": "Beberapa skripsi menghitung besaran dasar yang sama secara terpisah. Menyatukannya dapat menemukan inkonsistensi dan memberi gambaran utuh tentang graf ini.",
+          "minimum_output": "Tabel jarak dan eksentrisitas yang terverifikasi, rumus yang konsisten untuk beberapa indeks, dan catatan kecocokan dengan hasil terdahulu.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1472,7 +2396,15 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks Schultz dan Gutman ditentukan pada graf annihilator ring Z_2p untuk bilangan prima p > 2. Penulis juga menyarankan eksplorasi indeks topologi lain.",
+      "summary": "Bagaimana rumus indeks Schultz dan indeks Gutman pada graf annihilator ring bilangan bulat modulo 2p?",
+      "object": "Graf annihilator AG(Z_2p) dengan p prima, p > 2.",
+      "method": "Menghitung derajat dan jarak setiap pasangan titik, lalu menerapkan definisi indeks Schultz dan Gutman.",
+      "result": "Menurut abstrak berbahasa Indonesia, indeks Schultz bernilai 3p² − 7p + 4 dan indeks Gutman bernilai 2p² − 5p + 3. Penulis menyarankan kajian indeks lain seperti Randić dan Zagreb.",
+      "tags": [
+        "indeks Schultz",
+        "indeks Gutman",
+        "graf annihilator"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/24811"
       ],
@@ -1482,6 +2414,8 @@
           "id": "RB-24811-P01",
           "title": "Satu klasifikasi pasangan titik untuk banyak indeks graf annihilator",
           "proposal": "Susun satu klasifikasi pasangan titik menurut derajat dan jarak untuk Z_2p, lalu pakai klasifikasi itu untuk menghitung dan memeriksa indeks lain yang belum dibahas. Cek riwayat bimbingan dan literatur supaya topiknya tidak berulang.",
+          "importance": "Penulis asal menyarankan kajian indeks lain. Satu klasifikasi pasangan titik yang rapi memungkinkan banyak indeks dihitung dengan konsisten.",
+          "minimum_output": "Klasifikasi pasangan titik yang terbukti untuk AG(Z_2p) dan rumus sedikitnya dua indeks tambahan beserta bukti.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
@@ -1501,12 +2435,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks Wiener dan hiper-Wiener ditentukan pada graf total pembagi nol ring komutatif dengan unsur kesatuan, dengan rumus untuk keluarga Z_4p.",
+      "summary": "Bagaimana rumus indeks Wiener dan hiper-Wiener pada graf total pembagi nol dari ring komutatif dengan unsur kesatuan?",
+      "object": "Graf total pembagi nol ZT(Z_4p) dengan p prima.",
+      "method": "Studi literatur, lalu mengidentifikasi titik dan sisi, menggambar graf, menghitung jarak, menghitung kedua indeks, menyusun dugaan rumus, dan membuktikannya.",
+      "result": "Untuk graf yang terhubung, diperoleh W(ZT(Z_4p)) = (2p − 2)² dan WW(ZT(Z_4p)) = 6p² − 13p + 7.",
+      "tags": [
+        "indeks Wiener",
+        "indeks hiper-Wiener",
+        "graf total pembagi nol"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/20752"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-20752-P01",
+          "title": "Indeks Wiener graf total pembagi nol untuk modulus lain",
+          "proposal": "Bentuk graf total pembagi nol untuk Z_(p²) atau Z_pq, tentukan kapan grafnya terhubung, lalu turunkan indeks Wiener dan hiper-Wiener. Bandingkan pertumbuhannya dengan hasil pada Z_4p.",
+          "importance": "Keterhubungan dan diameter graf total pembagi nol bergantung pada struktur ring. Mengkaji modulus lain menunjukkan kapan rumus sederhana seperti pada Z_4p masih berlaku.",
+          "minimum_output": "Syarat keterhubungan, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1519,12 +2474,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Indeks Wiener dan terminal Wiener dikaji pada graf annihilator gelanggang komutatif modulo tertentu, berdasarkan pembagi nol, ketetanggaan, dan derajat. Sebagian notasi rumus hilang pada salinan abstrak, jadi nilai spesifiknya tidak dicantumkan.",
+      "summary": "Bagaimana indeks Wiener dan indeks terminal Wiener pada graf annihilator dari ring komutatif dengan unsur kesatuan modulo prima?",
+      "object": "Graf annihilator ring komutatif dengan unsur kesatuan, dibentuk dari pembagi nol beserta derajatnya.",
+      "method": "Menentukan pembagi nol, menghubungkan titik-titik yang berelasi untuk membentuk graf annihilator, lalu membaca titik dan derajatnya.",
+      "result": "Penelitian menurunkan rumus kedua indeks, tetapi rumus dan modulusnya hilang pada salinan abstrak di E-Theses, sehingga tidak dapat dikutip di sini.",
+      "tags": [
+        "indeks Wiener",
+        "indeks terminal Wiener",
+        "graf annihilator"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/22595"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-22595-P01",
+          "title": "Memverifikasi dan melengkapi indeks Wiener graf annihilator",
+          "proposal": "Ambil rumus dari naskah lengkap, lalu verifikasi secara komputasi untuk beberapa modulus kecil. Setelah itu lengkapi untuk keluarga modulus yang belum dibahas, dengan memperhatikan titik-titik berderajat satu yang menentukan indeks terminal Wiener.",
+          "importance": "Karena abstraknya tidak lengkap, verifikasi diperlukan sebelum memperluas. Indeks terminal Wiener juga menarik karena hanya memperhitungkan titik daun.",
+          "minimum_output": "Verifikasi rumus lama, rumus untuk satu keluarga modulus tambahan beserta bukti, dan tabel komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1537,7 +2513,15 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Rumus jumlah jarak eksentrik ditentukan untuk graf lily Ly(m,1), dengan kasus terpisah untuk m = 2, m = 3, dan m ≥ 4. Penulis secara eksplisit menyarankan kajian untuk n selain 1.",
+      "summary": "Bagaimana pola jumlah jarak eksentrik pada graf lily Ly(m,1)?",
+      "object": "Graf lily Ly(m,n) dengan m ≥ 2, khususnya keluarga Ly(m,1).",
+      "method": "Menerapkan definisi jumlah jarak eksentrik ξ^ds(G) = Σ e(u)·D(u), dengan e(u) eksentrisitas dan D(u) jumlah jarak titik u, lalu merumuskan polanya sebagai teorema.",
+      "result": "Untuk Ly(m,1) diperoleh 2m(5m + 4) saat m = 2, 3m(12m − 13) saat m = 3, dan m(43m − 49) saat m ≥ 4. Penulis menyarankan mencari rumus untuk Ly(m,n) dengan n ≠ 1.",
+      "tags": [
+        "jumlah jarak eksentrik",
+        "graf lily",
+        "indeks topologi"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/24606"
       ],
@@ -1547,6 +2531,8 @@
           "id": "RB-24606-P01",
           "title": "Jumlah jarak eksentrik graf lily Ly(m,2)",
           "proposal": "Gunakan definisi graf lily yang sama dengan naskah. Mulai dari n = 2: hitung jarak dan eksentrisitas secara komputasi untuk m kecil, lalu kelompokkan titik-titiknya supaya polanya bisa dibuktikan.",
+          "importance": "Penulis asal secara eksplisit menyarankan kajian untuk n ≠ 1. Ly(m,2) adalah langkah terdekat untuk melihat bagaimana rumus berubah ketika n bertambah.",
+          "minimum_output": "Tabel jarak dan eksentrisitas untuk m kecil, dugaan rumus untuk Ly(m,2), dan buktinya.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
@@ -1565,12 +2551,34 @@
       "fields": [
         "optimasi"
       ],
-      "summary": "Kondisi Kuhn–Tucker dipakai untuk mengoptimalkan produksi kerupuk, dengan fungsi tujuan keuntungan dan sejumlah kendala. Perhitungannya dibantu MATLAB.",
+      "summary": "Berapa jumlah produksi kerupuk yang memberi keuntungan maksimum jika dihitung dengan metode Kuhn-Tucker?",
+      "object": "Produksi kerupuk al-Barakah dalam empat bentuk: mawar, kotak, kerang, dan stik.",
+      "method": "Metode Kuhn-Tucker (dibandingkan dengan metode Lagrange) pada model keuntungan dengan kendala produksi; perhitungan dibantu perkalian matriks dan MATLAB.",
+      "result": "Abstrak menyebut jumlah produksi optimal sekitar 1.000–1.200 bungkus per bentuk, tetapi angka per bentuk berbeda antara versi bahasa Indonesia dan Inggris, jadi rinciannya perlu dicek di naskah lengkap.",
+      "tags": [
+        "Kuhn-Tucker",
+        "optimasi produksi",
+        "Lagrange",
+        "pemrograman nonlinier"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/20942"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-20942-P01",
+          "title": "Analisis sensitivitas produksi optimal terhadap harga dan kapasitas",
+          "proposal": "Susun ulang model keuntungan dengan kendala yang jelas, lalu ubah satu per satu harga jual, biaya bahan, dan kapasitas produksi. Amati kapan kendala menjadi aktif atau tidak aktif dan bagaimana jumlah produksi optimal bergeser. Verifikasi solusi dengan perangkat lunak optimasi.",
+          "importance": "Usaha kecil perlu tahu seberapa tahan keputusan produksinya terhadap perubahan harga atau bahan baku, bukan hanya satu angka optimal.",
+          "minimum_output": "Model yang terdokumentasi, solusi optimal yang terverifikasi, tabel atau grafik sensitivitas, dan interpretasi kendala aktif.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1583,12 +2591,33 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Rumus indeks Randić dan reciprocal Randić ditentukan pada graf unit ring bilangan bulat modulo prima, dengan mengelompokkan derajat titiknya.",
+      "summary": "Bagaimana rumus indeks Randić dan reciprocal Randić pada graf unit ring bilangan bulat modulo prima?",
+      "object": "Graf unit G(Z_p) dengan p prima, p ≥ 3.",
+      "method": "Studi literatur dari buku dan artikel, lalu mengelompokkan titik berdasarkan derajatnya untuk menurunkan kedua indeks.",
+      "result": "Diperoleh rumus indeks Randić dan reciprocal Randić dalam p. Sebagian tanda kurung pada abstrak tidak terbaca dengan baik, jadi rumus persisnya sebaiknya dilihat di naskah lengkap.",
+      "tags": [
+        "indeks Randić",
+        "reciprocal Randić",
+        "graf unit"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/24734"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-24734-P01",
+          "title": "Indeks Randić graf unit pada ring dengan pembagi nol",
+          "proposal": "Bentuk graf unit Z_pq atau Z_(p²) untuk beberapa nilai kecil, tentukan kelas-kelas derajat titik, lalu turunkan indeks Randić dan reciprocal Randić. Bandingkan dengan kasus Z_p yang strukturnya hampir teratur.",
+          "importance": "Pada Z_p hampir semua titik berderajat sama, sehingga indeks Randić kurang informatif. Ring dengan pembagi nol memberi variasi derajat yang membuat indeks ini lebih bermakna.",
+          "minimum_output": "Klasifikasi derajat, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1600,12 +2629,33 @@
       "fields": [
         "aljabar"
       ],
-      "summary": "Studi pustaka tentang sifat bi-derivasi simetrik, trace, dan pemetaan terkait pada aljabar incline, terutama untuk kasus komutatif.",
+      "summary": "Sifat-sifat apa saja yang dimiliki bi-derivasi simetrik pada aljabar incline?",
+      "object": "Bi-derivasi simetrik pada aljabar incline, terutama yang komutatif dan integral.",
+      "method": "Penelitian kepustakaan kualitatif dengan pembuktian proposisi-proposisi.",
+      "result": "Diperoleh sembilan proposisi tentang sifat bi-derivasi simetrik, mencakup aljabar komutatif, unsur nol dan identitas, aljabar integral, pemetaan dengan unsur tetap, dan trace.",
+      "tags": [
+        "aljabar incline",
+        "bi-derivasi simetrik",
+        "trace"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/25018"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-25018-P01",
+          "title": "Contoh konkret bi-derivasi simetrik pada incline berhingga",
+          "proposal": "Susun beberapa aljabar incline berhingga yang kecil (misalnya dari rantai atau kisi sederhana), cari semua bi-derivasi simetriknya secara komputasi, lalu periksa sembilan proposisi tersebut pada contoh-contoh ini dan cari contoh penyangkal untuk pernyataan yang kebalikannya.",
+          "importance": "Hasil abstrak dalam aljabar incline lebih mudah dipahami dan diuji jika ada contoh konkret. Contoh penyangkal juga menunjukkan batas berlakunya proposisi.",
+          "minimum_output": "Daftar contoh incline berhingga, semua bi-derivasi simetriknya, verifikasi proposisi, dan sedikitnya satu contoh penyangkal yang dijelaskan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     },
     {
@@ -1617,12 +2667,33 @@
       "fields": [
         "aljabar"
       ],
-      "summary": "Penelitian ini mempelajari hubungan antara modul Noetherian, submodul, dan modul hasil bagi. Karakterisasinya dibahas melalui sifat dibangun secara berhingga, serta bagaimana sifat Noetherian tetap berlaku pada submodul dan modul hasil bagi.",
+      "summary": "Bagaimana hubungan modul Noetherian dengan submodul dan modul hasil baginya?",
+      "object": "Modul atas ring komutatif R, dengan M suatu R-modul dan N submodul dari M.",
+      "method": "Kajian teoretis melalui definisi dan sifat-sifat modul Noetherian.",
+      "result": "M Noetherian jika dan hanya jika setiap submodulnya dibangun secara berhingga, dan M Noetherian jika dan hanya jika N dan M/N sama-sama Noetherian.",
+      "tags": [
+        "modul Noetherian",
+        "submodul",
+        "modul hasil bagi"
+      ],
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/24781"
       ],
       "source_group": "utama",
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "RB-24781-P01",
+          "title": "Sifat Artinian dan perbandingannya dengan sifat Noetherian",
+          "proposal": "Kaji modul Artinian dengan alur yang sama: apakah sifat Artinian juga diwariskan ke submodul dan modul hasil bagi, dan apa padanan syarat “dibangun secara berhingga”. Susun contoh-contoh modul yang Noetherian tetapi tidak Artinian, dan sebaliknya.",
+          "importance": "Sifat Noetherian dan Artinian sering dipelajari berpasangan. Membandingkannya memperjelas mengapa teorema pada penelitian asal berlaku dan kapan padanannya gagal.",
+          "minimum_output": "Pernyataan dan bukti sifat pewarisan untuk modul Artinian, serta contoh dan contoh penyangkal yang membedakan kedua sifat.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
       "updated": "2026-12-20"
     }
   ]
