@@ -46,6 +46,12 @@ Kebaruan penelitian bukan gerbang penerimaan ide. Jangan mengarang gap, mengklai
 
 Semua perubahan pada repo ini dapat dilihat siapa pun. Jangan memasukkan nama/NIM mahasiswa, kontak pribadi, data sensitif, naskah belum terbit milik pihak lain, kredensial, atau dokumen internal. Jika gagasan bergantung pada informasi nonpublik, simpan hanya versi abstrak yang aman setelah otorisasi, atau tunda publikasi. Jangan berasumsi bahwa repo publik berarti setiap dataset di internet boleh disalin.
 
-## 7. Hirarki dan Perawatan
+## 7. Usulan Publik dan Pintu Masuk Agent
+
+Publik dapat mengusulkan ide melalui issue berlabel `usulan-ide` (form di `.github/ISSUE_TEMPLATE/`). Usulan publik bukan ide pemilik: jangan memasukkannya ke katalog kecuali pemilik secara eksplisit memintanya, dan saat itu catat dalam Riwayat Revisi bahwa ide berasal dari usulan publik tanpa menyebut identitas pengusul.
+
+`CLAUDE.md`, `GEMINI.md`, dan `.github/copilot-instructions.md` hanya menunjuk ke berkas ini. Bila aturan berubah, ubah AGENTS.md saja dan biarkan berkas penunjuk tetap singkat.
+
+## 8. Hirarki dan Perawatan
 
 Instruksi terbaru pemilik yang eksplisit mengungguli aturan lokal. Pertahankan sejarah dan ID; arsipkan, jangan hapus ide semata-mata karena sulit atau tidak dipilih. Tidak perlu melanjutkan riset tanpa permintaan. CoNexus hanya digunakan bila kolaborasi lintas agent diminta. Perubahan struktur katalog atau filter HTML harus tetap kompatibel dengan data yang ada dan dijelaskan di SITE.md.

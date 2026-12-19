@@ -21,6 +21,8 @@ HEADINGS = (
     "Ruang Lingkup", "Arah Metode", "Data dan Perangkat", "Prasyarat", "Luaran Minimum",
     "Potensi Temuan", "Kelayakan untuk S1", "Bacaan Awal", "Pertanyaan Terbuka", "Riwayat Revisi",
 )
+# Potongan teks template yang menandakan bagian belum diisi.
+PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil")
 errors = []
 def check(test, message):
     if not test:
@@ -92,6 +94,8 @@ def main():
             check(f"| {label} | {idea[key]} |" in text, f"{prefix}: Markdown metadata mismatch: {label}")
         for heading in HEADINGS:
             check(f"## {heading}" in text.splitlines(), f"{prefix}: missing heading: {heading}")
+        for marker in PLACEHOLDERS:
+            check(marker not in text, f"{prefix}: unfilled template placeholder: {marker}")
     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "ideas").glob("S1-*.md")}
     for missing in sorted(actual - paths):
         errors.append(f"Unindexed idea Markdown: {missing}")

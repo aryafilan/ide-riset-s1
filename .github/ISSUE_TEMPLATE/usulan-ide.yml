@@ -1,0 +1,45 @@
+name: Usulan ide penelitian
+description: Usulkan masalah penelitian S1 untuk ditinjau pengelola. Tidak semua usulan otomatis masuk katalog.
+title: "[Usulan] "
+labels: ["usulan-ide"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih. Usulan ini **terbuka untuk publik**. Jangan menulis nama/NIM mahasiswa, kontak pribadi, data privat, atau naskah yang belum terbit milik orang lain.
+        Ide yang baik dimulai dari satu objek matematika yang jelas dan satu pertanyaan yang dapat dijawab mahasiswa S1. Kebaruan tidak disyaratkan.
+  - type: dropdown
+    id: bidang
+    attributes:
+      label: Bidang utama
+      options: [Teori Graf, Kombinatorika, Optimasi, Fuzzy]
+    validations:
+      required: true
+  - type: textarea
+    id: ide
+    attributes:
+      label: Inti ide
+      description: Ceritakan dengan bahasa sendiri. Boleh berupa pertanyaan "bagaimana jika".
+    validations:
+      required: true
+  - type: textarea
+    id: objek
+    attributes:
+      label: Objek yang diteliti
+      description: Misalnya kelas graf, konfigurasi kombinatorial, model optimasi, atau metode keputusan fuzzy.
+  - type: textarea
+    id: penting
+    attributes:
+      label: Mengapa menarik atau penting?
+  - type: textarea
+    id: data
+    attributes:
+      label: Data atau sumber (bila ada)
+      description: Sebutkan apakah data terbuka, sintetis, atau perlu izin. Jangan melampirkan data privat.
+  - type: checkboxes
+    id: etika
+    attributes:
+      label: Pernyataan
+      options:
+        - label: Usulan ini tidak memuat data pribadi, kredensial, atau materi yang tidak boleh dipublikasikan.
+          required: true
