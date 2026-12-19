@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Katalog terbuka ide skripsi matematika S1: teori graf, kombinatorika, optimasi, dan fuzzy.">
+  <meta name="theme-color" content="#172c29">
+  <title>Bank Ide Riset S1 · Matematika</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke katalog</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">∴</span> Bank Ide Riset</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#main">Katalog</a>
+        <a href="https://github.com/aryafilan/ide-riset-s1/blob/main/RESEARCH-GUIDELINES.md">Panduan</a>
+        <a class="repo-link" href="https://github.com/aryafilan/ide-riset-s1">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">MATEMATIKA · SKRIPSI S1</p>
+        <h1>Temukan masalah.<br><em>Mulai penelitian.</em></h1>
+        <p class="intro">Jelajahi ide skripsi matematika yang terarah dan realistis, dari teori graf hingga pemodelan keputusan fuzzy.</p>
+        <a href="#main" class="primary-button">Jelajahi katalog <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="graph-pattern">
+          <span class="edge e1"></span><span class="edge e2"></span><span class="edge e3"></span>
+          <span class="edge e4"></span><span class="edge e5"></span><span class="edge e6"></span><span class="edge e7"></span>
+          <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><span class="node n5"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="container">
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-title">
+        <div><h2 id="catalog-title">Katalog penelitian</h2><p>Pilih bidang yang menarik bagi Anda.</p></div>
+        <div class="stat" id="active-stat" aria-live="polite">Memuat katalog…</div>
+      </div>
+      <div class="fields" aria-label="Filter bidang" id="field-options">
+        <button type="button" class="field selected" data-field="all" aria-pressed="true"><span>Semua bidang</span><span data-count="all">—</span></button>
+        <button type="button" class="field" data-field="graf" aria-pressed="false"><span>Teori Graf</span><span data-count="graf">—</span></button>
+        <button type="button" class="field" data-field="kombinatorika" aria-pressed="false"><span>Kombinatorika</span><span data-count="kombinatorika">—</span></button>
+        <button type="button" class="field" data-field="optimasi" aria-pressed="false"><span>Optimasi</span><span data-count="optimasi">—</span></button>
+        <button type="button" class="field" data-field="fuzzy" aria-pressed="false"><span>Fuzzy</span><span data-count="fuzzy">—</span></button>
+      </div>
+      <div class="filters">
+        <label class="search-label"><span>Cari ide</span><input id="search" type="search" placeholder="Judul, objek, atau kata kunci"></label>
+        <label><span>Kesulitan</span><select id="difficulty"><option value="all">Semua tingkat</option><option value="dasar">Dasar</option><option value="menengah">Menengah</option><option value="lanjut">Lanjut</option></select></label>
+        <label><span>Status ide</span><select id="status"><option value="active">Aktif</option><option value="ready">Siap didiskusikan</option><option value="draft">Ide awal</option><option value="archived">Arsip</option><option value="all">Semua status</option></select></label>
+        <button type="button" class="reset" id="reset">Reset filter</button>
+      </div>
+      <p id="result-count" class="result-count" role="status">Memuat data…</p>
+      <div id="cards" class="cards"></div>
+      <noscript><p class="notice">JavaScript diperlukan untuk mencari dan memfilter. Baca <a href="https://github.com/aryafilan/ide-riset-s1/tree/main/ideas">berkas ide pada GitHub</a>.</p></noscript>
+      <section class="notice" id="message" hidden></section>
+    </section>
+    <aside class="guidance">
+      <div><h2>Sebelum memilih ide</h2><p>Baca objek penelitian, prasyarat, kebutuhan data, dan luaran minimum. Susun rencana yang sesuai dengan kemampuan serta waktu bersama pembimbing.</p></div>
+      <a class="secondary-button" href="https://github.com/aryafilan/ide-riset-s1/blob/main/RESEARCH-GUIDELINES.md">Panduan penelitian S1 ↗</a>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Bank Ide Riset S1</strong><p>Katalog terbuka · dikelola oleh aryafilan</p></div>
+      <a href="https://github.com/aryafilan/ide-riset-s1">Sumber dan kontribusi ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

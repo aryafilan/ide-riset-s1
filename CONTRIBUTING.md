@@ -1,0 +1,78 @@
+# Prosedur Pengelolaan Ide
+
+Panduan operasional untuk pemilik, pengelola manusia, dan agent lintas platform. Baca [AGENTS.md](AGENTS.md) dan [RESEARCH-GUIDELINES.md](RESEARCH-GUIDELINES.md) sebelum menulis.
+
+## 1. Catat Ide Baru
+
+Periksa `catalog.json` dan berkas `ideas/` untuk mendeteksi kemiripan. Gunakan ID berurutan yang belum dipakai, mulai `S1-0001`. Jangan menggunakan kembali ID yang pernah dipakai. Nama berkas mengikuti pola:
+
+```text
+ideas/S1-0001-judul-singkat.md
+```
+
+Slug huruf kecil ASCII, angka dan tanda hubung; pertahankan path tetap setelah diterbitkan jika memungkinkan. Tanggal memakai YYYY-MM-DD dalam zona Asia/Jakarta. Gunakan format [templates/IDEA.md](templates/IDEA.md), lalu isi entri JSON pada indeks berikut. Semua contoh hanya format, bukan ide terdaftar.
+
+## 2. Kontrak Katalog
+
+`catalog.json` adalah indeks yang menghubungkan Markdown dengan katalog HTML; uraian ilmiah lengkap tetap berada pada berkas Markdown. Skema versi 1:
+
+```json
+{
+  "schema_version": 1,
+  "ideas": [
+    {
+      "id": "S1-0001",
+      "title": "Judul Sementara",
+      "slug": "judul-singkat",
+      "path": "ideas/S1-0001-judul-singkat.md",
+      "primary_field": "graf",
+      "fields": ["graf", "optimasi"],
+      "summary": "Satu atau dua kalimat yang menggambarkan pertanyaan inti.",
+      "object": "Objek yang diteliti.",
+      "importance": "Mengapa masalah tersebut penting.",
+      "potential": "Potensi temuan, bukan hasil yang telah terbukti.",
+      "minimum_output": "Luaran minimum yang realistis.",
+      "difficulty": "menengah",
+      "status": "draft",
+      "data": "sintetis",
+      "tags": ["lintasan", "sensitivitas"],
+      "created": "YYYY-MM-DD",
+      "updated": "YYYY-MM-DD"
+    }
+  ]
+}
+```
+
+Semua field contoh di atas wajib di setiap entri. Nilai yang diterima:
+
+| Kunci | Nilai |
+| --- | --- |
+| `primary_field` | `graf`, `kombinatorika`, `optimasi`, `fuzzy` |
+| `fields` | Array kategori unik, termasuk primary_field; kategori utama diletakkan pertama. |
+| `difficulty` | `dasar`, `menengah`, `lanjut` |
+| `status` | `draft`, `ready`, `archived` |
+| `data` | `tidak-diperlukan`, `sintetis`, `terbuka`, `perlu-izin`, `belum-dipastikan` |
+| `tags` | Kata kunci yang relevan, unik; array boleh kosong. |
+
+Tulis ringkasan dan empat bidang uraian singkat untuk dibaca langsung pada HTML, menggunakan teks biasa. Jangan masukkan HTML atau markup matematika yang harus dirender agar dapat dimengerti; detail notasi berada di Markdown. Gunakan ringkasan yang konsisten dengan isi Markdown. Data status dan kategori bukan penilaian kebaruan.
+
+## 3. Revisi, Arsip, dan Katalog
+
+- Jika masukan baru memperdalam ide yang ada, revisi berkas dan satu entri JSON dengan ID sama. Perbarui tanggal `updated` dan riwayat revisi.
+- Masukan yang benar-benar berbeda memakai ID baru. Hubungkan ide yang relevan pada bagian catatan.
+- Arsipkan ide dengan status `archived` dan catat alasannya pada Markdown; jangan menghapus atau mengganti ID secara diam-diam.
+- `ideas/README.md` berfungsi sebagai pintu masuk, bukan daftar manual kedua. Jangan menduplikasi seluruh daftar pada README. Katalog HTML dibangkitkan di browser dari JSON.
+- Untuk setiap commit, jalankan `python scripts/validate_catalog.py` dari root. Script memeriksa bentuk katalog, ID, metadata, tanggal, kecocokan berkas, serta heading wajib; tidak membuktikan kebenaran ilmiah.
+- Jika validator tidak dapat dijalankan, lakukan pemeriksaan manual dan jelaskan keterbatasan. Jangan menghapus materi pemilik tanpa persetujuan.
+
+## 4. Penyimpanan dan Pelaporan
+
+Baca HEAD terbaru sebelum menyimpan; jika berubah, gabungkan perubahan dengan hati-hati dan pilih ID yang masih kosong. Commit Markdown dan JSON bersama; verifikasi keduanya di branch yang dituju. Bila penulisan tidak atomik, periksa keberhasilan setiap langkah dan laporkan bila katalog sementara belum konsisten.
+
+Pesan commit yang disarankan: `Add S1-0001: judul ringkas` atau `Revise S1-0001: uraian revisi`.
+
+Setelah tersimpan, laporkan ID, judul, status, kategori utama, link berkas, dan pertanyaan terbuka yang penting. Jangan mengklaim kelayakan akhir, novelty, atau publikasi telah terverifikasi hanya karena entri berhasil disimpan.
+
+## 5. Etika Kontribusi Publik
+
+Ide dapat dibaca siapa pun. Arahkan pilihan skripsi kepada pembimbing masing-masing. Pengguna luar boleh menyampaikan usulan melalui mekanisme yang disediakan pemilik; tidak semua usulan otomatis masuk katalog. Jangan mengunggah data privat atau material yang izin distribusinya belum jelas. Tidak ada persetujuan judul, alokasi mahasiswa, atau lisensi dataset tersirat oleh keberadaan suatu ide.

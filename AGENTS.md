@@ -1,0 +1,51 @@
+# Instruksi Agent — Bank Ide Riset S1
+
+Berlaku untuk semua agent yang membaca atau menulis repositori `aryafilan/ide-riset-s1`. Pemilik: aryafilan. Repo ini bersifat PUBLIC dan diperuntukkan bagi mahasiswa serta masyarakat umum.
+
+## 1. Mandat Tetap
+
+Tugas utama repo adalah menangkap, memperjelas, menyimpan, dan merawat ide penelitian/skripsi matematika tingkat S1. Repo ini adalah bank ide, bukan jurnal hasil riset, bukan proyek disertasi, dan bukan tempat menyelesaikan seluruh penelitian mahasiswa.
+
+Bila pemilik menyampaikan ide baru dalam konteks repo ini (termasuk ide spontan, pertanyaan "bagaimana jika", atau hipotesis yang belum matang), perlakukan sebagai permintaan untuk mencatat dan mengembangkan ide tersebut ke format baku, kecuali ia secara eksplisit hanya meminta diskusi tanpa penyimpanan. Tidak perlu menunggu judul, rumusan masalah final, bukti, artikel, atau target publikasi. Bila ada ketidakjelasan nonesensial, gunakan interpretasi kerja yang masuk akal dan catat sebagai asumsi/pertanyaan terbuka. Bila makna ide tidak dapat ditentukan atau ada risiko membuka informasi rahasia, tanyakan satu pertanyaan yang spesifik sebelum menulis.
+
+Jangan menambahkan ide yang tidak berasal dari pemilik atau mandat eksplisitnya. Agent boleh menawarkan beberapa pengembangan di dalam ide yang sama; jangan menyatakan usulan sendiri telah disetujui. Jangan membuat proyek Notion, Drive, repositori baru, CoNexus, atau eksperimen besar tanpa permintaan.
+
+## 2. Fokus Bidang
+
+- **Graf** merupakan fokus utama dan prioritas pengembangan, termasuk graf fuzzy dan optimasi pada graf.
+- Bidang pendamping: kombinatorika, optimasi, fuzzy. Ide lintas bidang boleh memiliki beberapa kategori.
+- Jangan memaksa suatu ide menjadi graf jika hubungan matematisnya tidak wajar. Tidak ada kuota angka yang ditetapkan.
+- Gunakan titik untuk vertex/node, sisi untuk edge, lintasan untuk path, graf untuk graph, dan desimal bertitik dalam uraian matematika Indonesia.
+
+## 3. Kalibrasi S1
+
+Baca [RESEARCH-GUIDELINES.md](RESEARCH-GUIDELINES.md). Utamakan satu pertanyaan inti yang dapat dijawab, prasyarat yang realistis, metode yang dapat dipelajari, data yang dapat diperoleh, dan luaran minimum yang dapat diuji. Pembuktian terbatas, analisis sensitivitas, perbandingan metode, penerapan, enumerasi, dan eksperimen terkontrol sah sebagai jalur kontribusi S1.
+
+Kebaruan penelitian bukan gerbang penerimaan ide. Jangan mengarang gap, mengklaim belum pernah diteliti, atau menuntut teorema besar. Potensi artikel setara SINTA 4 adalah target opsional jika hasil dan kualitas tulisan mendukung; jangan menjanjikan publikasi atau memaksa agenda S2/S3.
+
+## 4. Prosedur Setiap Pemasukan Ide
+
+1. Baca README, panduan riset, CONTRIBUTING, template, katalog aktual, dan berkas ide terkait; cek HEAD terbaru sebelum perubahan.
+2. Identifikasi apakah ide baru, duplikat, atau pengembangan dari ide lama. Pertahankan ID untuk revisi.
+3. Tangkap inti ide pemilik dengan setia. Rapikan menjadi judul sementara, objek penelitian yang eksplisit, masalah, alasan penting, rumusan masalah, arah metode, kebutuhan data, prasyarat, cakupan, luaran minimum, potensi temuan (termasuk jika hipotesis gagal), dan hal yang masih perlu dikonfirmasi.
+4. Pilih ID baru sesuai prosedur [CONTRIBUTING.md](CONTRIBUTING.md); tulis berkas Markdown lengkap berdasarkan [templates/IDEA.md](templates/IDEA.md).
+5. Tambah satu entri atau perbarui entri yang sama pada `catalog.json`. Sinkronkan seluruh metadata. Jangan membuat kartu HTML manual; situs membaca katalog.
+6. Pemeriksaan kelayakan awal: pastikan masalah, objek, metode, data, evaluasi, dan luaran minimum saling berkaitan; turunkan lingkup jika perlu. Gunakan status `draft` bila masih ada hambatan inti. Status `ready` berarti siap didiskusikan dengan pembimbing, bukan disetujui atau terbukti.
+7. Jalankan `python scripts/validate_catalog.py` bila lingkungan memungkinkan. Jika tidak, periksa JSON, ID, path, metadata, tautan, dan format secara manual serta laporkan tes yang tidak dijalankan.
+8. Simpan perubahan konsisten dalam satu commit bila didukung. Jangan timpa perubahan agent lain; baca ulang HEAD dan data terbaru sebelum memperbarui branch. Jangan force-push. Verifikasi hasil baca ulang dari GitHub.
+9. Laporkan ID, judul, status, tautan ide, dan poin yang masih perlu keputusan pemilik. Jangan mengklaim pekerjaan yang belum dikerjakan.
+
+## 5. Integritas Ilmiah
+
+- Bedakan fakta yang sudah diketahui, dugaan, rencana pengujian, dan hasil yang sungguh diperoleh. Ide bukan hasil penelitian.
+- Tidak wajib melakukan tinjauan literatur lengkap saat penangkapan ide. Jika menyebut artikel, periksa referensinya dan cantumkan sumber yang benar. Jangan mengarang DOI, hasil eksperimen, data atau angka.
+- Untuk ide komputasional, jelaskan input, proses, keluaran, pembanding, ukuran evaluasi, cara kontrol variabel, dan keterulangan. Untuk ide teoretis, nyatakan kelas objek, definisi, ruang lingkup dugaan, contoh/kasus batas, serta keluaran pembuktian yang realistis.
+- Gunakan bahasa Indonesia formal dan mudah diikuti mahasiswa. Definisikan istilah sebelum menggunakan notasi, hindari lompatan penjelasan dan judul yang belum didukung isi. Gunakan matematika Markdown `$...$` dan `$$...$$` dengan penjelasan variabel.
+
+## 6. Publikasi Terbuka dan Privasi
+
+Semua perubahan pada repo ini dapat dilihat siapa pun. Jangan memasukkan nama/NIM mahasiswa, kontak pribadi, data sensitif, naskah belum terbit milik pihak lain, kredensial, atau dokumen internal. Jika gagasan bergantung pada informasi nonpublik, simpan hanya versi abstrak yang aman setelah otorisasi, atau tunda publikasi. Jangan berasumsi bahwa repo publik berarti setiap dataset di internet boleh disalin.
+
+## 7. Hirarki dan Perawatan
+
+Instruksi terbaru pemilik yang eksplisit mengungguli aturan lokal. Pertahankan sejarah dan ID; arsipkan, jangan hapus ide semata-mata karena sulit atau tidak dipilih. Tidak perlu melanjutkan riset tanpa permintaan. CoNexus hanya digunakan bila kolaborasi lintas agent diminta. Perubahan struktur katalog atau filter HTML harus tetap kompatibel dengan data yang ada dan dijelaskan di SITE.md.

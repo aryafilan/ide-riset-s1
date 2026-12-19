@@ -1,0 +1,75 @@
+# Panduan Merumuskan Ide Penelitian S1
+
+## Tujuan dan Batas Kualitas
+
+Bank ini mengumpulkan masalah matematika yang layak dijadikan skripsi, bukan daftar judul yang tampak canggih. Sebuah ide yang baik memberi mahasiswa sesuatu yang dapat dipelajari, dianalisis, diuji, dan dijelaskan. Konstruksi masalah dapat sederhana; ketepatan dan kedalaman analisis lebih penting daripada klaim kebaruan.
+
+### Kontribusi yang Realistis
+
+| Jalur | Bentuk Luaran Minimum yang Sah |
+| --- | --- |
+| Teoretis | Karakterisasi, formula, batas, atau pembuktian untuk kelas objek terbatas; contoh dan contoh penyangkal yang terdokumentasi |
+| Eksploratif | Enumerasi sistematis; pola yang teramati dan diuji; dugaan yang diberi batas jelas |
+| Komputasional | Implementasi yang dapat dijalankan kembali, validasi hasil, dan analisis pada kasus uji |
+| Perbandingan | Dua atau lebih metode pada input dan kondisi yang setara, ukuran evaluasi yang didefinisikan, dan interpretasi hasil |
+| Sensitivitas | Pengaruh perubahan parameter atau pilihan metode terhadap keluaran, termasuk skenario stabil dan tidak stabil |
+| Aplikatif | Objek dunia nyata yang dimodelkan secara jelas, solusi, dan interpretasi keterbatasan model |
+
+Hasil yang berbeda dari hipotesis awal tetap dapat bernilai. Skripsi tidak harus membuat metode baru. Pengulangan penelitian yang terarah perlu disertai pertanyaan, konteks, analisis, atau kondisi pengujian yang jelas; sekadar menyalin langkah tanpa pemahaman bukan tujuan.
+
+## Menemukan Pertanyaan Inti
+
+Mulai dari objek matematika yang tertentu. Misalnya, suatu kelas graf, konfigurasi kombinatorial, model optimasi, atau metode keputusan fuzzy. Nyatakan apa yang diketahui/ditetapkan sebagai input, apa yang diubah/fokus penelitian, dan apa yang diamati/diturunkan sebagai output.
+
+Rumusan utama sebaiknya cukup satu pertanyaan yang dapat dijawab oleh mahasiswa. Subpertanyaan diperlukan hanya bila mendukung pertanyaan utama. Judul tetap sementara hingga cakupan dan definisi stabil.
+
+### Implikasi Per Bidang
+
+- **Graf:** nyatakan kelas graf, berarah/tak berarah, sederhana/tidak, pembobotan jika relevan, parameter yang dicari, dan apakah hasil berlaku umum atau hanya kelas tertentu.
+- **Kombinatorika:** nyatakan himpunan atau konfigurasi valid, batas ukuran, aturan pencacahan, serta pembeda antara enumerasi komputasional dan formula teoretis.
+- **Optimasi:** nyatakan variabel keputusan, fungsi objektif, kendala, metode pembanding, dan ukuran kualitas solusi. Bedakan solusi layak, terbaik yang ditemukan, dan optimal yang terbukti.
+- **Fuzzy:** nyatakan jenis himpunan/representasi fuzzy, metode, operator/parameter, prosedur agregasi/defuzzifikasi jika relevan, dan keluaran keputusan. Jangan menyamakan skor dengan peringkat tanpa menjelaskan aturan perangkingannya.
+
+### Mengapa Penting?
+
+Dua macam alasan cukup berguna: alasan matematis (misalnya memahami kapan suatu sifat berlaku, atau kapan keluaran berubah) dan alasan praktis (misalnya mengetahui keandalan suatu pilihan model). Jangan memaksakan keduanya jika satu saja sudah substantif. Hindari klaim bahwa penelitian penting hanya karena populer.
+
+## Merancang Metode yang Dapat Dilakukan
+
+1. Identifikasi prasyarat: mata kuliah/konsep utama, perangkat lunak, kemampuan pemrograman, dan waktu yang realistis menurut pembimbing.
+2. Tentukan skala minimum: contoh kecil yang dapat dihitung manual, kelas objek terbatas, atau dataset simulasi yang terkontrol sebagai awal; besar data ditingkatkan bila perlu.
+3. Tetapkan strategi pemeriksaan: verifikasi definisi dan contoh, uji kasus batas, atau pembanding sederhana/hasil manual sebelum menarik kesimpulan.
+4. Jika menggunakan data, tentukan sumber (nyata terbuka, primer dengan izin, sintetis, atau belum dikonfirmasi), unit analisis, cara pembentukan data, dan keterbatasan. Jangan mewajibkan akses berbayar atau perangkat keras khusus sebagai kondisi dasar.
+5. Tetapkan luaran minimum sebelum luaran tambahan. Luaran dapat berupa bukti terbatas, tabel hasil, visualisasi dan interpretasi, perangkat lunak, atau analisis sensitivitas. Tentukan apa yang sudah cukup untuk menjawab pertanyaan utama, meskipun dugaan tidak terbukti.
+6. Bila terlalu luas, batasi kelas objek, jumlah metode, parameter, atau kasus data. Perluasan adalah opsi, bukan syarat.
+
+Untuk eksperimen: gunakan input dan kondisi yang adil, seed yang terekam untuk simulasi, ukuran evaluasi yang tepat, data/skrip yang dapat digunakan ulang bila diizinkan, serta pemeriksaan kesalahan. Jangan menyamakan korelasi dengan sebab-akibat atau waktu komputasi dengan bukti kompleksitas teoretis. Untuk bukti: nyatakan asumsi dan kuantor; contoh tidak membuktikan klaim umum.
+
+## Kriteria Kelayakan
+
+| Pertanyaan | Lulus Jika |
+| --- | --- |
+| Objek | Objek dan terminologi inti dapat ditentukan. |
+| Masalah | Ada pertanyaan yang tidak sekadar "menerapkan metode". |
+| Prasyarat | Dapat dipelajari mahasiswa S1 dengan bimbingan. |
+| Data | Akses/alternatif yang realistis tersedia, atau tidak diperlukan. |
+| Metode | Langkah utama dapat dijelaskan dan kondisi keberhasilannya diketahui. |
+| Evaluasi | Hasil dapat diperiksa atau dinilai memakai kriteria yang relevan. |
+| Cakupan | Ada luaran minimum mandiri; keberhasilan bukan bergantung pada penemuan besar. |
+| Etika | Pengumpulan, pemrosesan, dan publikasi data dapat dilakukan secara sah dan bertanggung jawab. |
+
+Kelayakan dinilai kualitatif: **dasar** (konsep pokok dan pekerjaan terarah), **menengah** (beberapa analisis/metode atau komputasi), **lanjut** (tantangan lebih tinggi namun tetap dapat dibatasi untuk mahasiswa S1). Tingkat lanjut tidak boleh menjadi default.
+
+## Literatur, Kebaruan, dan Publikasi
+
+Tinjauan literatur awal dipakai untuk memahami definisi, metode, dan penelitian sejenis, bukan memaksa klaim novelty. Daftar bacaan boleh belum lengkap pada tahap ide. Cantumkan status pustaka dan kata kunci pencarian bila belum diperiksa; rujukan yang dimuat harus benar-benar tersedia dan identitasnya dapat diverifikasi. Tidak menemukan artikel dalam suatu pencarian tidak membuktikan kebaruan.
+
+Sasaran opsional: artikel pada jurnal setara **SINTA 4**, bergantung pada kualitas hasil, relevansi jurnal, ketentuan institusi, dan penilaian editorial. Status indeks jurnal dan keputusan penerimaan tidak dijamin. Jangan menaikkan standar menjadi Scopus/Q1, disertasi, atau kontribusi mayor kecuali pemilik secara eksplisit mengubah mandat untuk proyek tertentu.
+
+## Status Ide
+
+- `draft` — gagasan awal sudah tercatat, tetapi definisi, data, atau metode masih perlu dipertegas.
+- `ready` — gagasan cukup jelas dan realistis untuk dibaca/didiskusikan mahasiswa bersama pembimbing. Bukan persetujuan judul atau hasil penelitian.
+- `archived` — dipertahankan sebagai jejak, tetapi tidak direkomendasikan untuk pilihan aktif. Catat alasan.
+
+Status bukan nilai kualitas mahasiswa atau klaim novelty. Bila suatu ide belum memiliki data nyata, simulasi dapat menjadi desain alternatif yang sah jika sesuai tujuan, sambil menjelaskan batas generalisasinya.
