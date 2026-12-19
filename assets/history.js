@@ -1,6 +1,6 @@
 "use strict";
 const FIELDS = {graf:"Graf",kombinatorika:"Kombinatorika",optimasi:"Optimasi",fuzzy:"Fuzzy",aljabar:"Aljabar"};
-const ORIGINS = {agent:"Usulan agent",pemilik:"Usulan pengelola",abstrak:"Berawal dari saran pada abstrak"};
+const ORIGINS = {agent:"Usulan pengembangan",pemilik:"Usulan pengembangan",abstrak:"Saran pengembangan dari abstrak"};
 const search = document.getElementById("history-search");
 const field = document.getElementById("history-field");
 const year = document.getElementById("history-year");
@@ -10,7 +10,9 @@ const message = document.getElementById("history-message");
 const count = document.getElementById("history-result-count");
 const stats = document.getElementById("history-stats");
 let records = [];
-let loaded = false;
+let loaded = false, pinnedOnly = false;
+const prefs=window.catalogPrefs;
+const pinFilter=document.getElementById("pinned-only");
 const statusOf = record => record.extensions.some(p=>p.status==="open") ? "developable" : "completed";
 function el(tag, value, cls) {
   const node = document.createElement(tag);
@@ -37,16 +39,13 @@ function recordNode(record) {
   author.append(el("span",String(record.year),"history-year"));
   const fields=el("span",null,"history-fields");
   record.fields.forEach(f=>fields.append(el("span",FIELDS[f],"history-field")));
-  row.append(title,author,fields,el("span",statusLabel(record),"history-status "+statusOf(record)));
+  row.append(title,author,fields,el("span",statusLabel(record),"history-status "+statusOf(record)),prefs.pinButton(record.id,record.title),el("span",record.summary,"history-preview"));
   box.append(row);
   const detail=el("div",null,"history-detail");
   const research=el("section");
   research.append(el("h2","Penelitian yang Telah Dilakukan"),el("p",record.summary));
   const urls=el("div",null,"history-source-links");
   record.sources.forEach((u,i)=>urls.append(link(record.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u)));
-  const share=link("Tautan penelitian","#"+record.id);
-  share.addEventListener("click",()=>{ if(!box.open) box.open=true; });
-  urls.append(share);
   research.append(urls);
 
   const development=el("section");
@@ -74,6 +73,7 @@ function normalize(value) {
     .replace(/[\u0300-\u036f]/g,"").replace(/['’‘`ʼ]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 }
 function matches(record) {
+  if(pinnedOnly && !prefs.hasPin(record.id)) return false;
   if (field.value!=="all" && !record.fields.includes(field.value)) return false;
   if (year.value!=="all" && String(record.year)!==year.value) return false;
   if (state.value!=="all" && statusOf(record)!==state.value) return false;
@@ -85,7 +85,7 @@ function render() {
   const expanded=new Set([...list.querySelectorAll("details[open]")].map(n=>n.id));
   const shown=records.filter(matches);
   const headings=el("div",null,"history-headings");
-  headings.append(el("span","Judul Penelitian"),el("span","Penulis · Tahun"),el("span","Bidang"),el("span","Pengembangan"));
+  headings.append(el("span","Judul Penelitian"),el("span","Penulis · Tahun"),el("span","Bidang"),el("span","Pengembangan"),el("span","Pin"));
   list.replaceChildren();
   if(shown.length) {
     list.append(headings);
@@ -99,7 +99,10 @@ function render() {
   message.textContent=records.length===0?"Belum ada riwayat penelitian terdaftar.":"Tidak ada penelitian yang cocok dengan filter.";
   count.textContent=shown.length+" dari "+records.length+" penelitian";
 }
-function resetInputs() { search.value="";field.value="all";year.value="all";state.value="all"; }
+function syncPinFilter(){pinFilter.textContent="Dipin ("+records.filter(r=>prefs.hasPin(r.id)).length+")";pinFilter.setAttribute("aria-pressed",String(pinnedOnly));}
+function resetInputs() { search.value="";field.value="all";year.value="all";state.value="all";pinnedOnly=false;syncPinFilter(); }
+pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
+document.addEventListener("catalog-pins-change",()=>{syncPinFilter();if(pinnedOnly)render();});
 function openHash() {
   const id=location.hash.slice(1);
   if(!/^RB-\d+$/.test(id) || !records.some(r=>r.id===id)) return;
@@ -121,7 +124,7 @@ fetch("history/catalog.json",{cache:"no-cache"})
     const available=records.filter(r=>statusOf(r)==="developable").length;
     stats.replaceChildren(el("strong",records.length+" penelitian"),el("span",available+" bisa dikembangkan","available"),el("span",(records.length-available)+" selesai"));
     [...new Set(records.map(r=>r.year))].sort((a,b)=>b-a).forEach(y=>{const option=el("option",String(y));option.value=String(y);year.append(option);});
-    loaded=true;render();openHash();
+    loaded=true;syncPinFilter();render();openHash();
   })
   .catch(()=>{
     loaded=false;stats.textContent="Riwayat tidak tersedia";count.textContent="Gagal memuat data";

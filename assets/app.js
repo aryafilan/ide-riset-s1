@@ -2,13 +2,15 @@
 const REPO = "https://github.com/aryafilan/ide-riset-s1";
 const FIELD = {graf:"Teori Graf",kombinatorika:"Kombinatorika",optimasi:"Optimasi",fuzzy:"Fuzzy",aljabar:"Aljabar"};
 const STATUS = {new:"Ide Baru",developable:"Bisa Dikembangkan",completed:"Selesai",archived:"Arsip"};
-const ORIGINS = {agent:"Usulan agent",pemilik:"Usulan pengelola",abstrak:"Berawal dari saran pada abstrak"};
+const ORIGINS = {agent:"Usulan pengembangan",pemilik:"Usulan pengembangan",abstrak:"Saran pengembangan dari abstrak"};
 const DATA = {"tidak-diperlukan":"Tidak diperlukan",sintetis:"Sintetis",terbuka:"Terbuka","perlu-izin":"Perlu izin","belum-dipastikan":"Belum dipastikan"};
 const byId = id => document.getElementById(id);
 const fieldOptions = byId("field-options");
 const search = byId("search"), status = byId("status"), year = byId("year");
 const cards = byId("cards"), message = byId("message"), results = byId("result-count"), stat = byId("active-stat");
-let ideas = [], records = [], entries = [], parents = new Map(), selectedField = "all", loaded = false;
+let ideas = [], records = [], entries = [], parents = new Map(), selectedField = "all", loaded = false, pinnedOnly = false;
+const prefs=window.catalogPrefs;
+const pinFilter=byId("pinned-only");
 
 function element(tag, text, className) {
   const el = document.createElement(tag);
@@ -56,6 +58,7 @@ function buildEntries() {
 }
 function matches(entry) {
   const d=entry.data;
+  if(pinnedOnly && !prefs.hasPin(d.id)) return false;
   if(selectedField!=="all" && !d.fields.includes(selectedField)) return false;
   if(status.value!=="all" && statusOf(entry)!==status.value) return false;
   if(year.value!=="all" && (year.value==="unresearched" ? entry.kind!=="idea" : entry.kind!=="history" || String(d.year)!==year.value)) return false;
@@ -86,7 +89,7 @@ function historyDetail(d) {
   research.append(element("h2","Penelitian yang Telah Dilakukan"),element("p",d.summary));
   const urls=element("div",null,"history-source-links");
   d.sources.forEach((u,i)=>urls.append(link(d.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u)));
-  urls.append(link("Tautan penelitian","#"+d.id));research.append(urls);
+  research.append(urls);
   const development=element("section");
   development.append(element("h2","Arah Pengembangan"));
   if(!d.extensions.length) development.append(element("p","Belum ada ide pengembangan yang dicatat."));
@@ -109,20 +112,20 @@ function entryNode(entry) {
   const box=element("details",null,"history-record "+(entry.kind==="idea"?"new-record":"past-record"));box.id=d.id;
   const row=element("summary");
   const title=element("span",null,"history-topic");title.append(element("span",d.title));
-  const author=element("span",entry.kind==="history"?d.author:"—","history-author");
+  const author=element("span",entry.kind==="history"?d.author:"Belum diteliti","history-author");
   if(entry.kind==="history") author.append(element("span",String(d.year),"history-year"));
-  else author.append(element("span","Belum diteliti","history-year"));
   const fields=element("span",null,"history-fields");
   d.fields.forEach(f=>fields.append(element("span",FIELD[f]||f,"history-field")));
   const n=entry.kind==="history"?d.extensions.filter(p=>p.status==="open").length:0;
   const label=element("span",STATUS[state]+(n?" ("+n+")":""),"history-status "+state);
   label.title={new:"Usulan penelitian yang belum dikerjakan",developable:"Penelitian terdahulu dengan arah pengembangan terbuka",completed:"Penelitian terdahulu tanpa arah pengembangan terbuka",archived:"Ide yang diarsipkan"}[state];
-  row.append(title,author,fields,label);
+  row.append(title,author,fields,label,prefs.pinButton(d.id,d.title),element("span",d.summary,"history-preview"));
   box.append(row,entry.kind==="idea"?ideaDetail(d):historyDetail(d));return box;
 }
 function refreshCounts() {
   const n=state=>entries.filter(e=>statusOf(e)===state).length;
   stat.textContent=entries.length+" judul";
+  syncPinFilter();
   stat.title=n("new")+" ide baru · "+n("developable")+" bisa dikembangkan · "+n("completed")+" selesai"+(n("archived")?" · "+n("archived")+" arsip":"");
   for(const f of ["all",...Object.keys(FIELD)]) {
     const node=document.querySelector('[data-count="'+f+'"]');
@@ -140,14 +143,14 @@ function render() {
   cards.replaceChildren();
   if(filtered.length){
     const heading=element("div",null,"history-headings");
-    heading.append(element("span","Judul Penelitian"),element("span","Penulis · Tahun"),element("span","Bidang"),element("span","Status"));
+    heading.append(element("span","Judul Penelitian"),element("span","Penulis · Tahun"),element("span","Bidang"),element("span","Status"),element("span","Pin"));
     cards.append(heading);
     filtered.forEach(entry=>{const node=entryNode(entry);if(expanded.has(node.id))node.open=true;cards.append(node);});
   }
   message.hidden=true;
   results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" ide baru · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" selesai"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
   if(!entries.length)showMessage("Belum ada penelitian terdaftar","Ide dan riwayat penelitian akan muncul setelah dicatat oleh pengelola.");
-  else if(!filtered.length)showMessage("Tidak ada penelitian yang cocok","Coba ubah kata kunci atau reset filter.");
+  else if(!filtered.length)showMessage(pinnedOnly?"Tidak ada judul dipin yang cocok":"Tidak ada penelitian yang cocok",pinnedOnly?"Pin judul yang menarik atau ubah filter untuk melihatnya di sini.":"Coba ubah kata kunci atau reset filter.");
 }
 function chooseField(field) {
   selectedField=field;
@@ -155,7 +158,13 @@ function chooseField(field) {
     const active=item.dataset.field===field;item.classList.toggle("selected",active);item.setAttribute("aria-pressed",String(active));
   }
 }
-function resetInputs() {search.value="";status.value="all";year.value="all";chooseField("all");}
+function syncPinFilter() {
+  pinFilter.textContent="Dipin ("+entries.filter(e=>prefs.hasPin(e.data.id)).length+")";
+  pinFilter.setAttribute("aria-pressed",String(pinnedOnly));
+}
+function resetInputs() {search.value="";status.value="all";year.value="all";pinnedOnly=false;syncPinFilter();chooseField("all");}
+pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
+document.addEventListener("catalog-pins-change",()=>{syncPinFilter();if(pinnedOnly)render();});
 fieldOptions.addEventListener("click",event=>{
   const button=event.target.closest("button[data-field]");if(!button)return;chooseField(button.dataset.field);render();
 });
@@ -185,6 +194,13 @@ const reader = document.getElementById("reader");
 const readerBody = document.getElementById("reader-body");
 const readerToc = document.getElementById("reader-toc");
 const readerHead = document.getElementById("reader-head");
+const fullscreenButton=byId("reader-fullscreen");
+function setReaderFullscreen(full) {
+  reader.classList.toggle("reader-fullscreen",full);
+  fullscreenButton.setAttribute("aria-pressed",String(full));
+  fullscreenButton.textContent=full?"Keluar Fullscreen":"Fullscreen";
+}
+fullscreenButton.addEventListener("click",()=>setReaderFullscreen(!reader.classList.contains("reader-fullscreen")));
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
 let katexPromise = null;
 let lastFocus = null;
@@ -243,6 +259,10 @@ function markdownToHtml(src, basePath) {
     const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
       flush(); const level = h[1].length;
+      if (level === 2 && /^Riwayat Revisi\s*$/i.test(h[2])) {
+        i++; while (i < lines.length && !/^#{1,2}\s+/.test(lines[i])) i++;
+        continue;
+      }
       if (level === 1) { i++; continue; }            // judul ditampilkan di kepala pembaca
       const id = slugify(h[2]);
       if (level === 2) toc.push([id, h[2]]);
@@ -312,7 +332,7 @@ function openReader(idea) {
   readerToc.replaceChildren();
   readerBody.replaceChildren(element("p", "Memuat uraian lengkap…", "reader-loading"));
   readerBody.scrollTop = 0;
-  document.getElementById("reader-github").href = REPO + "/blob/main/" + idea.path.split("/").map(encodeURIComponent).join("/");
+  prefs.bindPinButton(byId("reader-pin"),idea.id,idea.title);
   fetch(idea.path, {cache: "no-cache"})
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
     .then(text => {
@@ -326,7 +346,7 @@ function openReader(idea) {
       typeset(readerBody);
     })
     .catch(() => {
-      readerBody.replaceChildren(element("p", "Uraian lengkap belum dapat dimuat. Gunakan tautan GitHub di atas.", "reader-loading"));
+      const p=element("p","Uraian lengkap belum dapat dimuat. ","reader-loading");p.append(link("Baca berkas sumber ↗",REPO+"/blob/main/"+idea.path.split("/").map(encodeURIComponent).join("/")));readerBody.replaceChildren(p);
     });
 }
 function closeReader() {
@@ -346,15 +366,9 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 reader.addEventListener("close", () => {
+  setReaderFullscreen(false);
   if (/^#ide\//.test(location.hash)) history.pushState("", document.title, location.pathname + location.search);
   if (lastFocus) lastFocus.focus();
 });
 reader.addEventListener("click", ev => { if (ev.target === reader) closeReader(); });
 document.getElementById("reader-close").addEventListener("click", closeReader);
-document.getElementById("reader-copy").addEventListener("click", ev => {
-  const btn = ev.currentTarget;
-  const url = location.href;
-  const done = () => { btn.textContent = "Tautan disalin ✓"; setTimeout(() => { btn.textContent = "Salin tautan"; }, 1800); };
-  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => window.prompt("Salin tautan ini:", url));
-  else window.prompt("Salin tautan ini:", url);
-});

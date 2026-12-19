@@ -81,4 +81,4 @@ Tentukan basis aturan dan parameter pembanding yang adil, terutama kesetaraan ba
 
 ## Riwayat Revisi
 
-- 2026-12-20 — Usulan awal agent atas permintaan pemilik untuk menyusun katalog perdana; siap didiskusikan, belum merupakan judul yang disetujui.
+- 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.

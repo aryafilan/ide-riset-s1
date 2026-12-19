@@ -1,25 +1,31 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light" data-view="cards">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Riwayat penelitian mahasiswa bimbingan Mohammad Nafie Jauhari dan arah pengembangan skripsi.">
   <meta name="theme-color" content="#ffffff">
   <title>Riwayat Bimbingan · Bank Ide Riset S1</title>
-  <link rel="stylesheet" href="assets/style.css?v=3">
-  <link rel="stylesheet" href="assets/history.css?v=2">
-  <script src="assets/history.js?v=2" defer></script>
+  <script src="assets/preferences.js?v=1"></script>
+  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/history.css?v=3">
+  <script src="assets/history.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke riwayat</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">∴</span> Bank Ide Riset S1</a>
-      <nav aria-label="Navigasi utama">
-        <a href="./">Semua Penelitian</a>
-        <a href="history.html" class="nav-current" aria-current="page">Riwayat Bimbingan</a>
-        <a href="https://github.com/aryafilan/ide-riset-s1/blob/main/RESEARCH-GUIDELINES.md">Panduan</a>
-      </nav>
+      <div class="header-controls">
+        <div class="segmented" role="group" aria-label="Tema">
+          <button type="button" data-theme-choice="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Tampilan">
+          <button type="button" data-view-choice="cards" aria-pressed="true">Cards</button>
+          <button type="button" data-view-choice="list" aria-pressed="false">List</button>
+        </div>
+      </div>
     </div>
   </header>
   <main id="main" class="container">
@@ -34,10 +40,11 @@
         <label class="select-label"><span>Bidang</span><select id="history-field"><option value="all">Semua bidang</option><option value="graf">Graf</option><option value="kombinatorika">Kombinatorika</option><option value="optimasi">Optimasi</option><option value="fuzzy">Fuzzy</option><option value="aljabar">Aljabar</option></select></label>
         <label class="select-label"><span>Tahun</span><select id="history-year"><option value="all">Semua tahun</option></select></label>
         <label class="select-label"><span>Status</span><select id="history-status"><option value="all">Semua status</option><option value="developable">Bisa Dikembangkan</option><option value="completed">Selesai</option></select></label>
+        <button type="button" class="reset pin-filter" id="pinned-only" aria-pressed="false">Dipin (0)</button>
         <button class="reset" id="history-reset" type="button">Reset</button>
       </div>
       <div class="history-result-line"><p id="history-result-count" class="result-count" role="status">Memuat data…</p><span class="history-legend">Klik judul untuk melihat ringkasan dan pengembangan.</span></div>
-      <div class="history-table" id="history-list" aria-label="Daftar penelitian"></div>
+      <div class="history-table switchable-catalog" id="history-list" aria-label="Daftar penelitian"></div>
       <p id="history-message" class="notice" hidden></p>
       <noscript><p class="notice">JavaScript diperlukan untuk pencarian dan filter. Buka <a href="https://github.com/aryafilan/ide-riset-s1/blob/main/history/catalog.json">data riwayat di GitHub</a>.</p></noscript>
       <p class="history-source">Ringkasan berdasarkan abstrak pada data E-Theses UIN Maulana Malik Ibrahim Malang. Usulan pengembangan belum merupakan hasil atau klaim kebaruan.</p>

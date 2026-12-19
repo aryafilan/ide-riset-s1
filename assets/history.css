@@ -75,3 +75,70 @@
   .unified-table .history-author { font-size: .82rem; }
   .unified-table .history-status { max-width: 125px; }
 }
+
+/* Shared palette for both the historic and unified catalogs. */
+.history-table { background: var(--surface); }
+.history-headings { background: var(--soft); }
+.history-record > summary:hover { background: var(--surface-hover); }
+.history-record[open] > summary { background: var(--surface-open); }
+.history-status.new { background: var(--status-new-bg); color: var(--status-new-fg); }
+.history-status.developable { background: var(--status-dev-bg); color: var(--status-dev-fg); }
+.history-status.completed, .history-status.archived { background: var(--status-done-bg); color: var(--status-done-fg); }
+.history-proposal { border-color: var(--proposal-line); background: var(--surface-hover); }
+.history-proposal.closed { border-color: var(--proposal-closed-line); background: var(--soft); }
+#load-warning { color: var(--warning); }
+
+/* List and cards share the same DOM, data, search and expanded details. */
+.switchable-catalog .history-headings, .switchable-catalog .history-record > summary {
+  grid-template-columns: minmax(0,2.8fr) minmax(135px,1fr) minmax(110px,.65fr) minmax(115px,.65fr) 49px;
+}
+.switchable-catalog .history-headings span:last-child { text-align: right; }
+.history-preview { display: none; }
+.switchable-catalog .history-record > summary:focus-visible { outline-offset: -2px; }
+.switchable-catalog .pin-button:focus-visible { outline-offset: 1px; }
+:root[data-view="cards"] .switchable-catalog {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px;
+  border: 0; border-radius: 0; background: none; overflow: visible;
+  align-items: stretch;
+}
+:root[data-view="cards"] .switchable-catalog:empty, :root[data-view="cards"] .switchable-catalog .history-headings { display: none; }
+:root[data-view="cards"] .switchable-catalog .history-record {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 7px; min-width: 0; overflow: hidden;
+}
+:root[data-view="cards"] .switchable-catalog .history-record:hover { border-color: var(--control-line); }
+:root[data-view="cards"] .switchable-catalog .history-record[open] { grid-column: 1 / -1; }
+:root[data-view="cards"] .switchable-catalog .history-record > summary {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  grid-template-areas: "status pin" "title title" "author author" "fields fields" "preview preview";
+  grid-template-rows: auto auto auto auto 1fr;
+  align-items: start; gap: 5px 6px; padding: 9px 10px; min-height: 100%;
+}
+:root[data-view="cards"] .switchable-catalog .history-record[open] > summary { min-height: 0; }
+:root[data-view="cards"] .switchable-catalog .history-status { grid-area: status; max-width: none; align-self: center; }
+:root[data-view="cards"] .switchable-catalog .pin-button { grid-area: pin; }
+:root[data-view="cards"] .switchable-catalog .history-topic { grid-area: title; font-size: 1rem; line-height: 1.28; font-weight: 675; }
+:root[data-view="cards"] .switchable-catalog .history-author { grid-area: author; margin: 0 0 0 13px; font-size: .82rem; color: var(--muted); }
+:root[data-view="cards"] .switchable-catalog .history-year { display: inline; margin: 0 0 0 5px; }
+:root[data-view="cards"] .switchable-catalog .history-fields { grid-area: fields; margin: 0 0 0 13px; }
+:root[data-view="cards"] .switchable-catalog .history-preview {
+  grid-area: preview; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; overflow-wrap: anywhere; color: var(--muted);
+  margin: 0 0 0 13px; font-size: .82rem; line-height: 1.4;
+}
+:root[data-view="cards"] .switchable-catalog .history-record[open] .history-preview { display: none; }
+@media (max-width: 1060px) {
+  :root[data-view="cards"] .switchable-catalog { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .switchable-catalog .history-headings, .switchable-catalog .history-record > summary {
+    grid-template-columns: minmax(0,2fr) minmax(92px,.8fr) minmax(80px,.5fr) minmax(100px,.5fr) 46px; gap: 6px;
+  }
+}
+@media (max-width: 620px) {
+  :root[data-view="cards"] .switchable-catalog { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .switchable-catalog .history-record > summary { grid-template-columns: minmax(0,1fr) auto; }
+  :root[data-view="list"] .switchable-catalog .history-topic { grid-column: 1; grid-row: 1; }
+  :root[data-view="list"] .switchable-catalog .pin-button { grid-column: 2; grid-row: 1; }
+  :root[data-view="list"] .switchable-catalog .history-author { grid-row: 2; }
+  :root[data-view="list"] .switchable-catalog .history-fields { grid-row: 3; }
+}

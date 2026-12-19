@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-[Catat ide pemilik secara setia dalam versi yang aman untuk publik; bedakan interpretasi agent jika berbeda. Dalam satu paragraf, jelaskan pertanyaan yang melatarbelakangi penelitian.]
+[Dalam satu paragraf, jelaskan pertanyaan yang melatarbelakangi penelitian dan nyatakan asumsi bila diperlukan. Gunakan redaksi akademik netral tanpa menyebut proses internal penyusunan.]
 
 ## Objek Penelitian
 
@@ -86,4 +86,4 @@ Semua potensi di atas adalah hipotesis/kemungkinan, bukan temuan yang telah dive
 
 ## Riwayat Revisi
 
-- YYYY-MM-DD — Ide awal dicatat. [Ringkas status dan asal masukan tanpa informasi privat.]
+- YYYY-MM-DD — Ide awal dicatat. [Catat perubahan substantif secara netral, tanpa atribusi kepada agent/AI atau informasi privat; bagian ini untuk audit internal, tidak ditampilkan di situs.]

@@ -81,4 +81,4 @@ Tentukan varian ELECTRE dan aturan konversi relasi ke peringkat bersama pembimbi
 
 ## Riwayat Revisi
 
-- 2026-12-20 — Ide pemilik dikembangkan menjadi rancangan penelitian awal; pemilihan varian ELECTRE masih perlu dikonfirmasi.
+- 2026-12-20 — Rancangan penelitian awal disusun; pemilihan varian ELECTRE masih perlu dikonfirmasi.

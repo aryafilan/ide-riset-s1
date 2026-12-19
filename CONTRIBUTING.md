@@ -58,7 +58,7 @@ Tulis ringkasan dan empat bidang uraian singkat untuk dibaca langsung pada HTML,
 
 ## 3. Revisi, Arsip, dan Katalog
 
-- Jika masukan baru memperdalam ide yang ada, revisi berkas dan satu entri JSON dengan ID sama. Perbarui tanggal `updated` dan riwayat revisi.
+- Jika masukan baru memperdalam ide yang ada, revisi berkas dan satu entri JSON dengan ID sama. Perbarui tanggal `updated` dan riwayat revisi dengan redaksi akademik netral, tanpa menyebut agent/AI atau alur kerja internal. Bagian Riwayat Revisi diperlukan oleh validator tetapi disembunyikan di pembaca publik.
 - Masukan yang benar-benar berbeda memakai ID baru. Hubungkan ide yang relevan pada bagian catatan.
 - Arsipkan ide dengan status `archived` dan catat alasannya pada Markdown; jangan menghapus atau mengganti ID secara diam-diam.
 - `ideas/README.md` berfungsi sebagai pintu masuk, bukan daftar manual kedua. Jangan menduplikasi seluruh daftar pada README. Katalog HTML dibangkitkan di browser dari dua sumber JSON: `catalog.json` untuk ide dan `history/catalog.json` untuk penelitian terdahulu. Jangan duplikasi data di antara keduanya.
