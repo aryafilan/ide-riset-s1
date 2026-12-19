@@ -1,4 +1,273 @@
 {
   "schema_version": 1,
-  "ideas": []
+  "ideas": [
+    {
+      "id": "S1-0001",
+      "title": "Analisis Dampak Penghapusan Satu Sisi terhadap Jarak dan Konektivitas Graf",
+      "slug": "dampak-penghapusan-sisi",
+      "path": "ideas/S1-0001-dampak-penghapusan-sisi.md",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Menilai sisi yang paling berpengaruh ketika dihapus, baik melalui putusnya hubungan maupun bertambahnya jarak antartitik.",
+      "object": "Graf sederhana tak berarah dan terhubung, terutama pohon, siklus, graf tangga, dan graf acak terhubung.",
+      "importance": "Tidak semua sisi yang bukan jembatan memiliki dampak yang sama terhadap jarak. Analisis ini membantu membedakan gangguan keterhubungan dari gangguan efisiensi lintasan.",
+      "potential": "Penghapusan jembatan memisahkan pasangan titik; sisi bukan jembatan dapat memperpanjang jarak dalam tingkat yang berbeda.",
+      "minimum_output": "Peta dampak tiap sisi, analisis pada tiga kelas graf atau lebih, serta verifikasi dengan kasus kecil.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "konektivitas",
+        "jembatan",
+        "jarak",
+        "kerentanan"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0002",
+      "title": "Eksplorasi Bilangan Dominasi pada Graf Tangga dengan Penambahan Sisi Diagonal",
+      "slug": "dominasi-graf-tangga-diagonal",
+      "path": "ideas/S1-0002-dominasi-graf-tangga-diagonal.md",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Menyelidiki perubahan ukuran minimum himpunan dominasi ketika sisi diagonal ditambahkan secara teratur pada graf tangga.",
+      "object": "Graf tangga dua baris dengan n kolom dan pola diagonal yang terdefinisi, misalnya pada setiap petak atau petak ganjil.",
+      "importance": "Penambahan sisi memungkinkan cakupan titik yang berbeda. Penelitian menghubungkan struktur graf dengan efisiensi pemilihan titik dominasi.",
+      "potential": "Pola periodik atau batas yang lebih tajam pada beberapa pola diagonal; konfigurasi kecil dapat menunjukkan pengecualian.",
+      "minimum_output": "Definisi keluarga graf, bilangan dominasi eksak untuk ukuran kecil, konstruksi himpunan dominasi, dan batas yang terbukti.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "tidak-diperlukan",
+      "tags": [
+        "dominasi",
+        "graf tangga",
+        "enumerasi",
+        "batas"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0003",
+      "title": "Pengaruh Urutan Titik terhadap Jumlah Warna pada Pewarnaan Greedy",
+      "slug": "urutan-greedy-pewarnaan-graf",
+      "path": "ideas/S1-0003-urutan-greedy-pewarnaan-graf.md",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Membandingkan urutan titik acak, derajat menaik, dan derajat menurun dalam pewarnaan greedy pada kelas graf yang berbeda.",
+      "object": "Graf sederhana tak berarah: pohon, siklus, graf bipartit, dan graf acak dengan ukuran terkendali.",
+      "importance": "Prosedur greedy mudah dijalankan, tetapi hasilnya bergantung pada urutan titik. Pemilihan urutan berpengaruh pada kualitas pewarnaan.",
+      "potential": "Selisih jumlah warna dan variasi kinerja antar keluarga graf; urutan tertentu mungkin tidak selalu unggul.",
+      "minimum_output": "Implementasi tiga strategi, validasi pewarnaan, pembanding eksak pada graf kecil, dan tabel perbandingan.",
+      "difficulty": "dasar",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "pewarnaan",
+        "greedy",
+        "algoritma",
+        "eksperimen"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0004",
+      "title": "Stabilitas Lintasan Terpendek terhadap Perubahan Bobot Satu Sisi",
+      "slug": "stabilitas-lintasan-bobot",
+      "path": "ideas/S1-0004-stabilitas-lintasan-bobot.md",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Mengkaji seberapa besar perubahan bobot satu sisi yang mengubah jarak minimum atau pilihan lintasan terpendek.",
+      "object": "Graf sederhana terhubung dengan bobot sisi positif, pasangan titik asal-tujuan, dan satu sisi yang bobotnya diubah.",
+      "importance": "Jika bobot sisi tidak pasti, lintasan pilihan dapat berubah walaupun struktur graf tetap. Analisis membantu memahami kestabilan keputusan rute.",
+      "potential": "Interval perubahan bobot yang menjaga suatu lintasan tetap optimal dan kondisi ketika lintasan alternatif mengambil alih.",
+      "minimum_output": "Analisis manual beberapa graf kecil, pengukuran stabilitas berdasarkan perubahan bobot, dan eksperimen pada graf sintetis.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "lintasan terpendek",
+        "dijkstra",
+        "sensitivitas",
+        "bobot"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0005",
+      "title": "Distribusi Jarak Pasangan Titik pada Pohon Ulat",
+      "slug": "distribusi-jarak-pohon-ulat",
+      "path": "ideas/S1-0005-distribusi-jarak-pohon-ulat.md",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Menghitung banyak pasangan titik pada setiap jarak dan melihat pengaruh distribusi daun pada batang utama pohon ulat.",
+      "object": "Pohon yang diperoleh dari lintasan dengan menempelkan daun pada titik-titik lintasan tersebut.",
+      "importance": "Dua pohon dengan jumlah titik sama dapat memiliki distribusi jarak yang berbeda. Distribusi ini memberi informasi lebih rinci daripada rata-rata jarak saja.",
+      "potential": "Rumus pencacahan berdasarkan posisi daun dan perbandingan struktur dengan jumlah titik total yang sama.",
+      "minimum_output": "Rumus atau prosedur pencacahan terverifikasi untuk keluarga pohon yang ditetapkan serta beberapa perbandingan struktur.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "tidak-diperlukan",
+      "tags": [
+        "pohon ulat",
+        "jarak",
+        "pencacahan",
+        "indeks wiener"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0006",
+      "title": "Analisis Konektivitas Graf Fuzzy melalui Variasi Ambang Keanggotaan Sisi",
+      "slug": "ambang-konektivitas-graf-fuzzy",
+      "path": "ideas/S1-0006-ambang-konektivitas-graf-fuzzy.md",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "fuzzy"
+      ],
+      "summary": "Mengamati perubahan komponen terhubung ketika ambang keanggotaan sisi dinaikkan dan membandingkan beberapa struktur graf.",
+      "object": "Graf fuzzy dengan derajat keanggotaan titik 1 dan derajat keanggotaan sisi dalam interval 0 sampai 1.",
+      "importance": "Ambang yang berbeda dapat menghasilkan gambaran jaringan yang berbeda. Analisis membantu memahami informasi konektivitas yang hilang saat sisi lemah diabaikan.",
+      "potential": "Titik perubahan jumlah komponen, ambang keterhubungan terakhir, dan pola sensitivitas pada topologi berbeda.",
+      "minimum_output": "Definisi graf potongan ambang, tabel jumlah komponen, analisis beberapa graf, dan verifikasi keruntutan perubahan.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "graf fuzzy",
+        "alpha-cut",
+        "komponen terhubung",
+        "konektivitas"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0007",
+      "title": "Analisis Sensitivitas Perangkingan Fuzzy ELECTRE terhadap Metode Defuzzifikasi",
+      "slug": "defuzzifikasi-fuzzy-electre",
+      "path": "ideas/S1-0007-defuzzifikasi-fuzzy-electre.md",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy",
+        "optimasi"
+      ],
+      "summary": "Mengukur apakah perubahan metode defuzzifikasi pada data keputusan fuzzy menyebabkan perubahan peringkat alternatif, terutama ketika penilaian alternatif berdekatan.",
+      "object": "Matriks keputusan dengan bilangan fuzzy segitiga, bobot kriteria dan satu prosedur ELECTRE yang ditetapkan.",
+      "importance": "Pemilihan defuzzifikasi sering merupakan bagian dari desain metode. Penting mengetahui kapan pilihan tersebut menghasilkan keputusan yang stabil atau berbeda.",
+      "potential": "Kondisi penilaian fuzzy dekat atau tidak simetris yang memicu perubahan peringkat, serta skenario yang tetap stabil.",
+      "minimum_output": "Perbandingan tiga aturan defuzzifikasi pada skenario simulasi yang sama, ukuran perubahan peringkat dan contoh kasus perubahan.",
+      "difficulty": "menengah",
+      "status": "draft",
+      "data": "sintetis",
+      "tags": [
+        "ELECTRE",
+        "defuzzifikasi",
+        "sensitivitas",
+        "MCDM",
+        "perangkingan"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0008",
+      "title": "Sensitivitas Keluaran Inferensi Mamdani terhadap Bentuk Fungsi Keanggotaan",
+      "slug": "fungsi-keanggotaan-mamdani",
+      "path": "ideas/S1-0008-fungsi-keanggotaan-mamdani.md",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Membandingkan keluaran sistem inferensi fuzzy yang sama ketika fungsi keanggotaan segitiga dan trapesium digunakan.",
+      "object": "Sistem Mamdani sederhana dengan dua input, satu output, aturan tetap, dan dua desain fungsi keanggotaan.",
+      "importance": "Bentuk fungsi keanggotaan adalah keputusan pemodelan. Perubahannya dapat memengaruhi keluaran, khususnya di daerah peralihan kategori.",
+      "potential": "Daerah input yang menghasilkan perbedaan keluaran besar dan daerah yang relatif stabil di antara desain.",
+      "minimum_output": "Dua sistem dengan aturan sama, peta selisih keluaran, uji kasus batas, dan analisis sensitivitas.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "Mamdani",
+        "fungsi keanggotaan",
+        "sensitivitas",
+        "inferensi fuzzy"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0009",
+      "title": "Pencacahan String Biner Tanpa Dua Angka Satu Bertetangga pada Susunan Linear dan Melingkar",
+      "slug": "string-biner-tanpa-satu-bertetangga",
+      "path": "ideas/S1-0009-string-biner-tanpa-satu-bertetangga.md",
+      "primary_field": "kombinatorika",
+      "fields": [
+        "kombinatorika"
+      ],
+      "summary": "Membandingkan banyak string biner dengan banyak angka satu tetap, ketika larangan bertetangga berlaku pada susunan linear atau melingkar.",
+      "object": "String biner panjang n dengan tepat k angka satu, tanpa dua angka satu bertetangga.",
+      "importance": "Penutupan susunan linear menjadi lingkaran mengubah kondisi batas. Masalah memberi latihan pencacahan, pemodelan kasus, dan rekurensi.",
+      "potential": "Formula pencacahan atau rekurensi terverifikasi, hubungan kedua model, serta kasus ekstrem yang menjelaskan perbedaan.",
+      "minimum_output": "Formula atau rekurensi untuk kedua model, pembuktian, dan verifikasi enumerasi ukuran kecil.",
+      "difficulty": "dasar",
+      "status": "ready",
+      "data": "tidak-diperlukan",
+      "tags": [
+        "pencacahan",
+        "rekurensi",
+        "string biner",
+        "kombinasi"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0010",
+      "title": "Analisis Kondisi yang Memengaruhi Kualitas Solusi Greedy pada Masalah Knapsack 0–1",
+      "slug": "kualitas-greedy-knapsack",
+      "path": "ideas/S1-0010-kualitas-greedy-knapsack.md",
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "kombinatorika"
+      ],
+      "summary": "Mengkaji kapan greedy berdasarkan rasio nilai terhadap bobot mencapai atau jauh dari nilai optimal pada knapsack 0–1.",
+      "object": "Masalah knapsack 0–1 dengan bobot dan nilai item positif serta kapasitas bilangan bulat.",
+      "importance": "Metode greedy cepat dan sederhana, tetapi solusi 0–1 perlu dibandingkan dengan pembanding eksak untuk menilai kualitasnya.",
+      "potential": "Skenario distribusi bobot/nilai dan kapasitas yang menyebabkan selisih solusi lebih besar atau lebih kecil.",
+      "minimum_output": "Implementasi greedy dan dynamic programming eksak, kasus penyangkal, serta analisis rasio nilai solusi pada skenario terkontrol.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "knapsack",
+        "greedy",
+        "dynamic programming",
+        "rasio solusi"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    }
+  ]
 }
