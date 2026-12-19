@@ -44,7 +44,7 @@ Kebaruan penelitian bukan gerbang penerimaan ide. Jangan mengarang gap, mengklai
 
 ## 6. Publikasi Terbuka dan Privasi
 
-Semua perubahan pada repo ini dapat dilihat siapa pun. Jangan memasukkan nama/NIM mahasiswa, kontak pribadi, data sensitif, naskah belum terbit milik pihak lain, kredensial, atau dokumen internal. Jika gagasan bergantung pada informasi nonpublik, simpan hanya versi abstrak yang aman setelah otorisasi, atau tunda publikasi. Jangan berasumsi bahwa repo publik berarti setiap dataset di internet boleh disalin.
+Semua perubahan pada repo ini dapat dilihat siapa pun. Jangan memasukkan NIM, kontak pribadi, identitas mahasiswa di luar nama penulis bibliografis pada karya ilmiah publik yang memang dicatat di riwayat bimbingan, data sensitif, naskah belum terbit milik pihak lain, kredensial, atau dokumen internal. Jika gagasan bergantung pada informasi nonpublik, simpan hanya versi abstrak yang aman setelah otorisasi, atau tunda publikasi. Jangan berasumsi bahwa repo publik berarti setiap dataset di internet boleh disalin.
 
 ## 7. Usulan Publik dan Pintu Masuk Agent
 
@@ -52,6 +52,12 @@ Publik dapat mengusulkan ide melalui issue berlabel `usulan-ide` (form di `.gith
 
 `CLAUDE.md`, `GEMINI.md`, dan `.github/copilot-instructions.md` hanya menunjuk ke berkas ini. Bila aturan berubah, ubah AGENTS.md saja dan biarkan berkas penunjuk tetap singkat.
 
-## 8. Hirarki dan Perawatan
+## 8. Riwayat Bimbingan dan Ide Lanjutan
+
+Baca [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md). Riwayat penelitian terdahulu tersimpan terpisah pada `history/catalog.json` dan tampil di `history.html`. Catat hanya karya yang relevan dengan bidang pemilik dan sumber bibliografisnya. Jangan menetapkan urutan pembimbing berdasarkan topik. Nama penulis publik dan tahun penelitian boleh dicantumkan sebagai metadata bibliografis; jangan mengunggah workbook atau data pribadi.
+
+Jika ide baru berkaitan langsung dengan judul lama, tambahkan arah pengembangan pada `extensions` dengan ID stabil dan status `open`. Judul lama secara otomatis menjadi **Bisa Dikembangkan**; apabila semua arah ditutup atau belum tersedia, tampilkan **Selesai**. Jangan memaksakan pengembangan. Buat dan tautkan ide S1 lengkap hanya bila pemilik meminta atau arah tersebut memang hendak diajukan sebagai ide skripsi, bukan saat sekadar mencatat potensi. Pertahankan catatan arah yang ditutup dan jangan menghapus karya asli. Jalankan validator riwayat serta katalog saat melakukan perubahan terkait.
+
+## 9. Hirarki dan Perawatan
 
 Instruksi terbaru pemilik yang eksplisit mengungguli aturan lokal. Pertahankan sejarah dan ID; arsipkan, jangan hapus ide semata-mata karena sulit atau tidak dipilih. Tidak perlu melanjutkan riset tanpa permintaan. CoNexus hanya digunakan bila kolaborasi lintas agent diminta. Perubahan struktur katalog atau filter HTML harus tetap kompatibel dengan data yang ada dan dijelaskan di SITE.md.

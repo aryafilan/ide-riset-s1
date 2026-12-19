@@ -8,6 +8,10 @@ Setiap kartu membuka uraian lengkap langsung di situs pada alamat `#ide/S1-xxxx`
 
 Rumus `$...$` dan `$$...$$` dirender KaTeX dari cdn.jsdelivr.net, satu-satunya sumber eksternal, dan hanya dimuat saat pembaca dibuka. Jika CDN gagal, rumus tetap tampil sebagai teks TeX. Karena itu tulis Markdown ide hanya dengan fitur yang didukung: hindari HTML mentah, catatan kaki, dan daftar bersarang lebih dari satu tingkat.
 
+## Riwayat Bimbingan
+
+`history.html` menampilkan karya mahasiswa yang telah dikerjakan secara historis, dengan judul, penulis, tahun, bidang, ringkasan berdasarkan abstrak, sumber E-Theses, dan usulan pengembangan. Data dibaca dari `history/catalog.json`; pencarian dan filter dikelola oleh `assets/history.js`. Riwayat dapat dibagikan melalui `history.html#RB-<eprint>`. Status **Selesai** atau **Bisa Dikembangkan** dihitung otomatis dari keberadaan arah `open`, bukan dari status penyelesaian skripsi. Pemasukan dan pemutakhiran data mengikuti [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md).
+
 ## Menjalankan Lokal
 
 Dari root repositori:

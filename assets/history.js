@@ -1,0 +1,125 @@
+"use strict";
+const FIELDS = {graf:"Graf",kombinatorika:"Kombinatorika",optimasi:"Optimasi",fuzzy:"Fuzzy",aljabar:"Aljabar"};
+const ORIGINS = {agent:"Usulan agent",pemilik:"Usulan pengelola",abstrak:"Berawal dari saran pada abstrak"};
+const search = document.getElementById("history-search");
+const field = document.getElementById("history-field");
+const year = document.getElementById("history-year");
+const state = document.getElementById("history-status");
+const list = document.getElementById("history-list");
+const message = document.getElementById("history-message");
+const count = document.getElementById("history-result-count");
+const stats = document.getElementById("history-stats");
+let records = [];
+let loaded = false;
+const statusOf = record => record.extensions.some(p=>p.status==="open") ? "developable" : "completed";
+function el(tag, value, cls) {
+  const node = document.createElement(tag);
+  if (typeof value === "string") node.textContent = value;
+  if (cls) node.className = cls;
+  return node;
+}
+function link(label, href) {
+  const a = el("a",label);
+  a.href=href;
+  return a;
+}
+function statusLabel(record) {
+  const n=record.extensions.filter(p=>p.status==="open").length;
+  return n ? "Bisa Dikembangkan ("+n+")" : "Selesai";
+}
+function recordNode(record) {
+  const box=el("details",null,"history-record");
+  box.id=record.id;
+  const row=el("summary");
+  const title=el("span",null,"history-topic");
+  title.append(el("span",record.title));
+  const author=el("span",record.author,"history-author");
+  author.append(el("span",String(record.year),"history-year"));
+  const fields=el("span",null,"history-fields");
+  record.fields.forEach(f=>fields.append(el("span",FIELDS[f],"history-field")));
+  row.append(title,author,fields,el("span",statusLabel(record),"history-status "+statusOf(record)));
+  box.append(row);
+  const detail=el("div",null,"history-detail");
+  const research=el("section");
+  research.append(el("h2","Penelitian yang Telah Dilakukan"),el("p",record.summary));
+  const urls=el("div",null,"history-source-links");
+  record.sources.forEach((u,i)=>urls.append(link(record.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u)));
+  const share=link("Tautan penelitian","#"+record.id);
+  share.addEventListener("click",()=>{ if(!box.open) box.open=true; });
+  urls.append(share);
+  research.append(urls);
+
+  const development=el("section");
+  development.append(el("h2","Arah Pengembangan"));
+  if (record.extensions.length===0) {
+    development.append(el("p","Belum ada ide pengembangan yang dicatat. Penelitian dapat dibuka kembali ketika muncul pertanyaan lanjutan."));
+  } else {
+    const props=el("div",null,"history-proposal-list");
+    record.extensions.forEach(p=>{
+      const prop=el("article",null,"history-proposal "+p.status);
+      prop.append(el("h3",p.title),el("p",p.proposal),el("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
+      if(p.status==="closed" && p.closed_reason) prop.append(el("p","Alasan: "+p.closed_reason));
+      if(p.idea_id) prop.append(link("Baca ide skripsi lengkap ↗","./#ide/"+encodeURIComponent(p.idea_id)));
+      if(p.result_record_id) prop.append(link("Lihat penelitian lanjutan ↗","#"+encodeURIComponent(p.result_record_id)));
+      props.append(prop);
+    });
+    development.append(props);
+  }
+  detail.append(research,development);
+  box.append(detail);
+  return box;
+}
+function matches(record) {
+  if (field.value!=="all" && !record.fields.includes(field.value)) return false;
+  if (year.value!=="all" && String(record.year)!==year.value) return false;
+  if (state.value!=="all" && statusOf(record)!==state.value) return false;
+  const haystack=[record.title,record.author,record.year,record.summary,...record.fields.map(f=>FIELDS[f]),...record.extensions.flatMap(x=>[x.title,x.proposal])].join(" ").toLocaleLowerCase("id");
+  return search.value.toLocaleLowerCase("id").trim().split(/\s+/).filter(Boolean).every(term=>haystack.includes(term));
+}
+function render() {
+  if(!loaded) return;
+  const expanded=new Set([...list.querySelectorAll("details[open]")].map(n=>n.id));
+  const shown=records.filter(matches);
+  const headings=el("div",null,"history-headings");
+  headings.append(el("span","Judul Penelitian"),el("span","Penulis · Tahun"),el("span","Bidang"),el("span","Pengembangan"));
+  list.replaceChildren();
+  if(shown.length) {
+    list.append(headings);
+    shown.forEach(record=>{
+      const node=recordNode(record);
+      if(expanded.has(record.id)) node.open=true;
+      list.append(node);
+    });
+  }
+  message.hidden=shown.length!==0;
+  message.textContent=records.length===0?"Belum ada riwayat penelitian terdaftar.":"Tidak ada penelitian yang cocok dengan filter.";
+  count.textContent=shown.length+" dari "+records.length+" penelitian";
+}
+function resetInputs() { search.value="";field.value="all";year.value="all";state.value="all"; }
+function openHash() {
+  const id=location.hash.slice(1);
+  if(!/^RB-\d+$/.test(id) || !records.some(r=>r.id===id)) return;
+  let item=document.getElementById(id);
+  if(!item) { resetInputs(); render(); item=document.getElementById(id); }
+  if(item){ item.open=true; item.scrollIntoView({block:"start",behavior:"auto"}); }
+}
+search.addEventListener("input",render);
+field.addEventListener("change",render);
+year.addEventListener("change",render);
+state.addEventListener("change",render);
+document.getElementById("history-reset").addEventListener("click",()=>{resetInputs();render();search.focus();});
+window.addEventListener("hashchange",openHash);
+fetch("history/catalog.json",{cache:"no-cache"})
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+  .then(data=>{
+    if(data.schema_version!==1 || !Array.isArray(data.records))throw new Error("Format riwayat tidak didukung");
+    records=[...data.records].sort((a,b)=>b.year-a.year||a.title.localeCompare(b.title,"id"));
+    const available=records.filter(r=>statusOf(r)==="developable").length;
+    stats.replaceChildren(el("strong",records.length+" penelitian"),el("span",available+" bisa dikembangkan","available"),el("span",(records.length-available)+" selesai"));
+    [...new Set(records.map(r=>r.year))].sort((a,b)=>b-a).forEach(y=>{const option=el("option",String(y));option.value=String(y);year.append(option);});
+    loaded=true;render();openHash();
+  })
+  .catch(()=>{
+    loaded=false;stats.textContent="Riwayat tidak tersedia";count.textContent="Gagal memuat data";
+    message.hidden=false;message.replaceChildren(el("span","Riwayat belum dapat dimuat. "),link("Lihat data pada GitHub ↗","https://github.com/aryafilan/ide-riset-s1/blob/main/history/catalog.json"));
+  });

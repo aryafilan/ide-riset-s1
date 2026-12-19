@@ -6,7 +6,7 @@ Katalog ini mengutamakan teori graf, disertai kombinatorika, optimasi, dan fuzzy
 
 ## Untuk Mahasiswa
 
-- Jelajahi [katalog ide](ideas/README.md) atau antarmuka HTML (`index.html`, ketika GitHub Pages diaktifkan).
+- Jelajahi [katalog ide](https://aryafilan.github.io/ide-riset-s1/) dan [Riwayat Bimbingan](https://aryafilan.github.io/ide-riset-s1/history.html) yang memuat penelitian terdahulu beserta arah pengembangannya.
 - Baca uraian lengkap ide dan cek prasyarat, data, ruang lingkup, serta luaran minimum.
 - Punya usulan masalah? Ajukan melalui [form usulan ide](https://github.com/aryafilan/ide-riset-s1/issues/new?template=usulan-ide.yml). Usulan ditinjau pengelola dan tidak otomatis masuk katalog.
 - Diskusikan pilihan dengan pembimbing. Ide yang terdaftar bukan jaminan tersedianya pembimbing, persetujuan judul, kebaruan, ataupun penerimaan publikasi.
@@ -30,6 +30,7 @@ Artikel untuk jurnal setara SINTA 4 merupakan **sasaran tambahan yang baik jika 
 
 - [AGENTS.md](AGENTS.md) — aturan kerja bagi agent mana pun.
 - [RESEARCH-GUIDELINES.md](RESEARCH-GUIDELINES.md) — standar ilmiah dan kalibrasi kelayakan S1.
+- [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md) — aturan riwayat penelitian yang telah dikerjakan dan status pengembangannya.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — prosedur memasukkan dan memutakhirkan ide.
 - [templates/IDEA.md](templates/IDEA.md) — format uraian baku.
 - [catalog.json](catalog.json) — indeks data yang dibaca halaman HTML.

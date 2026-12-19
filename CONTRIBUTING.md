@@ -73,6 +73,10 @@ Pesan commit yang disarankan: `Add S1-0001: judul ringkas` atau `Revise S1-0001:
 
 Setelah tersimpan, laporkan ID, judul, status, kategori utama, link berkas, dan pertanyaan terbuka yang penting. Jangan mengklaim kelayakan akhir, novelty, atau publikasi telah terverifikasi hanya karena entri berhasil disimpan.
 
-## 5. Etika Kontribusi Publik
+## 5. Pengembangan Penelitian Terdahulu
+
+Bila ide berawal dari skripsi yang sudah dikerjakan, baca [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md) dan catat arah pada `history/catalog.json`. Jika arah dipromosikan menjadi ide S1 lengkap, gunakan prosedur di atas lalu isi `idea_id` pada arah terkait. Simpan kedua perubahan dalam commit yang sama bila memungkinkan. Jalankan juga `python scripts/validate_history.py`.
+
+## 6. Etika Kontribusi Publik
 
 Ide dapat dibaca siapa pun. Arahkan pilihan skripsi kepada pembimbing masing-masing. Pengguna luar boleh menyampaikan usulan melalui mekanisme yang disediakan pemilik; tidak semua usulan otomatis masuk katalog. Jangan mengunggah data privat atau material yang izin distribusinya belum jelas. Tidak ada persetujuan judul, alokasi mahasiswa, atau lisensi dataset tersirat oleh keberadaan suatu ide.

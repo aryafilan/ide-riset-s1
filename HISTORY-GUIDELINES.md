@@ -1,0 +1,81 @@
+# Riwayat Bimbingan dan Pengembangan Penelitian
+
+## Fungsi
+
+Riwayat bimbingan menyimpan judul penelitian yang **telah dikerjakan** oleh mahasiswa bimbingan Mohammad Nafie Jauhari dan menjadi titik awal penemuan ide selanjutnya. Riwayat berbeda dari `catalog.json`, yang berisi usulan skripsi S1 yang belum dikerjakan.
+
+Tampilkan judul resmi (sebagaimana tercatat pada sumber), nama penulis, tahun, bidang, ringkasan singkat penelitian berdasarkan abstrak, tautan sumber, serta arah pengembangan jika ada. Jangan menyebut uraian usulan sebagai hasil penelitian yang telah dibuktikan.
+
+## Cakupan Impor Perdana
+
+Sumber: workbook yang disediakan pemilik, *Tesis bimbingan Mohammad Nafie Jauhari 2020–2026.xlsx*, berisi data dari [indeks pembimbing E-Theses UIN Malang](https://etheses.uin-malang.ac.id/view/supervisor/Jauhari=3AMohammad_Nafie=3A=3A.html) yang tercatat diambil pada 19 Desember 2026. Gunakan tautan E-Theses masing-masing penelitian sebagai referensi bibliografis. Workbook asli tidak disalin ke repositori publik.
+
+- 152 baris indeks utama dan enam entri varian nama ditelaah dari judul serta abstrak yang tersedia.
+- Pertahankan karya pada teori graf (termasuk graf aljabar), kombinatorika, fuzzy, optimasi algoritmik/penjadwalan dan aljabar yang jelas relevan. Topik kriptografi, statistik murni, model diferensial yang tidak terkait, pembelajaran mesin umum, dan topik di luar lingkup tidak dimasukkan.
+- Lembar penyaringan dalam workbook dipakai sebagai titik awal, bukan bukti pembimbing I. Tambahkan karya yang jelas berada pada rumpun keahlian walaupun tidak terpilih di lembar awal; judul dengan hubungan yang meragukan ditahan. Tidak menetapkan urutan pembimbing berdasarkan bidang.
+- Impor 70 baris relevan dari indeks utama; dua rekaman yang memiliki judul, penulis, tahun, dan abstrak sama (E-Print 71351 dan 71349) digabung dengan kedua URL sumber tetap tersedia. Tiga karya relevan dari varian nama ditambahkan. Hasil: 72 penelitian unik.
+- Nama penulis ditampilkan sesuai metadata bibliografis karya publik, termasuk penggabungan kolom nama depan dan keluarga; jika kedua kolom identik, gunakan sekali. Tidak mengimpor NIM, kontak, data mahasiswa, atau abstrak lengkap.
+- Ringkasan diparafrasekan dari abstrak dalam workbook. Jika bagian hasil terpotong atau notasi ekstraksi hilang, jangan menebak hasil. Halaman sumber per judul belum diperiksa ulang untuk semua entri. Usulan pengembangan belum merupakan bukti kelayakan akhir atau novelty.
+
+## Dua Status Riwayat
+
+Semua penelitian di riwayat merupakan karya yang telah dikerjakan. Status pada tampilan **khusus menunjukkan apakah tersedia arah pengembangan**, bukan status akademik mahasiswa:
+
+| Status tampilan | Aturan |
+| --- | --- |
+| **Selesai** | Tidak ada arah pengembangan aktif yang tercatat. Daftar pengembangan kosong atau seluruh arah sudah ditutup. |
+| **Bisa Dikembangkan** | Sedikitnya satu arah pengembangan berstatus `open`. |
+
+Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan menyimpan atau mengubah label secara manual. Suatu karya berstatus selesai dapat sewaktu-waktu menjadi bisa dikembangkan bila pemilik atau agent menemukan arah yang konkret. Jangan memaksakan arah pengembangan hanya demi memberi semua karya status tersebut.
+
+## Ketika Muncul Ide Lanjutan
+
+1. Cari penelitian yang relevan berdasarkan judul, penulis, tahun atau ID stabil. Baca ringkasan, arah pengembangan yang sudah ada, dan sumber penelitian jika diperlukan. Jika topik baru tidak benar-benar berangkat dari karya tertentu, tambahkan langsung ke bank ide alih-alih membuat hubungan yang dipaksakan.
+2. Catat pertanyaan inti, apa yang akan diubah/dibandingkan/diperluas, target luaran yang realistis bagi S1, dan keterbatasan. Hindari sekadar mengganti data atau indeks secara mekanis tanpa alasan matematis. Beri label asal yang benar: `pemilik`, `agent`, atau `abstrak` (saran eksplisit dari abstrak yang tersedia, dikembangkan menjadi usulan).
+3. Tambahkan entri baru pada array `extensions` penelitian; ID menggunakan pola `RB-<eprint>-P01` dan nomor berikutnya yang belum dipakai. Jika mengembangkan arah lama, revisi entri ber-ID sama. Set `status: "open"` dan tanggal pembaruan. Tampilan otomatis berubah menjadi **Bisa Dikembangkan**.
+4. Arah pengembangan boleh berupa satu paragraf pada awalnya. Jika pemilik meminta untuk mematangkannya sebagai calon skripsi, buat ide Markdown lengkap dengan ID S1 sesuai AGENTS.md dan masukkan ID tersebut pada `idea_id`. Jangan membuat ide duplikat; gunakan ID yang sudah ada jika benar-benar merupakan arah yang sama. Tautan baru tampil otomatis di halaman riwayat.
+5. Jika arah ditutup (telah dikerjakan, ditolak, digabung dengan arah lain, atau ditunda tanpa rencana aktif), ubah `status` menjadi `closed`, tambahkan `closed_reason` dan perbarui tanggal. Jangan menghapus riwayat. Jika penelitian lanjutan sudah terdaftar sebagai skripsi baru di riwayat, catat `result_record_id` bila relevan. Status judul kembali **Selesai** setelah tidak ada arah aktif.
+6. Jika pemilik mengusulkan kembali arah yang ditutup, ubah status arah yang sama ke `open`, simpan alasan/perubahan melalui riwayat Git, dan perbarui tanggal. Jangan mengarang keputusan pemilik atau mengklaim seseorang telah mengambil judul.
+7. Jalankan validator, baca HEAD aktual, simpan perubahan pada GitHub dan verifikasi situs setelah deployment. Operasi riwayat tidak mengubah isi penelitian yang sudah selesai atau menyatakan bahwa hasil lama benar tanpa telaah.
+
+## Skema Data
+
+`history/catalog.json` adalah sumber utama data riwayat dan diakses langsung oleh `history.html`; struktur:
+
+```json
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "RB-12345",
+      "title": "Judul resmi",
+      "author": "Nama penulis publik",
+      "year": 2025,
+      "primary_field": "graf",
+      "fields": ["graf", "aljabar"],
+      "summary": "Ringkasan berlandaskan abstrak, bukan usulan.",
+      "sources": ["https://etheses.uin-malang.ac.id/id/eprint/12345"],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-12345-P01",
+          "title": "Judul arah pengembangan",
+          "proposal": "Pertanyaan dan rencana pengembangan yang konkret.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    }
+  ]
+}
+```
+
+ID contoh tidak merupakan karya nyata. Bidang yang didukung: `graf`, `kombinatorika`, `optimasi`, `fuzzy`, `aljabar`. `fields` unik, bidang utama di posisi pertama. Sumber diisi dengan tautan bibliografis E-Theses; satu karya dapat memiliki lebih dari satu URL bila ada duplikasi. `source_group` adalah `utama` atau `varian-nama` (asal indeks) atau `tambahan` untuk impor karya baru yang telah dipublikasikan. `id` tetap berdasarkan salah satu ID sumber E-Theses.
+
+`extensions` dapat kosong. `idea_id` bernilai null sampai diarahkan ke entri S1 yang ada di katalog. `closed_reason` wajib untuk arah tertutup; `result_record_id` opsional menunjuk penelitian lanjutan dalam riwayat. Gunakan tanggal ISO zona Asia/Jakarta. Jangan mengunggah data sumber nonpublik atau identitas mahasiswa selain nama penulis bibliografis yang memang menjadi bagian karya ilmiah publik.
+
+Pemeriksaan: `python scripts/validate_history.py` dan `python scripts/validate_catalog.py`. Validator memeriksa struktur dan hubungan ID, bukan membuktikan hasil abstrak atau kebaruan ide.

@@ -1,0 +1,1710 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "RB-86496",
+      "title": "Evaluasi kontribusi solusi awal Heuristik terhadap performa simulated annealing pada job shop scheduling problem",
+      "author": "Anifatun Nisa'",
+      "year": 2026,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "kombinatorika"
+      ],
+      "summary": "Membandingkan solusi awal acak dan solusi awal greedy Shortest Processing Time dalam Simulated Annealing untuk job shop scheduling menggunakan FT06. Solusi SPT dilaporkan mempercepat konvergensi, tetapi tidak memberikan perbedaan signifikan pada kualitas solusi akhir.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/86496"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-86496-P01",
+          "title": "Sensitivitas solusi awal SA terhadap ukuran masalah penjadwalan",
+          "proposal": "Gunakan beberapa benchmark JSSP kecil dengan budget evaluasi yang sama; bandingkan inisialisasi SPT, acak dan satu aturan tambahan terhadap makespan, konvergensi dan gap dari solusi acuan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-85982",
+      "title": "Penerapan metode Spatial K’luster Analysis by Tree Edge Removal (SKATER) untuk pengelompokan zona rawan kekeringan: Studi kasus di Provinsi Nusa Tenggara Timur",
+      "author": "Maulany Az-Zahra",
+      "year": 2026,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Mengelompokkan zona rawan kekeringan NTT dari data klimatologis sembilan stasiun dengan SKATER, graf ketetanggaan KNN dan minimum spanning tree. Enam klaster dilaporkan terpilih berdasarkan evaluasi MANOVA dan Davies–Bouldin.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/85982"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-85982-P01",
+          "title": "Sensitivitas SKATER terhadap graf ketetanggaan",
+          "proposal": "Uji perubahan jumlah tetangga KNN dan transformasi bobot sisi pada data terbuka atau sintetis; bandingkan kestabilan keanggotaan klaster, DBI, dan keterhubungan spasial.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-87100",
+      "title": "Pengaruh mekanisme Multi-Parent pada Nearest Neighbor Crossover dalam Algoritma Genetika untuk penyelesaian traveling salesmen problem",
+      "author": "Bad'atul Khoiroh",
+      "year": 2026,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Membandingkan Nearest Neighbor Crossover standar dan mekanisme multi-parent tiga induk untuk TSP pada benchmark pr1002. Abstrak melaporkan rute rata-rata lebih pendek untuk multi-parent, tetapi NNX standar lebih konsisten.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/87100/"
+      ],
+      "source_group": "varian-nama",
+      "extensions": [
+        {
+          "id": "RB-87100-P01",
+          "title": "Stabilitas jumlah induk pada operator crossover TSP",
+          "proposal": "Gunakan dua versus tiga induk dan varian tambahan jika anggaran memungkinkan, dengan jumlah evaluasi setara serta beberapa benchmark berukuran kecil-menengah; analisis kualitas dan variabilitas hasil.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-85511",
+      "title": "Pengaruh rasio banyaknya Employed Bee dan Onlooker Bee terhadap performa algoritma Artificial Bee Colony pada Penyelesaian Traveling Salesman Problem",
+      "author": "Yuniar Rizqi",
+      "year": 2026,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Menguji rasio employed bee dan onlooker bee dalam Artificial Bee Colony untuk TSP. Pada skenario eksperimen yang dilaporkan, variasi rasio berpengaruh signifikan dan rasio 1:9 menghasilkan performa terbaik.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/85511"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-85511-P01",
+          "title": "Stabilitas rasio lebah pada kelas TSP yang berbeda",
+          "proposal": "Pertahankan total koloni dan budget evaluasi, lalu bandingkan rasio lebah pada beberapa ukuran dan distribusi koordinat; evaluasi panjang rute dan variabilitas.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-86976",
+      "title": "Perbaikan rute distribusi barang menggunakan Multi-Start Nearest Neighbor pada Asymmetric Traveling Salesman Problem",
+      "author": "Barokah Al Batul",
+      "year": 2026,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Memodelkan distribusi Kantor Pos Malang sebagai asymmetric traveling salesman problem (ATSP) dan membandingkan Nearest Neighbor biasa dengan Multi-Start Nearest Neighbor. Abstrak melaporkan bahwa eksplorasi titik awal menghasilkan rute yang lebih pendek daripada rute saat itu dan Nearest Neighbor biasa.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/86976"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-86976-P01",
+          "title": "Pengaruh pemilihan titik awal pada Multi-Start Nearest Neighbor",
+          "proposal": "Bandingkan semua titik awal pada ATSP sintetis dengan tingkat asimetri berbeda; ukur panjang rute dan biaya komputasi menggunakan optimum eksak untuk kasus kecil.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-85388",
+      "title": "Sistem rekomendasi film multi-kriteria berbasis algoritma greedy dengan diversity penalty",
+      "author": "Siti Ma'rifatul Musa'adah",
+      "year": 2026,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "kombinatorika"
+      ],
+      "summary": "Mengintegrasikan diversity penalty pada rekomendasi film multi-kriteria menggunakan greedy dan MovieLens. Abstrak melaporkan trade-off antara Precision@K dan keragaman rekomendasi pada nilai lambda dan bobot kriteria yang berbeda.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/85388"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-85388-P01",
+          "title": "Kurva trade-off akurasi dan keragaman rekomendasi",
+          "proposal": "Evaluasi grid lambda dengan train/test yang sama pada data terbuka dan identifikasi konfigurasi yang tidak didominasi berdasarkan Precision@K serta intra-list diversity.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-82412",
+      "title": "Bilangan Kromatik titik Graf pembagi nol atas modul",
+      "author": "Aisyah Dhifa Az-Zahra",
+      "year": 2025,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Mengidentifikasi bentuk graf pembagi nol atas modul Z_pq, Z_p², dan Z_4p serta menentukan bilangan kromatiknya. Abstrak melaporkan struktur bipartisi pada dua keluarga dan graf lengkap pada keluarga Z_p², dengan formula bilangan kromatik.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/82412"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-82412-P01",
+          "title": "Pewarnaan graf pembagi nol modul untuk keluarga modulus tambahan",
+          "proposal": "Tetapkan definisi ketetanggaan dari naskah, pilih satu keluarga modulus yang belum dicakup, enumerasi graf kecil, lalu uji batas bawah clique dan konstruksi pewarnaan. Verifikasi terlebih dahulu bahwa keluarga itu belum ditangani di naskah.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-75675",
+      "title": "Dampak perubahan tetapan pengendali itensitas feromon dan visibilitas terhadap rute terpendek yang dihasilkan oleh ant system",
+      "author": "Daniel Fais Bil Nadzari",
+      "year": 2025,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Menguji pengaruh parameter pengendali intensitas feromon dan visibilitas Ant System pada beberapa graf dengan keterhubungan berbeda. Abstrak melaporkan bahwa variasi parameter tersebut tidak berpengaruh signifikan pada panjang rute dalam skenario penelitian.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/75675"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-75675-P01",
+          "title": "Interaksi topologi dan parameter Ant System",
+          "proposal": "Rancang eksperimen terkontrol untuk melihat interaksi alpha dan beta pada graf dengan kepadatan atau distribusi bobot berbeda; laporkan efek dan kestabilan hasil, bukan sekadar signifikansi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-76304",
+      "title": "Implementasi algoritma ant colony optimization dengan analisis penguapan feromon untuk mengoptimalkan rute distribusi susu jabmilk di kabupaten Malang",
+      "author": "Fitriana Emilia",
+      "year": 2025,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Menganalisis penguapan feromon ACO pada distribusi susu dengan matriks jarak 13 lokasi. Hubungan antara rho dan kualitas rute yang dilaporkan lemah; perubahan rho bukan satu-satunya penentu kualitas solusi.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/76304"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-76304-P01",
+          "title": "Perbandingan penguapan feromon tetap dan adaptif",
+          "proposal": "Bandingkan rancangan rho tetap dan rho yang berubah menurut iterasi pada TSP sintetis; gunakan konfigurasi parameter lain dan anggaran perhitungan identik. Uji apakah pola perbaikan konsisten pada beberapa kelas graf.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-76803",
+      "title": "Implementasi algoritma ant colony optimization dengan variasi parameter rho untuk penentuan rute terpendek pengiriman paket di kantor pos Malang",
+      "author": "Nuriyah Farichatin Rachma Al Qudsiah",
+      "year": 2025,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Membandingkan tiga nilai penguapan feromon dalam ACO untuk rute pengiriman pada sepuluh lokasi kantor pos. Nilai rho 0.5 menghasilkan rute terpendek yang dilaporkan, tetapi perbedaan antarnilai tidak signifikan menurut ANOVA.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/76803"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-82297",
+      "title": "Implementasi Fuzzy Associative Memory (FAM) untuk mendeteksi balita beresiko Stunting",
+      "author": "Chyntia Anggita Meidiyani",
+      "year": 2025,
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Menerapkan Fuzzy Associative Memory (FAM) dengan encoding correlation-product dan defuzzifikasi winner-take-all pada data gizi balita. Abstrak melaporkan akurasi 77.55% pada data yang digunakan.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/82297"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-82297-P01",
+          "title": "Pengaruh bentuk keanggotaan pada klasifikasi FAM",
+          "proposal": "Pertahankan basis aturan dan pemisahan data, bandingkan dua bentuk fungsi keanggotaan pada data sintetis atau data terbuka yang tidak mengandung identitas; laporkan akurasi, balanced accuracy, dan stabilitas klasifikasi.",
+          "origin": "abstrak",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-76088",
+      "title": "Kekontinuan Fungsi Fuzzy di ruang Topologi-tri",
+      "author": "Marizcha Lutfiana Putri",
+      "year": 2025,
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Mengkaji definisi dan sifat kekontinuan fungsi fuzzy pada ruang dengan tiga topologi fuzzy, melalui pembuktian teorema-teorema terkait.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/76088"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-76088-P01",
+          "title": "Contoh dan contoh penyangkal implikasi kekontinuan topologi-tri",
+          "proposal": "Ambil ruang fuzzy berhingga kecil, tuliskan tiga topologi secara eksplisit, klasifikasikan pemetaan menurut definisi kekontinuan yang digunakan dalam naskah, lalu uji implikasi yang belum dibahas. Audit definisi dari naskah terlebih dahulu.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-76126",
+      "title": "Optimalisasi Fuzzy Weight Product dalam pengelolaan besaran terhutang pajak hiburan di Kabupaten Malang",
+      "author": "Ayudya Masayu Ulya",
+      "year": 2025,
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy",
+        "optimasi"
+      ],
+      "summary": "Membandingkan Fuzzy Weight Product berbasis bilangan fuzzy segitiga dan derajat keanggotaan untuk penentuan prioritas pajak hiburan menggunakan tiga kriteria. Abstrak menyatakan pendekatan TFN memberi variasi keluaran dan sensitivitas lebih tinggi.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/76126"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-76126-P01",
+          "title": "Stabilitas peringkat Fuzzy Weighted Product terhadap ketidakpastian",
+          "proposal": "Bentuk data keputusan sintetis dengan lebar dan asimetri TFN terkendali; tahan normalisasi serta bobot tetap, ukur perubahan top-k dan korelasi peringkat saat representasi atau defuzzifikasi diubah.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-74995",
+      "title": "Optimasi algoritma cheapest insertion heuristic dengan algoritma tabu search dalam pencarian rute terpendek",
+      "author": "Silviyatus Yulianti",
+      "year": 2025,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Menggunakan Cheapest Insertion Heuristic sebagai solusi awal TSP lalu memperbaikinya dengan Tabu Search pada rute pengambilan retribusi parkir. Uji Wilcoxon yang dilaporkan menunjukkan jarak lebih rendah setelah perbaikan.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/74995"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-74995-P01",
+          "title": "Perbandingan lingkungan pencarian Tabu Search setelah Cheapest Insertion",
+          "proposal": "Bandingkan dua operator neighborhood seperti 2-opt dan swap pada solusi awal CIH yang sama, dengan budget evaluasi setara; ukur gap optimal kasus kecil, kualitas dan waktu pada kasus lebih besar.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-76006",
+      "title": "Pembobotan ulang pada graf berbobot negatif untuk menerapkan algoritma dijkstra dalam menentukan lintasan terpendek",
+      "author": "Natasya Thalia Salsabillah",
+      "year": 2025,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Menerapkan pembobotan ulang Johnson untuk memungkinkan Dijkstra bekerja pada dua graf berarah dengan bobot negatif. Abstrak melaporkan jarak hasil pembobotan ulang sesuai dengan Bellman–Ford.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/76006"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-76006-P01",
+          "title": "Kinerja Johnson pada graf berarah dengan bobot negatif",
+          "proposal": "Bangkitkan graf tanpa siklus negatif secara terkontrol, lalu bandingkan Johnson, Bellman–Ford berulang dan Floyd–Warshall pada pasangan data yang sama; validasi semua jarak, termasuk pasangan tak terhubung.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-76847",
+      "title": "Pengaruh proses Elitism pada Algoritma Genetika dalam Menentukan Rute Terpendek",
+      "author": "Rohmatul Anisa",
+      "year": 2025,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Membandingkan algoritma genetika dengan dan tanpa elitism untuk rute 15 tempat wisata di Batu dan sekitarnya. Abstrak melaporkan rute yang lebih pendek dan rata-rata jarak yang sedikit lebih rendah ketika elitism digunakan.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/76847"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-76847-P01",
+          "title": "Pengaruh proporsi elit pada kinerja algoritma genetika TSP",
+          "proposal": "Ubah hanya proporsi individu elit dengan ukuran populasi dan anggaran evaluasi sama; bandingkan kualitas, keragaman populasi, dan stagnasi untuk beberapa ukuran graf.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-65184",
+      "title": "Efektivitas parameter algoritma cheapest insertion heuristic (CIH) dalam menentukan rute terpendek bus sekolah gratis Kota Malang",
+      "author": "Vivi Dayanti",
+      "year": 2024,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Mencoba setiap pasangan titik awal Cheapest Insertion Heuristic untuk rute bus sekolah Kota Malang dan mengaitkan kualitas rute dengan beberapa ukuran centrality. Abstrak melaporkan eigenvector centrality paling informatif pada kasus tersebut.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/65184"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-65184-P01",
+          "title": "Daya prediksi centrality terhadap kualitas pasangan awal CIH",
+          "proposal": "Perluas evaluasi ke graf sintetis/benchmark dengan ukuran terkendali. Uji peringkat pasangan berbasis centrality terhadap seluruh pasangan awal yang dievaluasi dan ukur korelasi, gap rute, serta biaya seleksi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-70673",
+      "title": "Energi detour pada graf invers dari grup quaternion diperumum",
+      "author": "Iftitahur Rohmah",
+      "year": 2024,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Membangun matriks detour graf invers dari grup quaternion diperumum dan memperoleh energi detour dari nilai eigennya. Abstrak melaporkan formula untuk parameter n dalam keluarga tersebut.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/70673"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-70673-P01",
+          "title": "Distribusi spektrum detour pada graf invers",
+          "proposal": "Verifikasi formula energi yang dilaporkan pada nilai n kecil, lalu kelompokkan nilai eigen dan multiplisitas matriks detour berdasarkan struktur graf; uji pola analitis pada satu keluarga terbatas.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-71263",
+      "title": "Implementasi algoritma semut dalam penentuan rute terpendek pendistribusian barang PT Wings Surya di wilayah Surabaya Timur",
+      "author": "Mu'amar Fikri Ardiansyah",
+      "year": 2024,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Memodelkan distribusi barang di Surabaya Timur sebagai graf dan menggunakan Ant Colony Optimization untuk menentukan rute. Abstrak yang tersedia menjelaskan pembentukan matriks jarak dan pentingnya inisialisasi, tetapi uraian hasil akhirnya terpotong.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/71263"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-71220",
+      "title": "Implementasi Fuzzy Possibilistic C-Means dengan validitas modified partition coefficient pada clustering prevalensi balita stunting di Indonesia",
+      "author": "Muhammad Najib Mubarok",
+      "year": 2024,
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Mengelompokkan kabupaten/kota Indonesia berdasarkan prevalensi stunting menggunakan Fuzzy Possibilistic C-Means. Abstrak melaporkan tiga klaster dengan karakteristik berbeda serta evaluasi Modified Partition Coefficient.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/71220"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-71220-P01",
+          "title": "Stabilitas FPCM terhadap jumlah klaster dan titik pencilan",
+          "proposal": "Gunakan data sintetis berlabel dengan pencilan terkendali; bandingkan FCM dan FPCM pada inisialisasi berulang serta beberapa jumlah klaster dengan MPC dan ukuran pemulihan klaster.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-70679",
+      "title": "Indeks konektivitas eksentrik Edis pada graf annihilator dari ring bilangan bulat modulo",
+      "author": "Risma Amelia",
+      "year": 2024,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan indeks konektivitas eksentrik Ediz pada graf annihilator ring Z_p^m melalui pembentukan graf, derajat, dan eksentrisitas. Abstrak menyediakan formula untuk parameter prima dan bilangan bulat positif.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/70679/"
+      ],
+      "source_group": "varian-nama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-70235",
+      "title": "Modifikasi algoritma floyd-warshall dalam menemukan rute terpendek pemadam kebakaran di Banyuwangi",
+      "author": "Wardatun Naura Salsabila",
+      "year": 2024,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Menerapkan modifikasi Floyd–Warshall untuk pencarian rute pemadam kebakaran di Banyuwangi dari pos ke lokasi kejadian. Abstrak melaporkan perbaikan jarak pada kasus yang diuji.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/70235"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-65932",
+      "title": "Pelabelan L(2, 1) pada graf koprima dari grup bilangan bulat modulo m",
+      "author": "Siti Nur Kamila",
+      "year": 2024,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar",
+        "kombinatorika"
+      ],
+      "summary": "Menyusun pelabelan L(2,1) dan mencari nilai minimal label terbesar pada graf koprima dari grup bilangan bulat modulo m. Abstrak melaporkan suatu formula untuk keluarga yang dikaji.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/65932"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-65201",
+      "title": "Pembentukan representasi adjoin pada aljabar Lie",
+      "author": "Baiq Afifah Zahra Himmawan",
+      "year": 2024,
+      "primary_field": "aljabar",
+      "fields": [
+        "aljabar"
+      ],
+      "summary": "Mengkaji pembentukan representasi adjoin pada aljabar Lie menggunakan derivasi dan homomorfisma Lie. Penelitian bersifat studi pustaka dan menghubungkan operasi bracket dengan operator linear.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/65201"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-69894",
+      "title": "Penerapan metode SKATER dalam pengelompokan sebaran tempat wisata di Pulau Bawean",
+      "author": "Ziyada Harisqa",
+      "year": 2024,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Menggunakan SKATER untuk mengelompokkan 29 tempat wisata Pulau Bawean berdasarkan faktor geografis dan jumlah pengunjung. Empat klaster dilaporkan memberi evaluasi lebih baik daripada tiga dan lima klaster.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/69894"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-70760",
+      "title": "Perbandingan centrality jaringan passing sepakbola menggunakan metode statis dan dinamis",
+      "author": "Mochamad Ikhiyak Ulumudin Fahlevy",
+      "year": 2024,
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Membandingkan centrality jaringan passing sepak bola statis dan dinamis pada pertandingan Indonesia–Australia. Abstrak melaporkan perbedaan pemain yang menonjol dan hasil uji Wilcoxon yang signifikan.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/70760/"
+      ],
+      "source_group": "varian-nama",
+      "extensions": [
+        {
+          "id": "RB-70760-P01",
+          "title": "Pengaruh panjang jendela waktu pada centrality jaringan temporal",
+          "proposal": "Bentuk jaringan temporal dari data passing publik atau simulasi, variasikan hanya panjang jendela, dan ukur kestabilan peringkat centrality serta pergantian titik yang menonjol.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-69895",
+      "title": "Perbandingan metode c-means dan fuzzy c-means dalam pengelompokan puskesmas berdasarkan faktor-faktor penyebab stunting",
+      "author": "Deneira Fabulan Muanas",
+      "year": 2024,
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Membandingkan C-Means dan Fuzzy C-Means pada 26 puskesmas berdasarkan indikator stunting. Hasil pengelompokan berbeda, termasuk satu kategori FCM tanpa anggota setelah penerapan ambang keanggotaan 0.5.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/69895"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-69895-P01",
+          "title": "Efek ambang keanggotaan terhadap interpretasi klaster fuzzy",
+          "proposal": "Uji beberapa aturan penetapan label tegas, termasuk maksimum keanggotaan dan ambang, pada data sintetis; amati objek ambigu, klaster kosong, serta perubahan interpretasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-71351",
+      "title": "Randic, Sum-Connectivity Indeks dan koindeks pada Graf Total dari Ring Komutatif Bilangan Bulat Modulo",
+      "author": "Moh Jawahirul Alfain",
+      "year": 2024,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan indeks Randić, sum-connectivity, dan koindeks pada graf total ring Z_2p dengan mengklasifikasikan derajat dan pasangan bertetangga atau tak bertetangga. Dua rekaman repositori memuat judul, penulis, tahun, dan abstrak yang sama.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/71351",
+        "https://etheses.uin-malang.ac.id/id/eprint/71349"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-65093",
+      "title": "Sifat Rantai Naik pada Modul r-Noetherian serta Keterkaitan Modul r-Noetherian dengan Modul Noetherian dan Modul Hampir Noetherian",
+      "author": "Qurratul Aini Az-Zakiyah",
+      "year": 2024,
+      "primary_field": "aljabar",
+      "fields": [
+        "aljabar"
+      ],
+      "summary": "Mengkaji sifat rantai naik r-submodul dan hubungan modul r-Noetherian dengan modul Noetherian dan hampir Noetherian. Abstrak melaporkan kondisi rantai naik dan inklusi antar kelas tersebut.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/65093"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-60512",
+      "title": "Additively weighted harary index pada graf pembagi nol dari ring bilangan bulat modulo p³",
+      "author": "Sularaswati",
+      "year": 2023,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan formula Additively Weighted Harary index pada graf pembagi nol ring Z_p³ dengan menganalisis pembagi nol tak nol, derajat titik, dan jarak.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/60512"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-60512-P01",
+          "title": "Hubungan kelas pembagi nol dan distribusi jarak pada pangkat prima",
+          "proposal": "Mulai dari Z_p³ dan Z_p⁴ untuk beberapa prima, klasifikasikan titik berdasarkan keterbagian oleh p, turunkan jumlah pasangan menurut derajat dan jaraknya, lalu periksa indeks berbobot dengan rumus klasifikasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-52584",
+      "title": "Analisis centrality dan modularity pada graf untuk identifikasi relasi penelitian indeks topologi",
+      "author": "Nida Nisrina",
+      "year": 2023,
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Membangun jaringan kata kunci dari 2.000 artikel tentang topological index dan menganalisis degree, eigenvector, betweenness, closeness serta modularity. Abstrak menyoroti kata kunci Wiener index dan molecular graphs sebagai titik penting.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/52584"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-52584-P01",
+          "title": "Perubahan komunitas kata kunci indeks topologi antarperiode",
+          "proposal": "Pakai sumber bibliografis terbuka dengan kueri terdokumentasi, bentuk dua atau tiga jaringan berdasarkan periode, uji kestabilan centrality/komunitas terhadap ambang ko-okurensi dan normalisasi istilah.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-58048",
+      "title": "F-index pada graf Jacobson dari ring bilangan bulat modulo 3p",
+      "author": "Shahnaz Latifatul Jannah",
+      "year": 2023,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Mengkaji rumus F-index graf Jacobson ring Z_3p untuk prima p minimal lima dengan mengidentifikasi derajat titik dan struktur ketetanggaan. Abstrak memberikan formula umum.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/58048"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-56152",
+      "title": "Implementasi Fuzzy Associative Memory (FAM) untuk mengestimasi curah hujan di Kota Malang",
+      "author": "Qhonita Guruh Dwi Lestari",
+      "year": 2023,
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Menggunakan FAM untuk mengestimasi curah hujan Kota Malang dari suhu, kelembapan, tekanan udara, dan kecepatan angin. Abstrak melaporkan MAPE 15% pada pengujian yang dilakukan.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/56152"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-56152-P01",
+          "title": "Evaluasi FAM pada data temporal yang dipisah menurut waktu",
+          "proposal": "Gunakan dataset curah hujan terbuka, latih/bentuk aturan pada periode awal dan uji periode berikutnya, lalu bandingkan variasi fungsi keanggotaan dan baseline sederhana dengan MAE serta RMSE; hindari MAPE saat nilai aktual nol.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-59456",
+      "title": "Implementasi sistem pendukung keputusan Fuzzy Multi Criteria Decision Making dengan Metode Simple Additive Weighting (SAW) pada penentuan penerima beasiswa Bank Indonesia UIN Maulana Malik Ibrahim Malang",
+      "author": "Zakaria Nur Wicaksono",
+      "year": 2023,
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy",
+        "optimasi"
+      ],
+      "summary": "Menerapkan Fuzzy Multi-Criteria Decision Making berbasis SAW dengan sebelas kriteria pada seleksi beasiswa. Abstrak melaporkan kecocokan klasifikasi keputusan sebesar 85.45% terhadap hasil seleksi yang dijadikan pembanding.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/59456"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-59456-P01",
+          "title": "Pengaruh bobot dan aturan kategorisasi Fuzzy SAW",
+          "proposal": "Gunakan alternatif sintetis dan kriteria abstrak; variasikan bobot dan ambang kategori secara terkontrol, lalu ukur pergantian peringkat serta konsistensi kategori tanpa mengunggah data pelamar.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-59216",
+      "title": "Indeks Atom-bond Connectivity versi empat pada graf annihilator ring bilangan bulat modulo",
+      "author": "Mufidatu Zakiyah Dwi Lestari",
+      "year": 2023,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Mencari rumus Atom-Bond Connectivity versi empat untuk graf annihilator ring Z_pq dengan p dan q prima melalui studi literatur dan pembuktian formula.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/59216"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-50448",
+      "title": "Indeks jumlah jarak eksentrik graf invers dari grup quaternion diperumum",
+      "author": "Uzlifatil Jannah",
+      "year": 2023,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menurunkan formula indeks jumlah jarak eksentrik untuk graf invers grup quaternion diperumum melalui struktur ketetanggaan, jarak, dan eksentrisitas.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/50448"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-51972",
+      "title": "Kombinasi metode fuzzy simple additive weighting dengan rank order centroid sebagai pendukung keputusan: Studi kasus data kemiskinan di Provinsi Jawa Timur",
+      "author": "Wike Nur Anisa",
+      "year": 2023,
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy",
+        "optimasi"
+      ],
+      "summary": "Menggabungkan Fuzzy SAW dan Rank Order Centroid untuk memeringkat indikator kemiskinan di Jawa Timur. Abstrak melaporkan 24 skenario pembobotan dan alternatif yang paling sering muncul sebagai prioritas.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/51972"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-51972-P01",
+          "title": "Stabilitas peringkat terhadap urutan kriteria ROC",
+          "proposal": "Uji seluruh permutasi urutan pada jumlah kriteria kecil, gunakan matriks keputusan tetap, hitung frekuensi peringkat pertama dan sensitivitas setiap alternatif. Bandingkan dengan satu strategi bobot lain.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-59272",
+      "title": "Veerebradiah lokesha reciprocal status index pada komplemen graf total diperumum dari ring bilangan bulat modulo",
+      "author": "Tata Sutrafia Armeyntan",
+      "year": 2023,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan bentuk indeks Veerabhadraiah–Lokesha reciprocal status pada komplemen graf total diperumum ring Z_2p dengan H berupa himpunan pembagi nol atau unit. Perhitungan menggunakan jarak dan reciprocal status.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/59272"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-37747",
+      "title": "Analisis agglomerative hierarchical clustering berdasarkan pengurutan parsial graf hasse terhadap indikator kemiskinan di Jawa Timur",
+      "author": "Ina Maya Sabara",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Menggunakan agglomerative hierarchical clustering dan urutan parsial pada graf Hasse untuk menganalisis indikator kemiskinan Jawa Timur. Abstrak melaporkan single linkage sebagai pilihan yang menghasilkan lima klaster.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/37747"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-37747-P01",
+          "title": "Perbandingan urutan parsial pada data multikriteria",
+          "proposal": "Gunakan indikator sintetis dengan relasi dominasi yang didefinisikan eksplisit; bandingkan dampak standardisasi terhadap struktur graf Hasse, stabilitas klaster, dan alternatif tak dapat dibandingkan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-37380",
+      "title": "Degree Distance dan Gutman Index pada Graf Total dari Ring Komutatif Z2p",
+      "author": "Dio Alif Arfiansyah",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan rumus Degree Distance serta Gutman Index untuk graf total ring Z_2p, menggunakan jarak dan derajat setiap pasangan titik.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/37380"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-36987",
+      "title": "Implementasi algoritma Floyd Warshall dalam pencarian rute terpendek lokasi tower Base Transceiver Station (BTS) pada PT Citra Akses Indonusa",
+      "author": "Bella Nafa Savitri",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Menerapkan Floyd–Warshall untuk membantu pemilihan rute pemeliharaan sebelas lokasi menara BTS di Tangerang dan membandingkan rute hasil dengan rute acuan pada 30 percobaan.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/36987"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-38676",
+      "title": "Indeks dan koindeks eksentrisitas Zagreb pertama dan kedua pada graf total dari ring bilangan bulat modulo 2p",
+      "author": "Muhammad Irfan",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan formula indeks dan koindeks eksentrisitas Zagreb pertama serta kedua pada graf total ring Z_2p, dengan studi literatur dan analisis struktur graf.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/38676"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-34794",
+      "title": "Indeks eksentrisitas Zagreb pertama dan kedua graf koprima dari grup matriks upper unitriangular atas ring bilangan bulat modulo prima",
+      "author": "Muhammad Aris Abdillah",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan struktur graf koprima grup matriks upper unitriangular 2×2 modulo prima dan rumus indeks eksentrisitas Zagreb pertama serta kedua.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/34794"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-43094",
+      "title": "Indeks gini derajat pada graf unit dari ring bilangan bulat modulo",
+      "author": "Moh. Isyhar Mahbubi",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan indeks Gini derajat graf unit ring Z_3p berdasarkan elemen unit dan pola derajat. Abstrak melaporkan formula dengan kasus khusus untuk prima kecil.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/43094"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-43094-P01",
+          "title": "Distribusi derajat graf unit untuk keluarga modulus lain",
+          "proposal": "Tentukan kelas derajat pada satu keluarga seperti Z_pq setelah memeriksa literatur, lalu bandingkan Gini derajat dan proporsi setiap kelas secara eksak maupun komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-43223",
+      "title": "Indeks Narumi-Katayama dari graf pangkat dari grup siklik",
+      "author": "Istiana Nuraini",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Mengkaji indeks Narumi–Katayama graf pangkat grup siklik Z_2p. Hasil diperoleh dari derajat titik pada beberapa prima, diikuti formulasi pola umum.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/43223"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-43342",
+      "title": "Indeks zagreb pertama dan kedua pada Graf equal square dari grup quaternion diperumum",
+      "author": "Shalsabilla Az Zahra",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan indeks Zagreb pertama dan kedua untuk graf equal square grup quaternion diperumum melalui isomorfisme dengan gabungan graf lengkap. Rumus dibedakan menurut paritas parameter.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/43342"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-43046",
+      "title": "Jumlah jarak eksentrik pada digraf Cayley dari grup dihedral-2n",
+      "author": "Nazla Ayuni Banat",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menghitung jumlah jarak eksentrik digraf Cayley grup dihedral menggunakan eksentrisitas dan jumlah jarak tiap titik. Abstrak menyajikan formula terpisah untuk parameter genap dan ganjil.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/43046"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-43046-P01",
+          "title": "Pengaruh himpunan pembangkit pada profil jarak digraf Cayley",
+          "proposal": "Tetapkan satu grup dihedral kecil-menengah, bandingkan beberapa himpunan pembangkit yang menghasilkan digraf terhubung kuat, lalu ukur distribusi jarak dan eksentrisitas. Periksa konvensi jarak berarah sebelum menghitung indeks.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-36928",
+      "title": "Keefektifan algoritma kruskal dan prim dalam menyelesaikan optimasi jaringan listrik penyulang Sunan Ampel Kota Pasuruan",
+      "author": "Achmad Fauzi",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Membandingkan Kruskal dan Prim untuk menentukan pohon merentang minimum dalam model penghematan panjang kabel listrik. Keduanya dilaporkan memberikan total bobot sama yang lebih kecil daripada jaringan acuan.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/36928"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-36928-P01",
+          "title": "Sensitivitas pohon merentang minimum terhadap perubahan bobot sisi",
+          "proposal": "Uji graf sintetis dengan bobot unik atau berulang, hapus atau ubah bobot satu sisi, dan ukur perubahan biaya serta banyaknya sisi yang diganti. Pastikan perbandingan menggunakan pohon merentang sah.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-40827",
+      "title": "Penentuan Rute Terpendek Objek Wisata Malang Raya Menggunakan Algoritma Floyd-Warshall",
+      "author": "Mochammad Ainur Rofiq",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Menerapkan Floyd–Warshall untuk menghasilkan matriks jarak terpendek sebagai acuan rute antarobjek wisata di Malang Raya.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/40827"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-37146",
+      "title": "Sistem penjadwalan ujian skripsi menggunakan algoritma Greedy",
+      "author": "Anisah Nuril Fahmi",
+      "year": 2022,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi",
+        "kombinatorika"
+      ],
+      "summary": "Memodelkan konflik antarujian skripsi sebagai graf berdasarkan irisan dewan penguji dan menggunakan greedy untuk menghasilkan jadwal secara otomatis dengan input yang dapat diperbarui.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/37146"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-37146-P01",
+          "title": "Perbandingan pewarnaan graf untuk penjadwalan ujian",
+          "proposal": "Bentuk graf konflik sintetis dari konfigurasi penguji abstrak, bandingkan beberapa urutan greedy dan strategi saturasi, cek konflik serta banyak slot. Prioritaskan validasi tanpa data mahasiswa asli.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-33679",
+      "title": "Bilangan dominasi pada Graf pembagi nol ring bilangan bulat modulo 4p",
+      "author": "Maulana Akbar Wibi",
+      "year": 2021,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan bilangan dominasi graf pembagi nol ring Z_4p. Abstrak melaporkan nilai satu untuk p=2 dan dua untuk prima lebih besar.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/33679"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-32847",
+      "title": "Bilangan dominasi total pada graf tidak komutatif dari grup quaternion diperumum",
+      "author": "Umi Rosyidah",
+      "year": 2021,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan bilangan dominasi total graf tidak komutatif dari grup quaternion diperumum. Abstrak melaporkan nilai dua untuk keluarga yang dikaji.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/32847"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-32660",
+      "title": "Bilangan kromatik titik dari dual graf berlian",
+      "author": "Nurul Hafidhoh Anwar",
+      "year": 2021,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Mengkaji pewarnaan titik pada dual graf berlian sebagai graf planar. Abstrak melaporkan bilangan kromatik tiga pada n=2 dan n minimal empat, serta empat pada n=3.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/32660"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-32660-P01",
+          "title": "Pengaruh variasi struktur planar terhadap pewarnaan dual",
+          "proposal": "Tetapkan embedding planar dan satu variasi graf berlian yang jelas, bentuk dual untuk beberapa ukuran, cari clique atau siklus ganjil sebagai batas serta konstruksi pewarnaan. Periksa kasus sisi jembatan/gelang pada dual.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-32489",
+      "title": "Implementasi algoritma A-Star dalam menentukan rute terpendek destinasi wisata Kota Malang",
+      "author": "Riyan Fahmi Syihabuddin",
+      "year": 2021,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Menggunakan A-Star dengan nilai heuristik dalam pencarian rute wisata di Kota Malang dan membandingkan hasil pada beberapa contoh destinasi dengan rute acuan.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/32489"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-32489-P01",
+          "title": "Pengaruh heuristik A-Star terhadap pencarian lintasan",
+          "proposal": "Bandingkan heuristik nol dan heuristik jarak yang terbukti admissible pada graf grid berbobot nonnegatif; validasi jarak dengan Dijkstra dan ukur banyak titik yang diekspansi serta waktu.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-28335",
+      "title": "Indeks konektivitas eksentrik ediz pada Graf Jacobson dari ring bilangan bulat modulo 2p",
+      "author": "Faza Silmi Kamilah",
+      "year": 2021,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menurunkan formula indeks konektivitas eksentrik Ediz pada graf Jacobson ring Z_2p melalui jumlah derajat tetangga dan eksentrisitas.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/28335"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-28991",
+      "title": "Pelabelan harmonis genap sejati pada graf Petersen diperumum",
+      "author": "Muhammad Kalis Setiono",
+      "year": 2021,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Menyusun pola pelabelan harmonis genap sejati pada graf Petersen diperumum dan membuktikan konstruksi untuk n ganjil minimal tiga.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/28991"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-28991-P01",
+          "title": "Eksplorasi pelabelan pada graf Petersen diperumum berparameter genap",
+          "proposal": "Periksa definisi dan batasan pasangan parameter dari naskah, enumerasi nilai kecil untuk n genap dengan pencarian terkontrol, kemudian cari konstruksi atau contoh penyangkal yang dapat dijelaskan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-25236",
+      "title": "Analisis penjadwalan mata kuliah dengan melibatkan Algoritma Genetika",
+      "author": "Ni'matul Ilmi Maulidiyah Rojabi",
+      "year": 2020,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "kombinatorika"
+      ],
+      "summary": "Menggunakan algoritma genetika dan model penjadwalan untuk mengurangi konflik waktu dan ruang dalam penyusunan jadwal mata kuliah program studi.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/25236"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-25236-P01",
+          "title": "Pengaruh fungsi penalti terhadap solusi jadwal kuliah",
+          "proposal": "Bangkitkan data jadwal anonim/sintetis, pisahkan pelanggaran kendala wajib dari preferensi opsional, lalu bandingkan bobot penalti serta tingkat keberhasilan menemukan jadwal layak.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-22530",
+      "title": "Automorfisme graf identitas pada gelanggang himpunan bilangan bulat modulo prima",
+      "author": "Khanifatun Maisyaroh",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar",
+        "kombinatorika"
+      ],
+      "summary": "Mengkaji banyak automorfisme graf identitas gelanggang bilangan bulat modulo pada keluarga Z_2p dan Z_3p, melalui pencarian pola bijeksi dan pembuktian formula.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/22530"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-19445",
+      "title": "Eksentrisitas total dan indeks konektivitas eksentrik dari graf non-nilradical gelanggang komutatif dengan unsur kesatuan",
+      "author": "Lutfiatul Qumah",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Mengkaji eksentrisitas total dan indeks konektivitas eksentrik graf non-nilradical pada gelanggang komutatif berunsur kesatuan. Abstrak sumber yang tersedia tidak lengkap sehingga hasil spesifik belum diringkas.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/19445"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-17522",
+      "title": "Eksentristas total dan indeks konektivitas eksentrik dari komplemen Graf konjugasi dari grup dihedral",
+      "author": "Mujiono",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan formula eksentrisitas total dan indeks konektivitas eksentrik komplemen graf konjugasi grup dihedral melalui kelas konjugasi, derajat, dan eksentrisitas, dengan pemisahan parameter genap dan ganjil.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/17522"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-20941",
+      "title": "Graf Komutatif dari Grup Generalisasi Quaternion",
+      "author": "Khairil Bariyah",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menganalisis graf komutatif grup quaternion diperumum berdasarkan hubungan saling komutatif, pola derajat, sifat Euler, dan bilangan dominasi. Abstrak melaporkan bilangan dominasi satu.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/20941"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-18906",
+      "title": "Implementasi algoritma Floyd-Warshall dalam menentukan jalur terpendek pada kunjungan wisata di Kota Batu",
+      "author": "Muhammad Zainur Rozikin",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Menggunakan Floyd–Warshall untuk mendapatkan lintasan terpendek dalam kunjungan wisata Kota Batu. Abstrak menyarankan perbandingan dengan algoritma lain.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/18906"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-18906-P01",
+          "title": "Perbandingan Floyd–Warshall dan Dijkstra untuk kueri rute",
+          "proposal": "Gunakan graf berbobot nonnegatif yang sama, bedakan kebutuhan satu sumber dan semua pasangan, lalu validasi kesamaan jarak dan bandingkan waktu/memori pada beberapa ukuran dan kepadatan.",
+          "origin": "abstrak",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-20254",
+      "title": "Indeks jarak derajat dan resiprok indeks jarak derajat pada graf unit gelanggang komutatif dengan unsur kesatuan",
+      "author": "Winda Anugrahanti",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan indeks jarak derajat dan resiprok indeks jarak derajat pada graf unit gelanggang komutatif berunsur kesatuan dengan mengklasifikasikan elemen unit, derajat, dan jarak. Notasi formula hasil pada ekstraksi abstrak tidak lengkap.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/20254"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-24604",
+      "title": "Indeks jumlah jarak eksentrik dari komplemen graf konjugasi dari grup dihedral",
+      "author": "Syafiul Ulum",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan indeks jumlah jarak eksentrik komplemen graf konjugasi grup dihedral melalui kelas konjugasi, jarak, dan eksentrisitas.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/24604"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-24811",
+      "title": "Indeks Schultz dan Indeks Gutman pada Graf Annihilator dari ring bilangan bulat Modulo 2p",
+      "author": "Elok Izzatul Mardhiyah",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan indeks Schultz dan Gutman pada graf annihilator ring Z_2p untuk prima lebih dari dua. Abstrak juga menyarankan eksplorasi indeks topologi lain.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/24811"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-24811-P01",
+          "title": "Klasifikasi pasangan titik untuk beberapa indeks graf annihilator",
+          "proposal": "Bangun satu klasifikasi pasangan menurut derajat dan jarak untuk Z_2p, kemudian gunakan klasifikasi tersebut untuk menghitung serta memeriksa indeks tambahan yang belum dicakup. Verifikasi riwayat bimbingan dan literatur agar tidak mengulang topik.",
+          "origin": "abstrak",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-20752",
+      "title": "Indeks wiener dan indeks hiper-wiener pada graf total pembagi nol gelanggang komutatif dengan unsur kesatuan",
+      "author": "Rizky Amelia Khasanah",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan indeks Wiener dan hiper-Wiener pada graf total pembagi nol ring komutatif berunsur kesatuan, dengan formula yang dilaporkan untuk keluarga Z_4p.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/20752"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-22595",
+      "title": "Indeks wiener dan indeks terminal wiener pada graf annihilator gelanggang komutatif dengan unsur kesatuan",
+      "author": "Nur Dana Noviyanti Salma",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Mengkaji indeks Wiener dan terminal Wiener pada graf annihilator gelanggang komutatif modulo tertentu, melalui pembagi nol, ketetanggaan, dan derajat. Beberapa notasi formula pada ekstraksi abstrak hilang sehingga nilai spesifik tidak disalin.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/22595"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-24606",
+      "title": "Jumlah jarak eksentrik pada Graf lily",
+      "author": "Moh. Badrut Tamam",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Menentukan formula jumlah jarak eksentrik pada graf lily Ly(m,1), dengan pemisahan kasus m=2, m=3, dan m minimal empat. Abstrak secara eksplisit menyarankan kajian untuk n berbeda dari satu.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/24606"
+      ],
+      "source_group": "utama",
+      "extensions": [
+        {
+          "id": "RB-24606-P01",
+          "title": "Jumlah jarak eksentrik graf lily Ly(m,2)",
+          "proposal": "Pertahankan definisi graf lily dari naskah; mulai dari n=2, hitung jarak dan eksentrisitas secara komputasional untuk m kecil, lalu klasifikasikan titik agar pola dapat dibuktikan.",
+          "origin": "abstrak",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-20"
+        }
+      ],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-20942",
+      "title": "Penerapan Metode Kuhn Tucker untuk Optimalisasi Produksi",
+      "author": "Afina Sa'ban",
+      "year": 2020,
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi"
+      ],
+      "summary": "Menggunakan kondisi Kuhn–Tucker untuk mengoptimalkan produksi kerupuk dengan fungsi tujuan keuntungan dan kendala, melalui perhitungan yang dibantu MATLAB.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/20942"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-24734",
+      "title": "Randic Index dan Reciprocal Randic Index pada Graf Unit dari Ring Bilangan Bulat Modulo Bilangan Prima",
+      "author": "Zauharotul Maknun",
+      "year": 2020,
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "aljabar"
+      ],
+      "summary": "Menentukan formula Randić dan reciprocal Randić index pada graf unit ring bilangan bulat modulo prima melalui klasifikasi derajat titik.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/24734"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-25018",
+      "title": "Sifat-Sifat Bi-Derivasi Simetrik pada Aljabar Incline",
+      "author": "Muhammad Dzikrullah Hanafi",
+      "year": 2020,
+      "primary_field": "aljabar",
+      "fields": [
+        "aljabar"
+      ],
+      "summary": "Mengkaji sifat bi-derivasi simetrik, trace, dan pemetaan terkait pada aljabar incline, terutama dalam kasus komutatif. Penelitian menggunakan studi pustaka.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/25018"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "RB-24781",
+      "title": "Submodul dan Modul Hasil Bagi dari Modul Noetherian",
+      "author": "A'yunina Faidatul Nuzula",
+      "year": 2020,
+      "primary_field": "aljabar",
+      "fields": [
+        "aljabar"
+      ],
+      "summary": "Mengkaji hubungan modul Noetherian, submodul, dan modul hasil bagi. Abstrak membahas karakterisasi melalui pembangkitan berhingga dan pelestarian sifat Noetherian pada submodul serta hasil bagi.",
+      "sources": [
+        "https://etheses.uin-malang.ac.id/id/eprint/24781"
+      ],
+      "source_group": "utama",
+      "extensions": [],
+      "updated": "2026-12-20"
+    }
+  ]
+}
