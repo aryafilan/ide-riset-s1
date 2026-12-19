@@ -24,6 +24,11 @@
         "jarak",
         "kerentanan"
       ],
+      "prerequisites": [
+        "Teori Graf",
+        "BFS dan lintasan terpendek",
+        "Pemrograman dasar"
+      ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
     },
@@ -50,6 +55,11 @@
         "graf tangga",
         "enumerasi",
         "batas"
+      ],
+      "prerequisites": [
+        "Teori Graf",
+        "Kombinatorika dasar",
+        "Teknik pembuktian"
       ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
@@ -78,6 +88,11 @@
         "algoritma",
         "eksperimen"
       ],
+      "prerequisites": [
+        "Pewarnaan graf",
+        "Algoritma greedy",
+        "Pemrograman dasar"
+      ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
     },
@@ -104,6 +119,10 @@
         "dijkstra",
         "sensitivitas",
         "bobot"
+      ],
+      "prerequisites": [
+        "Graf berbobot",
+        "Algoritma Dijkstra"
       ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
@@ -132,6 +151,10 @@
         "pencacahan",
         "indeks wiener"
       ],
+      "prerequisites": [
+        "Pohon dan jarak",
+        "Pencacahan kasus"
+      ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
     },
@@ -158,6 +181,11 @@
         "alpha-cut",
         "komponen terhubung",
         "konektivitas"
+      ],
+      "prerequisites": [
+        "Graf terhubung",
+        "Himpunan fuzzy",
+        "Alpha-cut"
       ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
@@ -187,6 +215,11 @@
         "MCDM",
         "perangkingan"
       ],
+      "prerequisites": [
+        "Bilangan fuzzy",
+        "MCDM dan ELECTRE",
+        "Statistik deskriptif"
+      ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
     },
@@ -212,6 +245,11 @@
         "fungsi keanggotaan",
         "sensitivitas",
         "inferensi fuzzy"
+      ],
+      "prerequisites": [
+        "Himpunan fuzzy",
+        "Inferensi Mamdani",
+        "Pemrograman dasar"
       ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
@@ -239,6 +277,11 @@
         "string biner",
         "kombinasi"
       ],
+      "prerequisites": [
+        "Kombinasi",
+        "Relasi rekurensi",
+        "Pembuktian kombinatorial"
+      ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
     },
@@ -265,6 +308,11 @@
         "greedy",
         "dynamic programming",
         "rasio solusi"
+      ],
+      "prerequisites": [
+        "Optimasi diskret",
+        "Greedy dan DP dasar",
+        "Pemrograman dasar"
       ],
       "created": "2026-12-20",
       "updated": "2026-12-20"

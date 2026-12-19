@@ -1,17 +1,25 @@
 "use strict";
 const REPO = "https://github.com/aryafilan/ide-riset-s1";
-const FIELD = {graf: "Teori Graf", kombinatorika: "Kombinatorika", optimasi: "Optimasi", fuzzy: "Fuzzy"};
+const FIELD = {graf: "Graf", kombinatorika: "Kombinatorika", optimasi: "Optimasi", fuzzy: "Fuzzy"};
 const DIFFICULTY = {dasar: "Dasar", menengah: "Menengah", lanjut: "Lanjut"};
-const STATUS = {draft: "Ide awal", ready: "Siap didiskusikan", archived: "Arsip"};
-const DATA = {"tidak-diperlukan": "Tidak diperlukan", sintetis: "Sintetis", terbuka: "Terbuka", "perlu-izin": "Perlu izin", "belum-dipastikan": "Belum dipastikan"};
+const DOTS = {dasar: "●○○", menengah: "●●○", lanjut: "●●●"};
+const STATUS = {draft: "Masih dipertajam", ready: "Siap dipilih", archived: "Arsip"};
+const DATA = {
+  "tidak-diperlukan": "Tidak perlu data",
+  sintetis: "Sintetis (dibangkitkan sendiri)",
+  terbuka: "Data terbuka",
+  "perlu-izin": "Perlu izin pemilik data",
+  "belum-dipastikan": "Belum dipastikan"
+};
+const DEFAULTS = {field: "all", difficulty: "all", status: "ready", q: ""};
 const fieldOptions = document.getElementById("field-options");
 const search = document.getElementById("search");
 const difficulty = document.getElementById("difficulty");
 const status = document.getElementById("status");
-const cards = document.getElementById("cards");
+const list = document.getElementById("daftar");
 const message = document.getElementById("message");
 const results = document.getElementById("result-count");
-const stat = document.getElementById("active-stat");
+const resetBtn = document.getElementById("reset");
 let ideas = [];
 let selectedField = "all";
 let loaded = false;
@@ -22,100 +30,151 @@ function element(tag, text, className) {
   if (className) el.className = className;
   return el;
 }
-function showMessage(title, description, link = false) {
-  message.replaceChildren(element("h3", title), element("p", description));
-  if (link) {
-    const p = element("p"), a = element("a", "Buka folder ide pada GitHub ↗");
-    a.href = REPO + "/tree/main/ideas"; p.append(a); message.append(p);
+function normalize(s) {
+  return s.toLocaleLowerCase("id").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+/* ---------- Saringan tersimpan di URL (?bidang=graf&tingkat=dasar&status=ready&q=...) ---------- */
+function readQuery() {
+  const p = new URLSearchParams(location.search);
+  const pick = (v, allowed, d) => (v && allowed.includes(v) ? v : d);
+  selectedField = pick(p.get("bidang"), ["all", ...Object.keys(FIELD)], DEFAULTS.field);
+  difficulty.value = pick(p.get("tingkat"), ["all", ...Object.keys(DIFFICULTY)], DEFAULTS.difficulty);
+  status.value = pick(p.get("status"), ["ready", "active", "draft", "archived", "all"], DEFAULTS.status);
+  search.value = p.get("q") || "";
+  syncChips();
+}
+function writeQuery() {
+  const p = new URLSearchParams();
+  if (selectedField !== DEFAULTS.field) p.set("bidang", selectedField);
+  if (difficulty.value !== DEFAULTS.difficulty) p.set("tingkat", difficulty.value);
+  if (status.value !== DEFAULTS.status) p.set("status", status.value);
+  if (search.value.trim()) p.set("q", search.value.trim());
+  const qs = p.toString();
+  history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  resetBtn.hidden = !qs;
+}
+function syncChips() {
+  for (const b of fieldOptions.querySelectorAll("button[data-field]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.field === selectedField));
+  }
+}
+
+function statusOk(idea, value) {
+  if (value === "all") return true;
+  if (value === "active") return idea.status !== "archived";
+  return idea.status === value;
+}
+function matches(idea, opts = {}) {
+  const st = opts.status ?? status.value;
+  if (selectedField !== "all" && !idea.fields.includes(selectedField)) return false;
+  if (difficulty.value !== "all" && idea.difficulty !== difficulty.value) return false;
+  if (!statusOk(idea, st)) return false;
+  const hay = normalize([idea.id, idea.title, idea.summary, idea.object, idea.importance, idea.potential, idea.minimum_output,
+    ...idea.prerequisites, ...idea.tags, ...idea.fields.map(f => FIELD[f])].join(" "));
+  return normalize(search.value.trim()).split(/\s+/).filter(Boolean).every(t => hay.includes(t));
+}
+function pill(idea) {
+  return element("span", STATUS[idea.status], "pill " + idea.status);
+}
+function makeRow(idea) {
+  const li = element("li", null, "row" + (idea.status === "archived" ? " is-archived" : ""));
+  const a = element("a", null, "row-link");
+  a.href = "#ide/" + idea.id;
+  const id = element("span", idea.id, "row-id");
+  const main = element("span", null, "row-main");
+  const title = element("span", idea.title, "row-title");
+  const sub = element("span", null, "row-sub");
+  const need = element("span", null, "need");
+  need.append(element("b", "Butuh "), document.createTextNode(idea.prerequisites.join(", ")));
+  const out = element("span", null, "out");
+  out.append(element("b", "Luaran "), document.createTextNode(idea.minimum_output));
+  sub.append(need, out);
+  main.append(title, element("span", idea.summary, "row-summary"), sub);
+  const side = element("span", null, "row-side");
+  const field = element("span", FIELD[idea.primary_field], "field-tag f-" + idea.primary_field);
+  const dots = element("span", DOTS[idea.difficulty], "dots");
+  dots.title = "Tingkat " + DIFFICULTY[idea.difficulty].toLowerCase();
+  dots.setAttribute("aria-label", "Tingkat " + DIFFICULTY[idea.difficulty].toLowerCase());
+  side.append(field, dots);
+  if (idea.status !== "ready") side.append(pill(idea));
+  a.append(id, main, side);
+  li.append(a);
+  return li;
+}
+function refreshCounts() {
+  const base = ideas.filter(i => statusOk(i, status.value));
+  for (const f of ["all", ...Object.keys(FIELD)]) {
+    const n = f === "all" ? base.length : base.filter(i => i.fields.includes(f)).length;
+    const el = document.querySelector('[data-count="' + f + '"]');
+    el.textContent = String(n);
+    el.closest("button").classList.toggle("is-zero", n === 0 && f !== "all");
+  }
+}
+function showMessage(title, text, action) {
+  message.replaceChildren(element("h2", title), element("p", text));
+  if (action) {
+    const b = element("button", action.label, "linkbtn");
+    b.type = "button"; b.addEventListener("click", action.run);
+    message.append(b);
   }
   message.hidden = false;
 }
-function matches(idea) {
-  if (selectedField !== "all" && !idea.fields.includes(selectedField)) return false;
-  if (difficulty.value !== "all" && idea.difficulty !== difficulty.value) return false;
-  if (status.value === "active" && idea.status === "archived") return false;
-  if (status.value !== "active" && status.value !== "all" && idea.status !== status.value) return false;
-  const haystack = [idea.id, idea.title, idea.summary, idea.object, idea.importance, idea.potential, idea.minimum_output, ...idea.tags, ...idea.fields.map(f => FIELD[f])].join(" ").toLocaleLowerCase("id");
-  return search.value.trim().toLocaleLowerCase("id").split(/\s+/).filter(Boolean).every(term => haystack.includes(term));
-}
-function makeCard(idea) {
-  const card = element("article", null, "card");
-  const meta = element("div", null, "card-meta");
-  meta.append(element("span", idea.id, "card-id"), element("span", FIELD[idea.primary_field], "badge"), element("span", STATUS[idea.status], "badge " + idea.status), element("span", DIFFICULTY[idea.difficulty], "tag"));
-  card.append(meta, element("h3", idea.title), element("p", idea.summary));
-  if (idea.tags.length) {
-    const tags = element("ul");
-    tags.setAttribute("aria-label", "Kata kunci");
-    idea.tags.forEach(tag => tags.append(element("li", tag, "tag")));
-    card.append(tags);
-  }
-  const details = element("details"), summary = element("summary", "Objek, alasan, dan potensi");
-  const list = element("dl");
-  [["Objek penelitian",idea.object],["Mengapa penting",idea.importance],["Potensi temuan",idea.potential],["Luaran minimum",idea.minimum_output],["Data",DATA[idea.data]]].forEach(([label,value]) => {
-    list.append(element("dt",label),element("dd",value));
-  });
-  details.append(summary,list);
-  card.append(details);
-  const footer = element("div", null, "card-footer");
-  const link = element("a", "Baca ide lengkap →", "read-link");
-  link.href = "#ide/" + idea.id;
-  footer.append(element("span", "Diperbarui " + idea.updated), link);
-  card.append(footer);
-  return card;
-}
-function refreshCounts() {
-  const active = ideas.filter(idea => idea.status !== "archived");
-  stat.textContent = active.length + " ide aktif";
-  for (const field of ["all", ...Object.keys(FIELD)]) {
-    document.querySelector('[data-count="' + field + '"]').textContent = String(field === "all" ? active.length : active.filter(idea => idea.fields.includes(field)).length);
-  }
-}
 function render() {
   if (!loaded) return;
-  const filtered = ideas.filter(matches).sort((a,b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id));
-  cards.replaceChildren(...filtered.map(makeCard));
+  writeQuery();
+  refreshCounts();
+  const shown = ideas.filter(i => matches(i)).sort((a, b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id));
+  list.replaceChildren(...shown.map(makeRow));
   message.hidden = true;
-  results.textContent = filtered.length + " ide ditampilkan";
-  if (ideas.length === 0) showMessage("Belum ada ide terdaftar", "Katalog ini masih dalam tahap penyusunan. Ide penelitian akan muncul setelah dicatat oleh pengelola.");
-  else if (filtered.length === 0) showMessage("Tidak ada ide yang cocok", "Coba ubah kata kunci atau reset filter untuk melihat ide lain.");
-}
-fieldOptions.addEventListener("click", event => {
-  const button = event.target.closest("button[data-field]");
-  if (!button) return;
-  selectedField = button.dataset.field;
-  for (const item of fieldOptions.querySelectorAll("button")) {
-    const active = item === button;
-    item.classList.toggle("selected", active);
-    item.setAttribute("aria-pressed", String(active));
+  results.textContent = shown.length ? shown.length + " ide" : "";
+  if (!ideas.length) {
+    showMessage("Belum ada ide terdaftar", "Katalog sedang disusun. Ide akan muncul di sini setelah dicatat pengelola.");
+  } else if (!shown.length) {
+    const drafts = ideas.filter(i => matches(i, {status: "active"})).length;
+    if (status.value === "ready" && drafts) {
+      showMessage("Belum ada ide yang siap dipilih di sini",
+        drafts + " ide yang cocok masih dipertajam. Ide seperti ini tetap boleh dilihat, tetapi perlu diperjelas dulu bersama pembimbing.",
+        {label: "Tampilkan ide yang masih dipertajam", run: () => { status.value = "active"; render(); }});
+    } else {
+      showMessage("Tidak ada ide yang cocok", "Coba kata kunci lain atau hapus saringan.", {label: "Hapus saringan", run: resetAll});
+    }
   }
-  render();
+}
+function resetAll() {
+  selectedField = DEFAULTS.field; difficulty.value = DEFAULTS.difficulty; status.value = DEFAULTS.status; search.value = "";
+  syncChips(); render(); search.focus();
+}
+fieldOptions.addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-field]");
+  if (!b) return;
+  selectedField = b.dataset.field; syncChips(); render();
 });
 search.addEventListener("input", render);
 difficulty.addEventListener("change", render);
 status.addEventListener("change", render);
-document.getElementById("reset").addEventListener("click", () => {
-  search.value = "";
-  difficulty.value = "all";
-  status.value = "active";
-  fieldOptions.querySelector('button[data-field="all"]').click();
-  search.focus();
+resetBtn.addEventListener("click", resetAll);
+document.addEventListener("keydown", ev => {
+  if (ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && !reader.open) {
+    ev.preventDefault(); search.focus(); search.select();
+  }
 });
-fetch("catalog.json", {cache:"no-cache"})
-  .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+readQuery();
+fetch("catalog.json", {cache: "no-cache"})
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(data => {
     if (data.schema_version !== 1 || !Array.isArray(data.ideas)) throw new Error("Format katalog tidak didukung");
-    ideas = data.ideas;
+    ideas = data.ideas.map(i => ({...i, prerequisites: Array.isArray(i.prerequisites) ? i.prerequisites : []}));
     loaded = true;
-    refreshCounts();
     render();
     route();
   })
   .catch(() => {
     loaded = false;
-    cards.replaceChildren();
-    stat.textContent = "Katalog tidak tersedia";
-    results.textContent = "Gagal memuat data";
-    showMessage("Katalog belum dapat dimuat", "Coba muat ulang halaman atau baca langsung melalui repositori.", true);
+    list.replaceChildren();
+    results.textContent = "";
+    showMessage("Katalog belum dapat dimuat", "Muat ulang halaman, atau baca berkas ide langsung di GitHub.",
+      {label: "Buka folder ide di GitHub ↗", run: () => { location.href = REPO + "/tree/main/ideas"; }});
   });
 
 /* ---------- Pembaca ide di dalam situs ----------
@@ -242,19 +301,30 @@ function typeset(node) {
     });
   });
 }
-function badge(text, cls) { return element("span", text, cls); }
+function summaryBox(label, value) {
+  const d = element("div", null, "fact");
+  d.append(element("span", label, "fact-label"), element("span", value, "fact-value"));
+  return d;
+}
 function openReader(idea) {
   if (!reader.open) { lastFocus = document.activeElement; reader.showModal(); }
-  const meta = element("div", null, "card-meta");
-  meta.append(badge(idea.id, "card-id"), badge(FIELD[idea.primary_field], "badge"), badge(STATUS[idea.status], "badge " + idea.status),
-    badge(DIFFICULTY[idea.difficulty], "tag"), badge("Data: " + DATA[idea.data], "tag"));
-  idea.fields.slice(1).forEach(f => meta.append(badge("+ " + FIELD[f], "tag")));
+  const meta = element("p", null, "reader-meta");
+  meta.append(element("span", idea.id, "row-id"),
+    element("span", idea.fields.map(f => FIELD[f]).join(" + ")),
+    element("span", DOTS[idea.difficulty] + " " + DIFFICULTY[idea.difficulty].toLowerCase()),
+    pill(idea));
   const title = element("h2", idea.title); title.id = "reader-title";
-  const sub = element("p", "Dibuat " + idea.created + " · diperbarui " + idea.updated, "reader-dates");
-  readerHead.replaceChildren(meta, title, sub);
+  const facts = element("div", null, "facts");
+  facts.setAttribute("aria-label", "Ringkasan 30 detik");
+  facts.append(summaryBox("Pertanyaan inti", idea.summary),
+    summaryBox("Kamu perlu", idea.prerequisites.join(", ") || "Lihat bagian Prasyarat"),
+    summaryBox("Dianggap selesai jika", idea.minimum_output),
+    summaryBox("Data", DATA[idea.data]));
+  const dates = element("p", "Dibuat " + idea.created + " · diperbarui " + idea.updated, "reader-dates");
+  readerHead.replaceChildren(meta, title, facts, dates);
   readerToc.replaceChildren();
   readerBody.replaceChildren(element("p", "Memuat uraian lengkap…", "reader-loading"));
-  readerBody.scrollTop = 0;
+  document.getElementById("reader-scroll").scrollTop = 0;
   document.getElementById("reader-github").href = REPO + "/blob/main/" + idea.path.split("/").map(encodeURIComponent).join("/");
   fetch(idea.path, {cache: "no-cache"})
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
@@ -284,7 +354,7 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 reader.addEventListener("close", () => {
-  if (/^#ide\//.test(location.hash)) history.pushState("", document.title, location.pathname + location.search);
+  if (/^#ide\//.test(location.hash)) history.replaceState(history.state, document.title, location.pathname + location.search);
   if (lastFocus) lastFocus.focus();
 });
 reader.addEventListener("click", ev => { if (ev.target === reader) closeReader(); });
