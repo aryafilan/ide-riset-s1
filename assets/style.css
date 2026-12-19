@@ -173,26 +173,26 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #e5ede9;
-  --muted: #b2c2ba;
-  --green: #9ddcc1;
-  --paper: #111a17;
-  --surface: #17221f;
-  --surface-hover: #20302a;
-  --surface-open: #22382e;
-  --line: #34463e;
-  --control-line: #485d53;
-  --soft: #25342e;
-  --accent: #cae77d;
-  --primary-fill: #276a51;
+  --ink: #f1f1f3;
+  --muted: #b1b1b9;
+  --green: #c9c9d0;
+  --paper: #111113;
+  --surface: #19191b;
+  --surface-hover: #242427;
+  --surface-open: #28282b;
+  --line: #343438;
+  --control-line: #48484e;
+  --soft: #252528;
+  --accent: #d4d4d8;
+  --primary-fill: #3e3e44;
   --primary-text: #ffffff;
-  --primary-count: #d8f4e7;
-  --status-new-bg: #263b51; --status-new-fg: #bfdbff;
-  --status-dev-bg: #244637; --status-dev-fg: #a6e2bc;
-  --status-done-bg: #303936; --status-done-fg: #c8d2ce;
+  --primary-count: #e4e4e7;
+  --status-new-bg: #26364b; --status-new-fg: #bfdbff;
+  --status-dev-bg: #233d30; --status-dev-fg: #a6e2bc;
+  --status-done-bg: #2f2f33; --status-done-fg: #d2d2d8;
   --status-draft-bg: #45391e; --status-draft-fg: #ffda90;
-  --proposal-line: #77b797;
-  --proposal-closed-line: #72857b;
+  --proposal-line: #64646b;
+  --proposal-closed-line: #52525b;
   --warning: #ffda90;
 }
 .header-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
@@ -221,7 +221,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .prose code { background: var(--soft); }
 .prose pre code { background: none; color: inherit; }
 .reader-bar { background: #172f2a; }
-:root[data-theme="dark"] .reader-bar { background: #0e1714; }
+:root[data-theme="dark"] .reader-bar { background: #141416; }
 .reader-btn.pin-button { color: #ffffff; background: #ffffff14; border-color: #ffffff33; padding: 4px 7px; font-size: .82rem; }
 .reader-btn.pin-button:hover { background: #ffffff26; }
 .reader-btn.pin-button[aria-pressed="true"], .reader-btn[aria-pressed="true"] { color: #d1f3df; background: #2f6a50; border-color: #77b797; }
@@ -233,4 +233,29 @@ body:has(dialog[open]) { overflow: hidden; }
   .header-controls { gap: 4px; }
   .segmented button { padding: 6px 6px; }
   .site-header .header-inner { padding-block: 4px; }
+}
+
+/* Icon-only actions and restrained neutral dark palette. */
+.ui-icon { width: 18px; height: 18px; display: block; flex: none; }
+.header-controls { gap: 8px; }
+.segmented { gap: 2px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.segmented + .segmented { border-left: 1px solid var(--line); padding-left: 8px; }
+.segmented button { display: grid; place-items: center; width: 31px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 5px; }
+.segmented button[aria-pressed="true"] { color: var(--ink); background: var(--soft); border-color: var(--line); }
+.segmented button[aria-pressed="false"]:hover { background: var(--surface-hover); }
+.pin-button { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid transparent; background: transparent; color: var(--muted); }
+.pin-button .ui-icon, .pin-filter .ui-icon, .pin-heading .ui-icon { width: 16px; height: 16px; }
+.pin-button:hover { background: var(--soft); border-color: transparent; color: var(--ink); }
+.pin-button[aria-pressed="true"], .pin-filter[aria-pressed="true"] { color: var(--ink); background: var(--soft); border-color: var(--control-line); }
+.pin-button[aria-pressed="true"] .pin-shape, .pin-filter[aria-pressed="true"] .pin-shape { fill: currentColor; }
+.pin-filter { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 45px; padding-inline: 8px; }
+.reader-btn.pin-button, .reader-btn.icon-button { display: inline-grid; place-items: center; width: 31px; height: 30px; padding: 0; }
+.reader-btn.pin-button[aria-pressed="true"], .reader-btn.icon-button[aria-pressed="true"] { background: #ffffff24; color: #ffffff; border-color: #ffffff55; }
+:root[data-theme="dark"] .reader::backdrop { background: #000b; }
+:root[data-theme="dark"] .reader-close { color: #e4e4e7; }
+:root[data-theme="dark"] .prose pre { color: #e4e4e7; background: #202023; }
+@media (max-width: 620px) {
+  .header-controls { gap: 5px; }
+  .segmented + .segmented { padding-left: 5px; }
+  .segmented button { width: 32px; height: 32px; padding: 0; }
 }

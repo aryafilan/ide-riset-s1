@@ -142,3 +142,15 @@
   :root[data-view="list"] .switchable-catalog .history-author { grid-row: 2; }
   :root[data-view="list"] .switchable-catalog .history-fields { grid-row: 3; }
 }
+
+/* Icon-only pin column. */
+.switchable-catalog .pin-heading { display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; color: var(--muted); }
+.switchable-catalog .history-headings, .switchable-catalog .history-record > summary {
+  grid-template-columns: minmax(0,2.8fr) minmax(135px,1fr) minmax(110px,.65fr) minmax(115px,.65fr) 32px;
+}
+@media (max-width: 900px) {
+  .switchable-catalog .history-headings, .switchable-catalog .history-record > summary {
+    grid-template-columns: minmax(0,2fr) minmax(92px,.8fr) minmax(80px,.5fr) minmax(100px,.5fr) 32px;
+  }
+}
+@media (max-width: 620px) { .switchable-catalog .history-record > summary { grid-template-columns: minmax(0,1fr) auto; } }

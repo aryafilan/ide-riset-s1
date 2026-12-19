@@ -143,7 +143,7 @@ function render() {
   cards.replaceChildren();
   if(filtered.length){
     const heading=element("div",null,"history-headings");
-    heading.append(element("span","Judul Penelitian"),element("span","Penulis · Tahun"),element("span","Bidang"),element("span","Status"),element("span","Pin"));
+    heading.append(element("span","Judul Penelitian"),element("span","Penulis · Tahun"),element("span","Bidang"),element("span","Status"),prefs.pinHeading());
     cards.append(heading);
     filtered.forEach(entry=>{const node=entryNode(entry);if(expanded.has(node.id))node.open=true;cards.append(node);});
   }
@@ -159,8 +159,7 @@ function chooseField(field) {
   }
 }
 function syncPinFilter() {
-  pinFilter.textContent="Dipin ("+entries.filter(e=>prefs.hasPin(e.data.id)).length+")";
-  pinFilter.setAttribute("aria-pressed",String(pinnedOnly));
+  prefs.updatePinFilter(pinFilter,entries.filter(e=>prefs.hasPin(e.data.id)).length,pinnedOnly);
 }
 function resetInputs() {search.value="";status.value="all";year.value="all";pinnedOnly=false;syncPinFilter();chooseField("all");}
 pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
@@ -198,7 +197,9 @@ const fullscreenButton=byId("reader-fullscreen");
 function setReaderFullscreen(full) {
   reader.classList.toggle("reader-fullscreen",full);
   fullscreenButton.setAttribute("aria-pressed",String(full));
-  fullscreenButton.textContent=full?"Keluar Fullscreen":"Fullscreen";
+  prefs.setIcon(fullscreenButton,full?"minimize":"maximize");
+  fullscreenButton.setAttribute("aria-label",full?"Keluar layar penuh":"Layar penuh");
+  fullscreenButton.title=full?"Keluar layar penuh":"Layar penuh";
 }
 fullscreenButton.addEventListener("click",()=>setReaderFullscreen(!reader.classList.contains("reader-fullscreen")));
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";

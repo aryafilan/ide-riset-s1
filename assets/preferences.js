@@ -2,6 +2,13 @@
 (() => {
   const root = document.documentElement;
   const prefix = "bank-ide-s1:";
+  const icons = {"pin":"<svg class=\"ui-icon icon-pin\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path class=\"pin-shape\" d=\"M16 9V4l1-1H7l1 1v5l-4 5v2h16v-2l-4-5Z\"/><path d=\"M12 16v6\"/></svg>","maximize":"<svg class=\"ui-icon icon-maximize\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5\"/></svg>","minimize":"<svg class=\"ui-icon icon-minimize\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5\"/></svg>"};
+  function setIcon(el,name) { el.innerHTML = icons[name] || ""; }
+  function pinHeading() { const el=document.createElement("span");el.className="pin-heading";el.setAttribute("aria-label","Pin");el.title="Pin";setIcon(el,"pin");return el; }
+  function updatePinFilter(btn,count,active) {
+    setIcon(btn,"pin");const n=document.createElement("span");n.textContent=String(count);btn.append(n);
+    btn.setAttribute("aria-pressed",String(active));btn.setAttribute("aria-label",(active?"Tampilkan semua judul":"Tampilkan judul dipin")+" ("+count+")");btn.title=active?"Tampilkan semua judul":"Tampilkan judul dipin";
+  }
   function read(key) { try { return localStorage.getItem(prefix+key); } catch { return null; } }
   function write(key,value) { try { localStorage.setItem(prefix+key,value); } catch { /* This session can still use preferences. */ } }
   const validId = id => typeof id === "string" && /^(S1-\d{4,}|RB-\d+)$/.test(id);
@@ -20,12 +27,12 @@
     });
     if(kind==="theme"){
       const meta=document.querySelector('meta[name="theme-color"]');
-      if(meta)meta.setAttribute("content",choice==="dark"?"#17221f":"#ffffff");
+      if(meta)meta.setAttribute("content",choice==="dark"?"#19191b":"#ffffff");
     }
   }
   function updatePinButton(btn) {
     const pinned=pins.has(btn.dataset.pinId);
-    btn.textContent=pinned?"Dipin":"Pin";
+    if(!btn.querySelector(".ui-icon"))setIcon(btn,"pin");
     btn.setAttribute("aria-pressed",String(pinned));
     btn.setAttribute("aria-label",(pinned?"Lepas pin: ":"Pin: ")+(btn.dataset.pinTitle||"judul penelitian"));
     btn.title=pinned?"Lepas pin":"Simpan di browser ini";
@@ -50,7 +57,7 @@
   function syncPreferenceButtons() {
     setChoice("theme",root.dataset.theme);setChoice("view",root.dataset.view);
   }
-  window.catalogPrefs={hasPin:id=>pins.has(id),pinButton,bindPinButton,togglePin};
+  window.catalogPrefs={hasPin:id=>pins.has(id),pinButton,bindPinButton,togglePin,pinHeading,updatePinFilter,setIcon};
   setChoice("theme",read("theme"));setChoice("view",read("view"));
   document.addEventListener("DOMContentLoaded",syncPreferenceButtons);
   document.addEventListener("click",e=>{

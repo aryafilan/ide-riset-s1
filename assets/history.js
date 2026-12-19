@@ -85,7 +85,7 @@ function render() {
   const expanded=new Set([...list.querySelectorAll("details[open]")].map(n=>n.id));
   const shown=records.filter(matches);
   const headings=el("div",null,"history-headings");
-  headings.append(el("span","Judul Penelitian"),el("span","Penulis · Tahun"),el("span","Bidang"),el("span","Pengembangan"),el("span","Pin"));
+  headings.append(el("span","Judul Penelitian"),el("span","Penulis · Tahun"),el("span","Bidang"),el("span","Pengembangan"),prefs.pinHeading());
   list.replaceChildren();
   if(shown.length) {
     list.append(headings);
@@ -99,7 +99,7 @@ function render() {
   message.textContent=records.length===0?"Belum ada riwayat penelitian terdaftar.":"Tidak ada penelitian yang cocok dengan filter.";
   count.textContent=shown.length+" dari "+records.length+" penelitian";
 }
-function syncPinFilter(){pinFilter.textContent="Dipin ("+records.filter(r=>prefs.hasPin(r.id)).length+")";pinFilter.setAttribute("aria-pressed",String(pinnedOnly));}
+function syncPinFilter(){prefs.updatePinFilter(pinFilter,records.filter(r=>prefs.hasPin(r.id)).length,pinnedOnly);}
 function resetInputs() { search.value="";field.value="all";year.value="all";state.value="all";pinnedOnly=false;syncPinFilter(); }
 pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
 document.addEventListener("catalog-pins-change",()=>{syncPinFilter();if(pinnedOnly)render();});
