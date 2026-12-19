@@ -88,7 +88,10 @@ function historyDetail(d) {
   const research=element("section");
   research.append(element("h2","Ringkasan Penelitian"),element("p",d.summary));
   const urls=element("div",null,"history-source-links");
-  d.sources.forEach((u,i)=>urls.append(link(d.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u)));
+  d.sources.forEach((u,i)=>{
+    const a=link(d.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u);
+    a.target="_blank";a.rel="noopener noreferrer";urls.append(a);
+  });
   research.append(urls);
   const development=element("section");
   development.append(element("h2","Arah Pengembangan"));

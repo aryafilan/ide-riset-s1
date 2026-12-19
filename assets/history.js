@@ -48,7 +48,10 @@ function recordDetail(record) {
   const research=el("section");
   research.append(el("h2","Ringkasan Penelitian"),el("p",record.summary));
   const urls=el("div",null,"history-source-links");
-  record.sources.forEach((u,i)=>urls.append(link(record.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u)));
+  record.sources.forEach((u,i)=>{
+    const a=link(record.sources.length===1?"Sumber E-Theses ↗":"Sumber E-Theses "+(i+1)+" ↗",u);
+    a.target="_blank";a.rel="noopener noreferrer";urls.append(a);
+  });
   research.append(urls);
 
   const development=el("section");
