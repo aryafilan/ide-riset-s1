@@ -262,3 +262,11 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Blue-gray light theme; keep dark neutral and status badges semantic. */
 :root[data-theme="light"] :is(a,button,input,select,summary):focus-visible { outline-color: #3675c0; }
+
+/* Font Awesome Free 6.7.2 angle-right (CC BY 4.0); ordered lists unchanged. */
+.prose ul { list-style: none; padding-left: 1.2em; }
+.prose ul > li { position: relative; }
+.prose ul > li::before { content: "›"; position: absolute; left: -1.2em; top: 0; color: var(--green); font-weight: 700; }
+@supports (mask: url("angle-right.svg")) or (-webkit-mask: url("angle-right.svg")) {
+  .prose ul > li::before { content: ""; width: .48em; height: .75em; top: .45em; background: var(--green); -webkit-mask: url("angle-right.svg") center / contain no-repeat; mask: url("angle-right.svg") center / contain no-repeat; }
+}

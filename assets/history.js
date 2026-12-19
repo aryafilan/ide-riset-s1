@@ -40,7 +40,10 @@ function recordNode(record) {
   const fields=el("span",null,"history-fields");
   record.fields.forEach(f=>fields.append(el("span",FIELDS[f],"history-field")));
   row.append(title,author,fields,el("span",statusLabel(record),"history-status "+statusOf(record)),prefs.pinButton(record.id,record.title),el("span",record.summary,"history-preview"));
-  box.append(row);
+  prefs.bindCardSummary(row,()=>openHistoryCard(record));
+  box.append(row,recordDetail(record));return box;
+}
+function recordDetail(record) {
   const detail=el("div",null,"history-detail");
   const research=el("section");
   research.append(el("h2","Penelitian yang Telah Dilakukan"),el("p",record.summary));
@@ -65,8 +68,7 @@ function recordNode(record) {
     development.append(props);
   }
   detail.append(research,development);
-  box.append(detail);
-  return box;
+  return detail;
 }
 function normalize(value) {
   return String(value ?? "").toLocaleLowerCase("id").normalize("NFKD")
@@ -91,7 +93,7 @@ function render() {
     list.append(headings);
     shown.forEach(record=>{
       const node=recordNode(record);
-      if(expanded.has(record.id)) node.open=true;
+      if(!prefs.isCards() && expanded.has(record.id)) node.open=true;
       list.append(node);
     });
   }
@@ -103,12 +105,46 @@ function syncPinFilter(){prefs.updatePinFilter(pinFilter,records.filter(r=>prefs
 function resetInputs() { search.value="";field.value="all";year.value="all";state.value="all";pinnedOnly=false;syncPinFilter(); }
 pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
 document.addEventListener("catalog-pins-change",()=>{syncPinFilter();if(pinnedOnly)render();});
+document.addEventListener("catalog-view-change",()=>prefs.syncCatalogView(list));
+const reader=document.getElementById("reader"),readerHead=document.getElementById("reader-head"),readerBody=document.getElementById("reader-body"),readerLayout=document.getElementById("reader-layout"),fullscreenButton=document.getElementById("reader-fullscreen");
+let readerHash="",lastFocus=null;
+function setReaderFullscreen(full){
+  reader.classList.toggle("reader-fullscreen",full);
+  fullscreenButton.setAttribute("aria-pressed",String(full));
+  prefs.setIcon(fullscreenButton,full?"minimize":"maximize");
+  fullscreenButton.setAttribute("aria-label",full?"Keluar layar penuh":"Layar penuh");fullscreenButton.title=full?"Keluar layar penuh":"Layar penuh";
+}
+fullscreenButton.addEventListener("click",()=>setReaderFullscreen(!reader.classList.contains("reader-fullscreen")));
+function openHistoryReader(record){
+  readerHash="#"+record.id;
+  const meta=el("div",null,"card-meta");meta.append(el("span",statusLabel(record),"history-status "+statusOf(record)));
+  record.fields.forEach(f=>meta.append(el("span",FIELDS[f]||f,"tag")));
+  const title=el("h2",record.title);title.id="reader-title";
+  readerHead.replaceChildren(meta,title,el("p",record.author+" · "+record.year,"reader-dates"));
+  readerBody.replaceChildren(recordDetail(record));
+  prefs.bindPinButton(document.getElementById("reader-pin"),record.id,record.title);
+  if(!reader.open){lastFocus=document.activeElement;reader.showModal();}
+  readerLayout.scrollTop=0;
+}
+function openHistoryCard(record){
+  const hash="#"+record.id;if(location.hash!==hash)history.pushState(null,"",hash);openHistoryReader(record);
+}
+function closeReader(clearHash=true){
+  if(!reader.open)return;const hash=readerHash;readerHash="";reader.close();
+  if(clearHash&&location.hash===hash)history.replaceState(null,"",location.pathname+location.search);
+}
+reader.addEventListener("close",()=>{if(reader.open)return;setReaderFullscreen(false);if(lastFocus&&lastFocus.isConnected!==false)lastFocus.focus({preventScroll:true});else search.focus({preventScroll:true});});
+reader.addEventListener("cancel",ev=>{ev.preventDefault();closeReader();});
+reader.addEventListener("click",ev=>{if(ev.target===reader)closeReader();});
+document.getElementById("reader-close").addEventListener("click",()=>closeReader());
 function openHash() {
-  const id=location.hash.slice(1);
-  if(!/^RB-\d+$/.test(id) || !records.some(r=>r.id===id)) return;
+  const id=location.hash.slice(1),record=/^RB-\d+$/.test(id)&&records.find(r=>r.id===id);
+  if(record&&prefs.isCards()){openHistoryReader(record);return;}
+  closeReader(false);
+  if(!record)return;
   let item=document.getElementById(id);
-  if(!item) { resetInputs(); render(); item=document.getElementById(id); }
-  if(item){ item.open=true; item.scrollIntoView({block:"start",behavior:"auto"}); }
+  if(!item){resetInputs();render();item=document.getElementById(id);}
+  if(item){item.open=true;item.scrollIntoView({block:"start",behavior:"auto"});}
 }
 search.addEventListener("input",render);
 field.addEventListener("change",render);

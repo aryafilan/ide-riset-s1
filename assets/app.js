@@ -120,6 +120,7 @@ function entryNode(entry) {
   const label=element("span",STATUS[state]+(n?" ("+n+")":""),"history-status "+state);
   label.title={new:"Usulan penelitian yang belum dikerjakan",developable:"Penelitian terdahulu dengan arah pengembangan terbuka",completed:"Penelitian terdahulu tanpa arah pengembangan terbuka",archived:"Ide yang diarsipkan"}[state];
   row.append(title,author,fields,label,prefs.pinButton(d.id,d.title),element("span",d.summary,"history-preview"));
+  prefs.bindCardSummary(row,()=>openCard(entry));
   box.append(row,entry.kind==="idea"?ideaDetail(d):historyDetail(d));return box;
 }
 function refreshCounts() {
@@ -145,7 +146,7 @@ function render() {
     const heading=element("div",null,"history-headings");
     heading.append(element("span","Judul Penelitian"),element("span","Penulis · Tahun"),element("span","Bidang"),element("span","Status"),prefs.pinHeading());
     cards.append(heading);
-    filtered.forEach(entry=>{const node=entryNode(entry);if(expanded.has(node.id))node.open=true;cards.append(node);});
+    filtered.forEach(entry=>{const node=entryNode(entry);if(!prefs.isCards() && expanded.has(node.id))node.open=true;cards.append(node);});
   }
   message.hidden=true;
   results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" ide baru · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" selesai"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
@@ -164,6 +165,7 @@ function syncPinFilter() {
 function resetInputs() {search.value="";status.value="all";year.value="all";pinnedOnly=false;syncPinFilter();chooseField("all");}
 pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
 document.addEventListener("catalog-pins-change",()=>{syncPinFilter();if(pinnedOnly)render();});
+document.addEventListener("catalog-view-change",()=>prefs.syncCatalogView(cards));
 fieldOptions.addEventListener("click",event=>{
   const button=event.target.closest("button[data-field]");if(!button)return;chooseField(button.dataset.field);render();
 });
@@ -193,6 +195,8 @@ const reader = document.getElementById("reader");
 const readerBody = document.getElementById("reader-body");
 const readerToc = document.getElementById("reader-toc");
 const readerHead = document.getElementById("reader-head");
+const readerLayout=byId("reader-layout");
+let activeReaderHash="", readerToken=0;
 const fullscreenButton=byId("reader-fullscreen");
 function setReaderFullscreen(full) {
   reader.classList.toggle("reader-fullscreen",full);
@@ -287,7 +291,7 @@ function markdownToHtml(src, basePath) {
         else break;
       }
       const tag = ordered ? "ol" : "ul";
-      out.push("<" + tag + ">" + items.map(t => "<li>" + inline(t, basePath) + "</li>").join("") + "</" + tag + ">"); continue;
+      out.push("<" + tag + (ordered ? ">" : ' role="list">') + items.map(t => "<li>" + inline(t, basePath) + "</li>").join("") + "</" + tag + ">"); continue;
     }
     if (/^\s*>\s?/.test(line)) {
       flush(); const q = [];
@@ -322,54 +326,90 @@ function typeset(node) {
   });
 }
 function badge(text, cls) { return element("span", text, cls); }
+function prepareReader(kind,id,title) {
+  reader.classList.toggle("history-reader",kind==="history");
+  readerBody.classList.toggle("prose",kind==="idea");
+  readerBody.classList.toggle("history-reader-body",kind==="history");
+  readerToc.hidden=kind==="history";
+  prefs.bindPinButton(byId("reader-pin"),id,title);
+  activeReaderHash=kind==="idea"?"#ide/"+id:"#"+id;
+  readerToken++;
+  return readerToken;
+}
+function showReader() {
+  if(!reader.open){lastFocus=document.activeElement;reader.showModal();}
+  readerLayout.scrollTop=0;
+}
 function openReader(idea) {
-  if (!reader.open) { lastFocus = document.activeElement; reader.showModal(); }
-  const meta = element("div", null, "card-meta");
-  meta.append(badge(idea.id, "card-id"), badge(FIELD[idea.primary_field], "badge"), badge(STATUS[statusOf({kind:"idea",data:idea})], "badge " + idea.status), badge("Data: " + DATA[idea.data], "tag"));
-  idea.fields.slice(1).forEach(f => meta.append(badge("+ " + FIELD[f], "tag")));
-  const title = element("h2", idea.title); title.id = "reader-title";
-  const sub = element("p", "Dibuat " + idea.created + " · diperbarui " + idea.updated, "reader-dates");
-  readerHead.replaceChildren(meta, title, sub);
+  const token=prepareReader("idea",idea.id,idea.title);
+  const meta=element("div",null,"card-meta");
+  meta.append(badge(idea.id,"card-id"),badge(FIELD[idea.primary_field],"badge"),badge(STATUS[statusOf({kind:"idea",data:idea})],"badge "+idea.status),badge("Data: "+DATA[idea.data],"tag"));
+  idea.fields.slice(1).forEach(f=>meta.append(badge("+ "+FIELD[f],"tag")));
+  const title=element("h2",idea.title);title.id="reader-title";
+  const sub=element("p","Dibuat "+idea.created+" · diperbarui "+idea.updated,"reader-dates");
+  readerHead.replaceChildren(meta,title,sub);
   readerToc.replaceChildren();
-  readerBody.replaceChildren(element("p", "Memuat uraian lengkap…", "reader-loading"));
-  readerBody.scrollTop = 0;
-  prefs.bindPinButton(byId("reader-pin"),idea.id,idea.title);
-  fetch(idea.path, {cache: "no-cache"})
-    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-    .then(text => {
-      const {html, toc} = markdownToHtml(text, idea.path);
-      readerBody.innerHTML = html;
-      toc.forEach(([id, label]) => {
-        const a = element("a", label); a.href = "#" + id;
-        a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById(id).scrollIntoView({behavior: "smooth", block: "start"}); });
+  readerBody.replaceChildren(element("p","Memuat uraian lengkap…","reader-loading"));
+  showReader();
+  fetch(idea.path,{cache:"no-cache"})
+    .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.text();})
+    .then(text=>{
+      if(token!==readerToken || !reader.open)return;
+      const {html,toc}=markdownToHtml(text,idea.path);
+      readerBody.innerHTML=html;
+      toc.forEach(([id,label])=>{
+        const a=element("a",label);a.href="#"+id;
+        a.addEventListener("click",ev=>{ev.preventDefault();document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});});
         readerToc.append(a);
       });
       typeset(readerBody);
     })
-    .catch(() => {
+    .catch(()=>{
+      if(token!==readerToken || !reader.open)return;
       const p=element("p","Uraian lengkap belum dapat dimuat. ","reader-loading");p.append(link("Baca berkas sumber ↗",REPO+"/blob/main/"+idea.path.split("/").map(encodeURIComponent).join("/")));readerBody.replaceChildren(p);
     });
 }
-function closeReader() {
-  if (reader.open) reader.close();
+function openHistoryReader(record) {
+  prepareReader("history",record.id,record.title);
+  const meta=element("div",null,"card-meta"),state=statusOf({kind:"history",data:record});
+  const n=record.extensions.filter(p=>p.status==="open").length;
+  meta.append(element("span",STATUS[state]+(n?" ("+n+")":""),"history-status "+state));
+  record.fields.forEach(f=>meta.append(badge(FIELD[f]||f,"tag")));
+  const title=element("h2",record.title);title.id="reader-title";
+  readerHead.replaceChildren(meta,title,element("p",record.author+" · "+record.year,"reader-dates"));
+  readerToc.replaceChildren();readerBody.replaceChildren(historyDetail(record));showReader();
+}
+function openCard(entry) {
+  const hash=entry.kind==="idea"?"#ide/"+entry.data.id:"#"+entry.data.id;
+  if(location.hash!==hash)history.pushState(null,"",hash);
+  if(entry.kind==="idea")openReader(entry.data);else openHistoryReader(entry.data);
+}
+function closeReader(clearHash=true) {
+  if(!reader.open)return;
+  const hash=activeReaderHash;activeReaderHash="";readerToken++;
+  reader.close();
+  if(clearHash && location.hash===hash)history.replaceState(null,"",location.pathname+location.search);
 }
 function route() {
-  if (!loaded) return;
-  const m = location.hash.match(/^#ide\/(S1-\d{4,})$/);
-  const idea = m && ideas.find(x => x.id === m[1]);
-  if (idea) { openReader(idea); return; }
-  closeReader();
-  const id=location.hash.slice(1);
-  if(!/^RB-\d+$/.test(id) || !records.some(r=>r.id===id)) return;
+  if(!loaded)return;
+  const m=location.hash.match(/^#ide\/(S1-\d{4,})$/);
+  const idea=m&&ideas.find(x=>x.id===m[1]);
+  if(idea){openReader(idea);return;}
+  const id=location.hash.slice(1),record=/^RB-\d+$/.test(id)&&records.find(r=>r.id===id);
+  if(record && prefs.isCards()){openHistoryReader(record);return;}
+  closeReader(false);
+  if(!record)return;
   let item=byId(id);
   if(!item){resetInputs();render();item=byId(id);}
   if(item){item.open=true;item.scrollIntoView({block:"start",behavior:"auto"});}
 }
-window.addEventListener("hashchange", route);
-reader.addEventListener("close", () => {
+window.addEventListener("hashchange",route);
+reader.addEventListener("close",()=>{
+  if(reader.open)return;
   setReaderFullscreen(false);
-  if (/^#ide\//.test(location.hash)) history.pushState("", document.title, location.pathname + location.search);
-  if (lastFocus) lastFocus.focus();
+  if(lastFocus && lastFocus.isConnected!==false)lastFocus.focus({preventScroll:true});
+  else search.focus({preventScroll:true});
 });
-reader.addEventListener("click", ev => { if (ev.target === reader) closeReader(); });
-document.getElementById("reader-close").addEventListener("click", closeReader);
+reader.addEventListener("cancel",ev=>{ev.preventDefault();closeReader();});
+reader.addEventListener("click",ev=>{if(ev.target===reader)closeReader();});
+byId("reader-close").addEventListener("click",()=>closeReader());

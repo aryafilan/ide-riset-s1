@@ -20,6 +20,7 @@
   function setChoice(kind,value,persist=false) {
     const allowed=kind==="theme"?["light","dark"]:["cards","list"];
     const choice=allowed.includes(value)?value:allowed[0];
+    const previous=root.dataset[kind];
     root.dataset[kind]=choice;
     if(persist) write(kind,choice);
     document.querySelectorAll("[data-"+kind+"-choice]").forEach(btn=>{
@@ -29,6 +30,7 @@
       const meta=document.querySelector('meta[name="theme-color"]');
       if(meta)meta.setAttribute("content",choice==="dark"?"#19191b":"#f9fbfe");
     }
+    if(kind==="view" && previous!==choice)document.dispatchEvent(new CustomEvent("catalog-view-change"));
   }
   function updatePinButton(btn) {
     const pinned=pins.has(btn.dataset.pinId);
@@ -57,7 +59,22 @@
   function syncPreferenceButtons() {
     setChoice("theme",root.dataset.theme);setChoice("view",root.dataset.view);
   }
-  window.catalogPrefs={hasPin:id=>pins.has(id),pinButton,bindPinButton,togglePin,pinHeading,updatePinFilter,setIcon};
+  function isCards(){return root.dataset.view==="cards";}
+  function bindCardSummary(row,open) {
+    if(isCards())row.setAttribute("aria-haspopup","dialog");
+    row.addEventListener("click",event=>{
+      if(!isCards() || event.target.closest("button"))return;
+      event.preventDefault();open(row);
+    });
+  }
+  function syncCatalogView(list) {
+    list.querySelectorAll("details.history-record").forEach(box=>{
+      const row=box.querySelector("summary");
+      if(isCards()){box.open=false;row.setAttribute("aria-haspopup","dialog");}
+      else row.removeAttribute("aria-haspopup");
+    });
+  }
+  window.catalogPrefs={isCards,bindCardSummary,syncCatalogView,hasPin:id=>pins.has(id),pinButton,bindPinButton,togglePin,pinHeading,updatePinFilter,setIcon};
   setChoice("theme",read("theme"));setChoice("view",read("view"));
   document.addEventListener("DOMContentLoaded",syncPreferenceButtons);
   document.addEventListener("click",e=>{
