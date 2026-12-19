@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --ink: #172c29;
-  --muted: #586962;
-  --green: #236b54;
-  --paper: #f6f7f4;
-  --line: #dce3dc;
-  --soft: #edf3ee;
-  --accent: #d4e66b;
+  --ink: #182b43;
+  --muted: #526680;
+  --green: #285a98;
+  --paper: #edf3fa;
+  --line: #cbd8e9;
+  --soft: #e2ebf7;
+  --accent: #87b4eb;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 14px;
 }
@@ -105,11 +105,11 @@ h1 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -.025em; font-weight: 
 
 /* ---------- Pembaca ide ---------- */
 body:has(dialog[open]) { overflow: hidden; }
-.reader { width: min(1080px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 9px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px #0b1a1666; }
-.reader::backdrop { background: #0e1f1bcc; backdrop-filter: blur(3px); }
+.reader { width: min(1080px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 9px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px #101e3466; }
+.reader::backdrop { background: #12243acc; backdrop-filter: blur(3px); }
 .reader-shell { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); }
-.reader-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 12px; background: #172f2a; color: #fff; flex-wrap: wrap; }
-.reader-close { background: transparent; color: #d7e894; border: 0; font-weight: 750; padding: 4px 2px; }
+.reader-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 12px; background: #193657; color: #fff; flex-wrap: wrap; }
+.reader-close { background: transparent; color: #d5e7ff; border: 0; font-weight: 750; padding: 4px 2px; }
 .reader-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 .reader-btn { background: #ffffff14; color: #fff; border: 1px solid #ffffff33; border-radius: 5px; padding: 4px 7px; font-size: .82rem; font-weight: 650; text-decoration: none; }
 .reader-btn:hover { background: #ffffff26; }
@@ -132,7 +132,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .prose strong { color: #0f2420; }
 .prose a { color: var(--green); }
 .prose code { background: #e9efe8; padding: 1px 5px; border-radius: 4px; font-size: .88em; }
-.prose pre { background: #172f2a; color: #e8f1e5; padding: 14px; border-radius: 9px; overflow: auto; }
+.prose pre { background: #193657; color: #e6effa; padding: 14px; border-radius: 9px; overflow: auto; }
 .prose pre code { background: none; padding: 0; }
 .prose blockquote { margin: 0 0 14px; padding: 8px 14px; border-left: 3px solid var(--accent); background: #fff; color: var(--muted); }
 .prose .math-block { overflow-x: auto; margin: 10px 0 16px; white-space: pre-wrap; }
@@ -156,19 +156,19 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Compact preferences: no global navigation links. */
 :root {
-  --surface: #ffffff;
-  --surface-hover: #f4f8f4;
-  --surface-open: #f1f6f1;
-  --control-line: #cdd8cf;
-  --primary-fill: #236b54;
+  --surface: #f9fbfe;
+  --surface-hover: #edf4fd;
+  --surface-open: #e8f0fb;
+  --control-line: #b8c9df;
+  --primary-fill: #285d9f;
   --primary-text: #ffffff;
-  --primary-count: #daeee1;
+  --primary-count: #deebfa;
   --status-new-bg: #e3edf8; --status-new-fg: #254b73;
   --status-dev-bg: #e6f3e9; --status-dev-fg: #215a42;
   --status-done-bg: #ecefee; --status-done-fg: #505a55;
   --status-draft-bg: #fbf0d6; --status-draft-fg: #7c5514;
-  --proposal-line: #7cae92;
-  --proposal-closed-line: #b7c2bc;
+  --proposal-line: #89a9d0;
+  --proposal-closed-line: #b3c2d5;
   --warning: #824f11;
 }
 :root[data-theme="dark"] {
@@ -220,7 +220,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .prose strong { color: var(--ink); }
 .prose code { background: var(--soft); }
 .prose pre code { background: none; color: inherit; }
-.reader-bar { background: #172f2a; }
+.reader-bar { background: #193657; }
 :root[data-theme="dark"] .reader-bar { background: #141416; }
 .reader-btn.pin-button { color: #ffffff; background: #ffffff14; border-color: #ffffff33; padding: 4px 7px; font-size: .82rem; }
 .reader-btn.pin-button:hover { background: #ffffff26; }
@@ -259,3 +259,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .segmented + .segmented { padding-left: 5px; }
   .segmented button { width: 32px; height: 32px; padding: 0; }
 }
+
+/* Blue-gray light theme; keep dark neutral and status badges semantic. */
+:root[data-theme="light"] :is(a,button,input,select,summary):focus-visible { outline-color: #3675c0; }
