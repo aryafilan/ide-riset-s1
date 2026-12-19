@@ -14,7 +14,7 @@ TEXT_FIELDS = ("title", "summary", "object", "importance", "potential", "minimum
 KEYS = {
     "id", "title", "slug", "path", "primary_field", "fields", "summary",
     "object", "importance", "potential", "minimum_output", "difficulty",
-    "status", "data", "tags", "prerequisites", "created", "updated",
+    "status", "data", "tags", "created", "updated",
 }
 HEADINGS = (
     "Inti Ide", "Objek Penelitian", "Mengapa Masalah Ini Penting?", "Rumusan Masalah",
@@ -80,8 +80,6 @@ def main():
             check(len(set(idea["fields"])) == len(idea["fields"]), f"{prefix}: duplicate field")
         for key, allowed in (("difficulty", DIFFICULTIES), ("status", STATUSES), ("data", DATA_TYPES)):
             check(isinstance(idea[key], str) and idea[key] in allowed, f"{prefix}: invalid {key}")
-        if check(string_list(idea["prerequisites"]) and bool(idea["prerequisites"]), f"{prefix}: prerequisites must be a nonempty string array"):
-            check(len(set(idea["prerequisites"])) == len(idea["prerequisites"]), f"{prefix}: duplicate prerequisite")
         if check(string_list(idea["tags"]), f"{prefix}: invalid tags"):
             check(len(set(idea["tags"])) == len(idea["tags"]), f"{prefix}: duplicate tag")
         dates_ok = check(valid_date(idea["created"]) and valid_date(idea["updated"]), f"{prefix}: invalid dates")

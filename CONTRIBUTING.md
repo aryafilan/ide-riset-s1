@@ -36,7 +36,6 @@ Slug huruf kecil ASCII, angka dan tanda hubung; pertahankan path tetap setelah d
       "status": "draft",
       "data": "sintetis",
       "tags": ["lintasan", "sensitivitas"],
-      "prerequisites": ["Teori Graf", "Python dasar"],
       "created": "YYYY-MM-DD",
       "updated": "YYYY-MM-DD"
     }
@@ -54,9 +53,8 @@ Semua field contoh di atas wajib di setiap entri. Nilai yang diterima:
 | `status` | `draft`, `ready`, `archived` |
 | `data` | `tidak-diperlukan`, `sintetis`, `terbuka`, `perlu-izin`, `belum-dipastikan` |
 | `tags` | Kata kunci yang relevan, unik; array boleh kosong. |
-| `prerequisites` | 1–4 bekal utama yang singkat dan dikenal mahasiswa, misalnya nama mata kuliah (`Teori Graf`, `Logika Fuzzy`) atau keterampilan (`Python dasar`). Ditampilkan sebagai "Butuh" di daftar ide; harus konsisten dengan bagian Prasyarat di Markdown. |
 
-Tulis ringkasan dan empat bidang uraian singkat untuk dibaca langsung pada HTML, menggunakan teks biasa. Situs menampilkan `summary` sebagai **Pertanyaan inti** dan `minimum_output` sebagai **Luaran**/**Dianggap selesai jika**, sehingga keduanya harus pendek (sekitar satu kalimat) dan dapat dipahami tanpa membuka Markdown. Jangan masukkan HTML atau markup matematika yang harus dirender agar dapat dimengerti; detail notasi berada di Markdown. Gunakan ringkasan yang konsisten dengan isi Markdown. Data status dan kategori bukan penilaian kebaruan.
+Tulis ringkasan dan empat bidang uraian singkat untuk dibaca langsung pada HTML, menggunakan teks biasa. Jangan masukkan HTML atau markup matematika yang harus dirender agar dapat dimengerti; detail notasi berada di Markdown. Gunakan ringkasan yang konsisten dengan isi Markdown. Data status dan kategori bukan penilaian kebaruan.
 
 ## 3. Revisi, Arsip, dan Katalog
 
