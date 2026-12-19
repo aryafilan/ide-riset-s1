@@ -28,6 +28,10 @@ Untuk mengaktifkan publikasi jika belum aktif:
 
 Alamat lazim project Pages: https://aryafilan.github.io/ide-riset-s1/ . Alamat ini belum berarti deployment berhasil; verifikasi setelah GitHub Pages aktif.
 
+## Prinsip Tampilan
+
+Katalog harus ringkas dan berorientasi pada isi. Tampilkan judul, kategori, pencarian, filter, dan ide segera setelah header yang kecil. Jangan menambahkan hero, ilustrasi dekoratif besar, banner promosi, atau bagian pengantar yang mengulang fungsi katalog. Gunakan tombol serta kontrol yang ringkas namun tetap terbaca dan mudah digunakan pada layar kecil. Gunakan ruang layar terutama untuk daftar ide; pada pembaca ide, pertahankan keterbacaan uraian ilmiah.
+
 ## Pemeliharaan
 
 Tidak perlu mengedit `index.html` setiap kali menambahkan ide. Gunakan [CONTRIBUTING.md](CONTRIBUTING.md); buat Markdown dan sinkronkan satu entri `catalog.json`. Field metadata serta skema yang dibaca HTML ditetapkan di sana. Link detail memakai path sumber pada GitHub branch `main`; bila nama repo, pemilik, atau branch berpindah, perbarui tautan di HTML dan JavaScript sesuai lokasi baru.
