@@ -36,6 +36,7 @@ def main():
     try:
         archive = json.loads((ROOT/"history/catalog.json").read_text(encoding="utf-8"))
         ideas = json.loads((ROOT/"catalog.json").read_text(encoding="utf-8"))
+        exclusions = json.loads((ROOT/"history/excluded.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         print(f"Cannot read catalog: {exc}", file=sys.stderr)
         return 1
@@ -45,6 +46,11 @@ def main():
     if not isinstance(ideas, dict) or not isinstance(ideas.get("ideas"), list):
         print("Idea catalog is invalid.", file=sys.stderr)
         return 1
+    excluded = exclusions.get("excluded_eprints") if isinstance(exclusions, dict) and exclusions.get("schema_version") == 1 else None
+    if not isinstance(excluded, list) or not all(isinstance(x, str) and re.fullmatch(r"[0-9]+", x) for x in excluded) or len(set(excluded)) != len(excluded):
+        print("Exclusions require schema_version 1 and unique numeric eprint strings.", file=sys.stderr)
+        return 1
+    excluded_eprints = set(excluded)
     idea_ids = {i.get("id") for i in ideas["ideas"] if isinstance(i,dict)}
     record_ids = {r.get("id") for r in archive["records"] if isinstance(r,dict) and isinstance(r.get("id"),str)}
     seen_ids, seen_sources, seen_works, seen_ext = set(),set(),set(),set()
@@ -57,6 +63,7 @@ def main():
         if not check(isinstance(ident,str) and re.fullmatch(r"RB-[0-9]+",ident),f"{prefix}: invalid ID"):
             continue
         prefix=ident
+        check(ident[3:] not in excluded_eprints,f"{prefix}: excluded by owner from supervision history")
         check(ident not in seen_ids,f"{prefix}: duplicate ID")
         seen_ids.add(ident)
         for k in ("title","author","summary"):
@@ -78,6 +85,7 @@ def main():
             check(ident[3:] in eprints,f"{prefix}: ID must correspond to a source")
             for eprint in eprints:
                 if eprint:
+                    check(eprint not in excluded_eprints,f"{prefix}: excluded source eprint {eprint}")
                     check(eprint not in seen_sources,f"{prefix}: duplicate source eprint {eprint}")
                     seen_sources.add(eprint)
         if not check(isinstance(r["extensions"],list),f"{prefix}: extensions not an array"):

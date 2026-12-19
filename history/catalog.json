@@ -31,35 +31,6 @@
       "updated": "2026-12-20"
     },
     {
-      "id": "RB-85982",
-      "title": "Penerapan metode Spatial K’luster Analysis by Tree Edge Removal (SKATER) untuk pengelompokan zona rawan kekeringan: Studi kasus di Provinsi Nusa Tenggara Timur",
-      "author": "Maulany Az-Zahra",
-      "year": 2026,
-      "primary_field": "graf",
-      "fields": [
-        "graf",
-        "optimasi"
-      ],
-      "summary": "Wilayah rawan kekeringan di NTT dikelompokkan dari data iklim sembilan stasiun menggunakan SKATER, graf ketetanggaan KNN, dan pohon merentang minimum. Berdasarkan evaluasi MANOVA dan indeks Davies–Bouldin, terpilih enam klaster.",
-      "sources": [
-        "https://etheses.uin-malang.ac.id/id/eprint/85982"
-      ],
-      "source_group": "utama",
-      "extensions": [
-        {
-          "id": "RB-85982-P01",
-          "title": "Seberapa peka hasil SKATER terhadap pilihan graf ketetanggaan?",
-          "proposal": "Ubah banyak tetangga pada KNN dan cara memberi bobot sisi, lalu jalankan pada data terbuka atau sintetis. Amati apakah anggota klaster tetap stabil, bagaimana nilai DBI-nya, dan apakah klaster tetap terhubung secara spasial.",
-          "origin": "agent",
-          "status": "open",
-          "idea_id": null,
-          "created": "2026-12-20",
-          "updated": "2026-12-20"
-        }
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "id": "RB-87100",
       "title": "Pengaruh mekanisme Multi-Parent pada Nearest Neighbor Crossover dalam Algoritma Genetika untuk penyelesaian traveling salesmen problem",
       "author": "Badi'atul Khoiroh",
@@ -622,41 +593,6 @@
       "updated": "2026-12-20"
     },
     {
-      "id": "RB-65201",
-      "title": "Pembentukan representasi adjoin pada aljabar Lie",
-      "author": "Baiq Afifah Zahra Himmawan",
-      "year": 2024,
-      "primary_field": "aljabar",
-      "fields": [
-        "aljabar"
-      ],
-      "summary": "Studi pustaka tentang pembentukan representasi adjoin pada aljabar Lie melalui derivasi dan homomorfisma Lie. Penelitian ini menghubungkan operasi bracket dengan operator linear.",
-      "sources": [
-        "https://etheses.uin-malang.ac.id/id/eprint/65201"
-      ],
-      "source_group": "utama",
-      "extensions": [],
-      "updated": "2026-12-20"
-    },
-    {
-      "id": "RB-69894",
-      "title": "Penerapan metode SKATER dalam pengelompokan sebaran tempat wisata di Pulau Bawean",
-      "author": "Ziyada Harisqa",
-      "year": 2024,
-      "primary_field": "graf",
-      "fields": [
-        "graf",
-        "optimasi"
-      ],
-      "summary": "Sebanyak 29 tempat wisata di Pulau Bawean dikelompokkan dengan SKATER berdasarkan faktor geografis dan jumlah pengunjung. Empat klaster memberi hasil evaluasi yang lebih baik daripada tiga atau lima klaster.",
-      "sources": [
-        "https://etheses.uin-malang.ac.id/id/eprint/69894"
-      ],
-      "source_group": "utama",
-      "extensions": [],
-      "updated": "2026-12-20"
-    },
-    {
       "id": "RB-70760",
       "title": "Perbandingan centrality jaringan passing sepakbola menggunakan metode statis dan dinamis",
       "author": "Mochamad Ikhiyak Ulumudin Fahlevy",
@@ -726,23 +662,6 @@
       "sources": [
         "https://etheses.uin-malang.ac.id/id/eprint/71351",
         "https://etheses.uin-malang.ac.id/id/eprint/71349"
-      ],
-      "source_group": "utama",
-      "extensions": [],
-      "updated": "2026-12-20"
-    },
-    {
-      "id": "RB-65093",
-      "title": "Sifat Rantai Naik pada Modul r-Noetherian serta Keterkaitan Modul r-Noetherian dengan Modul Noetherian dan Modul Hampir Noetherian",
-      "author": "Qurratul Aini Az-Zakiyah",
-      "year": 2024,
-      "primary_field": "aljabar",
-      "fields": [
-        "aljabar"
-      ],
-      "summary": "Penelitian ini mempelajari sifat rantai naik pada r-submodul dan hubungan modul r-Noetherian dengan modul Noetherian dan hampir Noetherian. Hasilnya berupa syarat rantai naik dan hubungan inklusi antarkelas modul tersebut.",
-      "sources": [
-        "https://etheses.uin-malang.ac.id/id/eprint/65093"
       ],
       "source_group": "utama",
       "extensions": [],

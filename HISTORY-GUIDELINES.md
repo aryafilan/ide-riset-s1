@@ -13,9 +13,13 @@ Sumber: workbook yang disediakan pemilik, *Tesis bimbingan Mohammad Nafie Jauhar
 - 152 baris indeks utama dan enam entri varian nama ditelaah dari judul serta abstrak yang tersedia.
 - Pertahankan karya pada teori graf (termasuk graf aljabar), kombinatorika, fuzzy, optimasi algoritmik/penjadwalan dan aljabar yang jelas relevan. Topik kriptografi, statistik murni, model diferensial yang tidak terkait, pembelajaran mesin umum, dan topik di luar lingkup tidak dimasukkan.
 - Lembar penyaringan dalam workbook dipakai sebagai titik awal, bukan bukti pembimbing I. Tambahkan karya yang jelas berada pada rumpun keahlian walaupun tidak terpilih di lembar awal; judul dengan hubungan yang meragukan ditahan. Tidak menetapkan urutan pembimbing berdasarkan bidang.
-- Impor 70 baris relevan dari indeks utama; dua rekaman yang memiliki judul, penulis, tahun, dan abstrak sama (E-Print 71351 dan 71349) digabung dengan kedua URL sumber tetap tersedia. Tiga karya relevan dari varian nama ditambahkan. Hasil: 72 penelitian unik.
+- Impor 70 baris relevan dari indeks utama; dua rekaman yang memiliki judul, penulis, tahun, dan abstrak sama (E-Print 71351 dan 71349) digabung dengan kedua URL sumber tetap tersedia. Tiga karya relevan dari varian nama ditambahkan. Hasil impor awal: 72 penelitian unik. Setelah pemilik mengonfirmasi empat karya bukan bimbingannya, keempatnya dikeluarkan dari katalog pada 20 Desember 2026. Jumlah aktual mengikuti JSON, bukan angka impor awal.
 - Nama penulis ditampilkan sesuai metadata bibliografis karya publik, termasuk penggabungan kolom nama depan dan keluarga; jika kedua kolom identik, gunakan sekali. Koreksi ejaan yang dikonfirmasi secara eksplisit oleh pemilik boleh diterapkan langsung pada entri yang sama, dengan sumber bibliografis dan ID tetap; catat alasan koreksi di riwayat Git. Tidak mengimpor NIM, kontak, data mahasiswa, atau abstrak lengkap.
 - Ringkasan diparafrasekan dari abstrak dalam workbook. Jika bagian hasil terpotong atau notasi ekstraksi hilang, jangan menebak hasil. Halaman sumber per judul belum diperiksa ulang untuk semua entri. Usulan pengembangan belum merupakan bukti kelayakan akhir atau novelty.
+
+## Pengecualian Karya yang Bukan Bimbingan
+
+`history/excluded.json` menyimpan ID eprint karya yang secara eksplisit dikonfirmasi pemilik bukan penelitian bimbingannya. Jangan menambahkan kembali ID atau URL sumber yang dikecualikan, meskipun muncul pada workbook atau indeks pembimbing. Validator menolak entri dengan ID/sumber tersebut. Karya yang keliru dimasukkan harus dihapus dari katalog publik beserta arah pengembangan yang melekat, bukan diberi status Selesai/Arsip; pastikan tidak ada tautan silang yang rusak. Jangan menyimpulkan peran pembimbing hanya dari relevansi bidang. Koreksi pengecualian hanya jika pemilik mengonfirmasi secara eksplisit.
 
 ## Penambahan dan Koreksi Setelah Impor Perdana
 
