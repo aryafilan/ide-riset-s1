@@ -8,14 +8,20 @@ Tampilkan judul resmi (sebagaimana tercatat pada sumber), nama penulis, tahun, b
 
 ## Cakupan Impor Perdana
 
-Sumber: workbook yang disediakan pemilik, *Tesis bimbingan Mohammad Nafie Jauhari 2020–2026.xlsx*, berisi data dari [indeks pembimbing E-Theses UIN Malang](https://etheses.uin-malang.ac.id/view/supervisor/Jauhari=3AMohammad_Nafie=3A=3A.html) yang tercatat diambil pada 19 Desember 2026. Gunakan tautan E-Theses masing-masing penelitian sebagai referensi bibliografis. Workbook asli tidak disalin ke repositori publik.
+Sumber: workbook yang disediakan pemilik, *Tesis bimbingan Mohammad Nafie Jauhari 2020–2026.xlsx*, berisi data dari [indeks pembimbing E-Theses UIN Malang](https://etheses.uin-malang.ac.id/view/supervisor/Jauhari=3AMohammad_Nafie=3A=3A.html) yang tercatat diambil pada 19 Desember 2026. Gunakan tautan E-Theses masing-masing penelitian sebagai referensi bibliografis. Workbook asli tidak disalin ke repositori publik. Excel hanya dipakai untuk **impor perdana**; sejak itu GitHub menjadi sumber data utama. Tidak perlu mengedit, mengunggah ulang, atau menyinkronkan workbook saat memperbarui katalog.
 
 - 152 baris indeks utama dan enam entri varian nama ditelaah dari judul serta abstrak yang tersedia.
 - Pertahankan karya pada teori graf (termasuk graf aljabar), kombinatorika, fuzzy, optimasi algoritmik/penjadwalan dan aljabar yang jelas relevan. Topik kriptografi, statistik murni, model diferensial yang tidak terkait, pembelajaran mesin umum, dan topik di luar lingkup tidak dimasukkan.
 - Lembar penyaringan dalam workbook dipakai sebagai titik awal, bukan bukti pembimbing I. Tambahkan karya yang jelas berada pada rumpun keahlian walaupun tidak terpilih di lembar awal; judul dengan hubungan yang meragukan ditahan. Tidak menetapkan urutan pembimbing berdasarkan bidang.
 - Impor 70 baris relevan dari indeks utama; dua rekaman yang memiliki judul, penulis, tahun, dan abstrak sama (E-Print 71351 dan 71349) digabung dengan kedua URL sumber tetap tersedia. Tiga karya relevan dari varian nama ditambahkan. Hasil: 72 penelitian unik.
-- Nama penulis ditampilkan sesuai metadata bibliografis karya publik, termasuk penggabungan kolom nama depan dan keluarga; jika kedua kolom identik, gunakan sekali. Tidak mengimpor NIM, kontak, data mahasiswa, atau abstrak lengkap.
+- Nama penulis ditampilkan sesuai metadata bibliografis karya publik, termasuk penggabungan kolom nama depan dan keluarga; jika kedua kolom identik, gunakan sekali. Koreksi ejaan yang dikonfirmasi secara eksplisit oleh pemilik boleh diterapkan langsung pada entri yang sama, dengan sumber bibliografis dan ID tetap; catat alasan koreksi di riwayat Git. Tidak mengimpor NIM, kontak, data mahasiswa, atau abstrak lengkap.
 - Ringkasan diparafrasekan dari abstrak dalam workbook. Jika bagian hasil terpotong atau notasi ekstraksi hilang, jangan menebak hasil. Halaman sumber per judul belum diperiksa ulang untuk semua entri. Usulan pengembangan belum merupakan bukti kelayakan akhir atau novelty.
+
+## Penambahan dan Koreksi Setelah Impor Perdana
+
+- Jika ada penelitian mahasiswa baru yang sudah tersedia secara publik, identifikasi tautan sumber E-Theses, judul, nama penulis, tahun, dan abstraknya; periksa duplikasi serta relevansi. Tambahkan satu objek ke `history/catalog.json` dengan ID `RB-<eprint>`, `source_group: "tambahan"`, metadata bibliografis, ringkasan dan `extensions` (boleh kosong). Jika belum ada sumber publik, mintalah informasi/kebijakan publikasi yang diperlukan; jangan unggah data privat.
+- Jika ada kesalahan pada entri lama, koreksi hanya entri dengan ID yang sama. Jika ada ide lanjutan, ikuti prosedur di bawah; jika ide benar-benar baru, simpan Markdown di `ideas/` dan sinkronkan `catalog.json`.
+- Validasi dan commit perubahan ke GitHub; GitHub Pages membaca kedua katalog JSON secara langsung dan dipublikasikan ulang setelah commit. Tidak perlu mengedit HTML atau Excel untuk penambahan rutin.
 
 ## Dua Status Riwayat
 
