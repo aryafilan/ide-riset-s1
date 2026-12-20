@@ -11,9 +11,50 @@
 | Dibuat | 2026-12-20 |
 | Diperbarui | 2026-12-20 |
 
-## Inti Ide
+## Sekilas
 
-Bayangkan sistem harus mengingat pasangan pola yang tersimpan, misalnya ciri suatu bentuk dan kode pengenalnya. Jika beberapa ciri berubah karena pembacaan kurang teliti, apakah keluaran masih mendekati kode yang benar? Penelitian memisahkan dua penyebab kesalahan: memori memang tidak sempurna ketika input asli dipakai, dan perubahan tambahan akibat gangguan pada input. Fokusnya adalah ketahanan satu memori yang sudah dibentuk, bukan membandingkan algoritma pelatihan.
+- **Masalah:** Galat recall FAM max-min pada input terganggu bercampur antara kesalahan bawaan memori dan efek gangguan itu sendiri, sehingga belum jelas seberapa besar gangguan yang masih dapat ditoleransi dan komponen mana yang paling menentukan.
+- **Kontribusi:** Prosedur yang memisahkan galat bawaan dari galat akibat gangguan, kurva toleransi empiris terhadap besar dan arah gangguan, serta katalog kasus gagal yang dijelaskan melalui komponen penentu maksimum.
+- **Ruang eksplorasi:** Arah gangguan, gangguan terarah pada komponen dominan, tingkat tumpang tindih pola, operator max-product, dan perbandingan dengan batas analitis.
+
+## Masalah Penelitian
+
+Bayangkan sistem harus mengingat pasangan pola yang tersimpan, misalnya ciri suatu bentuk dan kode pengenalnya. Jika beberapa ciri berubah karena pembacaan kurang teliti, apakah keluaran masih mendekati kode yang benar? Pertanyaan ini tampak sederhana, tetapi galat yang teramati tidak murni berasal dari gangguan. Pada contoh di bagian Bekal Teori, input yang sama sekali tidak terganggu pun sudah menghasilkan galat 0.15 karena pola-pola yang disimpan saling tumpang tindih; gangguan kecil kemudian menaikkannya menjadi 0.30. Bila kedua sumber ini dicampur, memori yang sejak awal tidak sempurna dapat keliru dinilai "tidak tahan gangguan".
+
+Masalahnya adalah bagaimana mengukur ketahanan satu memori yang sudah dibentuk secara adil, yaitu dengan memisahkan galat bawaan dari galat tambahan, serta menjelaskan mengapa sebagian pola tetap stabil sementara pola lain cepat menyimpang. Fokusnya ketahanan memori tetap, bukan membandingkan algoritma pelatihan.
+
+## Mengapa Masalah Ini Penting?
+
+Kesalahan yang tercipta oleh tumpang tindih pola tidak boleh dianggap efek gangguan pengukuran. Memisahkan keduanya membantu menjelaskan kapan memori masih berguna dan bagaimana pola atau komponen tertentu memengaruhi perubahan hasil.
+
+## Kontribusi yang Diharapkan
+
+- Prosedur evaluasi yang mencatat galat bawaan setiap pola pada input bersih ($\delta=0$) dan memisahkannya dari perubahan keluaran akibat gangguan.
+- Kurva rata-rata dan maksimum galat terhadap besar gangguan, serta batas toleransi empiris setiap pola untuk beberapa konfigurasi memori.
+- Penjelasan kasus gagal melalui komponen input yang mencapai maksimum pada recall.
+- Pemeriksaan program memakai sifat yang sudah diketahui: perubahan keluaran max-min tidak melebihi perubahan input dalam norma maksimum.
+
+Sifat pada butir terakhir dipakai sebagai kontrol, bukan diklaim sebagai temuan. Kontribusi utama bersifat analitis-eksperimental pada model dan data terkontrol.
+
+## Rumusan Masalah
+
+**Pertanyaan utama:** Bagaimana tingkat dan arah gangguan pada vektor input memengaruhi galat rekonstruksi FAM max-min dengan matriks memori tetap?
+
+Subpertanyaan:
+
+1. Berapa galat bawaan setiap pola pada input bersih, dan bagaimana galat itu dipisahkan dari galat akibat gangguan?
+2. Pada tingkat gangguan berapa recall setiap pola melewati ambang toleransi, dan apakah gangguan menurun, meningkat, atau dua arah memberi pola kesalahan berbeda?
+3. Komponen input mana yang paling menentukan perubahan keluaran, dan mengapa?
+
+## Arah Eksplorasi
+
+Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+
+- **Arah gangguan** — Apakah gangguan yang hanya menurunkan nilai lebih merusak daripada gangguan yang hanya menaikkan nilai pada besar yang sama? Yang divariasikan: tanda gangguan.
+- **Gangguan terarah** — Apakah mengganggu hanya komponen yang mencapai maksimum pada recall lebih berbahaya daripada gangguan acak pada jumlah komponen yang sama? Yang divariasikan: lokasi komponen yang diganggu.
+- **Tumpang tindih pola** — Apakah memori dengan pola input yang banyak beririsan memiliki batas toleransi lebih kecil? Kaitkan dengan [S1-0013](S1-0013-fam-kapasitas-penyimpanan.md). Yang divariasikan: tingkat tumpang tindih antarpola.
+- **Operator lain** — Apakah FAM max-product lebih atau kurang tahan gangguan daripada max-min pada data yang sama? Kaitkan dengan [S1-0012](S1-0012-fam-pengaruh-t-norm.md). Yang divariasikan: t-norm pada encoding dan recall.
+- **Batas analitis dan empiris** — Seberapa dekat perubahan keluaran yang teramati dengan batas $d_\infty(y,y_0)\le d_\infty(x,a)$, dan pada konfigurasi apa batas itu tercapai? Yang divariasikan: besar gangguan dan struktur matriks.
 
 ## Objek Penelitian
 
@@ -21,6 +62,8 @@ Bayangkan sistem harus mengingat pasangan pola yang tersimpan, misalnya ciri sua
 - **Input/kondisi:** pasangan pola latih dan input recall.
 - **Fokus analisis:** Besar gangguan pada input; matriks memori, pasangan latih, dan operator tidak berubah.
 - **Keluaran:** Galat rekonstruksi terhadap target, perubahan keluaran terhadap keluaran bersih, dan batas toleransi.
+
+## Bekal Teori
 
 ### Mengenal FAM dari Dasar
 
@@ -36,14 +79,6 @@ Proses membentuk matriks disebut encoding, sedangkan proses memperoleh keluaran 
 ### Contoh Numerik
 
 Ambil dua asosiasi $a^1=(1,0.2)$ dengan $b^1=(1,0)$ dan $a^2=(0.3,1)$ dengan $b^2=(0,1)$. Matriks memori max-min adalah $W=\begin{pmatrix}1&0.2\\0.3&1\end{pmatrix}$. Input bersih $a^1$ menghasilkan $(1,0.3)$, sehingga galat terhadap target sudah ada. Untuk input terganggu $x=(0.8,0.4)$, keluaran menjadi $(0.8,0.4)$; galat absolut rata-rata terhadap target berubah dari $0.15$ menjadi $0.30$. Contoh memperlihatkan bahwa memori bersih harus diperiksa sebelum menilai ketahanan.
-
-## Mengapa Masalah Ini Penting?
-
-Kesalahan yang tercipta oleh tumpang tindih pola tidak boleh dianggap efek gangguan pengukuran. Memisahkan keduanya membantu menjelaskan kapan memori masih berguna dan bagaimana pola atau komponen tertentu memengaruhi perubahan hasil.
-
-## Rumusan Masalah
-
-**Pertanyaan utama:** Bagaimana tingkat dan arah gangguan pada vektor input memengaruhi galat rekonstruksi FAM max-min dengan matriks memori tetap?
 
 ## Ruang Lingkup
 
@@ -77,7 +112,6 @@ Perhitungan manual, kurva galat terhadap besar gangguan, batas toleransi empiris
 
 - Recall dapat bertahan pada gangguan kecil tetapi berubah ketika komponen dominan terganggu.
 - Gangguan positif dan negatif dapat memberi pola kesalahan berbeda. Bila pengaruhnya rendah atau tidak teratur, jelaskan berdasarkan konfigurasi W dan galat awal.
-- Opsional: uji apakah batas toleransi berbeda untuk pola dengan tingkat tumpang tindih berbeda.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
 
@@ -92,6 +126,12 @@ Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data
 
 Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
+## Ide Terkait
+
+- [S1-0012 — Pengaruh pilihan t-norm](S1-0012-fam-pengaruh-t-norm.md): model sama, variabel berupa operator.
+- [S1-0013 — Kapasitas penyimpanan](S1-0013-fam-kapasitas-penyimpanan.md): tumpang tindih pola yang memengaruhi ketahanan juga membatasi kapasitas.
+- [S1-0014 — FAM pada data tidak lengkap](S1-0014-fam-data-tidak-lengkap.md): input tidak sempurna dalam bentuk lain: nilai hilang, bukan nilai terganggu.
+
 ## Pertanyaan Terbuka
 
 Pilih nilai toleransi yang bermakna bagi target fuzzy serta cara membentuk pola jarang dan rapat; jika klasifikasi tambahan dipakai, tentukan aturan penanganan seri.
@@ -99,3 +139,4 @@ Pilih nilai toleransi yang bermakna bagi target fuzzy serta cara membentuk pola 
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.

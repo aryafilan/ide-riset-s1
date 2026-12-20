@@ -19,7 +19,7 @@ Jangan menambahkan ide yang tidak berasal dari pemilik atau mandat eksplisitnya.
 
 ## 3. Kalibrasi S1
 
-Baca [RESEARCH-GUIDELINES.md](RESEARCH-GUIDELINES.md). Utamakan satu pertanyaan inti yang dapat dijawab, prasyarat yang realistis, metode yang dapat dipelajari, data yang dapat diperoleh, dan luaran minimum yang dapat diuji. Pembuktian terbatas, analisis sensitivitas, perbandingan metode, penerapan, enumerasi, dan eksperimen terkontrol sah sebagai jalur kontribusi S1.
+Baca [RESEARCH-GUIDELINES.md](RESEARCH-GUIDELINES.md). Utamakan satu pertanyaan inti yang dapat dijawab (dengan 2–3 subpertanyaan pendukung), prasyarat yang realistis, metode yang dapat dipelajari, data yang dapat diperoleh, dan luaran minimum yang dapat diuji. Pembuktian terbatas, analisis sensitivitas, perbandingan metode, penerapan, enumerasi, dan eksperimen terkontrol sah sebagai jalur kontribusi S1.
 
 Kebaruan penelitian bukan gerbang penerimaan ide. Jangan mengarang gap, mengklaim belum pernah diteliti, atau menuntut teorema besar. Potensi artikel setara SINTA 4 adalah target opsional jika hasil dan kualitas tulisan mendukung; jangan menjanjikan publikasi atau memaksa agenda S2/S3.
 
@@ -27,7 +27,7 @@ Kebaruan penelitian bukan gerbang penerimaan ide. Jangan mengarang gap, mengklai
 
 1. Baca README, panduan riset, CONTRIBUTING, template, katalog aktual, dan berkas ide terkait; cek HEAD terbaru sebelum perubahan.
 2. Identifikasi apakah ide baru, duplikat, atau pengembangan dari ide lama. Pertahankan ID untuk revisi.
-3. Tangkap inti ide pemilik dengan setia. Rapikan menjadi judul sementara, objek penelitian yang eksplisit, masalah, alasan penting, rumusan masalah, arah metode, kebutuhan data, prasyarat, cakupan, luaran minimum, potensi temuan (termasuk jika hipotesis gagal), dan hal yang masih perlu dikonfirmasi.
+3. Tangkap inti ide pemilik dengan setia. Rapikan menjadi judul sementara, kotak **Sekilas** (Masalah, Kontribusi, Ruang eksplorasi masing-masing satu kalimat), masalah penelitian yang memperlihatkan gejala konkret, alasan penting, kontribusi yang diharapkan (dibedakan dari fakta yang sudah diketahui), rumusan masalah dengan 2–3 subpertanyaan, arah eksplorasi 3–5 cabang, objek penelitian, bekal teori bila perlu, arah metode, kebutuhan data, prasyarat, cakupan, luaran minimum, potensi temuan (termasuk jika hipotesis gagal), ide terkait, dan hal yang masih perlu dikonfirmasi. Masalah, kontribusi, dan eksplorasi harus terbaca sebelum pengantar teori.
 4. Pilih ID baru sesuai prosedur [CONTRIBUTING.md](CONTRIBUTING.md); tulis berkas Markdown lengkap berdasarkan [templates/IDEA.md](templates/IDEA.md).
 5. Tambah satu entri atau perbarui entri yang sama pada `catalog.json`. Sinkronkan seluruh metadata. Jangan membuat kartu HTML manual; situs membaca katalog.
 6. Pemeriksaan kelayakan awal: pastikan masalah, objek, metode, data, evaluasi, dan luaran minimum saling berkaitan; turunkan lingkup jika perlu. Gunakan status `draft` bila masih ada hambatan inti. Status `ready` berarti siap didiskusikan dengan pembimbing, bukan disetujui atau terbukti.

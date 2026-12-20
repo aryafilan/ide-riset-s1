@@ -270,3 +270,12 @@ body:has(dialog[open]) { overflow: hidden; }
 @supports (mask: url("angle-right.svg")) or (-webkit-mask: url("angle-right.svg")) {
   .prose ul > li::before { content: ""; width: .48em; height: .75em; top: .45em; background: var(--green); -webkit-mask: url("angle-right.svg") center / contain no-repeat; mask: url("angle-right.svg") center / contain no-repeat; }
 }
+
+/* Kotak "Sekilas": masalah, kontribusi, dan ruang eksplorasi di awal pembaca ide */
+.prose .idea-glance { margin: 6px 0 20px; padding: 10px 16px 4px; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 7px; background: var(--soft); }
+.prose .idea-glance h3 { margin: 2px 0 6px; padding-top: 0; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.prose .idea-glance ul { margin-bottom: 8px; }
+.prose .idea-glance li { margin: 6px 0; }
+.prose .idea-glance strong { color: var(--green); }
+.idea-explore { margin: 0 0 10px; padding-left: 20px; }
+.idea-explore li { margin: 2px 0; }

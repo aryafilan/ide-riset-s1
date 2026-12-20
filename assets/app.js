@@ -47,7 +47,7 @@ function buildEntries() {
   ].map(entry=>{
     const d=entry.data;
     const related=entry.kind==="idea" ? (parents.get(d.id)||[]) : [];
-    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.method,d.result,d.importance,d.potential,d.minimum_output,
+    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.method,d.result,d.importance,d.potential,d.minimum_output,d.contribution,...(d.exploration||[]),
       ...(d.tags||[]),...d.fields.map(f=>FIELD[f]||f),...d.fields,
       ...(d.extensions||[]).flatMap(p=>[p.id,p.title,p.proposal]),...related.flatMap(r=>[r.title,r.author,r.year,r.summary])];
     return {...entry,haystack:normalize(text.join(" "))};
@@ -67,7 +67,14 @@ function matches(entry) {
 function ideaDetail(d) {
   const detail=element("div",null,"history-detail idea-detail");
   const research=element("section");
-  research.append(element("h2","Gagasan Penelitian"),element("p",d.summary),element("h2","Objek Penelitian"),element("p",d.object));
+  research.append(element("h2",d.contribution?"Masalah":"Gagasan Penelitian"),element("p",d.summary));
+  if(d.contribution) research.append(element("h2","Kontribusi"),element("p",d.contribution));
+  if(d.exploration && d.exploration.length){
+    const list=element("ul",null,"idea-explore");
+    d.exploration.forEach(x=>list.append(element("li",x)));
+    research.append(element("h2","Arah Eksplorasi"),list);
+  }
+  research.append(element("h2","Objek Penelitian"),element("p",d.object));
   if(d.tags.length) {
     const tags=element("div",null,"history-fields");
     tags.setAttribute("aria-label","Kata kunci");
@@ -79,6 +86,11 @@ function ideaDetail(d) {
   if(related.length){
     research.append(element("h2","Dikembangkan dari Penelitian"));
     related.forEach(r=>{const p=element("p");p.append(link(r.title+" — "+r.author+" ("+r.year+")","#"+r.id));research.append(p);});
+  }
+  const siblings=(d.related||[]).map(id=>ideas.find(x=>x.id===id)).filter(Boolean);
+  if(siblings.length){
+    development.append(element("h2","Ide Terkait"));
+    siblings.forEach(s=>{const p=element("p");p.append(link(s.id+" — "+s.title,"#ide/"+s.id));development.append(p);});
   }
   development.append(link("Baca ide lengkap →","#ide/"+d.id));
   detail.append(research,development);return detail;
@@ -228,6 +240,8 @@ function safeHref(url, basePath) {
   if (/^https?:\/\//i.test(url)) return url;
   if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith("//")) return null;
   if (url.startsWith("#")) return url;
+  const sibling = url.match(/^(?:\.\/)?(S1-\d{4,})-[a-z0-9-]+\.md$/);   // tautan antaride dibuka di pembaca
+  if (sibling && /^ideas\//.test(basePath)) return "#ide/" + sibling[1];
   const parts = basePath.split("/").slice(0, -1);
   for (const seg of url.split("/")) {
     if (seg === "..") parts.pop(); else if (seg && seg !== ".") parts.push(seg);
@@ -257,7 +271,7 @@ function splitRow(line) {
 function markdownToHtml(src, basePath) {
   const lines = src.replace(/\r\n?/g, "\n").split("\n");
   const out = [], toc = [];
-  let i = 0, para = [];
+  let i = 0, para = [], glance = false;
   const flush = () => { if (para.length) { out.push("<p>" + inline(para.join(" "), basePath) + "</p>"); para = []; } };
   while (i < lines.length) {
     const line = lines[i];
@@ -280,7 +294,12 @@ function markdownToHtml(src, basePath) {
         continue;
       }
       if (level === 1) { i++; continue; }            // judul ditampilkan di kepala pembaca
+      if (level === 2 && glance) { out.push("</section>"); glance = false; }
       const id = slugify(h[2]);
+      if (level === 2 && /^Sekilas\s*$/i.test(h[2])) {  // ringkasan masalah–kontribusi–eksplorasi
+        toc.push([id, h[2]]); glance = true;
+        out.push('<section class="idea-glance" aria-labelledby="' + id + '"><h3 id="' + id + '">Sekilas</h3>'); i++; continue;
+      }
       if (level === 2) toc.push([id, h[2]]);
       out.push("<h" + (level + 1) + ' id="' + id + '">' + inline(h[2], basePath) + "</h" + (level + 1) + ">"); i++; continue;
     }
@@ -313,6 +332,7 @@ function markdownToHtml(src, basePath) {
     para.push(line.trim()); i++;
   }
   flush();
+  if (glance) out.push("</section>");
   return {html: out.join("\n"), toc};
 }
 function loadKatex() {

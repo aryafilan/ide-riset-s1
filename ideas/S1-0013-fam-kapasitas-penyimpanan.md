@@ -11,9 +11,50 @@
 | Dibuat | 2026-12-20 |
 | Diperbarui | 2026-12-20 |
 
-## Inti Ide
+## Sekilas
 
-Satu matriks FAM dapat menyimpan lebih dari satu pasangan pola dengan mengambil maksimum dari kontribusi setiap pasangan. Namun, kontribusi pasangan yang berbeda dapat saling menutupi. Pertanyaannya bukan berapa banyak pola secara fisik dapat dimasukkan, melainkan berapa banyak pola masih dapat dipanggil kembali dengan mutu yang dapat diterima. Kapasitas yang dikaji didefinisikan untuk model, data, dan ambang galat tertentu.
+- **Masalah:** Satu matriks FAM max-min dapat menampung berapa pun pasangan pola, tetapi penambahan pola menimbulkan interferensi, sehingga perlu dibedakan antara pola yang sekadar dimasukkan dan pola yang masih dapat dipanggil dengan galat kecil.
+- **Kontribusi:** Definisi kapasitas efektif yang terukur menurut ambang galat, kurva galat terhadap jumlah pola, dan penjelasan interferensi melalui struktur matriks.
+- **Ruang eksplorasi:** Kepadatan pola, dimensi input, urutan penambahan, operator lain, dan pola lama yang paling terdampak.
+
+## Masalah Penelitian
+
+Satu matriks FAM menyimpan banyak pasangan pola dengan mengambil maksimum dari kontribusi setiap pasangan. Secara fisik, pasangan baru selalu dapat ditambahkan karena ukuran matriks tidak berubah. Yang hilang adalah ketepatan: kontribusi pasangan yang berbeda dapat saling menutupi. Pada contoh di bagian Bekal Teori, pola pertama dipanggil sempurna ketika disimpan sendirian, tetapi galatnya melonjak menjadi 0.5 setelah satu pasangan lain ditambahkan.
+
+Masalahnya adalah mendefinisikan kapasitas secara operasional, yaitu berapa banyak pola yang masih dapat dipanggil dengan mutu yang dapat diterima, dan memahami sifat pola apa yang membuat kapasitas itu cepat habis. Kapasitas yang dikaji berlaku untuk model, data, dan ambang galat tertentu, bukan kapasitas universal.
+
+## Mengapa Masalah Ini Penting?
+
+Ukuran matriks yang tetap tidak berarti jumlah asosiasi yang dapat dipanggil akurat juga tetap. Definisi kapasitas efektif memungkinkan evaluasi terukur pada model penyimpanan tertentu tanpa membuat klaim tentang semua jenis FAM.
+
+## Kontribusi yang Diharapkan
+
+- Definisi kapasitas efektif $K^*$ untuk model, data, dan ambang $\tau$ tertentu, beserta cara melaporkannya bila memori masih lulus pada batas rentang uji.
+- Kurva galat maksimum $E_K$ dan sebaran $K^*$ untuk beberapa kondisi tumpang tindih dan kepadatan pola.
+- Penjelasan interferensi: elemen matriks yang naik dan pola lama yang terdampak.
+- Kontrol program memakai sifat yang dapat diturunkan sendiri: pada input normal dan urutan bersarang, $E_K$ tidak pernah turun.
+
+Sifat monoton pada butir terakhir adalah alat pemeriksaan; kontribusi utamanya adalah besarnya peningkatan galat dan struktur yang menyebabkannya.
+
+## Rumusan Masalah
+
+**Pertanyaan utama:** Bagaimana jumlah dan tingkat tumpang tindih pola memengaruhi kapasitas efektif FAM max-min pada ukuran matriks tetap?
+
+Subpertanyaan:
+
+1. Bagaimana galat maksimum $E_K$ berkembang ketika pasangan pola ditambahkan satu per satu?
+2. Bagaimana tingkat tumpang tindih dan kepadatan pola input memengaruhi kapasitas efektif $K^*$?
+3. Seberapa sensitif $K^*$ terhadap pilihan ambang $\tau$?
+
+## Arah Eksplorasi
+
+Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+
+- **Kepadatan pola** — Apakah pola jarang (sedikit komponen bernilai tinggi) menghasilkan kapasitas lebih besar daripada pola rapat? Yang divariasikan: proporsi komponen bernilai positif.
+- **Dimensi input** — Bagaimana kapasitas efektif berubah ketika dimensi input diperbesar dengan skema pembentukan pola yang sama? Yang divariasikan: dimensi $n$.
+- **Urutan penambahan** — Untuk himpunan pasangan yang sama, apakah urutan penambahan mengubah $K^*$? Yang divariasikan: permutasi urutan latih.
+- **Operator lain** — Apakah FAM max-product menyimpan lebih banyak pola sebelum melewati ambang? Kaitkan dengan [S1-0012](S1-0012-fam-pengaruh-t-norm.md). Yang divariasikan: t-norm.
+- **Pola yang paling terdampak** — Pola lama mana yang pertama kali gagal, dan apakah dapat diprediksi dari pasangan yang ditambahkan? Kaitkan dengan [S1-0015](S1-0015-fam-stabilitas-penambahan-pola.md). Yang divariasikan: pasangan baru.
 
 ## Objek Penelitian
 
@@ -21,6 +62,8 @@ Satu matriks FAM dapat menyimpan lebih dari satu pasangan pola dengan mengambil 
 - **Input/kondisi:** pasangan pola latih dan input recall.
 - **Fokus analisis:** Jumlah asosiasi K dalam awalan urutan latih; ukuran matriks dan aturan encoding/recall tetap dalam satu percobaan.
 - **Keluaran:** Galat recall bersih bagi semua pola yang disimpan, kapasitas efektif menurut ambang, dan pengaruh bentuk pola.
+
+## Bekal Teori
 
 ### Mengenal FAM dari Dasar
 
@@ -36,14 +79,6 @@ Proses membentuk matriks disebut encoding, sedangkan proses memperoleh keluaran 
 ### Contoh Numerik
 
 Simpan $a^1=(1,0)$ dan $b^1=(1,0)$: recall pola pertama adalah $(1,0)$. Tambahkan $a^2=(1,1)$ dan $b^2=(0,1)$. Matriks baru $W=\begin{pmatrix}1&0\\1&1\end{pmatrix}$; recall pada $a^1$ menjadi $(1,1)$, tidak lagi sama dengan target. Dengan ambang MAE 0.1, memori satu asosiasi lulus, tetapi memori dua asosiasi gagal karena galat pola pertama 0.5. Ini contoh interferensi, bukan kapasitas universal.
-
-## Mengapa Masalah Ini Penting?
-
-Ukuran matriks yang tetap tidak berarti jumlah asosiasi yang dapat dipanggil akurat juga tetap. Definisi kapasitas efektif memungkinkan evaluasi terukur pada model penyimpanan tertentu tanpa membuat klaim tentang semua jenis FAM.
-
-## Rumusan Masalah
-
-**Pertanyaan utama:** Bagaimana jumlah dan tingkat tumpang tindih pola memengaruhi kapasitas efektif FAM max-min pada ukuran matriks tetap?
 
 ## Ruang Lingkup
 
@@ -77,7 +112,6 @@ Definisi kapasitas efektif, eksperimen jumlah pola bertambah, kurva galat bersih
 
 - Pola dengan komponen input yang banyak bertumpang tindih dapat lebih cepat menimbulkan interferensi, terutama jika target berbeda.
 - Bila kapasitas tidak banyak berbeda antar kondisi, jelaskan apakah desain target, ambang, atau ukuran pola yang membatasi perbedaan.
-- Opsional: variasikan dimensi input sambil mempertahankan skema pembentukan pola.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
 
@@ -92,6 +126,12 @@ Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data
 
 Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
+## Ide Terkait
+
+- [S1-0011 — Ketahanan FAM terhadap gangguan](S1-0011-fam-ketahanan-gangguan.md): memori yang mendekati kapasitas diduga lebih rentan gangguan.
+- [S1-0012 — Pengaruh pilihan t-norm](S1-0012-fam-pengaruh-t-norm.md): kapasitas dapat dibandingkan antaroperator.
+- [S1-0015 — Stabilitas saat pola baru ditambahkan](S1-0015-fam-stabilitas-penambahan-pola.md): menganalisis dampak satu pembaruan secara lokal.
+
 ## Pertanyaan Terbuka
 
 Tentukan ambang utama, rentang K, dan definisi tumpang tindih (misalnya rata-rata minimum antarpasangan input); bukan pengukuran kapasitas mutlak.
@@ -99,3 +139,4 @@ Tentukan ambang utama, rentang K, dan definisi tumpang tindih (misalnya rata-rat
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.

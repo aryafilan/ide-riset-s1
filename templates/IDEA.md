@@ -11,9 +11,47 @@
 | Dibuat | YYYY-MM-DD |
 | Diperbarui | YYYY-MM-DD |
 
-## Inti Ide
+## Sekilas
 
-[Dalam satu paragraf, jelaskan pertanyaan yang melatarbelakangi penelitian dan nyatakan asumsi bila diperlukan. Gunakan redaksi akademik netral tanpa menyebut proses internal penyusunan.]
+- **Masalah:** [Satu kalimat: apa yang belum jelas, belum diketahui, atau sering keliru dipahami pada objek ini.]
+- **Kontribusi:** [Satu kalimat: apa yang akan dihasilkan mahasiswa secara konkret (prosedur, kurva, karakterisasi, bukti terbatas, katalog kasus), tanpa klaim kebaruan.]
+- **Ruang eksplorasi:** [Satu kalimat berisi 3–5 cabang yang dapat dipilih setelah luaran minimum.]
+
+[Bagian ini dibaca pertama oleh mahasiswa dan ditampilkan sebagai kotak ringkasan. Tulis tanpa notasi yang belum didefinisikan.]
+
+## Masalah Penelitian
+
+[Satu atau dua paragraf. Mulai dari situasi yang mudah dibayangkan, lalu tunjukkan gejala masalahnya secara konkret, misalnya hasil contoh kecil yang mengejutkan, dua sumber galat yang bercampur, atau sifat yang berlaku pada satu kasus tetapi gagal pada kasus lain. Tutup dengan kalimat "Masalahnya adalah ..." yang menyatakan apa yang ingin dijelaskan. Bila contoh memakai notasi, rujuk bagian Bekal Teori.]
+
+## Mengapa Masalah Ini Penting?
+
+[Alasan matematis dan/atau praktis yang spesifik. Hindari klaim kebaruan atau manfaat yang tidak dapat dibuktikan.]
+
+## Kontribusi yang Diharapkan
+
+- [Kontribusi 1: hasil konkret yang menjawab pertanyaan utama.]
+- [Kontribusi 2: data, kurva, tabel, karakterisasi, atau bukti terbatas.]
+- [Kontribusi 3: penjelasan kasus gagal, contoh penyangkal, atau kondisi batas.]
+
+[Satu kalimat yang membedakan apa yang dihasilkan dari apa yang sudah diketahui (misalnya sifat yang hanya dipakai sebagai pemeriksaan). Kontribusi S1 boleh berupa analisis, pembandingan, atau karakterisasi terbatas; tidak perlu metode baru.]
+
+## Rumusan Masalah
+
+**Pertanyaan utama:** [satu pertanyaan yang dapat dijawab dalam cakupan S1.]
+
+Subpertanyaan:
+
+1. [Subpertanyaan yang menjadi langkah pertama menjawab pertanyaan utama.]
+2. [Subpertanyaan tentang faktor atau variabel yang divariasikan.]
+3. [Subpertanyaan tentang penjelasan atau kondisi; opsional.]
+
+## Arah Eksplorasi
+
+[Satu kalimat pengantar: cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.]
+
+- **[Nama cabang]** — [pertanyaan yang ingin dijawab]. Yang divariasikan: [parameter/kondisi].
+- **[Nama cabang]** — [pertanyaan]. Yang divariasikan: [parameter/kondisi].
+- **[Nama cabang]** — [pertanyaan]; kaitkan dengan ide lain bila ada, misalnya [S1-xxxx](S1-xxxx-slug.md).
 
 ## Objek Penelitian
 
@@ -22,17 +60,9 @@
 - **Fokus analisis:** [sifat, parameter, pilihan metode, atau hubungan yang ingin dipelajari.]
 - **Keluaran:** [besaran, peringkat, pola, solusi, formula, atau sifat yang diamati/dibuktikan.]
 
-[Definisikan istilah dan simbol yang diperlukan. Jika masih belum pasti, nyatakan sebagai pilihan terbuka.]
+## Bekal Teori
 
-## Mengapa Masalah Ini Penting?
-
-[Jelaskan alasan matematis dan/atau praktis yang spesifik. Hindari klaim kebaruan atau manfaat yang tidak dapat dibuktikan.]
-
-## Rumusan Masalah
-
-**Pertanyaan utama:** [satu pertanyaan yang dapat dijawab dalam cakupan S1.]
-
-[Subpertanyaan opsional yang langsung membantu menjawab pertanyaan utama.]
+[Opsional bila objek sudah dikenal mahasiswa S1. Definisikan istilah dan simbol dari dasar, lalu beri contoh numerik kecil yang dapat dihitung manual dan menunjukkan gejala masalah. Gunakan subjudul `###` bila perlu.]
 
 ## Ruang Lingkup
 
@@ -47,7 +77,7 @@
 3. [Tentukan teknik pemeriksaan dan pembanding jika diperlukan.]
 4. [Analisis hasil dan interpretasikan keterbatasan.]
 
-[Jelaskan bagaimana metode menjawab pertanyaan. Untuk komputasi, jelaskan input, proses, output, ukuran evaluasi, kontrol variabel, dan keterulangan. Untuk teori, jelaskan kelas objek, dugaan, dan kasus batas.]
+[Untuk komputasi, jelaskan input, proses, output, ukuran evaluasi, kontrol variabel, dan keterulangan. Untuk teori, jelaskan kelas objek, dugaan, dan kasus batas.]
 
 ## Data dan Perangkat
 
@@ -62,13 +92,12 @@
 
 ## Luaran Minimum
 
-[Luaran yang cukup untuk menjawab pertanyaan utama: pembuktian terbatas, tabel, pola yang teruji, analisis perbandingan/sensitivitas, algoritma yang tervalidasi, atau sejenisnya. Nyatakan kriteria selesai, bukan sekadar mengharapkan hasil tertentu.]
+[Luaran yang cukup untuk menjawab pertanyaan utama. Nyatakan kriteria selesai, bukan sekadar mengharapkan hasil tertentu.]
 
 ## Potensi Temuan
 
 - [Dugaan hasil yang mungkin ditemukan serta maknanya.]
 - [Hasil alternatif, termasuk tidak ditemukan perbedaan atau contoh penyangkal, serta kemungkinan interpretasinya.]
-- [Perluasan opsional bila luaran minimum selesai.]
 
 Semua potensi di atas adalah hipotesis/kemungkinan, bukan temuan yang telah diverifikasi.
 
@@ -79,6 +108,10 @@ Semua potensi di atas adalah hipotesis/kemungkinan, bukan temuan yang telah dive
 ## Bacaan Awal
 
 [Referensi terverifikasi bila tersedia. Jika belum: tuliskan bahwa literatur belum diperiksa dan daftar kata kunci yang dapat dicari. Jangan membuat referensi fiktif atau mengklaim novelty.]
+
+## Ide Terkait
+
+[Opsional. Daftar ide dalam katalog yang berbagi objek atau metode, dengan satu frasa hubungan, misalnya: [S1-xxxx — judul singkat](S1-xxxx-slug.md): memakai model yang sama dengan variabel berbeda. Hapus bagian ini bila tidak ada.]
 
 ## Pertanyaan Terbuka
 

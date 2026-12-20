@@ -21,7 +21,15 @@ Hasil yang berbeda dari hipotesis awal tetap dapat bernilai. Skripsi tidak harus
 
 Mulai dari objek matematika yang tertentu. Misalnya, suatu kelas graf, konfigurasi kombinatorial, model optimasi, atau metode keputusan fuzzy. Nyatakan apa yang diketahui/ditetapkan sebagai input, apa yang diubah/fokus penelitian, dan apa yang diamati/diturunkan sebagai output.
 
-Rumusan utama sebaiknya cukup satu pertanyaan yang dapat dijawab oleh mahasiswa. Subpertanyaan diperlukan hanya bila mendukung pertanyaan utama. Judul tetap sementara hingga cakupan dan definisi stabil.
+Rumusan utama sebaiknya cukup satu pertanyaan yang dapat dijawab oleh mahasiswa, didukung 2–3 subpertanyaan yang menjadi langkah menjawabnya (misalnya: mengukur, membandingkan faktor, menjelaskan kondisi). Judul tetap sementara hingga cakupan dan definisi stabil.
+
+### Masalah, Kontribusi, dan Ruang Eksplorasi
+
+Mahasiswa memilih topik dari tiga hal: masalah apa yang belum jelas, apa yang akan ia hasilkan, dan ke mana ia dapat melangkah setelah itu. Ketiganya harus tampak di awal berkas melalui kotak **Sekilas**, sebelum pengantar teori.
+
+- **Masalah penelitian** ditulis sebagai gejala konkret, bukan sekadar topik: hasil contoh kecil yang mengejutkan, dua sumber galat yang bercampur, atau sifat yang berlaku pada satu kasus tetapi gagal pada kasus lain. Tutup dengan kalimat "Masalahnya adalah ...".
+- **Kontribusi yang diharapkan** menyebut keluaran konkret (prosedur, kurva, karakterisasi, bukti terbatas, katalog kasus gagal) dan membedakannya dari fakta yang sudah diketahui dan hanya dipakai sebagai pemeriksaan. Ini bukan klaim kebaruan.
+- **Arah eksplorasi** berisi 3–5 cabang setelah luaran minimum; setiap cabang memuat pertanyaan dan variabel yang divariasikan, serta tautan ke ide terkait bila ada. Cabang adalah pilihan, bukan beban wajib.
 
 ### Implikasi Per Bidang
 

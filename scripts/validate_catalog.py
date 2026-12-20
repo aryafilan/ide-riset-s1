@@ -16,13 +16,23 @@ KEYS = {
     "object", "importance", "potential", "minimum_output", "difficulty",
     "status", "data", "tags", "created", "updated",
 }
+# Kunci struktur v2 (templates/IDEA.md terbaru). Ide yang memuat `contribution`
+# dianggap memakai struktur v2 dan wajib memiliki `exploration` serta heading v2.
+OPTIONAL_KEYS = {"contribution", "exploration", "related"}
 HEADINGS = (
     "Inti Ide", "Objek Penelitian", "Mengapa Masalah Ini Penting?", "Rumusan Masalah",
     "Ruang Lingkup", "Arah Metode", "Data dan Perangkat", "Prasyarat", "Luaran Minimum",
     "Potensi Temuan", "Kelayakan untuk S1", "Bacaan Awal", "Pertanyaan Terbuka", "Riwayat Revisi",
 )
+HEADINGS_V2 = (
+    "Sekilas", "Masalah Penelitian", "Mengapa Masalah Ini Penting?", "Kontribusi yang Diharapkan",
+    "Rumusan Masalah", "Arah Eksplorasi", "Objek Penelitian", "Ruang Lingkup", "Arah Metode",
+    "Data dan Perangkat", "Prasyarat", "Luaran Minimum", "Potensi Temuan", "Kelayakan untuk S1",
+    "Bacaan Awal", "Pertanyaan Terbuka", "Riwayat Revisi",
+)
+GLANCE_LABELS = ("**Masalah:**", "**Kontribusi:**", "**Ruang eksplorasi:**")
 # Potongan teks template yang menandakan bagian belum diisi.
-PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil")
+PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1")
 errors = []
 def check(test, message):
     if not test:
@@ -55,7 +65,8 @@ def main():
         prefix = f"entry {position}"
         if not check(isinstance(idea, dict), f"{prefix}: not an object"):
             continue
-        if not check(set(idea) == KEYS, f"{prefix}: missing/unknown keys: {sorted(KEYS ^ set(idea))}"):
+        keys = set(idea)
+        if not check(KEYS <= keys <= KEYS | OPTIONAL_KEYS, f"{prefix}: missing/unknown keys: {sorted((KEYS - keys) | (keys - KEYS - OPTIONAL_KEYS))}"):
             continue
         ident = idea["id"]
         slug = idea["slug"]
@@ -82,6 +93,16 @@ def main():
             check(isinstance(idea[key], str) and idea[key] in allowed, f"{prefix}: invalid {key}")
         if check(string_list(idea["tags"]), f"{prefix}: invalid tags"):
             check(len(set(idea["tags"])) == len(idea["tags"]), f"{prefix}: duplicate tag")
+        v2 = "contribution" in idea
+        if v2:
+            check(valid_string(idea["contribution"]), f"{prefix}: empty or invalid contribution")
+            check("exploration" in idea and string_list(idea["exploration"]) and len(idea["exploration"]) >= 2,
+                  f"{prefix}: v2 entry needs an exploration array with at least 2 items")
+        else:
+            check(not (keys & OPTIONAL_KEYS), f"{prefix}: exploration/related require contribution (v2 structure)")
+        if "related" in idea:
+            check(string_list(idea["related"]) and len(set(idea["related"])) == len(idea["related"]) and ident not in idea["related"],
+                  f"{prefix}: related must be unique IDs other than itself")
         dates_ok = check(valid_date(idea["created"]) and valid_date(idea["updated"]), f"{prefix}: invalid dates")
         if dates_ok:
             check(idea["updated"] >= idea["created"], f"{prefix}: updated before created")
@@ -92,10 +113,19 @@ def main():
         check(text.splitlines()[:1] == ["# " + str(idea["title"])], f"{prefix}: title does not match Markdown")
         for label, key in (("ID", "id"), ("Bidang utama", "primary_field"), ("Tingkat kesulitan", "difficulty"), ("Status", "status"), ("Data", "data"), ("Dibuat", "created"), ("Diperbarui", "updated")):
             check(f"| {label} | {idea[key]} |" in text, f"{prefix}: Markdown metadata mismatch: {label}")
-        for heading in HEADINGS:
-            check(f"## {heading}" in text.splitlines(), f"{prefix}: missing heading: {heading}")
+        lines = text.splitlines()
+        for heading in (HEADINGS_V2 if v2 else HEADINGS):
+            check(f"## {heading}" in lines, f"{prefix}: missing heading: {heading}")
+        if v2:
+            glance = text.split("## Sekilas", 1)[-1].split("\n## ", 1)[0]
+            for label in GLANCE_LABELS:
+                check(label in glance, f"{prefix}: Sekilas must contain {label}")
         for marker in PLACEHOLDERS:
             check(marker not in text, f"{prefix}: unfilled template placeholder: {marker}")
+    for idea in catalog["ideas"]:
+        if isinstance(idea, dict) and isinstance(idea.get("related"), list):
+            for other in idea["related"]:
+                check(other in ids, f"{idea.get('id')}: related ID not in catalog: {other}")
     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "ideas").glob("S1-*.md")}
     for missing in sorted(actual - paths):
         errors.append(f"Unindexed idea Markdown: {missing}")

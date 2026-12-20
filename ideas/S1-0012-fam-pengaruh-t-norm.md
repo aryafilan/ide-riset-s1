@@ -11,9 +11,50 @@
 | Dibuat | 2026-12-20 |
 | Diperbarui | 2026-12-20 |
 
-## Inti Ide
+## Sekilas
 
-Operasi AND pada logika fuzzy tidak harus menggunakan minimum. Perkalian juga memenuhi sifat t-norm, tetapi menghasilkan nilai lebih kecil ketika kedua bilangan berada di antara 0 dan 1. Apabila operasi itu digunakan saat membentuk dan membaca matriks FAM, apakah keluaran menjadi lebih dekat dengan target atau justru lebih jauh? Penelitian berfokus pada pilihan operator, bukan mencari operator yang selalu terbaik.
+- **Masalah:** Pilihan t-norm (minimum atau perkalian) mengubah matriks dan keluaran FAM, tetapi keluaran yang lebih kecil belum tentu lebih salah, sehingga belum jelas pada konfigurasi pola apa pilihan operator benar-benar mengubah galat.
+- **Kontribusi:** Pembandingan berpasangan yang adil antara FAM max-min dan max-product, pemetaan kelompok pola tempat keduanya berbeda atau identik, dan penjelasan perbedaan melalui contoh kecil.
+- **Ruang eksplorasi:** T-norm Łukasiewicz, pemisahan efek encoding dan recall, pengaruh gangguan, syarat keluaran identik, dan kapasitas per operator.
+
+## Masalah Penelitian
+
+Operasi "dan" pada logika fuzzy tidak harus berupa minimum. Perkalian juga memenuhi sifat t-norm dan dipakai dua kali dalam FAM: saat membentuk matriks (encoding) dan saat membaca keluaran (recall). Karena hasil kali dua bilangan di $[0,1]$ tidak pernah melebihi minimumnya, keluaran FAM max-product tidak pernah lebih besar daripada max-min pada data yang sama. Namun, ukuran keluaran tidak sama dengan ukuran galat. Pada contoh di bagian Bekal Teori, max-min lebih dekat ke target; pada konfigurasi lain, ketika max-min melebihkan target, perkalian justru dapat membantu. Pada pola biner, kedua operator bahkan memberi hasil yang sama.
+
+Masalahnya adalah menentukan kapan pilihan operator penting bagi galat rekonstruksi dan kapan tidak, berdasarkan sifat pola yang disimpan. Tujuannya memahami kondisi, bukan mencari operator yang selalu terbaik.
+
+## Mengapa Masalah Ini Penting?
+
+Operator minimum cenderung mempertahankan nilai yang lebih rendah dari pasangan, sedangkan perkalian menurunkannya lebih jauh. Nilai keluaran yang lebih kecil belum tentu lebih salah: apabila model semula melebihkan target, pengurangan justru dapat membantu.
+
+## Kontribusi yang Diharapkan
+
+- Protokol pembandingan berpasangan: pola latih, input uji, seed, dan metrik yang sama untuk setiap operator.
+- Tabel dan visualisasi selisih galat menurut kelompok pola (biner atau bernilai interior; tumpang tindih rendah atau tinggi).
+- Penjelasan kasus ketika kedua operator berbeda dan ketika identik, dengan kontrol bahwa keluaran max-product tidak melebihi max-min.
+- Rangkuman kondisi tanpa pemenang tunggal, yang tetap merupakan jawaban sah atas pertanyaan penelitian.
+
+Hubungan urutan antara kedua operator adalah fakta dasar yang dipakai sebagai kontrol; kontribusinya terletak pada pemetaan kondisi dan penjelasannya.
+
+## Rumusan Masalah
+
+**Pertanyaan utama:** Dalam konfigurasi pola fuzzy dan input uji apa pilihan min atau product menghasilkan perbedaan galat rekonstruksi FAM?
+
+Subpertanyaan:
+
+1. Untuk pola dan input biner, apakah kedua operator selalu menghasilkan keluaran identik, dan mengapa?
+2. Bagaimana banyaknya nilai interior (antara 0 dan 1) dan tingkat tumpang tindih pola memengaruhi selisih galat kedua operator?
+3. Apakah urutan galat kedua operator bertahan ketika input diberi gangguan terkontrol?
+
+## Arah Eksplorasi
+
+Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+
+- **T-norm Łukasiewicz** — Bagaimana $T_L(u,v)=\max(0,u+v-1)$, yang lebih kecil lagi, mengubah galat dibandingkan minimum dan perkalian? Yang divariasikan: jenis t-norm.
+- **Encoding dan recall terpisah** — Tahap mana yang lebih menentukan perbedaan galat? Gunakan desain $2\times 2$: encoding min/product dan recall min/product. Yang divariasikan: operator pada tiap tahap.
+- **Ketahanan per operator** — Apakah operator yang unggul pada input bersih juga unggul pada input terganggu? Kaitkan dengan [S1-0011](S1-0011-fam-ketahanan-gangguan.md). Yang divariasikan: besar gangguan.
+- **Syarat keluaran identik** — Cari syarat cukup sederhana pada pola agar kedua operator menghasilkan recall yang sama, lalu uji pada data. Yang divariasikan: struktur nilai pola.
+- **Kapasitas per operator** — Apakah kapasitas efektif berbeda antara max-min dan max-product? Kaitkan dengan [S1-0013](S1-0013-fam-kapasitas-penyimpanan.md). Yang divariasikan: jumlah pola yang disimpan.
 
 ## Objek Penelitian
 
@@ -21,6 +62,8 @@ Operasi AND pada logika fuzzy tidak harus menggunakan minimum. Perkalian juga me
 - **Input/kondisi:** pasangan pola latih dan input recall.
 - **Fokus analisis:** T-norm yang digunakan secara konsisten pada encoding dan recall; semua asosiasi dan input uji dipasangkan sama.
 - **Keluaran:** Selisih vektor keluaran, MAE terhadap target, distribusi galat, dan penjelasan kasus berbeda.
+
+## Bekal Teori
 
 ### Mengenal FAM dari Dasar
 
@@ -36,14 +79,6 @@ Proses membentuk matriks disebut encoding, sedangkan proses memperoleh keluaran 
 ### Contoh Numerik
 
 Untuk satu asosiasi $a=(1,0.4)$, $b=(0.6,1)$, encoding minimum memberi $W_{\min}=\begin{pmatrix}0.6&0.4\\1&0.4\end{pmatrix}$, sedangkan encoding perkalian memberi $W_{\times}=\begin{pmatrix}0.6&0.24\\1&0.4\end{pmatrix}$. Pada input $x=(0.5,0.8)$, recall max-min menghasilkan $(0.5,0.5)$, sedangkan max-product menghasilkan $(0.3,0.5)$. Terhadap target $b$, MAE berturut-turut $0.30$ dan $0.40$. Pada input bersih $a$, keduanya mengembalikan $b$. Satu contoh tidak menetapkan pemenang umum.
-
-## Mengapa Masalah Ini Penting?
-
-Operator minimum cenderung mempertahankan nilai yang lebih rendah dari pasangan, sedangkan perkalian menurunkannya lebih jauh. Nilai keluaran yang lebih kecil belum tentu lebih salah: apabila model semula melebihkan target, pengurangan justru dapat membantu.
-
-## Rumusan Masalah
-
-**Pertanyaan utama:** Dalam konfigurasi pola fuzzy dan input uji apa pilihan min atau product menghasilkan perbedaan galat rekonstruksi FAM?
 
 ## Ruang Lingkup
 
@@ -77,7 +112,6 @@ Dua model FAM yang terverifikasi, tabel dan visualisasi galat pada pola bersih d
 
 - Pola biner dapat menghasilkan keluaran identik pada input biner untuk min dan product; pola dengan nilai interior dapat membedakannya.
 - Tidak ada jaminan operator dengan keluaran terbesar atau terkecil menghasilkan galat terendah. Hasil tanpa pemenang tunggal tetap menjawab pertanyaan.
-- Opsional: tambahkan t-norm Łukasiewicz atau pisahkan efek encoding dari recall dengan eksperimen faktorial.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
 
@@ -92,6 +126,11 @@ Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data
 
 Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
+## Ide Terkait
+
+- [S1-0011 — Ketahanan FAM terhadap gangguan](S1-0011-fam-ketahanan-gangguan.md): perbandingan operator dapat diulang pada input terganggu.
+- [S1-0013 — Kapasitas penyimpanan](S1-0013-fam-kapasitas-penyimpanan.md): kapasitas dapat dibandingkan antaroperator.
+
 ## Pertanyaan Terbuka
 
 Sepakati desain kelompok pola dan tingkat gangguan; pembandingan tahap encoding dan recall secara terpisah hanya tambahan bila cakupan memungkinkan.
@@ -99,3 +138,4 @@ Sepakati desain kelompok pola dan tingkat gangguan; pembandingan tahap encoding 
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.

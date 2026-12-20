@@ -11,9 +11,50 @@
 | Dibuat | 2026-12-20 |
 | Diperbarui | 2026-12-20 |
 
-## Inti Ide
+## Sekilas
 
-Jika suatu pola memiliki sepuluh komponen tetapi tiga nilainya tidak terbaca, tiga komponen itu bukan berarti memiliki derajat keanggotaan nol. Nilainya belum diketahui. Pada FAM, setiap nilai tidak diketahui dapat diwakili oleh semua kemungkinan dari 0 sampai 1. Mahasiswa dapat menguji apakah informasi yang tersisa cukup untuk membatasi keluaran dan kapan pengisian sederhana menghasilkan galat besar.
+- **Masalah:** Komponen input yang tidak terbaca sering diisi nol atau nilai tengah, padahal nilainya tidak diketahui, sehingga belum jelas seberapa besar ketidakpastian keluaran FAM akibat data hilang dan kapan pengisian sederhana menyesatkan.
+- **Kontribusi:** Batas bawah dan atas keluaran yang dapat dibuktikan, ukuran lebar ketidakpastian, dan perbandingan adil dengan imputasi sederhana pada data hilang yang sama.
+- **Ruang eksplorasi:** Data hilang terarah dibandingkan acak, imputasi dari data latih, syarat keluaran tetap pasti, gabungan dengan gangguan, dan operator lain.
+
+## Masalah Penelitian
+
+Jika suatu pola memiliki sepuluh komponen tetapi tiga nilainya tidak terbaca, ketiga komponen itu tidak berarti berderajat keanggotaan nol; nilainya belum diketahui. Mengisinya dengan nol atau 0.5 memang praktis, tetapi mengubah makna fuzzy dan dapat memberi keluaran yang tampak pasti padahal tidak. Pada contoh di bagian Bekal Teori, satu komponen keluaran tetap pasti meskipun ada data hilang, sedangkan komponen lainnya dapat bernilai di mana saja antara 0.3 dan 1.
+
+Masalahnya adalah mengukur seberapa besar ketidakpastian keluaran FAM akibat data hilang, menentukan komponen mana yang tetap dapat dipercaya, dan menilai kapan pengisian sederhana menghasilkan galat besar.
+
+## Mengapa Masalah Ini Penting?
+
+Memperlakukan data yang hilang sebagai angka nol dapat mengubah makna fuzzy. Mengetahui rentang keluaran membantu memisahkan hasil yang tetap stabil dari hasil yang belum dapat ditentukan.
+
+## Kontribusi yang Diharapkan
+
+- Metode batas keluaran (isi 0 dan isi 1) beserta bukti singkat berbasis monotonisitas minimum dan maksimum.
+- Kurva lebar interval dan galat terhadap persentase data hilang, untuk pola kehilangan acak dan terarah.
+- Perbandingan imputasi nol dan 0.5 pada pola kehilangan yang persis sama.
+- Penjelasan mengapa sebagian komponen keluaran tetap pasti walaupun ada data hilang.
+
+Batas interval bersifat deterministik, bukan model probabilistik; kontribusinya adalah pengukuran dan penjelasan ketidakpastian pada data terkontrol.
+
+## Rumusan Masalah
+
+**Pertanyaan utama:** Bagaimana jumlah dan posisi komponen yang hilang memengaruhi lebar batas keluaran dan galat rekonstruksi pada FAM max-min?
+
+Subpertanyaan:
+
+1. Bagaimana batas bawah dan atas keluaran dihitung, dan mengapa batas tersebut valid untuk setiap kemungkinan nilai yang hilang?
+2. Bagaimana proporsi dan posisi komponen yang hilang memengaruhi lebar interval keluaran?
+3. Kapan imputasi nol atau 0.5 menghasilkan galat besar dibandingkan recall dengan data lengkap?
+
+## Arah Eksplorasi
+
+Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+
+- **Kehilangan terarah** — Apakah hilangnya komponen bernilai tinggi memperlebar interval jauh lebih besar daripada kehilangan acak dengan jumlah sama? Yang divariasikan: lokasi komponen yang hilang.
+- **Imputasi dari data latih** — Apakah pengisian dengan median komponen pada data latih lebih baik daripada nol atau 0.5, tanpa memakai data lengkap uji? Yang divariasikan: aturan imputasi.
+- **Syarat komponen pasti** — Rumuskan dan uji syarat agar komponen keluaran ke-$i$ tidak terpengaruh data hilang, yaitu $y_i^+=y_i^-$. Yang divariasikan: struktur matriks dan pola kehilangan.
+- **Data hilang dan gangguan** — Bagaimana lebar interval dan galat berubah ketika komponen yang teramati juga terganggu? Kaitkan dengan [S1-0011](S1-0011-fam-ketahanan-gangguan.md). Yang divariasikan: besar gangguan.
+- **Operator lain** — Apakah batas yang sama berlaku dan lebih sempit pada FAM max-product? Kaitkan dengan [S1-0012](S1-0012-fam-pengaruh-t-norm.md). Yang divariasikan: t-norm.
 
 ## Objek Penelitian
 
@@ -21,6 +62,8 @@ Jika suatu pola memiliki sepuluh komponen tetapi tiga nilainya tidak terbaca, ti
 - **Input/kondisi:** pasangan pola latih dan input recall.
 - **Fokus analisis:** Proporsi dan lokasi komponen yang hilang saat recall; encoding menggunakan data lengkap dan W tidak berubah.
 - **Keluaran:** Vektor batas bawah dan atas keluaran, lebar interval, galat point estimate terhadap target dan keluaran lengkap.
+
+## Bekal Teori
 
 ### Mengenal FAM dari Dasar
 
@@ -36,14 +79,6 @@ Proses membentuk matriks disebut encoding, sedangkan proses memperoleh keluaran 
 ### Contoh Numerik
 
 Gunakan $W=\begin{pmatrix}1&0.2\\0.3&1\end{pmatrix}$ dan input $(0.8,?)$. Jika komponen kedua diisi 0, keluaran $(0.8,0.3)$; jika diisi 1, keluaran $(0.8,1)$. Jadi keluaran pertama pasti 0.8, sedangkan keluaran kedua dapat berkisar dari 0.3 sampai 1. Jika nilai sebenarnya 0.4, recall lengkap $(0.8,0.4)$ berada dalam kedua batas. Nilai pengisian tengah 0.5 menghasilkan $(0.8,0.5)$, bukan jaminan prediksi yang tepat.
-
-## Mengapa Masalah Ini Penting?
-
-Memperlakukan data yang hilang sebagai angka nol dapat mengubah makna fuzzy. Mengetahui rentang keluaran membantu memisahkan hasil yang tetap stabil dari hasil yang belum dapat ditentukan.
-
-## Rumusan Masalah
-
-**Pertanyaan utama:** Bagaimana jumlah dan posisi komponen yang hilang memengaruhi lebar batas keluaran dan galat rekonstruksi pada FAM max-min?
 
 ## Ruang Lingkup
 
@@ -77,7 +112,6 @@ Metode batas keluaran, dua pembanding pengisian nilai, evaluasi ketepatan dan le
 
 - Sebagian keluaran dapat tetap pasti walaupun ada data hilang; komponen penentu maksimum yang hilang dapat memperlebar batas.
 - Pengisian 0.5 tidak harus lebih baik daripada nol. Interval lebar tetap berguna untuk menunjukkan bahwa informasi yang tersisa kurang.
-- Opsional: bandingkan imputasi median dari data latih, tanpa menggunakan data lengkap uji untuk menentukan nilai isian.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
 
@@ -92,6 +126,11 @@ Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data
 
 Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
+## Ide Terkait
+
+- [S1-0011 — Ketahanan FAM terhadap gangguan](S1-0011-fam-ketahanan-gangguan.md): input tidak sempurna dalam bentuk lain: nilai terganggu, bukan hilang.
+- [S1-0012 — Pengaruh pilihan t-norm](S1-0012-fam-pengaruh-t-norm.md): batas keluaran dapat diuji pada operator lain.
+
 ## Pertanyaan Terbuka
 
 Pilih ukuran input, distribusi mask, dan definisi keluaran yang cukup pasti (misalnya lebar interval maksimal 0.1).
@@ -99,3 +138,4 @@ Pilih ukuran input, distribusi mask, dan definisi keluaran yang cukup pasti (mis
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.

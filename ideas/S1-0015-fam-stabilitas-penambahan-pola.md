@@ -11,9 +11,50 @@
 | Dibuat | 2026-12-20 |
 | Diperbarui | 2026-12-20 |
 
-## Inti Ide
+## Sekilas
 
-Sistem yang telah mengingat beberapa asosiasi mungkin perlu mempelajari asosiasi baru. Penelitian mencari tahu apakah penambahan satu pasangan tertentu mengubah recall pola lama, serta komponen matriks mana yang menjadi penyebabnya. Berbeda dengan analisis kapasitas yang meneliti jumlah total pola, fokusnya adalah dampak lokal dari satu pembaruan pada memori awal yang sama.
+- **Masalah:** Menambahkan satu asosiasi baru ke FAM max-min dapat diam-diam merusak recall pola lama, sehingga perlu diketahui kapan pembaruan aman dan elemen matriks mana yang menjadi penyebabnya.
+- **Kontribusi:** Syarat stabilitas yang dapat dihitung dari identitas pembaruan, ukuran dampak bagi setiap pola lama, dan diagnosis kasus stabil maupun tidak stabil.
+- **Ruang eksplorasi:** Penambahan beruntun, kestabilan dengan toleransi, penyaringan kandidat, operator lain, dan ketahanan setelah pembaruan.
+
+## Masalah Penelitian
+
+Sistem yang telah mengingat beberapa asosiasi mungkin perlu mempelajari asosiasi baru. Pada FAM max-min, pembaruan hanya menaikkan sebagian elemen matriks, tetapi kenaikan itu dapat mengubah keluaran pola lama. Pada contoh di bagian Bekal Teori, penambahan satu pasangan mengubah recall pola lama; padahal jika satu komponen input lama bernilai nol, penambahan yang sama tidak berdampak apa-apa. Jadi perubahan matriks saja tidak cukup untuk menilai kerusakan.
+
+Masalahnya adalah menentukan kapan penambahan satu asosiasi tidak mengubah recall pola lama, mengukur besar dampaknya bila berubah, dan menelusuri elemen matriks mana yang menjadi penyebab. Berbeda dengan analisis kapasitas yang melihat jumlah total pola, fokusnya adalah dampak lokal dari satu pembaruan pada memori awal yang sama.
+
+## Mengapa Masalah Ini Penting?
+
+Dua memori dengan jumlah asosiasi sama dapat berbeda dampaknya ketika menerima pembaruan. Menghubungkan perubahan elemen matriks dengan perubahan output memungkinkan diagnosis matematis tentang interferensi.
+
+## Kontribusi yang Diharapkan
+
+- Identitas pembaruan $F_{W'}(x)_i=\max(F_W(x)_i,F_C(x)_i)$ dan syarat perlu-cukup agar recall tidak berubah, diturunkan sendiri dan diperiksa pada contoh.
+- Ukuran dampak: jumlah elemen matriks yang naik, perubahan recall setiap pola lama, dan mutu recall pola baru.
+- Pemetaan dampak terhadap kemiripan input dan perbedaan target kandidat baru.
+- Penjelasan contoh penyangkal, misalnya kandidat sangat mirip yang tidak mengubah recall.
+
+Identitas pembaruan adalah akibat langsung sifat distributif minimum terhadap maksimum dan dipakai sebagai dasar analisis, bukan diklaim sebagai hasil baru.
+
+## Rumusan Masalah
+
+**Pertanyaan utama:** Dalam kondisi apa penambahan satu asosiasi baru tidak mengubah atau paling banyak mengubah recall asosiasi lama pada FAM max-min?
+
+Subpertanyaan:
+
+1. Elemen matriks mana yang berubah ketika satu asosiasi ditambahkan, dan kapan perubahan itu aktif pada input lama?
+2. Bagaimana kemiripan input dan perbedaan target kandidat baru memengaruhi besar dampak terhadap pola lama?
+3. Apakah syarat stabilitas dapat dipakai untuk menilai kandidat sebelum memori diperbarui?
+
+## Arah Eksplorasi
+
+Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+
+- **Penambahan beruntun** — Bagaimana dampak menumpuk jika beberapa kandidat ditambahkan berurutan, bukan satu per satu dari memori awal? Kaitkan dengan [S1-0013](S1-0013-fam-kapasitas-penyimpanan.md). Yang divariasikan: jumlah dan urutan pembaruan.
+- **Kestabilan dengan toleransi** — Jika kestabilan persis terlalu ketat, berapa banyak kandidat yang lolos ketika perubahan recall boleh hingga $\varepsilon$? Yang divariasikan: nilai toleransi $\varepsilon$.
+- **Penyaringan kandidat** — Dapatkah syarat stabilitas dipakai untuk memilih urutan atau menolak kandidat yang merusak? Yang divariasikan: aturan penyaringan.
+- **Operator lain** — Apakah identitas pembaruan yang serupa berlaku pada FAM max-product, dan apakah pola dampaknya berbeda? Kaitkan dengan [S1-0012](S1-0012-fam-pengaruh-t-norm.md). Yang divariasikan: t-norm.
+- **Ketahanan setelah pembaruan** — Apakah memori yang tetap stabil setelah pembaruan juga sama tahannya terhadap gangguan? Kaitkan dengan [S1-0011](S1-0011-fam-ketahanan-gangguan.md). Yang divariasikan: besar gangguan.
 
 ## Objek Penelitian
 
@@ -21,6 +62,8 @@ Sistem yang telah mengingat beberapa asosiasi mungkin perlu mempelajari asosiasi
 - **Input/kondisi:** pasangan pola latih dan input recall.
 - **Fokus analisis:** Satu pasangan baru $(a^*,b^*)$ dengan tingkat kemiripan terhadap pola lama yang dikontrol; memori awal dan pola lama tetap.
 - **Keluaran:** Perubahan matriks, perubahan recall tiap pola lama, indikator recall pola baru, dan kondisi stabilitas.
+
+## Bekal Teori
 
 ### Mengenal FAM dari Dasar
 
@@ -36,14 +79,6 @@ Proses membentuk matriks disebut encoding, sedangkan proses memperoleh keluaran 
 ### Contoh Numerik
 
 Simpan $a=(1,0.2)$, $b=(1,0)$ dengan $W=\begin{pmatrix}1&0.2\\0&0\end{pmatrix}$. Recall bersih adalah $(1,0)$. Penambahan $a^*=(0,1), b^*=(0,1)$ membuat baris kedua $(0,1)$: recall lama berubah menjadi $(1,0.2)$. Apabila komponen kedua input lama bernilai 0, penambahan yang sama tidak akan mengubah recall lama. Jadi yang menentukan bukan hanya apakah W berubah, melainkan apakah perubahan tersebut aktif pada input lama.
-
-## Mengapa Masalah Ini Penting?
-
-Dua memori dengan jumlah asosiasi sama dapat berbeda dampaknya ketika menerima pembaruan. Menghubungkan perubahan elemen matriks dengan perubahan output memungkinkan diagnosis matematis tentang interferensi.
-
-## Rumusan Masalah
-
-**Pertanyaan utama:** Dalam kondisi apa penambahan satu asosiasi baru tidak mengubah atau paling banyak mengubah recall asosiasi lama pada FAM max-min?
 
 ## Ruang Lingkup
 
@@ -77,7 +112,6 @@ Analisis perubahan matriks dan keluaran untuk penambahan satu pola, ukuran dampa
 
 - Perubahan banyak elemen matriks belum tentu menyebabkan perubahan recall lama.
 - Pasangan dengan target berbeda dan input yang tumpang tindih berpotensi menghasilkan interferensi; contoh penyangkal atas dugaan tersebut dapat dijelaskan menggunakan identitas pembaruan.
-- Opsional: gunakan kondisi stabilitas untuk menyaring calon asosiasi sebelum memperbarui memori.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
 
@@ -92,6 +126,12 @@ Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data
 
 Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
+## Ide Terkait
+
+- [S1-0011 — Ketahanan FAM terhadap gangguan](S1-0011-fam-ketahanan-gangguan.md): ketahanan memori sebelum dan sesudah pembaruan.
+- [S1-0012 — Pengaruh pilihan t-norm](S1-0012-fam-pengaruh-t-norm.md): identitas pembaruan dapat diuji pada max-product.
+- [S1-0013 — Kapasitas penyimpanan](S1-0013-fam-kapasitas-penyimpanan.md): melihat akumulasi interferensi pada jumlah pola yang bertambah.
+
 ## Pertanyaan Terbuka
 
 Sepakati ukuran kemiripan input, kriteria target berbeda, dan apakah hanya kestabilan persis atau toleransi galat tambahan yang diperlukan.
@@ -99,3 +139,4 @@ Sepakati ukuran kemiripan input, kriteria target berbeda, dan apakah hanya kesta
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.

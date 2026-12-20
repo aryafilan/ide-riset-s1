@@ -278,7 +278,7 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Jika pola yang pernah disimpan berubah sedikit, apakah FAM masih mengingat pasangan pola yang benar? Teliti batas gangguan yang dapat ditoleransi.",
+      "summary": "Galat FAM pada input terganggu bercampur antara kesalahan bawaan memori dan efek gangguan. Seberapa besar gangguan yang masih dapat ditoleransi, dan komponen mana yang menentukan?",
       "object": "FAM heteroasosiatif max-min dengan pasangan vektor fuzzy dan matriks memori tetap.",
       "importance": "Pola yang tersimpan dan pola yang diterima tidak selalu identik. Perlu dibedakan kesalahan bawaan memori dan kesalahan akibat gangguan baru.",
       "potential": "Pola dengan sebagian komponen kuat yang khas mungkin lebih tahan; hasil juga dapat menunjukkan bahwa jenis gangguan yang berbeda memberi dampak berbeda.",
@@ -294,7 +294,20 @@
         "max-min"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-20",
+      "contribution": "Prosedur yang memisahkan galat bawaan dari galat akibat gangguan, kurva toleransi empiris terhadap besar dan arah gangguan, serta penjelasan kasus gagal melalui komponen penentu maksimum.",
+      "exploration": [
+        "Arah gangguan: menurun, meningkat, atau dua arah",
+        "Gangguan terarah pada komponen dominan",
+        "Pengaruh tumpang tindih pola",
+        "Perbandingan dengan FAM max-product",
+        "Batas analitis dibandingkan hasil empiris"
+      ],
+      "related": [
+        "S1-0012",
+        "S1-0013",
+        "S1-0014"
+      ]
     },
     {
       "id": "S1-0012",
@@ -305,7 +318,7 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Dua FAM dapat menyimpan asosiasi yang sama tetapi menggunakan operasi minimum atau perkalian. Kapan hasil ingatannya berbeda?",
+      "summary": "Perkalian membuat keluaran FAM lebih kecil daripada minimum, tetapi keluaran lebih kecil belum tentu lebih salah. Pada konfigurasi pola apa pilihan t-norm benar-benar mengubah galat?",
       "object": "FAM max-min dan max-product dengan pasangan pola fuzzy yang sama; t-norm Łukasiewicz sebagai perluasan.",
       "importance": "Operator fuzzy merupakan pilihan matematika, bukan sekadar pengaturan perangkat lunak. Perbandingan yang adil dapat menjelaskan dampaknya terhadap keluaran.",
       "potential": "Operator mungkin berbeda terutama ketika derajat keanggotaan berada di antara 0 dan 1; peringkat galat tidak harus sama pada semua pola.",
@@ -321,7 +334,19 @@
         "rekonstruksi"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-20",
+      "contribution": "Pembandingan berpasangan yang adil antara FAM max-min dan max-product, pemetaan kelompok pola tempat keduanya berbeda atau identik, dan penjelasan perbedaannya.",
+      "exploration": [
+        "T-norm Łukasiewicz",
+        "Efek encoding dan recall dipisahkan",
+        "Ketahanan gangguan per operator",
+        "Syarat keluaran identik",
+        "Kapasitas efektif per operator"
+      ],
+      "related": [
+        "S1-0011",
+        "S1-0013"
+      ]
     },
     {
       "id": "S1-0013",
@@ -332,7 +357,7 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Berapa banyak asosiasi yang dapat disimpan oleh satu matriks FAM sebelum hasil pemanggilan pola menjadi terlalu jauh dari target?",
+      "summary": "Matriks FAM selalu dapat menampung pasangan baru, tetapi interferensi merusak recall pola lama. Berapa banyak pola yang masih dapat dipanggil dengan baik, dan apa yang membatasinya?",
       "object": "FAM heteroasosiatif max-min dengan satu matriks berukuran tetap dan jumlah pasangan latih bertambah.",
       "importance": "Banyak pola dapat berbagi komponen sehingga menimbulkan interferensi. Kapasitas harus didefinisikan berdasarkan kualitas recall, bukan sekadar jumlah pola yang dapat dimasukkan.",
       "potential": "Kapasitas efektif mungkin dipengaruhi tumpang tindih pola dan dimensi input; pola yang tidak banyak berbagi komponen mungkin lebih tahan.",
@@ -348,7 +373,20 @@
         "max-min"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-20",
+      "contribution": "Definisi kapasitas efektif yang terukur menurut ambang galat, kurva galat terhadap jumlah pola, dan penjelasan interferensi melalui struktur matriks.",
+      "exploration": [
+        "Kepadatan pola: jarang atau rapat",
+        "Pengaruh dimensi input",
+        "Pengaruh urutan penambahan",
+        "Kapasitas FAM max-product",
+        "Pola lama yang paling terdampak"
+      ],
+      "related": [
+        "S1-0011",
+        "S1-0012",
+        "S1-0015"
+      ]
     },
     {
       "id": "S1-0014",
@@ -359,7 +397,7 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Jika beberapa nilai input tidak tersedia, bagaimana FAM dapat menghasilkan keluaran yang masuk akal dan menunjukkan seberapa besar ketidakpastiannya?",
+      "summary": "Data input yang hilang sering diisi nol, padahal nilainya tidak diketahui. Seberapa besar ketidakpastian keluaran FAM, komponen mana yang tetap pasti, dan kapan pengisian sederhana menyesatkan?",
       "object": "FAM max-min dengan matriks tetap dan sebagian komponen input tidak diketahui, direpresentasikan sebagai interval [0,1].",
       "importance": "Nilai hilang berbeda dari nilai nol. Pemisahan keduanya memungkinkan batas keluaran yang dapat dihitung dan pemulihan yang lebih bertanggung jawab.",
       "potential": "Hilangnya komponen dominan dapat memperlebar interval keluaran; beberapa komponen lain mungkin tidak memengaruhi recall sama sekali.",
@@ -375,7 +413,19 @@
         "max-min"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-20",
+      "contribution": "Batas bawah dan atas keluaran yang dapat dibuktikan, ukuran lebar ketidakpastian, dan perbandingan adil dengan imputasi sederhana pada data hilang yang sama.",
+      "exploration": [
+        "Data hilang terarah dibandingkan acak",
+        "Imputasi median dari data latih",
+        "Syarat komponen keluaran tetap pasti",
+        "Gabungan data hilang dan gangguan",
+        "Batas pada FAM max-product"
+      ],
+      "related": [
+        "S1-0011",
+        "S1-0012"
+      ]
     },
     {
       "id": "S1-0015",
@@ -386,7 +436,7 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Ketika suatu FAM mempelajari satu pasangan pola baru, bagian mana yang berubah dan apakah asosiasi lama masih dapat dipanggil dengan baik?",
+      "summary": "Menambahkan satu asosiasi baru dapat diam-diam merusak recall pola lama pada FAM. Kapan pembaruan aman, seberapa besar dampaknya, dan elemen matriks mana penyebabnya?",
       "object": "FAM heteroasosiatif max-min dengan pembaruan inkremental satu asosiasi dan sekumpulan pola lama tetap.",
       "importance": "Penambahan informasi seharusnya tidak diam-diam merusak memori lama. Analisis perubahan matriks dan recall menunjukkan sebab, bukan hanya jumlah pola yang muat.",
       "potential": "Asosiasi baru yang berbagi komponen kuat dengan input lama tetapi memiliki target berbeda mungkin lebih mengganggu; sebagian penambahan bisa tidak mengubah keluaran lama.",
@@ -402,7 +452,20 @@
         "max-min"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-20",
+      "contribution": "Syarat stabilitas yang dapat dihitung dari identitas pembaruan, ukuran dampak bagi setiap pola lama, dan diagnosis kasus stabil maupun tidak stabil.",
+      "exploration": [
+        "Penambahan beruntun",
+        "Kestabilan dengan toleransi galat",
+        "Penyaringan kandidat sebelum pembaruan",
+        "Identitas pembaruan pada max-product",
+        "Ketahanan gangguan setelah pembaruan"
+      ],
+      "related": [
+        "S1-0011",
+        "S1-0012",
+        "S1-0013"
+      ]
     }
   ]
 }
