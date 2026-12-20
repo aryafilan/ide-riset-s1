@@ -28,6 +28,18 @@ Model memaksimumkan $\sum_i p_ix_i$ dengan kendala $\sum_i w_ix_i\le W$. Greedy 
 
 Metode greedy cepat dan sederhana, tetapi solusi 0–1 perlu dibandingkan dengan pembanding eksak untuk menilai kualitasnya.
 
+## Contoh Penerapan
+
+Knapsack 0–1 memodelkan pemilihan barang atau kegiatan dengan anggaran atau kapasitas terbatas. Greedy sering dipakai karena cepat; penelitian ini menunjukkan kapan kecepatan itu dibayar dengan kehilangan nilai yang besar.
+
+- **Pemilihan program dengan dana terbatas** — Pemerintah desa memilih program dari usulan warga dengan anggaran tetap. Mengetahui kondisi ketika greedy jauh dari optimal mencegah dana terbuang pada kombinasi yang kurang bermanfaat.
+- **Pemuatan barang ke truk atau kontainer** — Barang bernilai dan berbobot berbeda dimuat ke kendaraan berkapasitas tetap; satu barang besar yang dilewatkan greedy dapat menyebabkan ruang tersisa sia-sia.
+- **Penyusunan paket bantuan** — Paket bantuan dengan batas biaya per keluarga disusun dari barang dengan manfaat berbeda; kualitas greedy menentukan apakah perhitungan sederhana cukup.
+- **Pemilihan soal ujian** — Dosen memilih soal dengan bobot nilai dan perkiraan waktu pengerjaan dalam batas durasi ujian.
+- **Cadangan berkas ke penyimpanan terbatas** — Berkas dengan tingkat kepentingan dan ukuran berbeda dipilih untuk dicadangkan ke kapasitas penyimpanan awan yang terbatas.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+
 ## Rumusan Masalah
 
 **Pertanyaan utama:** Bagaimana pola hubungan antara bobot dan nilai item serta tingkat kapasitas memengaruhi kualitas greedy terhadap optimum knapsack 0–1?
@@ -83,3 +95,4 @@ Tentukan distribusi generator dan proporsi kapasitas secara eksplisit; hindari k
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

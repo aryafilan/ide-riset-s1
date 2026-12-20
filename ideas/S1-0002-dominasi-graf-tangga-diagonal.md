@@ -15,6 +15,7 @@
 
 - **Masalah:** Menambah sisi pada graf tidak pernah menambah banyak titik yang dibutuhkan untuk mendominasi seluruh graf, tetapi besar penghematannya tidak sebanding dengan banyak sisi yang ditambahkan dan belum jelas pola penambahan mana yang paling efisien.
 - **Kontribusi:** Bilangan dominasi eksak untuk ukuran kecil, konstruksi dan batas terbukti untuk beberapa pola sisi pintasan, serta ukuran efisiensi berupa titik yang dihemat per sisi tambahan.
+- **Penerapan:** Pos pemadam kebakaran atau ambulans, kamera dan penjaga gudang, pemancar Wi-Fi, moderator komunitas daring, dan sensor jaringan pipa atau jalan.
 - **Ruang eksplorasi:** Graf dasar lain yang berpola berulang, pola pintasan acak dibandingkan teratur, pintasan berjarak jauh, varian dominasi lain, dan penempatan pintasan dengan anggaran terbatas.
 
 ## Masalah Penelitian
@@ -26,6 +27,18 @@ Enumerasi kecil pada jaringan dua jalur sejajar yang dihubungkan di setiap kolom
 ## Mengapa Masalah Ini Penting?
 
 Banyak jaringan nyata dibangun dari pola yang berulang: jalur sejajar, kisi, atau cincin. Mengetahui kapan sisi tambahan benar-benar mengurangi kebutuhan titik pengawas memberi pemahaman matematis tentang hubungan antara struktur lokal dan cakupan global, sekaligus contoh konkret bahwa "lebih banyak koneksi" tidak selalu berarti "lebih efisien".
+
+## Contoh Penerapan
+
+Himpunan dominasi menggambarkan penempatan pengawas atau layanan sehingga setiap lokasi terjangkau dalam satu langkah; sisi pintasan menggambarkan koneksi baru yang dibangun.
+
+- **Pos pemadam kebakaran atau ambulans** — Persimpangan jalan sebagai titik dan ruas jalan sebagai sisi. Pertanyaannya: apakah membangun jalan penghubung baru lebih hemat daripada menambah pos layanan?
+- **Penjaga dan kamera di gudang berlorong** — Gudang dengan rak sejajar membentuk pola tangga. Menambah lorong silang dapat mengurangi banyak kamera atau penjaga yang dibutuhkan; penelitian ini menunjukkan lorong mana yang benar-benar menghemat.
+- **Pemancar Wi-Fi di kompleks berblok** — Gedung atau blok yang tersusun berulang membutuhkan titik akses. Kabel penghubung tambahan antargedung dapat mengurangi jumlah titik akses, tetapi tidak selalu sebanding dengan biayanya.
+- **Moderator dan pemeriksa fakta di komunitas daring** — Setiap moderator mengawasi grupnya dan grup yang terhubung langsung. Menambah koneksi antargrup dapat mengurangi kebutuhan moderator; efisiensi per koneksi menentukan strategi yang layak.
+- **Sensor pemantau di jaringan pipa atau jalan tol** — Sensor dipasang di titik tertentu untuk memantau titik sekitarnya. Mengetahui pola sambungan yang paling menghemat sensor membantu perencanaan anggaran.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 
@@ -123,3 +136,4 @@ Pilih batas maksimum $n$ untuk enumerasi setelah uji waktu awal; pisahkan hasil 
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Dirumuskan ulang: judul menyebut fenomena penghematan akibat sisi pintasan; graf tangga menjadi kasus uji awal; ditambahkan Sekilas, masalah penelitian, kontribusi, subpertanyaan, dan arah eksplorasi.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

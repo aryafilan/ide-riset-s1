@@ -28,6 +28,18 @@ Tetapkan tiga aturan yang dibandingkan, misalnya $(l+m+u)/3$, $(l+4m+u)/6$, dan 
 
 Pemilihan defuzzifikasi sering merupakan bagian dari desain metode. Penting mengetahui kapan pilihan tersebut menghasilkan keputusan yang stabil atau berbeda.
 
+## Contoh Penerapan
+
+Fuzzy ELECTRE dipakai ketika penilaian berupa ungkapan seperti "baik" atau "cukup". Bila peringkat berubah hanya karena pilihan defuzzifikasi, keputusan tidak kokoh dan perlu dilaporkan dengan hati-hati.
+
+- **Seleksi penerima beasiswa** — Juri memberi penilaian linguistik. Jika urutan penerima berubah karena pilihan rumus defuzzifikasi, panitia perlu tahu agar seleksi tetap adil dan dapat dipertanggungjawabkan.
+- **Pemilihan pemasok** — Perusahaan menilai pemasok dari harga, mutu, dan ketepatan waktu. Peringkat yang stabil memberi keyakinan bahwa pemasok terpilih memang unggul, bukan hasil pilihan teknis.
+- **Penentuan lokasi fasilitas** — Pemilihan lokasi gudang, puskesmas pembantu, atau tempat pembuangan sementara melibatkan kriteria kualitatif; sensitivitas peringkat menunjukkan lokasi mana yang unggul secara meyakinkan.
+- **Rekrutmen pegawai** — Pewawancara menilai kandidat dengan istilah linguistik. Kandidat yang posisinya bertukar antarmetode dapat ditandai untuk ditinjau ulang.
+- **Prioritas program desa** — Musyawarah menentukan prioritas program dari banyak kriteria. Mengetahui program yang peringkatnya stabil membantu pengambilan keputusan yang lebih transparan.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+
 ## Rumusan Masalah
 
 **Pertanyaan utama:** Seberapa sensitif peringkat alternatif terhadap pemilihan aturan defuzzifikasi dalam satu prosedur Fuzzy ELECTRE yang ditetapkan, pada berbagai karakteristik data?
@@ -83,3 +95,4 @@ Tentukan varian ELECTRE dan aturan konversi relasi ke peringkat bersama pembimbi
 
 - 2026-12-20 — Rancangan penelitian awal disusun; pemilihan varian ELECTRE masih perlu dikonfirmasi.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

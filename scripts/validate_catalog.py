@@ -18,23 +18,23 @@ KEYS = {
 }
 # Kunci struktur v2 (templates/IDEA.md terbaru). Ide yang memuat `contribution`
 # dianggap memakai struktur v2 dan wajib memiliki `exploration` serta heading v2.
-OPTIONAL_KEYS = {"contribution", "exploration", "related"}
+OPTIONAL_KEYS = {"contribution", "exploration", "related", "applications"}
 HEADINGS = (
-    "Inti Ide", "Objek Penelitian", "Mengapa Masalah Ini Penting?", "Rumusan Masalah",
+    "Inti Ide", "Objek Penelitian", "Mengapa Masalah Ini Penting?", "Contoh Penerapan", "Rumusan Masalah",
     "Ruang Lingkup", "Arah Metode", "Data dan Perangkat", "Prasyarat", "Luaran Minimum",
     "Potensi Temuan", "Kelayakan untuk S1", "Bacaan Awal", "Pertanyaan Terbuka", "Riwayat Revisi",
 )
 HEADINGS_V2 = (
-    "Sekilas", "Masalah Penelitian", "Mengapa Masalah Ini Penting?", "Kontribusi yang Diharapkan",
+    "Sekilas", "Masalah Penelitian", "Mengapa Masalah Ini Penting?", "Contoh Penerapan", "Kontribusi yang Diharapkan",
     "Rumusan Masalah", "Arah Eksplorasi", "Objek Penelitian", "Ruang Lingkup", "Arah Metode",
     "Data dan Perangkat", "Prasyarat", "Luaran Minimum", "Potensi Temuan", "Kelayakan untuk S1",
     "Bacaan Awal", "Pertanyaan Terbuka", "Riwayat Revisi",
 )
 # Label proses/asal ide yang tidak boleh muncul di uraian publik (di luar Riwayat Revisi).
 META_PHRASES = re.compile(r"gagasan usulan|usulan awal|bank ide|ide pemilik|berasal dari ide|rancangan ini", re.IGNORECASE)
-GLANCE_LABELS = ("**Masalah:**", "**Kontribusi:**", "**Ruang eksplorasi:**")
+GLANCE_LABELS = ("**Masalah:**", "**Kontribusi:**", "**Penerapan:**", "**Ruang eksplorasi:**")
 # Potongan teks template yang menandakan bagian belum diisi.
-PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1", "[Judul menyebut objek")
+PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1", "[Judul menyebut objek", "[Bidang penerapan]")
 errors = []
 def check(test, message):
     if not test:
@@ -101,7 +101,9 @@ def main():
             check("exploration" in idea and string_list(idea["exploration"]) and len(idea["exploration"]) >= 2,
                   f"{prefix}: v2 entry needs an exploration array with at least 2 items")
         else:
-            check(not (keys & OPTIONAL_KEYS), f"{prefix}: exploration/related require contribution (v2 structure)")
+            check(not (keys & {"exploration", "related"}), f"{prefix}: exploration/related require contribution (v2 structure)")
+        if "applications" in idea:
+            check(string_list(idea["applications"]) and len(idea["applications"]) >= 4, f"{prefix}: applications needs at least 4 items")
         if "related" in idea:
             check(string_list(idea["related"]) and len(set(idea["related"])) == len(idea["related"]) and ident not in idea["related"],
                   f"{prefix}: related must be unique IDs other than itself")
@@ -125,6 +127,8 @@ def main():
                 errors.append(f"{prefix}: process/meta phrase in catalog field {key}")
         for heading in (HEADINGS_V2 if v2 else HEADINGS):
             check(f"## {heading}" in lines, f"{prefix}: missing heading: {heading}")
+        apps = text.split("## Contoh Penerapan", 1)[-1].split("\n## ", 1)[0] if "## Contoh Penerapan" in lines else ""
+        check(len(re.findall(r"(?m)^- \*\*", apps)) >= 4, f"{prefix}: Contoh Penerapan needs at least 4 bulleted applications")
         if v2:
             glance = text.split("## Sekilas", 1)[-1].split("\n## ", 1)[0]
             for label in GLANCE_LABELS:

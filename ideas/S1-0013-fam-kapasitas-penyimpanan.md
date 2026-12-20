@@ -15,6 +15,7 @@
 
 - **Masalah:** Satu matriks FAM max-min dapat menampung berapa pun pasangan pola, tetapi penambahan pola menimbulkan interferensi, sehingga perlu dibedakan antara pola yang sekadar dimasukkan dan pola yang masih dapat dipanggil dengan galat kecil.
 - **Kontribusi:** Definisi kapasitas efektif yang terukur menurut ambang galat, kurva galat terhadap jumlah pola, dan penjelasan interferensi melalui struktur matriks.
+- **Penerapan:** Perangkat bermemori terbatas, basis pengetahuan sistem pakar, pengenalan rambu, sistem absensi, dan analogi interferensi memori.
 - **Ruang eksplorasi:** Kepadatan pola, dimensi input, urutan penambahan, operator lain, dan pola lama yang paling terdampak.
 
 ## Masalah Penelitian
@@ -26,6 +27,18 @@ Masalahnya adalah mendefinisikan kapasitas secara operasional, yaitu berapa bany
 ## Mengapa Masalah Ini Penting?
 
 Ukuran matriks yang tetap tidak berarti jumlah asosiasi yang dapat dipanggil akurat juga tetap. Definisi kapasitas efektif memungkinkan evaluasi terukur pada model penyimpanan tertentu tanpa membuat klaim tentang semua jenis FAM.
+
+## Contoh Penerapan
+
+Kapasitas efektif menjawab pertanyaan praktis: berapa banyak pola yang aman disimpan dalam satu memori sebelum pola-pola itu saling mengganggu.
+
+- **Perangkat dengan memori terbatas** — Sistem pengenal pola pada mikrokontroler menyimpan satu matriks tetap; kapasitas efektif menentukan berapa kelas yang dapat dikenali dengan andal.
+- **Basis pengetahuan sistem pakar** — Setiap aturan baru menambah asosiasi. Mengetahui kapan aturan mulai saling menutupi membantu memutuskan kapan basis pengetahuan perlu dipecah.
+- **Pengenalan rambu atau simbol** — Menambah jenis rambu yang dikenali menambah pasangan pola; kurva galat menunjukkan batas jumlah rambu sebelum pengenalan memburuk.
+- **Sistem absensi berbasis pola sederhana** — Setiap peserta baru menambah pola tersimpan; kapasitas efektif menunjukkan kapan memori perlu diperbesar atau dirancang ulang.
+- **Analogi interferensi memori** — Fenomena lupa karena informasi baru menutupi yang lama dapat diperagakan secara terukur sebagai bahan pengajaran.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 
@@ -141,3 +154,4 @@ Tentukan ambang utama, rentang K, dan definisi tumpang tindih (misalnya rata-rat
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

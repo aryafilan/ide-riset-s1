@@ -28,6 +28,18 @@ Pewarnaan sah memberi warna berbeda pada titik bertetangga. Greedy memberi titik
 
 Prosedur greedy mudah dijalankan, tetapi hasilnya bergantung pada urutan titik. Pemilihan urutan berpengaruh pada kualitas pewarnaan.
 
+## Contoh Penerapan
+
+Pewarnaan graf memodelkan pembagian sumber daya ketika dua hal yang bertentangan tidak boleh mendapat sumber yang sama; banyak warna adalah banyak sumber yang dipakai.
+
+- **Penjadwalan ujian** — Mata kuliah adalah titik dan dua mata kuliah bertetangga bila ada mahasiswa yang mengambil keduanya. Warna adalah slot ujian. Urutan memasukkan mata kuliah dapat membuat minggu ujian lebih pendek atau lebih panjang tanpa mengubah datanya.
+- **Pembagian frekuensi pemancar** — Pemancar yang berdekatan tidak boleh memakai frekuensi yang sama. Urutan pemrosesan yang baik menghemat pita frekuensi yang terbatas.
+- **Alokasi ruang kelas dan rapat** — Kegiatan yang waktunya bertabrakan tidak boleh memakai ruang yang sama; banyak warna menentukan banyak ruang yang harus disediakan.
+- **Fase lampu lalu lintas** — Arus kendaraan yang saling memotong tidak boleh hijau bersamaan. Lebih sedikit fase berarti waktu tunggu lebih singkat.
+- **Alokasi register pada kompiler** — Variabel yang aktif bersamaan tidak boleh berbagi register. Program kompiler memakai pewarnaan greedy, sehingga urutan titik memengaruhi kecepatan program hasil kompilasi.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+
 ## Rumusan Masalah
 
 **Pertanyaan utama:** Pada kelas graf apa perubahan urutan titik menimbulkan perbedaan jumlah warna greedy, dan strategi urutan mana yang konsisten atau tidak konsisten?
@@ -82,3 +94,4 @@ Tentukan jumlah graf dan pengulangan acak sesuai kemampuan perangkat, serta atur
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

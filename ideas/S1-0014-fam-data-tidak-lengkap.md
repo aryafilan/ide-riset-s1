@@ -15,6 +15,7 @@
 
 - **Masalah:** Komponen input yang tidak terbaca sering diisi nol atau nilai tengah, padahal nilainya tidak diketahui, sehingga belum jelas seberapa besar ketidakpastian keluaran FAM akibat data hilang dan kapan pengisian sederhana menyesatkan.
 - **Kontribusi:** Batas bawah dan atas keluaran yang dapat dibuktikan, ukuran lebar ketidakpastian, dan perbandingan adil dengan imputasi sederhana pada data hilang yang sama.
+- **Penerapan:** Sensor pemantauan yang mati, survei dengan jawaban kosong, diagnosis kerusakan mesin, citra tertutup sebagian, dan seleksi berkas tidak lengkap.
 - **Ruang eksplorasi:** Data hilang terarah dibandingkan acak, imputasi dari data latih, syarat keluaran tetap pasti, gabungan dengan gangguan, dan operator lain.
 
 ## Masalah Penelitian
@@ -26,6 +27,18 @@ Masalahnya adalah mengukur seberapa besar ketidakpastian keluaran FAM akibat dat
 ## Mengapa Masalah Ini Penting?
 
 Memperlakukan data yang hilang sebagai angka nol dapat mengubah makna fuzzy. Mengetahui rentang keluaran membantu memisahkan hasil yang tetap stabil dari hasil yang belum dapat ditentukan.
+
+## Contoh Penerapan
+
+Batas bawah dan atas keluaran memberi pesan yang praktis: keputusan sudah pasti walaupun data tidak lengkap, atau data tambahan memang diperlukan.
+
+- **Sensor yang mati pada sistem pemantauan** — Stasiun cuaca atau sensor pertanian kadang tidak mengirim data. Komponen keluaran yang tetap pasti dapat langsung dipakai, sedangkan yang intervalnya lebar menandakan sensor harus diperbaiki dahulu.
+- **Survei dengan jawaban kosong** — Responden melewati sebagian pertanyaan; batas keluaran menunjukkan apakah kategori responden tetap dapat ditentukan tanpa menebak jawabannya.
+- **Diagnosis kerusakan mesin** — Bila sebagian sensor rusak, teknisi dapat melihat kerusakan mana yang sudah pasti dan mana yang perlu pemeriksaan tambahan.
+- **Pengenalan citra yang tertutup sebagian** — Bagian citra yang tertutup diperlakukan sebagai nilai tidak diketahui, bukan nol; interval keluaran menunjukkan apakah objek masih dapat dikenali.
+- **Seleksi berkas tidak lengkap** — Pada seleksi administrasi, batas keluaran menunjukkan pelamar yang keputusannya sudah pasti dan pelamar yang perlu diminta melengkapi berkas.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 
@@ -139,3 +152,4 @@ Pilih ukuran input, distribusi mask, dan definisi keluaran yang cukup pasti (mis
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

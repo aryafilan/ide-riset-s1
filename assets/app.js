@@ -47,7 +47,7 @@ function buildEntries() {
   ].map(entry=>{
     const d=entry.data;
     const related=entry.kind==="idea" ? (parents.get(d.id)||[]) : [];
-    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.method,d.result,d.importance,d.potential,d.minimum_output,d.contribution,...(d.exploration||[]),
+    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.method,d.result,d.importance,d.potential,d.minimum_output,d.contribution,...(d.exploration||[]),...(d.applications||[]),
       ...(d.tags||[]),...d.fields.map(f=>FIELD[f]||f),...d.fields,
       ...(d.extensions||[]).flatMap(p=>[p.id,p.title,p.proposal]),...related.flatMap(r=>[r.title,r.author,r.year,r.summary])];
     return {...entry,haystack:normalize(text.join(" "))};
@@ -69,6 +69,11 @@ function ideaDetail(d) {
   const research=element("section");
   research.append(element("h2",d.contribution?"Masalah":"Gagasan Penelitian"),element("p",d.summary));
   if(d.contribution) research.append(element("h2","Kontribusi"),element("p",d.contribution));
+  if(d.applications && d.applications.length){
+    const list=element("ul",null,"idea-explore");
+    d.applications.forEach(x=>list.append(element("li",x)));
+    research.append(element("h2","Contoh Penerapan"),list);
+  }
   if(d.exploration && d.exploration.length){
     const list=element("ul",null,"idea-explore");
     d.exploration.forEach(x=>list.append(element("li",x)));

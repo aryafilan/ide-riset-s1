@@ -17,6 +17,7 @@
 
 - **Masalah:** [Satu kalimat: apa yang belum jelas, belum diketahui, atau sering keliru dipahami pada objek ini.]
 - **Kontribusi:** [Satu kalimat: apa yang akan dihasilkan mahasiswa secara konkret (prosedur, kurva, karakterisasi, bukti terbatas, katalog kasus), tanpa klaim kebaruan.]
+- **Penerapan:** [Satu kalimat yang menyebut bidang-bidang penerapan dari bagian Contoh Penerapan.]
 - **Ruang eksplorasi:** [Satu kalimat berisi 3–5 cabang yang dapat dipilih setelah luaran minimum.]
 
 [Bagian ini dibaca pertama oleh mahasiswa dan ditampilkan sebagai kotak ringkasan. Tulis tanpa notasi yang belum didefinisikan. Di seluruh uraian publik, langsung masuk ke isi tanpa label proses seperti "Gagasan usulan awal:" atau "Berasal dari ide pemilik:".]
@@ -28,6 +29,17 @@
 ## Mengapa Masalah Ini Penting?
 
 [Alasan matematis dan/atau praktis yang spesifik. Hindari klaim kebaruan atau manfaat yang tidak dapat dibuktikan.]
+
+## Contoh Penerapan
+
+[Satu atau dua kalimat yang menerjemahkan objek matematika ke dunia nyata: titik, sisi, bobot, atau keluaran itu mewakili apa.]
+
+- **[Bidang penerapan]** — [Narasi singkat: apa yang dimodelkan, keputusan apa yang dibantu oleh hasil penelitian, dan mengapa itu berguna. Contoh: mengetahui jalur penghubung terpenting membantu mengawasi dan menyisipkan klarifikasi fakta sebelum disinformasi menyeberang ke kelompok lain.]
+- **[Bidang penerapan]** — [Narasi.]
+- **[Bidang penerapan]** — [Narasi.]
+- **[Bidang penerapan]** — [Narasi. Minimal empat penerapan dari bidang berbeda; lima lebih baik.]
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 

@@ -32,6 +32,7 @@ Slug huruf kecil ASCII, angka dan tanda hubung; pertahankan path tetap setelah d
       "importance": "Mengapa masalah tersebut penting.",
       "potential": "Potensi temuan, bukan hasil yang telah terbukti.",
       "minimum_output": "Luaran minimum yang realistis.",
+      "applications": ["Penerapan 1", "Penerapan 2", "Penerapan 3", "Penerapan 4"],
       "contribution": "Kontribusi konkret yang diharapkan.",
       "exploration": ["Cabang eksplorasi 1", "Cabang eksplorasi 2", "Cabang eksplorasi 3"],
       "related": ["S1-0002"],
@@ -46,7 +47,7 @@ Slug huruf kecil ASCII, angka dan tanda hubung; pertahankan path tetap setelah d
 }
 ```
 
-Semua field contoh di atas wajib untuk ide baru dan ide yang direvisi ke struktur template terbaru. Entri lama yang belum direvisi boleh tanpa `contribution`, `exploration`, dan `related`; validator memeriksanya dengan heading lama. Begitu `contribution` diisi, entri dianggap memakai struktur terbaru: `exploration` (minimal dua butir) wajib, dan Markdown wajib memuat heading Sekilas, Masalah Penelitian, Kontribusi yang Diharapkan, dan Arah Eksplorasi. `summary` sebaiknya menyatakan masalahnya. `related` opsional dan hanya berisi ID yang ada. Nilai yang diterima:
+Semua field contoh di atas wajib untuk ide baru dan ide yang direvisi ke struktur template terbaru. Entri lama yang belum direvisi boleh tanpa `contribution`, `exploration`, dan `related`; validator memeriksanya dengan heading lama. Begitu `contribution` diisi, entri dianggap memakai struktur terbaru: `exploration` (minimal dua butir) wajib, dan Markdown wajib memuat heading Sekilas, Masalah Penelitian, Kontribusi yang Diharapkan, dan Arah Eksplorasi. `summary` sebaiknya menyatakan masalahnya. `applications` berisi label singkat minimal empat bidang penerapan yang sama dengan bagian Contoh Penerapan; Markdown semua ide wajib memuat bagian itu dengan minimal empat butir. `related` opsional dan hanya berisi ID yang ada. Nilai yang diterima:
 
 | Kunci | Nilai |
 | --- | --- |

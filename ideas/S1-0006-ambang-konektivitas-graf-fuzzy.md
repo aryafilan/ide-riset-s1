@@ -28,6 +28,18 @@ Semua titik tetap dipertahankan dalam setiap potongan. Untuk $\alpha_1<\alpha_2$
 
 Ambang yang berbeda dapat menghasilkan gambaran jaringan yang berbeda. Analisis membantu memahami informasi konektivitas yang hilang saat sisi lemah diabaikan.
 
+## Contoh Penerapan
+
+Derajat keanggotaan sisi menggambarkan kekuatan hubungan; ambang menentukan hubungan mana yang dianggap cukup kuat, sehingga perubahan komponen menunjukkan kapan suatu jaringan terpecah.
+
+- **Ruang gema dan disinformasi** — Kekuatan hubungan antarakun diukur dari frekuensi interaksi. Kelompok yang tetap utuh pada ambang tinggi adalah kelompok tertutup tempat hoaks mudah berputar; anggota penghubung antarkelompok menjadi sasaran klarifikasi fakta.
+- **Deteksi komunitas pertemanan** — Pada ambang rendah semua orang terhubung, pada ambang tinggi muncul kelompok inti. Ambang saat graf terpecah menunjukkan struktur komunitas yang sebenarnya.
+- **Kelayakan jalan pada musim hujan** — Derajat keanggotaan menyatakan kelayakan ruas jalan. Ambang terakhir yang masih menghubungkan seluruh desa menunjukkan standar minimum perbaikan yang harus dicapai.
+- **Pengelompokan data dan citra** — Graf kemiripan antardata dipotong pada suatu ambang untuk membentuk kelompok; penelitian ini menjelaskan bagaimana banyak kelompok berubah ketika ambang digeser.
+- **Kerja sama antardaerah** — Kekuatan hubungan dagang atau kerja sama antarkabupaten. Ambang saat jaringan terpecah menunjukkan daerah yang hanya terhubung lewat hubungan lemah dan perlu diperkuat.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+
 ## Rumusan Masalah
 
 **Pertanyaan utama:** Bagaimana peningkatan ambang keanggotaan sisi memengaruhi jumlah dan ukuran komponen terhubung pada beberapa topologi graf fuzzy?
@@ -83,3 +95,4 @@ Pilih konvensi keanggotaan sisi dan cara menyajikan interval ambang agar kasus n
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

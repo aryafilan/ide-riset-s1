@@ -15,6 +15,7 @@
 
 - **Masalah:** Rata-rata jarak (indeks Wiener) sering dipakai untuk meringkas seberapa "rapat" suatu jaringan pohon, padahal dua pohon dengan banyak titik dan rata-rata jarak yang persis sama dapat memiliki sebaran jarak yang berbeda; belum jelas bagaimana letak percabangan menentukan sebaran itu.
 - **Kontribusi:** Rumus atau prosedur pencacahan banyak pasangan titik pada setiap jarak, dinyatakan dari letak dan banyak cabang, beserta contoh pohon yang rata-ratanya sama tetapi sebarannya berbeda.
+- **Penerapan:** Struktur organisasi, deskriptor molekul, distribusi air dan listrik, jaringan sensor nirkabel, dan penyebaran informasi berantai.
 - **Ruang eksplorasi:** Cabang bertingkat, pencarian pohon berbeda dengan sebaran sama, susunan ekstrem untuk jarak terjauh, dan perbandingan dengan ukuran jarak lain.
 
 ## Masalah Penelitian
@@ -26,6 +27,18 @@ Ambil dua pohon dengan 8 titik yang masing-masing tersusun dari batang tiga titi
 ## Mengapa Masalah Ini Penting?
 
 Sebaran jarak memberi informasi lebih rinci daripada rata-rata: berapa pasangan yang dapat berkomunikasi cepat dan berapa yang harus menempuh jalur panjang. Dalam kimia matematis, indeks berbasis jarak dipakai untuk membedakan struktur molekul; contoh di atas menunjukkan bahwa satu indeks saja dapat gagal membedakan dua struktur.
+
+## Contoh Penerapan
+
+Sebaran jarak pada pohon menggambarkan berapa banyak pasangan yang dapat terhubung cepat dan berapa yang harus menempuh banyak langkah dalam struktur bercabang.
+
+- **Struktur organisasi** — Unit kerja tersusun bertingkat. Letak unit pada struktur menentukan berapa pasang pegawai yang butuh banyak perantara untuk berkoordinasi; dua struktur dengan rata-rata sama dapat berbeda jauh dalam jumlah pasangan yang sulit berkomunikasi.
+- **Kimia molekul** — Indeks Wiener dipakai untuk memperkirakan sifat molekul seperti titik didih alkana. Contoh molekul dengan indeks sama tetapi sebaran berbeda menunjukkan perlunya deskriptor yang lebih kaya.
+- **Jaringan distribusi air dan listrik desa** — Jaringan radial berbentuk pohon. Letak percabangan memengaruhi berapa rumah yang jauh dari sumber, sehingga dapat dipakai untuk merencanakan letak penguat tekanan atau trafo.
+- **Jaringan sensor nirkabel** — Data dikirim lewat pohon perutean. Banyak pasangan berjarak jauh berarti lebih banyak lompatan dan konsumsi baterai yang lebih besar.
+- **Penyebaran informasi berantai** — Pesan yang diteruskan dari grup ke grup membentuk pohon. Sebaran jarak menunjukkan berapa banyak orang menerima informasi dengan cepat, dan di cabang mana klarifikasi fakta perlu disisipkan agar sampai lebih dulu.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 
@@ -123,3 +136,4 @@ Tetapkan apakah kasus tanpa cabang dan batang dengan satu titik disertakan sebag
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Dirumuskan ulang: judul menyebut pengaruh letak percabangan terhadap sebaran jarak; pohon ulat menjadi kasus uji awal; ditambahkan Sekilas, masalah penelitian dengan contoh rata-rata sama tetapi sebaran berbeda, kontribusi, subpertanyaan, dan arah eksplorasi.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

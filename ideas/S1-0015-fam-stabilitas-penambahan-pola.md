@@ -15,6 +15,7 @@
 
 - **Masalah:** Menambahkan satu asosiasi baru ke FAM max-min dapat diam-diam merusak recall pola lama, sehingga perlu diketahui kapan pembaruan aman dan elemen matriks mana yang menjadi penyebabnya.
 - **Kontribusi:** Syarat stabilitas yang dapat dihitung dari identitas pembaruan, ukuran dampak bagi setiap pola lama, dan diagnosis kasus stabil maupun tidak stabil.
+- **Penerapan:** Sistem rekomendasi, penambahan aturan sistem pakar, penyaring spam, uji regresi perangkat lunak, dan pengenalan pengguna baru.
 - **Ruang eksplorasi:** Penambahan beruntun, kestabilan dengan toleransi, penyaringan kandidat, operator lain, dan ketahanan setelah pembaruan.
 
 ## Masalah Penelitian
@@ -26,6 +27,18 @@ Masalahnya adalah menentukan kapan penambahan satu asosiasi tidak mengubah recal
 ## Mengapa Masalah Ini Penting?
 
 Dua memori dengan jumlah asosiasi sama dapat berbeda dampaknya ketika menerima pembaruan. Menghubungkan perubahan elemen matriks dengan perubahan output memungkinkan diagnosis matematis tentang interferensi.
+
+## Contoh Penerapan
+
+Banyak sistem terus menerima informasi baru. Syarat stabilitas memberi cara memeriksa sebelum pembaruan apakah informasi lama akan tetap dipanggil dengan benar.
+
+- **Sistem rekomendasi yang terus diperbarui** — Kategori produk baru ditambahkan tanpa merusak rekomendasi untuk kategori lama; kandidat yang berisiko dapat disaring lebih dulu.
+- **Penambahan aturan pada sistem pakar** — Aturan baru diperiksa dengan identitas pembaruan sebelum dimasukkan, sehingga kesimpulan lama tidak berubah diam-diam.
+- **Penyaring pesan spam** — Pola spam baru ditambahkan secara berkala; pemeriksaan stabilitas mencegah pesan sah yang sebelumnya lolos ikut tersaring.
+- **Uji regresi perangkat lunak** — Gagasan yang sama dengan uji regresi: memastikan pembaruan tidak merusak fungsi yang sudah berjalan, kini dalam bentuk matematis yang dapat dihitung.
+- **Pengenalan pengguna baru** — Sistem pengenal pola sederhana yang menambah pengguna baru perlu memastikan pengguna lama tetap dikenali dengan benar.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 
@@ -141,3 +154,4 @@ Sepakati ukuran kemiripan input, kriteria target berbeda, dan apakah hanya kesta
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

@@ -15,6 +15,7 @@
 
 - **Masalah:** Galat recall FAM max-min pada input terganggu bercampur antara kesalahan bawaan memori dan efek gangguan itu sendiri, sehingga belum jelas seberapa besar gangguan yang masih dapat ditoleransi dan komponen mana yang paling menentukan.
 - **Kontribusi:** Prosedur yang memisahkan galat bawaan dari galat akibat gangguan, kurva toleransi empiris terhadap besar dan arah gangguan, serta katalog kasus gagal yang dijelaskan melalui komponen penentu maksimum.
+- **Penerapan:** Deteksi kerusakan mesin, pengenalan huruf hasil pindai, sortasi mutu panen, sistem rekomendasi, dan pembelajaran konsep AI.
 - **Ruang eksplorasi:** Arah gangguan, gangguan terarah pada komponen dominan, tingkat tumpang tindih pola, operator max-product, dan perbandingan dengan batas analitis.
 
 ## Masalah Penelitian
@@ -26,6 +27,18 @@ Masalahnya adalah bagaimana mengukur ketahanan satu memori yang sudah dibentuk s
 ## Mengapa Masalah Ini Penting?
 
 Kesalahan yang tercipta oleh tumpang tindih pola tidak boleh dianggap efek gangguan pengukuran. Memisahkan keduanya membantu menjelaskan kapan memori masih berguna dan bagaimana pola atau komponen tertentu memengaruhi perubahan hasil.
+
+## Contoh Penerapan
+
+FAM memanggil kembali pola tersimpan dari masukan; ketahanan terhadap gangguan menentukan apakah sistem tetap memberi keluaran yang benar ketika data masukan tidak sempurna.
+
+- **Deteksi kerusakan mesin dari sensor** — Pola getaran atau suhu dari sensor selalu berderau. Batas toleransi menunjukkan seberapa besar derau yang masih membuat sistem mengenali jenis kerusakan dengan benar.
+- **Pengenalan huruf dari hasil pindai** — Dokumen yang buram atau terlipat memberi pola piksel yang terganggu; pemisahan galat bawaan dan galat gangguan menunjukkan sumber kesalahan pengenalan.
+- **Sortasi mutu hasil panen** — Warna dan ukuran buah diukur kamera dengan pencahayaan berubah-ubah. Komponen yang paling menentukan keluaran perlu diukur paling teliti.
+- **Sistem rekomendasi berbasis profil** — Profil pengguna dari isian yang tidak akurat; ketahanan memori menentukan apakah rekomendasi tetap masuk akal.
+- **Pembelajaran konsep kecerdasan buatan** — Model kecil yang dapat dihitung tangan memperlihatkan secara jelas mengapa sistem kecerdasan buatan dapat salah ketika data masukannya sedikit berubah.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 
@@ -141,3 +154,4 @@ Pilih nilai toleransi yang bermakna bagi target fuzzy serta cara membentuk pola 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

@@ -15,6 +15,7 @@
 
 - **Masalah:** Pilihan t-norm (minimum atau perkalian) mengubah matriks dan keluaran FAM, tetapi keluaran yang lebih kecil belum tentu lebih salah, sehingga belum jelas pada konfigurasi pola apa pilihan operator benar-benar mengubah galat.
 - **Kontribusi:** Pembandingan berpasangan yang adil antara FAM max-min dan max-product, pemetaan kelompok pola tempat keduanya berbeda atau identik, dan penjelasan perbedaan melalui contoh kecil.
+- **Penerapan:** Sistem pakar kendaraan, klasifikasi mutu produk, perangkat tertanam, pencocokan pola citra, dan pengajaran logika fuzzy.
 - **Ruang eksplorasi:** T-norm Łukasiewicz, pemisahan efek encoding dan recall, pengaruh gangguan, syarat keluaran identik, dan kapasitas per operator.
 
 ## Masalah Penelitian
@@ -26,6 +27,18 @@ Masalahnya adalah menentukan kapan pilihan operator penting bagi galat rekonstru
 ## Mengapa Masalah Ini Penting?
 
 Operator minimum cenderung mempertahankan nilai yang lebih rendah dari pasangan, sedangkan perkalian menurunkannya lebih jauh. Nilai keluaran yang lebih kecil belum tentu lebih salah: apabila model semula melebihkan target, pengurangan justru dapat membantu.
+
+## Contoh Penerapan
+
+Pilihan t-norm adalah keputusan perancang sistem fuzzy. Mengetahui kapan pilihan itu memengaruhi galat membantu perancang memilih operator yang paling sesuai, atau yang paling murah dihitung bila hasilnya setara.
+
+- **Sistem pakar diagnosis kerusakan kendaraan** — Gejala dipetakan ke jenis kerusakan; operator yang berbeda dapat menghasilkan rekomendasi perbaikan yang berbeda untuk gejala samar.
+- **Klasifikasi mutu produk** — Ciri produk dinilai dengan derajat keanggotaan. Bila data hanya bernilai biner, pilihan operator tidak berpengaruh, sehingga perancang dapat memilih yang paling sederhana.
+- **Perangkat tertanam berdaya rendah** — Mikrokontroler murah mempunyai daya hitung terbatas; mengetahui kapan minimum dan perkalian setara membantu menghemat komputasi.
+- **Pencocokan pola citra sederhana** — Pola citra kecil disimpan dan dipanggil kembali; pemilihan operator memengaruhi seberapa tajam pola hasil rekonstruksi.
+- **Pengajaran logika fuzzy** — Perbandingan operator pada contoh kecil memperlihatkan secara konkret bahwa operasi "dan" pada logika fuzzy memiliki lebih dari satu pilihan yang sah.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 
@@ -139,3 +152,4 @@ Sepakati desain kelompok pola dan tingkat gangguan; pembandingan tahap encoding 
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

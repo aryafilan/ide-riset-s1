@@ -28,6 +28,18 @@ Pada model linear, hanya posisi berurutan yang bertetangga. Pada model melingkar
 
 Penutupan susunan linear menjadi lingkaran mengubah kondisi batas. Masalah memberi latihan pencacahan, pemodelan kasus, dan rekurensi.
 
+## Contoh Penerapan
+
+Angka 1 menyatakan posisi yang dipilih dan syarat tanpa dua angka 1 bertetangga menyatakan larangan bersebelahan. Susunan lurus dan melingkar muncul dalam banyak masalah penempatan dan penjadwalan.
+
+- **Penempatan tempat duduk berjarak** — Berapa cara menempatkan $k$ peserta ujian pada satu baris kursi tanpa bersebelahan, dan bagaimana jawabannya berubah pada meja bundar.
+- **Jadwal tugas jaga** — Pegawai tidak boleh berjaga dua hari berturut-turut. Jadwal mingguan yang berulang berbentuk melingkar karena hari Minggu bertetangga dengan Senin berikutnya.
+- **Penempatan pemancar di jalan lurus atau lingkar** — Pemancar yang bersebelahan saling mengganggu. Pencacahan menunjukkan banyak konfigurasi yang aman di jalan lurus maupun jalan lingkar.
+- **Kode penyimpanan data** — Pada penyimpanan magnetik dan transmisi, kode yang menghindari angka 1 berurutan mengurangi kesalahan baca; banyak kode yang tersedia adalah hasil pencacahan ini.
+- **Pola tanam dan dekorasi** — Tanaman tertentu tidak boleh ditanam bersebelahan di bedeng lurus atau di sekeliling kolam; pola lampu hias melingkar juga memiliki larangan serupa.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+
 ## Rumusan Masalah
 
 **Pertanyaan utama:** Bagaimana kondisi ketetanggaan melingkar mengubah banyak string biner yang sah dengan tepat $k$ angka satu dibandingkan kondisi linear?
@@ -82,3 +94,4 @@ Gunakan posisi berlabel pada seluruh bagian. Jika ingin mengidentifikasi rotasi,
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

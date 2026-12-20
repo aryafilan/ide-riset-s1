@@ -28,6 +28,18 @@ Untuk lintasan $P$, panjang berbobotnya $L(P)=\sum_{e\in P}w(e)$. Lintasan awal 
 
 Jika bobot sisi tidak pasti, lintasan pilihan dapat berubah walaupun struktur graf tetap. Analisis membantu memahami kestabilan keputusan rute.
 
+## Contoh Penerapan
+
+Bobot sisi menggambarkan waktu tempuh, biaya, atau risiko yang dapat berubah; batas kestabilan menunjukkan seberapa besar perubahan yang masih dapat ditoleransi sebelum keputusan rute harus diganti.
+
+- **Aplikasi navigasi dan ojek daring** — Kemacetan menaikkan bobot satu ruas. Rute yang stabil tidak perlu dihitung ulang untuk perubahan kecil, sedangkan rute yang rapuh perlu dipantau lebih ketat.
+- **Rute evakuasi bencana** — Ruas yang mulai tergenang atau tertutup asap menaikkan bobotnya. Batas kestabilan memberi tanda kapan petugas harus mengalihkan rute evakuasi.
+- **Biaya logistik** — Kenaikan tarif tol atau biaya bahan bakar pada satu ruas dapat diuji: apakah rute pengiriman tetap optimal, atau sudah waktunya pindah jalur.
+- **Perutean jaringan internet** — Protokol perutean memilih jalur terpendek berdasarkan latensi. Mengetahui tautan yang paling sensitif membantu mencegah perubahan rute yang terlalu sering.
+- **Prioritas pemeliharaan jalan** — Ruas yang perubahan kecil bobotnya langsung mengubah banyak rute terbaik adalah ruas kritis; ruas ini layak didahulukan dalam pemeliharaan.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+
 ## Rumusan Masalah
 
 **Pertanyaan utama:** Bagaimana perubahan bobot satu sisi memengaruhi kestabilan lintasan terpendek antara pasangan titik tertentu?
@@ -82,3 +94,4 @@ Tetapkan grid perubahan bobot, kriteria ikatan, dan batas ukuran graf sebelum ek
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

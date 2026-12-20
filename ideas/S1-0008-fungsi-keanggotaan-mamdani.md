@@ -28,6 +28,18 @@ Fungsi keanggotaan segitiga dan trapesium ditentukan oleh parameter batas yang e
 
 Bentuk fungsi keanggotaan adalah keputusan pemodelan. Perubahannya dapat memengaruhi keluaran, khususnya di daerah peralihan kategori.
 
+## Contoh Penerapan
+
+Sistem Mamdani dipakai untuk kendali dan keputusan berbasis aturan seperti "jika suhu tinggi maka kipas cepat". Bentuk fungsi keanggotaan adalah pilihan perancang, sehingga pengaruhnya pada keluaran menentukan seberapa hati-hati pilihan itu harus dibuat.
+
+- **Pengendali kipas atau AC otomatis** — Suhu dan kelembapan menentukan kecepatan kipas. Perbedaan keluaran di daerah peralihan, misalnya antara "hangat" dan "panas", terasa langsung sebagai perubahan kenyamanan dan konsumsi listrik.
+- **Irigasi pertanian** — Kelembapan tanah dan suhu menentukan lama penyiraman. Selisih keluaran antara bentuk segitiga dan trapesium berarti selisih pemakaian air.
+- **Perencanaan jumlah produksi** — Permintaan dan persediaan menentukan jumlah produksi UMKM. Mengetahui seberapa besar pengaruh bentuk fungsi keanggotaan mencegah produksi berlebih atau kurang.
+- **Lampu lalu lintas adaptif** — Panjang antrean dan arus kendaraan menentukan lama lampu hijau; keluaran yang terlalu peka terhadap bentuk fungsi membuat pengaturan tidak konsisten.
+- **Penilaian kinerja atau nilai akhir** — Nilai tugas dan ujian diubah menjadi predikat. Mahasiswa atau pegawai di daerah batas antarpredikat paling terdampak oleh pilihan bentuk fungsi.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+
 ## Rumusan Masalah
 
 **Pertanyaan utama:** Pada bagian domain input mana perubahan bentuk fungsi keanggotaan input menyebabkan perbedaan keluaran terkecil atau terbesar dalam satu sistem Mamdani tetap?
@@ -82,3 +94,4 @@ Tentukan basis aturan dan parameter pembanding yang adil, terutama kesetaraan ba
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.

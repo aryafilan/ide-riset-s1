@@ -29,6 +29,7 @@ Mahasiswa memilih topik dari tiga hal: masalah apa yang belum jelas, apa yang ak
 
 - **Masalah penelitian** ditulis sebagai gejala konkret, bukan sekadar topik: hasil contoh kecil yang mengejutkan, dua sumber galat yang bercampur, atau sifat yang berlaku pada satu kasus tetapi gagal pada kasus lain. Tutup dengan kalimat "Masalahnya adalah ...".
 - **Kontribusi yang diharapkan** menyebut keluaran konkret (prosedur, kurva, karakterisasi, bukti terbatas, katalog kasus gagal) dan membedakannya dari fakta yang sudah diketahui dan hanya dipakai sebagai pemeriksaan. Ini bukan klaim kebaruan.
+- **Contoh penerapan** berisi minimal empat (lebih baik lima) narasi dari bidang berbeda. Setiap narasi menerjemahkan objek matematika ke dunia nyata dan menyebut keputusan yang dibantu, misalnya: mengetahui jalur penghubung terpenting dalam jaringan akun membantu mengawasi dan menyisipkan klarifikasi fakta sebelum disinformasi menyeberang ke kelompok lain. Penerapan adalah motivasi, bukan klaim hasil; tutup dengan kalimat bahwa penerapan nyata memerlukan data dan validasi tersendiri.
 - **Arah eksplorasi** berisi 3–5 cabang setelah luaran minimum; setiap cabang memuat pertanyaan dan variabel yang divariasikan, serta tautan ke ide terkait bila ada. Cabang adalah pilihan, bukan beban wajib.
 
 ### Implikasi Per Bidang

@@ -15,6 +15,13 @@
       "importance": "Sisi yang bukan jembatan pun tidak sama pengaruhnya terhadap jarak. Dengan analisis ini kita bisa membedakan sisi yang memutus hubungan dari sisi yang sekadar membuat lintasan lebih panjang.",
       "potential": "Menghapus jembatan pasti memisahkan sebagian pasangan titik, sedangkan menghapus sisi lain bisa memperpanjang jarak dengan kadar yang berbeda-beda.",
       "minimum_output": "Peta dampak setiap sisi, analisis pada sedikitnya tiga kelas graf, dan pengecekan dengan kasus-kasus kecil.",
+      "applications": [
+        "Penangkalan disinformasi",
+        "Jalur evakuasi dan banjir",
+        "Jaringan komputer",
+        "Pengendalian penyebaran penyakit",
+        "Rantai pasok"
+      ],
       "difficulty": "menengah",
       "status": "ready",
       "data": "sintetis",
@@ -42,6 +49,13 @@
       "importance": "Banyak jaringan dibangun dari pola berulang. Mengetahui kapan sisi tambahan benar-benar mengurangi kebutuhan titik pengawas menunjukkan bahwa lebih banyak koneksi tidak selalu berarti lebih efisien.",
       "potential": "Penghematan dapat bersifat periodik terhadap ukuran graf, dan pola dengan sisi lebih sedikit mungkin lebih efisien per sisi; pada beberapa ukuran penambahan sisi tidak menghemat apa pun.",
       "minimum_output": "Bilangan dominasi eksak untuk ukuran kecil, konstruksi dan batas terbukti untuk setiap pola pintasan, serta perbandingan efisiensi antarpola.",
+      "applications": [
+        "Pos pemadam kebakaran atau ambulans",
+        "Kamera dan penjaga gudang",
+        "Pemancar Wi-Fi",
+        "Moderator komunitas daring",
+        "Sensor jaringan pipa atau jalan"
+      ],
       "contribution": "Bilangan dominasi eksak untuk ukuran kecil, konstruksi dan batas terbukti untuk beberapa pola sisi pintasan, serta ukuran titik yang dihemat per sisi tambahan.",
       "exploration": [
         "Graf dasar lain: prisma, kisi tiga baris, tangga Möbius",
@@ -79,6 +93,13 @@
       "importance": "Algoritma greedy mudah dijalankan, tetapi hasilnya bisa berbeda hanya karena urutan titiknya berbeda. Jadi, pilihan urutan ikut menentukan bagus tidaknya pewarnaan.",
       "potential": "Akan terlihat selisih banyak warna dan perbedaan kinerja di tiap keluarga graf. Bisa jadi tidak ada satu urutan yang selalu paling baik.",
       "minimum_output": "Program untuk ketiga strategi, pengecekan bahwa pewarnaannya sah, pembanding hasil optimal pada graf kecil, dan tabel perbandingan.",
+      "applications": [
+        "Penjadwalan ujian",
+        "Pembagian frekuensi pemancar",
+        "Alokasi ruang",
+        "Fase lampu lalu lintas",
+        "Alokasi register kompiler"
+      ],
       "difficulty": "dasar",
       "status": "ready",
       "data": "sintetis",
@@ -106,6 +127,13 @@
       "importance": "Dalam praktik, bobot sisi sering tidak pasti. Lintasan terbaik bisa berganti walaupun bentuk grafnya sama. Penelitian ini membantu memahami seberapa stabil pilihan rute.",
       "potential": "Rentang perubahan bobot yang membuat suatu lintasan tetap optimal, dan kondisi saat lintasan lain mengambil alih.",
       "minimum_output": "Perhitungan manual pada beberapa graf kecil, ukuran stabilitas berdasarkan perubahan bobot, dan percobaan pada graf sintetis.",
+      "applications": [
+        "Navigasi dan ojek daring",
+        "Rute evakuasi",
+        "Biaya logistik",
+        "Perutean internet",
+        "Prioritas pemeliharaan jalan"
+      ],
       "difficulty": "menengah",
       "status": "ready",
       "data": "sintetis",
@@ -133,6 +161,13 @@
       "importance": "Rata-rata jarak atau indeks Wiener sering dipakai sebagai ringkasan tunggal, padahal dapat gagal membedakan dua struktur. Sebaran jarak menunjukkan berapa pasangan yang dekat dan berapa yang berjauhan.",
       "potential": "Rumus pencacahan dari letak cabang, serta contoh pohon dengan rata-rata jarak sama tetapi sebaran berbeda yang dijelaskan melalui jenis pasangan titik.",
       "minimum_output": "Rumus atau prosedur pencacahan terverifikasi, perbandingan beberapa susunan cabang, dan sedikitnya satu contoh terperiksa dengan rata-rata sama tetapi sebaran berbeda.",
+      "applications": [
+        "Struktur organisasi",
+        "Deskriptor molekul",
+        "Distribusi air dan listrik",
+        "Jaringan sensor nirkabel",
+        "Penyebaran informasi berantai"
+      ],
       "contribution": "Rumus atau prosedur pencacahan pasangan titik pada setiap jarak dari letak dan banyak cabang, beserta contoh pohon dengan rata-rata jarak sama tetapi sebaran berbeda.",
       "exploration": [
         "Cabang bertingkat",
@@ -168,6 +203,13 @@
       "importance": "Ambang yang berbeda bisa memberi gambaran jaringan yang berbeda pula. Penelitian ini memperlihatkan informasi keterhubungan apa yang hilang ketika sisi-sisi lemah diabaikan.",
       "potential": "Nilai ambang saat banyak komponen berubah, ambang terakhir saat graf masih terhubung, dan pola kepekaan pada bentuk graf yang berbeda.",
       "minimum_output": "Definisi graf potongan ambang, tabel banyak komponen, analisis beberapa graf, dan pengecekan bahwa perubahannya berjalan runtut.",
+      "applications": [
+        "Ruang gema dan disinformasi",
+        "Deteksi komunitas",
+        "Kelayakan jalan musim hujan",
+        "Pengelompokan data",
+        "Kerja sama antardaerah"
+      ],
       "difficulty": "menengah",
       "status": "ready",
       "data": "sintetis",
@@ -195,6 +237,13 @@
       "importance": "Metode defuzzifikasi biasanya dipilih begitu saja saat merancang metode. Padahal penting untuk tahu kapan pilihan itu membuat keputusan tetap sama dan kapan membuatnya berbeda.",
       "potential": "Kondisi penilaian yang berdekatan atau tidak simetris yang memicu perubahan peringkat, serta skenario yang peringkatnya tetap.",
       "minimum_output": "Perbandingan tiga aturan defuzzifikasi pada skenario simulasi yang sama, ukuran perubahan peringkat, dan contoh kasus saat peringkat berubah.",
+      "applications": [
+        "Seleksi beasiswa",
+        "Pemilihan pemasok",
+        "Lokasi fasilitas",
+        "Rekrutmen pegawai",
+        "Prioritas program desa"
+      ],
       "difficulty": "menengah",
       "status": "draft",
       "data": "sintetis",
@@ -222,6 +271,13 @@
       "importance": "Bentuk fungsi keanggotaan adalah pilihan pemodel. Pilihan ini bisa mengubah keluaran, terutama di daerah peralihan antarkategori.",
       "potential": "Daerah input yang menghasilkan perbedaan keluaran besar, dan daerah yang hasilnya hampir sama untuk kedua rancangan.",
       "minimum_output": "Dua sistem dengan aturan yang sama, peta selisih keluaran, uji pada kasus batas, dan analisis sensitivitas.",
+      "applications": [
+        "Pengendali kipas atau AC",
+        "Irigasi pertanian",
+        "Perencanaan produksi",
+        "Lampu lalu lintas adaptif",
+        "Penilaian kinerja"
+      ],
       "difficulty": "menengah",
       "status": "ready",
       "data": "sintetis",
@@ -248,6 +304,13 @@
       "importance": "Menyambung ujung susunan lurus menjadi lingkaran mengubah syarat di bagian ujung. Masalah ini melatih pencacahan, pemisahan kasus, dan rekurensi.",
       "potential": "Rumus atau rekurensi yang sudah dicek, hubungan antara kedua model, dan kasus-kasus ekstrem yang menjelaskan perbedaannya.",
       "minimum_output": "Rumus atau rekurensi untuk kedua model beserta buktinya, dan pengecekan dengan enumerasi untuk ukuran kecil.",
+      "applications": [
+        "Tempat duduk berjarak",
+        "Jadwal tugas jaga",
+        "Penempatan pemancar",
+        "Kode penyimpanan data",
+        "Pola tanam dan dekorasi"
+      ],
       "difficulty": "dasar",
       "status": "ready",
       "data": "tidak-diperlukan",
@@ -275,6 +338,13 @@
       "importance": "Greedy cepat dan sederhana, tetapi untuk knapsack 0–1 hasilnya perlu dibandingkan dengan solusi eksak agar kualitasnya bisa dinilai.",
       "potential": "Pola sebaran bobot, nilai, dan kapasitas yang membuat selisih dengan solusi optimal menjadi besar atau kecil.",
       "minimum_output": "Program greedy dan dynamic programming eksak, contoh penyangkal, serta analisis rasio nilai solusi pada skenario yang terkendali.",
+      "applications": [
+        "Pemilihan program dana desa",
+        "Pemuatan truk atau kontainer",
+        "Paket bantuan",
+        "Pemilihan soal ujian",
+        "Cadangan berkas"
+      ],
       "difficulty": "menengah",
       "status": "ready",
       "data": "sintetis",
@@ -301,6 +371,13 @@
       "importance": "Pola yang tersimpan dan pola yang diterima tidak selalu identik. Perlu dibedakan kesalahan bawaan memori dan kesalahan akibat gangguan baru.",
       "potential": "Pola dengan sebagian komponen kuat yang khas mungkin lebih tahan; hasil juga dapat menunjukkan bahwa jenis gangguan yang berbeda memberi dampak berbeda.",
       "minimum_output": "Perhitungan manual, kurva galat terhadap besar gangguan, batas toleransi empiris, dan analisis penyebab kegagalan.",
+      "applications": [
+        "Deteksi kerusakan mesin",
+        "Pengenalan huruf hasil pindai",
+        "Sortasi mutu panen",
+        "Sistem rekomendasi",
+        "Pembelajaran konsep AI"
+      ],
       "contribution": "Prosedur yang memisahkan galat bawaan dari galat akibat gangguan, kurva toleransi empiris terhadap besar dan arah gangguan, serta penjelasan kasus gagal melalui komponen penentu maksimum.",
       "exploration": [
         "Arah gangguan: menurun, meningkat, atau dua arah",
@@ -341,6 +418,13 @@
       "importance": "Operator fuzzy merupakan pilihan matematika, bukan sekadar pengaturan perangkat lunak. Perbandingan yang adil dapat menjelaskan dampaknya terhadap keluaran.",
       "potential": "Operator mungkin berbeda terutama ketika derajat keanggotaan berada di antara 0 dan 1; peringkat galat tidak harus sama pada semua pola.",
       "minimum_output": "Dua model FAM yang terverifikasi, tabel dan visualisasi galat pada pola bersih dan satu skenario gangguan, serta penjelasan perbedaan.",
+      "applications": [
+        "Sistem pakar kendaraan",
+        "Klasifikasi mutu produk",
+        "Perangkat tertanam",
+        "Pencocokan pola citra",
+        "Pengajaran logika fuzzy"
+      ],
       "contribution": "Pembandingan berpasangan yang adil antara FAM max-min dan max-product, pemetaan kelompok pola tempat keduanya berbeda atau identik, dan penjelasan perbedaannya.",
       "exploration": [
         "T-norm Łukasiewicz",
@@ -380,6 +464,13 @@
       "importance": "Banyak pola dapat berbagi komponen sehingga menimbulkan interferensi. Kapasitas harus didefinisikan berdasarkan kualitas recall, bukan sekadar jumlah pola yang dapat dimasukkan.",
       "potential": "Kapasitas efektif mungkin dipengaruhi tumpang tindih pola dan dimensi input; pola yang tidak banyak berbagi komponen mungkin lebih tahan.",
       "minimum_output": "Definisi kapasitas efektif, eksperimen jumlah pola bertambah, kurva galat bersih, dan interpretasi dari kasus kecil.",
+      "applications": [
+        "Perangkat bermemori terbatas",
+        "Basis pengetahuan sistem pakar",
+        "Pengenalan rambu",
+        "Sistem absensi",
+        "Analogi interferensi memori"
+      ],
       "contribution": "Definisi kapasitas efektif yang terukur menurut ambang galat, kurva galat terhadap jumlah pola, dan penjelasan interferensi melalui struktur matriks.",
       "exploration": [
         "Kepadatan pola: jarang atau rapat",
@@ -420,6 +511,13 @@
       "importance": "Nilai hilang berbeda dari nilai nol. Pemisahan keduanya memungkinkan batas keluaran yang dapat dihitung dan pemulihan yang lebih bertanggung jawab.",
       "potential": "Hilangnya komponen dominan dapat memperlebar interval keluaran; beberapa komponen lain mungkin tidak memengaruhi recall sama sekali.",
       "minimum_output": "Metode batas keluaran, dua pembanding pengisian nilai, evaluasi ketepatan dan lebar interval, serta contoh yang dihitung manual.",
+      "applications": [
+        "Sensor pemantauan yang mati",
+        "Survei dengan jawaban kosong",
+        "Diagnosis kerusakan mesin",
+        "Citra tertutup sebagian",
+        "Seleksi berkas tidak lengkap"
+      ],
       "contribution": "Batas bawah dan atas keluaran yang dapat dibuktikan, ukuran lebar ketidakpastian, dan perbandingan adil dengan imputasi sederhana pada data hilang yang sama.",
       "exploration": [
         "Data hilang terarah dibandingkan acak",
@@ -459,6 +557,13 @@
       "importance": "Penambahan informasi seharusnya tidak diam-diam merusak memori lama. Analisis perubahan matriks dan recall menunjukkan sebab, bukan hanya jumlah pola yang muat.",
       "potential": "Asosiasi baru yang berbagi komponen kuat dengan input lama tetapi memiliki target berbeda mungkin lebih mengganggu; sebagian penambahan bisa tidak mengubah keluaran lama.",
       "minimum_output": "Analisis perubahan matriks dan keluaran untuk penambahan satu pola, ukuran dampak, serta karakterisasi kondisi sederhana yang menjamin kestabilan.",
+      "applications": [
+        "Sistem rekomendasi",
+        "Penambahan aturan sistem pakar",
+        "Penyaring spam",
+        "Uji regresi perangkat lunak",
+        "Pengenalan pengguna baru"
+      ],
       "contribution": "Syarat stabilitas yang dapat dihitung dari identitas pembaruan, ukuran dampak bagi setiap pola lama, dan diagnosis kasus stabil maupun tidak stabil.",
       "exploration": [
         "Penambahan beruntun",

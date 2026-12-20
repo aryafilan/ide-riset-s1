@@ -28,6 +28,18 @@ Gunakan jarak $d_G(u,v)$ sebagai panjang lintasan terpendek. Definisikan $A(e)$ 
 
 Tidak semua sisi yang bukan jembatan memiliki dampak yang sama terhadap jarak. Analisis ini membantu membedakan gangguan keterhubungan dari gangguan efisiensi lintasan.
 
+## Contoh Penerapan
+
+Sisi yang dihapus dapat dibaca sebagai jalur yang diputus, ditutup, atau diawasi. Ukuran $A(e)$ menunjukkan jalur yang memisahkan kelompok, sedangkan $B(e)$ menunjukkan jalur yang membuat perjalanan menjadi lebih panjang.
+
+- **Penangkalan disinformasi** — Jaringan akun media sosial dimodelkan sebagai graf, dengan sisi sebagai jalur penerusan pesan. Sisi dengan $A(e)$ besar adalah satu-satunya penghubung antarkelompok: bila jalur ini diawasi atau diberi klarifikasi fakta lebih dulu, hoaks tidak menyeberang ke kelompok lain. Sisi dengan $B(e)$ besar memperlambat penyebaran sehingga fakta punya waktu untuk menyebar lebih dahulu.
+- **Jalur evakuasi dan jalan rawan banjir** — Ruas jalan yang tergenang setara dengan sisi yang dihapus. Ruas yang memutus desa dari pusat layanan menjadi prioritas perbaikan dan jalur cadangan, sedangkan ruas yang hanya memperpanjang rute dapat ditangani belakangan.
+- **Jaringan komputer kampus atau kantor** — Kabel atau tautan dengan $A(e)$ besar perlu jalur cadangan karena putusnya memisahkan gedung; tautan dengan $B(e)$ besar menambah banyak lompatan sehingga memperlambat akses.
+- **Pengendalian penyebaran penyakit** — Rute perjalanan antarwilayah adalah sisi. Menutup atau memperketat rute dengan $B(e)$ besar memperlambat penyebaran dan memberi waktu bagi vaksinasi atau penyuluhan, tanpa harus mengisolasi seluruh wilayah.
+- **Rantai pasok dan distribusi** — Ruas pengiriman yang bila terganggu memutus gudang dari toko perlu pemasok alternatif; ruas yang hanya memperpanjang rute berpengaruh pada biaya dan waktu kirim.
+
+Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+
 ## Rumusan Masalah
 
 **Pertanyaan utama:** Bagaimana penghapusan satu sisi memengaruhi jumlah pasangan titik yang terpisah dan jarak pasangan yang tetap terhubung pada beberapa kelas graf?
@@ -83,3 +95,4 @@ Apakah ukuran jarak perlu dinormalisasi terhadap banyak pasangan yang tetap terh
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
+- 2026-12-20 — Ditambahkan Contoh Penerapan.
