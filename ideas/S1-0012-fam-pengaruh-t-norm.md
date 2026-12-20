@@ -1,0 +1,101 @@
+# Pengaruh Pemilihan T-Norm terhadap Rekonstruksi Pola pada Fuzzy Associative Memory
+
+| Metadata | Nilai |
+| --- | --- |
+| ID | S1-0012 |
+| Bidang utama | fuzzy |
+| Bidang terkait | Tidak ada |
+| Tingkat kesulitan | menengah |
+| Status | ready |
+| Data | sintetis |
+| Dibuat | 2026-12-20 |
+| Diperbarui | 2026-12-20 |
+
+## Inti Ide
+
+Operasi AND pada logika fuzzy tidak harus menggunakan minimum. Perkalian juga memenuhi sifat t-norm, tetapi menghasilkan nilai lebih kecil ketika kedua bilangan berada di antara 0 dan 1. Apabila operasi itu digunakan saat membentuk dan membaca matriks FAM, apakah keluaran menjadi lebih dekat dengan target atau justru lebih jauh? Penelitian berfokus pada pilihan operator, bukan mencari operator yang selalu terbaik.
+
+## Objek Penelitian
+
+- **Objek matematika:** FAM max-min dan max-product dengan pasangan pola fuzzy yang sama; t-norm Łukasiewicz sebagai perluasan.
+- **Input/kondisi:** pasangan pola latih dan input recall.
+- **Fokus analisis:** T-norm yang digunakan secara konsisten pada encoding dan recall; semua asosiasi dan input uji dipasangkan sama.
+- **Keluaran:** Selisih vektor keluaran, MAE terhadap target, distribusi galat, dan penjelasan kasus berbeda.
+
+### Mengenal FAM dari Dasar
+
+Fuzzy Associative Memory (FAM) adalah model yang menyimpan pasangan pola. Pola direpresentasikan sebagai vektor fuzzy: $a^r\in[0,1]^n$ adalah input ke-$r$, sedangkan $b^r\in[0,1]^m$ adalah target output-nya. Heteroasosiatif berarti target dapat berbeda dari input dan kedua dimensi tidak harus sama. Angka 0 hingga 1 menyatakan derajat keanggotaan, bukan peluang. Misalkan terdapat $K$ pasangan. Untuk suatu t-norm $T$ (operasi irisan fuzzy), matriks memori berukuran $m\times n$ dibangun dan dibaca dengan
+
+$$
+w_{ij}=\max_{1\le r\le K}T(b_i^r,a_j^r),\qquad
+F_W(x)_i=\max_{1\le j\le n}T(w_{ij},x_j).
+$$
+
+Proses membentuk matriks disebut encoding, sedangkan proses memperoleh keluaran disebut recall. Pada FAM max-min, $T(u,v)=\min(u,v)$. Model max-product memakai $T(u,v)=uv$. Untuk mengukur perbedaan dua vektor berdimensi $d$, gunakan $\operatorname{MAE}(y,z)=\frac1d\sum_{i=1}^d |y_i-z_i|$. MAE bernilai nol tepat ketika seluruh komponennya sama.
+
+### Contoh Numerik
+
+Untuk satu asosiasi $a=(1,0.4)$, $b=(0.6,1)$, encoding minimum memberi $W_{\min}=\begin{pmatrix}0.6&0.4\\1&0.4\end{pmatrix}$, sedangkan encoding perkalian memberi $W_{\times}=\begin{pmatrix}0.6&0.24\\1&0.4\end{pmatrix}$. Pada input $x=(0.5,0.8)$, recall max-min menghasilkan $(0.5,0.5)$, sedangkan max-product menghasilkan $(0.3,0.5)$. Terhadap target $b$, MAE berturut-turut $0.30$ dan $0.40$. Pada input bersih $a$, keduanya mengembalikan $b$. Satu contoh tidak menetapkan pemenang umum.
+
+## Mengapa Masalah Ini Penting?
+
+Operator minimum cenderung mempertahankan nilai yang lebih rendah dari pasangan, sedangkan perkalian menurunkannya lebih jauh. Nilai keluaran yang lebih kecil belum tentu lebih salah: apabila model semula melebihkan target, pengurangan justru dapat membantu.
+
+## Rumusan Masalah
+
+**Pertanyaan utama:** Dalam konfigurasi pola fuzzy dan input uji apa pilihan min atau product menghasilkan perbedaan galat rekonstruksi FAM?
+
+## Ruang Lingkup
+
+- Gunakan FAM heteroasosiatif dengan encoding correlation-T dan recall max-T; minimum dan perkalian wajib, Łukasiewicz opsional.
+- Pakai pasangan latih normal pada input dan target fuzzy yang sama, jumlah pola kecil hingga sedang; gunakan input bersih dan satu tingkat gangguan terkontrol.
+- Jangan membandingkan model dengan preprocessing, jumlah data, atau metrik yang berbeda.
+
+## Arah Metode
+
+1. Definisikan $T_{\min}(u,v)=\min(u,v)$ dan $T_\times(u,v)=uv$; sebagai pengembangan, $T_L(u,v)=\max(0,u+v-1)$. Hitung encoding dan recall manual.
+2. Bentuk himpunan pola biner dan fuzzy tak biner pada dimensi yang tetap, lalu bangun satu matriks untuk setiap operator dari data persis sama.
+3. Gunakan input bersih dan input terganggu yang sama antarmodel (seed sama), misalnya gangguan absolut maksimum 0.15. Hitung MAE masing-masing target, selisih MAE berpasangan dan komponen keluaran yang berubah.
+4. Kelompokkan hasil menurut tingkat tumpang tindih pola dan jumlah nilai interior (0,1). Laporkan ringkasan per kelompok, termasuk seri atau perbedaan kecil.
+5. Periksa hubungan antaroperator pada contoh kecil: karena product tidak melebihi minimum, matriks dan keluaran max-product juga tidak melebihi max-min untuk data sama. Hubungan nilai tidak dengan sendirinya menjamin urutan galat. Gunakan fakta sebagai kontrol.
+
+## Data dan Perangkat
+
+- **Jenis dan sumber data:** Pasangan vektor sintetis biner dan fuzzy berderajat 0–1 (misalnya dimensi input 10 dan output 5, 5–15 pasangan per memori). Simpan contoh, seed, dan input gangguan.
+- **Perangkat:** Python (NumPy dan Matplotlib) atau implementasi operasi langsung; spreadsheet untuk menghitung contoh kecil.
+- **Keterulangan:** simpan parameter, pola, skrip, seed dan hasil mentah; cek hasil komputasi terhadap contoh manual.
+
+## Prasyarat
+
+Himpunan fuzzy, t-norm, matriks, operasi max-min dan perkalian, perhitungan galat, dasar Python. Materi FAM dapat dipelajari di tahap awal; tidak memerlukan pengalaman melatih jaringan saraf atau perangkat keras khusus.
+
+## Luaran Minimum
+
+Dua model FAM yang terverifikasi, tabel dan visualisasi galat pada pola bersih dan satu skenario gangguan, serta penjelasan perbedaan. Penelitian selesai secara substantif apabila prosedur, kasus uji, hasil, dan alasan matematis yang mendukung interpretasi terdokumentasi, terlepas dari apakah dugaan awal sesuai hasil.
+
+## Potensi Temuan
+
+- Pola biner dapat menghasilkan keluaran identik pada input biner untuk min dan product; pola dengan nilai interior dapat membedakannya.
+- Tidak ada jaminan operator dengan keluaran terbesar atau terkecil menghasilkan galat terendah. Hasil tanpa pemenang tunggal tetap menjawab pertanyaan.
+- Opsional: tambahkan t-norm Łukasiewicz atau pisahkan efek encoding dari recall dengan eksperimen faktorial.
+
+Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
+
+## Kelayakan untuk S1
+
+Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data sintetis memungkinkan mahasiswa mengendalikan variabel tanpa menunggu akses data. Mulai dari contoh manual, lalu implementasikan satu model utama dan eksperimen terbatas sebelum menambah perluasan. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika hasil dan tulisan mendukung; bukan syarat atau jaminan.
+
+## Bacaan Awal
+
+- Marcos Eduardo Valle (2018), [Fuzzy Associative Memories: Theory and Applications](https://www.ime.unicamp.br/~valle/PDFfiles/Talk2018_WCCI_FuzzyAssociativeMemories.pdf), bahan tutorial WCCI. Bagian max-min, max-product, dan max-C menjelaskan konstruksi yang dipakai pada rancangan ini.
+- Kata kunci pendalaman: fuzzy associative memory, max-min FAM, correlation-minimum encoding, t-norm, max-min, max-product, rekonstruksi.
+
+Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
+
+## Pertanyaan Terbuka
+
+Sepakati desain kelompok pola dan tingkat gangguan; pembandingan tahap encoding dan recall secara terpisah hanya tambahan bila cakupan memungkinkan.
+
+## Riwayat Revisi
+
+- 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.

@@ -268,6 +268,141 @@
       ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0011",
+      "title": "Analisis Ketahanan Fuzzy Associative Memory terhadap Gangguan pada Pola Masukan",
+      "slug": "fam-ketahanan-gangguan",
+      "path": "ideas/S1-0011-fam-ketahanan-gangguan.md",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Jika pola yang pernah disimpan berubah sedikit, apakah FAM masih mengingat pasangan pola yang benar? Teliti batas gangguan yang dapat ditoleransi.",
+      "object": "FAM heteroasosiatif max-min dengan pasangan vektor fuzzy dan matriks memori tetap.",
+      "importance": "Pola yang tersimpan dan pola yang diterima tidak selalu identik. Perlu dibedakan kesalahan bawaan memori dan kesalahan akibat gangguan baru.",
+      "potential": "Pola dengan sebagian komponen kuat yang khas mungkin lebih tahan; hasil juga dapat menunjukkan bahwa jenis gangguan yang berbeda memberi dampak berbeda.",
+      "minimum_output": "Perhitungan manual, kurva galat terhadap besar gangguan, batas toleransi empiris, dan analisis penyebab kegagalan.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "ketahanan",
+        "noise",
+        "sensitivitas",
+        "max-min"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0012",
+      "title": "Pengaruh Pemilihan T-Norm terhadap Rekonstruksi Pola pada Fuzzy Associative Memory",
+      "slug": "fam-pengaruh-t-norm",
+      "path": "ideas/S1-0012-fam-pengaruh-t-norm.md",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Dua FAM dapat menyimpan asosiasi yang sama tetapi menggunakan operasi minimum atau perkalian. Kapan hasil ingatannya berbeda?",
+      "object": "FAM max-min dan max-product dengan pasangan pola fuzzy yang sama; t-norm Łukasiewicz sebagai perluasan.",
+      "importance": "Operator fuzzy merupakan pilihan matematika, bukan sekadar pengaturan perangkat lunak. Perbandingan yang adil dapat menjelaskan dampaknya terhadap keluaran.",
+      "potential": "Operator mungkin berbeda terutama ketika derajat keanggotaan berada di antara 0 dan 1; peringkat galat tidak harus sama pada semua pola.",
+      "minimum_output": "Dua model FAM yang terverifikasi, tabel dan visualisasi galat pada pola bersih dan satu skenario gangguan, serta penjelasan perbedaan.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "t-norm",
+        "max-min",
+        "max-product",
+        "rekonstruksi"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0013",
+      "title": "Analisis Kapasitas Penyimpanan Efektif pada Fuzzy Associative Memory Max-Min",
+      "slug": "fam-kapasitas-penyimpanan",
+      "path": "ideas/S1-0013-fam-kapasitas-penyimpanan.md",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Berapa banyak asosiasi yang dapat disimpan oleh satu matriks FAM sebelum hasil pemanggilan pola menjadi terlalu jauh dari target?",
+      "object": "FAM heteroasosiatif max-min dengan satu matriks berukuran tetap dan jumlah pasangan latih bertambah.",
+      "importance": "Banyak pola dapat berbagi komponen sehingga menimbulkan interferensi. Kapasitas harus didefinisikan berdasarkan kualitas recall, bukan sekadar jumlah pola yang dapat dimasukkan.",
+      "potential": "Kapasitas efektif mungkin dipengaruhi tumpang tindih pola dan dimensi input; pola yang tidak banyak berbagi komponen mungkin lebih tahan.",
+      "minimum_output": "Definisi kapasitas efektif, eksperimen jumlah pola bertambah, kurva galat bersih, dan interpretasi dari kasus kecil.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "kapasitas",
+        "interferensi",
+        "cross-talk",
+        "max-min"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0014",
+      "title": "Rekonstruksi Pola dengan Masukan Tidak Lengkap pada Fuzzy Associative Memory",
+      "slug": "fam-data-tidak-lengkap",
+      "path": "ideas/S1-0014-fam-data-tidak-lengkap.md",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Jika beberapa nilai input tidak tersedia, bagaimana FAM dapat menghasilkan keluaran yang masuk akal dan menunjukkan seberapa besar ketidakpastiannya?",
+      "object": "FAM max-min dengan matriks tetap dan sebagian komponen input tidak diketahui, direpresentasikan sebagai interval [0,1].",
+      "importance": "Nilai hilang berbeda dari nilai nol. Pemisahan keduanya memungkinkan batas keluaran yang dapat dihitung dan pemulihan yang lebih bertanggung jawab.",
+      "potential": "Hilangnya komponen dominan dapat memperlebar interval keluaran; beberapa komponen lain mungkin tidak memengaruhi recall sama sekali.",
+      "minimum_output": "Metode batas keluaran, dua pembanding pengisian nilai, evaluasi ketepatan dan lebar interval, serta contoh yang dihitung manual.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "missing data",
+        "rekonstruksi",
+        "interval",
+        "max-min"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "S1-0015",
+      "title": "Analisis Stabilitas Pola Lama ketika Asosiasi Baru Ditambahkan pada Fuzzy Associative Memory",
+      "slug": "fam-stabilitas-penambahan-pola",
+      "path": "ideas/S1-0015-fam-stabilitas-penambahan-pola.md",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Ketika suatu FAM mempelajari satu pasangan pola baru, bagian mana yang berubah dan apakah asosiasi lama masih dapat dipanggil dengan baik?",
+      "object": "FAM heteroasosiatif max-min dengan pembaruan inkremental satu asosiasi dan sekumpulan pola lama tetap.",
+      "importance": "Penambahan informasi seharusnya tidak diam-diam merusak memori lama. Analisis perubahan matriks dan recall menunjukkan sebab, bukan hanya jumlah pola yang muat.",
+      "potential": "Asosiasi baru yang berbagi komponen kuat dengan input lama tetapi memiliki target berbeda mungkin lebih mengganggu; sebagian penambahan bisa tidak mengubah keluaran lama.",
+      "minimum_output": "Analisis perubahan matriks dan keluaran untuk penambahan satu pola, ukuran dampak, serta karakterisasi kondisi sederhana yang menjamin kestabilan.",
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "stabilitas",
+        "pembaruan inkremental",
+        "interferensi",
+        "max-min"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
     }
   ]
 }
