@@ -1,6 +1,6 @@
 "use strict";
 const REPO = "https://github.com/aryafilan/ide-riset-s1";
-const FIELD = {graf:"Teori Graf",kombinatorika:"Kombinatorika",optimasi:"Optimasi",fuzzy:"Fuzzy",aljabar:"Aljabar"};
+const FIELD = {graf:"Teori Graf",fuzzy:"Fuzzy",optimasi:"Optimasi",kombinatorika:"Kombinatorika",aljabar:"Aljabar"};
 const STATUS = {new:"Ide Baru",developable:"Bisa Dikembangkan",completed:"Selesai",archived:"Arsip"};
 const ORIGINS = {agent:"Usulan pengembangan",pemilik:"Usulan pengembangan",abstrak:"Saran pengembangan dari abstrak"};
 const DATA = {"tidak-diperlukan":"Tidak diperlukan",sintetis:"Sintetis",terbuka:"Terbuka","perlu-izin":"Perlu izin","belum-dipastikan":"Belum dipastikan"};

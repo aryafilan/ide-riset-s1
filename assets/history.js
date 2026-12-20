@@ -1,5 +1,5 @@
 "use strict";
-const FIELDS = {graf:"Graf",kombinatorika:"Kombinatorika",optimasi:"Optimasi",fuzzy:"Fuzzy",aljabar:"Aljabar"};
+const FIELDS = {graf:"Graf",fuzzy:"Fuzzy",optimasi:"Optimasi",kombinatorika:"Kombinatorika",aljabar:"Aljabar"};
 const ORIGINS = {agent:"Usulan pengembangan",pemilik:"Usulan pengembangan",abstrak:"Saran pengembangan dari abstrak"};
 const search = document.getElementById("history-search");
 const field = document.getElementById("history-field");
