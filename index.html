@@ -15,7 +15,7 @@
   <a class="skip" href="#main">Lewati ke katalog</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">∴</span> Animathics Academy | Ide Riset S1</a>
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">∴</span> <span class="brand-name">Animathics Academy<span class="brand-sep"> | </span><span class="brand-sub">Ide Riset S1</span></span></a>
       <div class="header-controls">
         <div class="segmented" role="group" aria-label="Tema">
           <button type="button" data-theme-choice="light" aria-label="Mode terang" title="Mode terang" aria-pressed="true"><svg class="ui-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
@@ -43,11 +43,11 @@
         <button type="button" class="field" data-field="aljabar" aria-pressed="false"><span>Aljabar</span><span data-count="aljabar">—</span></button>
       </div>
       <div class="filters">
-        <label class="search-label"><span class="sr-only">Cari penelitian</span><input id="search" type="search" placeholder="Cari judul, topik, atau nama penulis"></label>
+        <label class="search-label"><span class="sr-only">Cari penelitian</span><svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Cari judul, topik, atau nama penulis"></label>
         <label class="select-label"><span>Status</span><select id="status"><option value="all">Semua status</option><option value="new">Ide Baru</option><option value="developable">Bisa Dikembangkan</option><option value="completed">Selesai</option><option value="archived">Arsip</option></select></label>
         <label class="select-label"><span>Tahun</span><select id="year"><option value="all">Semua tahun</option><option value="unresearched">Belum diteliti</option></select></label>
         <button type="button" class="reset pin-filter" id="pinned-only" aria-label="Tampilkan judul dipin (0)" title="Tampilkan judul dipin" aria-pressed="false"><svg class="ui-icon icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="pin-shape" d="M16 9V4l1-1H7l1 1v5l-4 5v2h16v-2l-4-5Z"/><path d="M12 16v6"/></svg><span>0</span></button>
-        <button type="button" class="reset" id="reset">Hapus filter</button>
+        <button type="button" class="reset" id="reset" aria-label="Hapus filter" title="Hapus filter"><svg class="ui-icon reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="reset-text">Hapus filter</span></button>
       </div>
       <p id="result-count" class="result-count" role="status">Memuat data…</p>
       <p id="load-warning" class="notice" role="alert" hidden></p>

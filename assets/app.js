@@ -172,6 +172,7 @@ function render() {
     filtered.forEach(entry=>{const node=entryNode(entry);if(!prefs.isCards() && expanded.has(node.id))node.open=true;cards.append(node);});
   }
   message.hidden=true;
+  byId("reset").classList.toggle("is-idle",!(search.value.trim()||status.value!=="all"||year.value!=="all"||pinnedOnly||selectedField!=="all"));
   results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" ide baru · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" selesai"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
   if(!entries.length)showMessage("Belum ada judul yang tercatat","Ide dan riwayat penelitian akan tampil di sini setelah ditambahkan pengelola.");
   else if(!filtered.length)showMessage(pinnedOnly?"Tidak ada judul dipin yang cocok":"Tidak ada penelitian yang cocok",pinnedOnly?"Pin dulu judul yang menarik, atau ubah filter.":"Coba kata kunci lain atau hapus filter.");

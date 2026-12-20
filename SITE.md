@@ -40,7 +40,7 @@ Alamat lazim project Pages: https://aryafilan.github.io/ide-riset-s1/ . Alamat i
 
 ## Prinsip Tampilan
 
-Katalog harus ringkas dan berorientasi pada isi. Tampilkan judul, kategori, pencarian, filter, serta seluruh penelitian segera setelah header yang kecil. Jangan menambahkan hero, ilustrasi dekoratif besar, banner promosi, atau bagian pengantar yang mengulang fungsi katalog. Gunakan tombol serta kontrol yang ringkas namun tetap terbaca dan mudah digunakan pada layar kecil. Gunakan ruang layar terutama untuk daftar ide; pada pembaca ide, pertahankan keterbacaan uraian ilmiah.
+Katalog harus ringkas dan berorientasi pada isi. Tampilkan judul, kategori, pencarian, filter, serta seluruh penelitian segera setelah header yang kecil. Jangan menambahkan hero, ilustrasi dekoratif besar, banner promosi, atau bagian pengantar yang mengulang fungsi katalog. Gunakan tombol serta kontrol yang ringkas namun tetap terbaca dan mudah digunakan pada layar kecil. Gunakan ruang layar terutama untuk daftar ide; pada pembaca ide, pertahankan keterbacaan uraian ilmiah. Pada layar ≤620px: header tetap satu baris (merek dua baris: "Animathics Academy" dan "Ide Riset S1" kecil), tombol bidang berupa satu baris pil yang digeser horizontal, kolom cari berikon dan selebar layar, dropdown tanpa label awalan (label tetap tersedia untuk pembaca layar), serta tombol Hapus filter berupa ikon X yang hanya muncul ketika ada filter aktif.
 
 ## Pemeliharaan
 
