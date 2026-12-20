@@ -424,3 +424,4 @@ reader.addEventListener("close",()=>{
 reader.addEventListener("cancel",ev=>{ev.preventDefault();closeReader();});
 reader.addEventListener("click",ev=>{if(ev.target===reader)closeReader();});
 byId("reader-close").addEventListener("click",()=>closeReader());
+byId("reader-close-icon").addEventListener("click",()=>closeReader());

@@ -148,6 +148,7 @@ reader.addEventListener("close",()=>{if(reader.open)return;setReaderFullscreen(f
 reader.addEventListener("cancel",ev=>{ev.preventDefault();closeReader();});
 reader.addEventListener("click",ev=>{if(ev.target===reader)closeReader();});
 document.getElementById("reader-close").addEventListener("click",()=>closeReader());
+document.getElementById("reader-close-icon").addEventListener("click",()=>closeReader());
 function openHash() {
   const id=location.hash.slice(1),record=/^RB-\d+$/.test(id)&&records.find(r=>r.id===id);
   if(record&&prefs.isCards()){openHistoryReader(record);return;}
