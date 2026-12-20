@@ -2568,7 +2568,7 @@
       "extensions": [
         {
           "id": "RB-20942-P01",
-          "title": "Analisis sensitivitas produksi optimal terhadap harga dan kapasitas",
+          "title": "Sensitivitas produksi optimal terhadap harga dan kapasitas",
           "proposal": "Susun ulang model keuntungan dengan kendala yang jelas, lalu ubah satu per satu harga jual, biaya bahan, dan kapasitas produksi. Amati kapan kendala menjadi aktif atau tidak aktif dan bagaimana jumlah produksi optimal bergeser. Verifikasi solusi dengan perangkat lunak optimasi.",
           "importance": "Usaha kecil perlu tahu seberapa tahan keputusan produksinya terhadap perubahan harga atau bahan baku, bukan hanya satu angka optimal.",
           "minimum_output": "Model yang terdokumentasi, solusi optimal yang terverifikasi, tabel atau grafik sensitivitas, dan interpretasi kendala aktif.",

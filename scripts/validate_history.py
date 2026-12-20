@@ -101,6 +101,7 @@ def main():
                 continue
             check(eid not in seen_ext,f"{eid}: duplicate extension id");seen_ext.add(eid)
             check(all(valid_text(e[k]) for k in ("title","proposal","importance","minimum_output")),f"{eid}: missing description")
+            check(not re.search(r"\banalisis\b",str(e["title"]),re.IGNORECASE),f"{eid}: extension title must not use the word 'Analisis'")
             check(e["origin"] in ORIGINS,f"{eid}: origin invalid")
             check(e["status"] in {"open","closed"},f"{eid}: invalid status")
             if e["status"]=="closed":

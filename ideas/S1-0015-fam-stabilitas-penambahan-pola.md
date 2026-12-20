@@ -1,4 +1,4 @@
-# Analisis Stabilitas Pola Lama ketika Asosiasi Baru Ditambahkan pada Fuzzy Associative Memory
+# Stabilitas Pola Lama ketika Asosiasi Baru Ditambahkan pada Fuzzy Associative Memory
 
 | Metadata | Nilai |
 | --- | --- |
@@ -140,3 +140,4 @@ Sepakati ukuran kemiripan input, kriteria target berbeda, dan apakah hanya kesta
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
+- 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.

@@ -1,4 +1,4 @@
-# Analisis Kondisi yang Memengaruhi Kualitas Solusi Greedy pada Masalah Knapsack 0–1
+# Kondisi yang Memengaruhi Kualitas Solusi Greedy pada Masalah Knapsack 0–1
 
 | Metadata | Nilai |
 | --- | --- |
@@ -82,3 +82,4 @@ Tentukan distribusi generator dan proporsi kapasitas secara eksplisit; hindari k
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.

@@ -1,5 +1,7 @@
 # [Judul Sementara Penelitian]
 
+[Judul menyebut objek dan sifat yang dikaji secara langsung. Jangan memakai kata "Analisis". Hapus baris petunjuk ini.]
+
 | Metadata | Nilai |
 | --- | --- |
 | ID | S1-0000 |

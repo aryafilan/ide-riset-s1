@@ -1,4 +1,4 @@
-# Analisis Ketahanan Fuzzy Associative Memory terhadap Gangguan pada Pola Masukan
+# Ketahanan Fuzzy Associative Memory terhadap Gangguan pada Pola Masukan
 
 | Metadata | Nilai |
 | --- | --- |
@@ -140,3 +140,4 @@ Pilih nilai toleransi yang bermakna bagi target fuzzy serta cara membentuk pola 
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
+- 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.

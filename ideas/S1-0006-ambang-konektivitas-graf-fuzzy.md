@@ -1,4 +1,4 @@
-# Analisis Konektivitas Graf Fuzzy melalui Variasi Ambang Keanggotaan Sisi
+# Perubahan Konektivitas Graf Fuzzy akibat Variasi Ambang Keanggotaan Sisi
 
 | Metadata | Nilai |
 | --- | --- |
@@ -82,3 +82,4 @@ Pilih konvensi keanggotaan sisi dan cara menyajikan interval ambang agar kasus n
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.

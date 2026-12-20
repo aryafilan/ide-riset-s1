@@ -40,7 +40,7 @@ Kebaruan penelitian bukan gerbang penerimaan ide. Jangan mengarang gap, mengklai
 - Bedakan fakta yang sudah diketahui, dugaan, rencana pengujian, dan hasil yang sungguh diperoleh. Ide bukan hasil penelitian.
 - Tidak wajib melakukan tinjauan literatur lengkap saat penangkapan ide. Jika menyebut artikel, periksa referensinya dan cantumkan sumber yang benar. Jangan mengarang DOI, hasil eksperimen, data atau angka.
 - Untuk ide komputasional, jelaskan input, proses, keluaran, pembanding, ukuran evaluasi, cara kontrol variabel, dan keterulangan. Untuk ide teoretis, nyatakan kelas objek, definisi, ruang lingkup dugaan, contoh/kasus batas, serta keluaran pembuktian yang realistis.
-- Gunakan bahasa Indonesia formal dan mudah diikuti mahasiswa. Definisikan istilah sebelum menggunakan notasi, hindari lompatan penjelasan dan judul yang belum didukung isi. Gunakan matematika Markdown `$...$` dan `$$...$$` dengan penjelasan variabel.
+- Gunakan bahasa Indonesia formal dan mudah diikuti mahasiswa. Definisikan istilah sebelum menggunakan notasi, hindari lompatan penjelasan dan judul yang belum didukung isi. Jangan memakai kata **"Analisis"** dalam judul ide atau judul arah pengembangan: kata itu terlalu luas dan ambigu. Judul langsung menyebut objek dan sifat yang dikaji, misalnya "Ketahanan Fuzzy Associative Memory terhadap Gangguan", bukan "Analisis Ketahanan ...". Judul resmi karya terdahulu pada riwayat tetap ditulis sesuai sumber. Gunakan matematika Markdown `$...$` dan `$$...$$` dengan penjelasan variabel.
 
 ## 6. Publikasi Terbuka dan Privasi
 

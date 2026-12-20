@@ -1,4 +1,4 @@
-# Analisis Kapasitas Penyimpanan Efektif pada Fuzzy Associative Memory Max-Min
+# Kapasitas Penyimpanan Efektif pada Fuzzy Associative Memory Max-Min
 
 | Metadata | Nilai |
 | --- | --- |
@@ -140,3 +140,4 @@ Tentukan ambang utama, rentang K, dan definisi tumpang tindih (misalnya rata-rat
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
+- 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.

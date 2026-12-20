@@ -3,7 +3,7 @@
   "ideas": [
     {
       "id": "S1-0001",
-      "title": "Analisis Dampak Penghapusan Satu Sisi terhadap Jarak dan Konektivitas Graf",
+      "title": "Dampak Penghapusan Satu Sisi terhadap Jarak dan Konektivitas Graf",
       "slug": "dampak-penghapusan-sisi",
       "path": "ideas/S1-0001-dampak-penghapusan-sisi.md",
       "primary_field": "graf",
@@ -137,7 +137,7 @@
     },
     {
       "id": "S1-0006",
-      "title": "Analisis Konektivitas Graf Fuzzy melalui Variasi Ambang Keanggotaan Sisi",
+      "title": "Perubahan Konektivitas Graf Fuzzy akibat Variasi Ambang Keanggotaan Sisi",
       "slug": "ambang-konektivitas-graf-fuzzy",
       "path": "ideas/S1-0006-ambang-konektivitas-graf-fuzzy.md",
       "primary_field": "graf",
@@ -164,7 +164,7 @@
     },
     {
       "id": "S1-0007",
-      "title": "Analisis Sensitivitas Perangkingan Fuzzy ELECTRE terhadap Metode Defuzzifikasi",
+      "title": "Sensitivitas Perangkingan Fuzzy ELECTRE terhadap Metode Defuzzifikasi",
       "slug": "defuzzifikasi-fuzzy-electre",
       "path": "ideas/S1-0007-defuzzifikasi-fuzzy-electre.md",
       "primary_field": "fuzzy",
@@ -244,7 +244,7 @@
     },
     {
       "id": "S1-0010",
-      "title": "Analisis Kondisi yang Memengaruhi Kualitas Solusi Greedy pada Masalah Knapsack 0–1",
+      "title": "Kondisi yang Memengaruhi Kualitas Solusi Greedy pada Masalah Knapsack 0–1",
       "slug": "kualitas-greedy-knapsack",
       "path": "ideas/S1-0010-kualitas-greedy-knapsack.md",
       "primary_field": "optimasi",
@@ -271,7 +271,7 @@
     },
     {
       "id": "S1-0011",
-      "title": "Analisis Ketahanan Fuzzy Associative Memory terhadap Gangguan pada Pola Masukan",
+      "title": "Ketahanan Fuzzy Associative Memory terhadap Gangguan pada Pola Masukan",
       "slug": "fam-ketahanan-gangguan",
       "path": "ideas/S1-0011-fam-ketahanan-gangguan.md",
       "primary_field": "fuzzy",
@@ -350,7 +350,7 @@
     },
     {
       "id": "S1-0013",
-      "title": "Analisis Kapasitas Penyimpanan Efektif pada Fuzzy Associative Memory Max-Min",
+      "title": "Kapasitas Penyimpanan Efektif pada Fuzzy Associative Memory Max-Min",
       "slug": "fam-kapasitas-penyimpanan",
       "path": "ideas/S1-0013-fam-kapasitas-penyimpanan.md",
       "primary_field": "fuzzy",
@@ -429,7 +429,7 @@
     },
     {
       "id": "S1-0015",
-      "title": "Analisis Stabilitas Pola Lama ketika Asosiasi Baru Ditambahkan pada Fuzzy Associative Memory",
+      "title": "Stabilitas Pola Lama ketika Asosiasi Baru Ditambahkan pada Fuzzy Associative Memory",
       "slug": "fam-stabilitas-penambahan-pola",
       "path": "ideas/S1-0015-fam-stabilitas-penambahan-pola.md",
       "primary_field": "fuzzy",

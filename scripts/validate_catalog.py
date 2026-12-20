@@ -32,7 +32,7 @@ HEADINGS_V2 = (
 )
 GLANCE_LABELS = ("**Masalah:**", "**Kontribusi:**", "**Ruang eksplorasi:**")
 # Potongan teks template yang menandakan bagian belum diisi.
-PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1")
+PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1", "[Judul menyebut objek")
 errors = []
 def check(test, message):
     if not test:
@@ -111,6 +111,7 @@ def main():
             continue
         text = path.read_text(encoding="utf-8")
         check(text.splitlines()[:1] == ["# " + str(idea["title"])], f"{prefix}: title does not match Markdown")
+        check(not re.search(r"\banalisis\b", str(idea["title"]), re.IGNORECASE), f"{prefix}: title must not use the word 'Analisis'")
         for label, key in (("ID", "id"), ("Bidang utama", "primary_field"), ("Tingkat kesulitan", "difficulty"), ("Status", "status"), ("Data", "data"), ("Dibuat", "created"), ("Diperbarui", "updated")):
             check(f"| {label} | {idea[key]} |" in text, f"{prefix}: Markdown metadata mismatch: {label}")
         lines = text.splitlines()

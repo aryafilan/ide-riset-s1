@@ -1,4 +1,4 @@
-# Analisis Dampak Penghapusan Satu Sisi terhadap Jarak dan Konektivitas Graf
+# Dampak Penghapusan Satu Sisi terhadap Jarak dan Konektivitas Graf
 
 | Metadata | Nilai |
 | --- | --- |
@@ -82,3 +82,4 @@ Apakah ukuran jarak perlu dinormalisasi terhadap banyak pasangan yang tetap terh
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.

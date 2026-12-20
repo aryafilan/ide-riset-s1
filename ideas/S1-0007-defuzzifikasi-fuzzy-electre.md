@@ -1,4 +1,4 @@
-# Analisis Sensitivitas Perangkingan Fuzzy ELECTRE terhadap Metode Defuzzifikasi
+# Sensitivitas Perangkingan Fuzzy ELECTRE terhadap Metode Defuzzifikasi
 
 | Metadata | Nilai |
 | --- | --- |
@@ -82,3 +82,4 @@ Tentukan varian ELECTRE dan aturan konversi relasi ke peringkat bersama pembimbi
 ## Riwayat Revisi
 
 - 2026-12-20 — Rancangan penelitian awal disusun; pemilihan varian ELECTRE masih perlu dikonfirmasi.
+- 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.

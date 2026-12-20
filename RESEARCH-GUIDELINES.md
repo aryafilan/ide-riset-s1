@@ -21,7 +21,7 @@ Hasil yang berbeda dari hipotesis awal tetap dapat bernilai. Skripsi tidak harus
 
 Mulai dari objek matematika yang tertentu. Misalnya, suatu kelas graf, konfigurasi kombinatorial, model optimasi, atau metode keputusan fuzzy. Nyatakan apa yang diketahui/ditetapkan sebagai input, apa yang diubah/fokus penelitian, dan apa yang diamati/diturunkan sebagai output.
 
-Rumusan utama sebaiknya cukup satu pertanyaan yang dapat dijawab oleh mahasiswa, didukung 2–3 subpertanyaan yang menjadi langkah menjawabnya (misalnya: mengukur, membandingkan faktor, menjelaskan kondisi). Judul tetap sementara hingga cakupan dan definisi stabil.
+Rumusan utama sebaiknya cukup satu pertanyaan yang dapat dijawab oleh mahasiswa, didukung 2–3 subpertanyaan yang menjadi langkah menjawabnya (misalnya: mengukur, membandingkan faktor, menjelaskan kondisi). Judul tetap sementara hingga cakupan dan definisi stabil. Jangan memakai kata **"Analisis"** dalam judul ide atau judul arah pengembangan: kata itu terlalu luas dan ambigu. Judul langsung menyebut objek dan sifat yang dikaji, misalnya "Ketahanan Fuzzy Associative Memory terhadap Gangguan", bukan "Analisis Ketahanan ...". Judul resmi karya terdahulu pada riwayat tetap ditulis sesuai sumber.
 
 ### Masalah, Kontribusi, dan Ruang Eksplorasi
 
