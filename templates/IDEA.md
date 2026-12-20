@@ -1,6 +1,6 @@
 # [Judul Sementara Penelitian]
 
-[Judul menyebut objek dan sifat yang dikaji secara langsung. Jangan memakai kata "Analisis". Hapus baris petunjuk ini.]
+[Judul menyebut objek dan sifat yang dikaji secara langsung serta memperlihatkan fenomena yang memotivasi. Jangan memakai kata "Analisis" dan jangan menjadikan kelas khusus (misalnya pohon ulat atau graf tangga) sebagai inti judul; letakkan kelas itu sebagai kasus uji. Hapus baris petunjuk ini.]
 
 | Metadata | Nilai |
 | --- | --- |

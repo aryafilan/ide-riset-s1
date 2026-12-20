@@ -29,7 +29,7 @@
     },
     {
       "id": "S1-0002",
-      "title": "Eksplorasi Bilangan Dominasi pada Graf Tangga dengan Penambahan Sisi Diagonal",
+      "title": "Penghematan Titik Dominasi akibat Penambahan Sisi Pintasan pada Graf Berpola Berulang",
       "slug": "dominasi-graf-tangga-diagonal",
       "path": "ideas/S1-0002-dominasi-graf-tangga-diagonal.md",
       "primary_field": "graf",
@@ -37,16 +37,26 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Bagaimana bilangan dominasi graf tangga berubah kalau kita menambahkan sisi diagonal dengan pola yang teratur?",
-      "object": "Graf tangga dua baris dengan n kolom, ditambah sisi diagonal mengikuti pola yang jelas, misalnya di setiap petak atau hanya di petak ganjil.",
-      "importance": "Sisi tambahan membuat satu titik bisa menjangkau lebih banyak tetangga. Dari sini terlihat hubungan antara bentuk graf dan berapa titik yang cukup untuk mendominasi seluruh graf.",
-      "potential": "Bisa muncul pola periodik atau batas yang lebih tajam untuk pola diagonal tertentu, sementara graf berukuran kecil mungkin menjadi pengecualian.",
-      "minimum_output": "Definisi keluarga graf yang diteliti, nilai bilangan dominasi yang tepat untuk ukuran kecil, contoh himpunan dominasinya, dan batas yang terbukti.",
+      "summary": "Menambah sisi tidak pernah menambah titik dominasi, tetapi berapa yang benar-benar dihemat? Dua kali lebih banyak sisi pintasan belum tentu menghemat dua kali lebih banyak titik.",
+      "object": "Graf berpola berulang dengan sisi pintasan menurut pola tertentu; graf tangga dua baris menjadi kasus uji awal.",
+      "importance": "Banyak jaringan dibangun dari pola berulang. Mengetahui kapan sisi tambahan benar-benar mengurangi kebutuhan titik pengawas menunjukkan bahwa lebih banyak koneksi tidak selalu berarti lebih efisien.",
+      "potential": "Penghematan dapat bersifat periodik terhadap ukuran graf, dan pola dengan sisi lebih sedikit mungkin lebih efisien per sisi; pada beberapa ukuran penambahan sisi tidak menghemat apa pun.",
+      "minimum_output": "Bilangan dominasi eksak untuk ukuran kecil, konstruksi dan batas terbukti untuk setiap pola pintasan, serta perbandingan efisiensi antarpola.",
+      "contribution": "Bilangan dominasi eksak untuk ukuran kecil, konstruksi dan batas terbukti untuk beberapa pola sisi pintasan, serta ukuran titik yang dihemat per sisi tambahan.",
+      "exploration": [
+        "Graf dasar lain: prisma, kisi tiga baris, tangga Möbius",
+        "Pintasan acak dibandingkan teratur",
+        "Pintasan berjarak jauh",
+        "Penempatan pintasan dengan anggaran terbatas",
+        "Dominasi total atau terhubung"
+      ],
       "difficulty": "menengah",
       "status": "ready",
       "data": "tidak-diperlukan",
       "tags": [
         "dominasi",
+        "sisi pintasan",
+        "penambahan sisi",
         "graf tangga",
         "enumerasi",
         "batas"
@@ -110,7 +120,7 @@
     },
     {
       "id": "S1-0005",
-      "title": "Distribusi Jarak Pasangan Titik pada Pohon Ulat",
+      "title": "Pengaruh Letak Percabangan terhadap Sebaran Jarak pada Jaringan Berbentuk Pohon",
       "slug": "distribusi-jarak-pohon-ulat",
       "path": "ideas/S1-0005-distribusi-jarak-pohon-ulat.md",
       "primary_field": "graf",
@@ -118,19 +128,27 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Ada berapa pasangan titik untuk setiap jarak pada pohon ulat, dan bagaimana letak daun di sepanjang batang memengaruhinya?",
-      "object": "Pohon ulat, yaitu pohon yang dibentuk dari sebuah lintasan dengan menempelkan daun pada titik-titik lintasan itu.",
-      "importance": "Dua pohon dengan banyak titik yang sama bisa punya sebaran jarak yang berbeda. Sebaran ini memberi gambaran yang lebih lengkap daripada sekadar rata-rata jarak.",
-      "potential": "Rumus pencacahan berdasarkan posisi daun, serta perbandingan beberapa bentuk pohon dengan banyak titik yang sama.",
-      "minimum_output": "Rumus atau prosedur pencacahan yang sudah dicek untuk keluarga pohon tertentu, ditambah beberapa perbandingan bentuk pohon.",
+      "summary": "Dua pohon dengan banyak titik dan rata-rata jarak yang persis sama bisa memiliki sebaran jarak yang berbeda. Bagaimana letak percabangan menentukan sebaran itu?",
+      "object": "Pohon yang tersusun dari batang berupa lintasan dengan cabang langsung pada titik-titiknya (pohon ulat) sebagai kasus uji awal.",
+      "importance": "Rata-rata jarak atau indeks Wiener sering dipakai sebagai ringkasan tunggal, padahal dapat gagal membedakan dua struktur. Sebaran jarak menunjukkan berapa pasangan yang dekat dan berapa yang berjauhan.",
+      "potential": "Rumus pencacahan dari letak cabang, serta contoh pohon dengan rata-rata jarak sama tetapi sebaran berbeda yang dijelaskan melalui jenis pasangan titik.",
+      "minimum_output": "Rumus atau prosedur pencacahan terverifikasi, perbandingan beberapa susunan cabang, dan sedikitnya satu contoh terperiksa dengan rata-rata sama tetapi sebaran berbeda.",
+      "contribution": "Rumus atau prosedur pencacahan pasangan titik pada setiap jarak dari letak dan banyak cabang, beserta contoh pohon dengan rata-rata jarak sama tetapi sebaran berbeda.",
+      "exploration": [
+        "Cabang bertingkat",
+        "Pohon berbeda dengan sebaran jarak sama",
+        "Susunan ekstrem untuk pasangan berjauhan",
+        "Perbandingan dengan ukuran jarak lain"
+      ],
       "difficulty": "menengah",
       "status": "ready",
       "data": "tidak-diperlukan",
       "tags": [
+        "sebaran jarak",
+        "indeks wiener",
+        "percabangan",
         "pohon ulat",
-        "jarak",
-        "pencacahan",
-        "indeks wiener"
+        "pencacahan"
       ],
       "created": "2026-12-20",
       "updated": "2026-12-20"
@@ -283,18 +301,6 @@
       "importance": "Pola yang tersimpan dan pola yang diterima tidak selalu identik. Perlu dibedakan kesalahan bawaan memori dan kesalahan akibat gangguan baru.",
       "potential": "Pola dengan sebagian komponen kuat yang khas mungkin lebih tahan; hasil juga dapat menunjukkan bahwa jenis gangguan yang berbeda memberi dampak berbeda.",
       "minimum_output": "Perhitungan manual, kurva galat terhadap besar gangguan, batas toleransi empiris, dan analisis penyebab kegagalan.",
-      "difficulty": "menengah",
-      "status": "ready",
-      "data": "sintetis",
-      "tags": [
-        "FAM",
-        "ketahanan",
-        "noise",
-        "sensitivitas",
-        "max-min"
-      ],
-      "created": "2026-12-20",
-      "updated": "2026-12-20",
       "contribution": "Prosedur yang memisahkan galat bawaan dari galat akibat gangguan, kurva toleransi empiris terhadap besar dan arah gangguan, serta penjelasan kasus gagal melalui komponen penentu maksimum.",
       "exploration": [
         "Arah gangguan: menurun, meningkat, atau dua arah",
@@ -307,7 +313,19 @@
         "S1-0012",
         "S1-0013",
         "S1-0014"
-      ]
+      ],
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "ketahanan",
+        "noise",
+        "sensitivitas",
+        "max-min"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
     },
     {
       "id": "S1-0012",
@@ -323,18 +341,6 @@
       "importance": "Operator fuzzy merupakan pilihan matematika, bukan sekadar pengaturan perangkat lunak. Perbandingan yang adil dapat menjelaskan dampaknya terhadap keluaran.",
       "potential": "Operator mungkin berbeda terutama ketika derajat keanggotaan berada di antara 0 dan 1; peringkat galat tidak harus sama pada semua pola.",
       "minimum_output": "Dua model FAM yang terverifikasi, tabel dan visualisasi galat pada pola bersih dan satu skenario gangguan, serta penjelasan perbedaan.",
-      "difficulty": "menengah",
-      "status": "ready",
-      "data": "sintetis",
-      "tags": [
-        "FAM",
-        "t-norm",
-        "max-min",
-        "max-product",
-        "rekonstruksi"
-      ],
-      "created": "2026-12-20",
-      "updated": "2026-12-20",
       "contribution": "Pembandingan berpasangan yang adil antara FAM max-min dan max-product, pemetaan kelompok pola tempat keduanya berbeda atau identik, dan penjelasan perbedaannya.",
       "exploration": [
         "T-norm Łukasiewicz",
@@ -346,7 +352,19 @@
       "related": [
         "S1-0011",
         "S1-0013"
-      ]
+      ],
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "t-norm",
+        "max-min",
+        "max-product",
+        "rekonstruksi"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
     },
     {
       "id": "S1-0013",
@@ -362,18 +380,6 @@
       "importance": "Banyak pola dapat berbagi komponen sehingga menimbulkan interferensi. Kapasitas harus didefinisikan berdasarkan kualitas recall, bukan sekadar jumlah pola yang dapat dimasukkan.",
       "potential": "Kapasitas efektif mungkin dipengaruhi tumpang tindih pola dan dimensi input; pola yang tidak banyak berbagi komponen mungkin lebih tahan.",
       "minimum_output": "Definisi kapasitas efektif, eksperimen jumlah pola bertambah, kurva galat bersih, dan interpretasi dari kasus kecil.",
-      "difficulty": "menengah",
-      "status": "ready",
-      "data": "sintetis",
-      "tags": [
-        "FAM",
-        "kapasitas",
-        "interferensi",
-        "cross-talk",
-        "max-min"
-      ],
-      "created": "2026-12-20",
-      "updated": "2026-12-20",
       "contribution": "Definisi kapasitas efektif yang terukur menurut ambang galat, kurva galat terhadap jumlah pola, dan penjelasan interferensi melalui struktur matriks.",
       "exploration": [
         "Kepadatan pola: jarang atau rapat",
@@ -386,7 +392,19 @@
         "S1-0011",
         "S1-0012",
         "S1-0015"
-      ]
+      ],
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "kapasitas",
+        "interferensi",
+        "cross-talk",
+        "max-min"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
     },
     {
       "id": "S1-0014",
@@ -402,18 +420,6 @@
       "importance": "Nilai hilang berbeda dari nilai nol. Pemisahan keduanya memungkinkan batas keluaran yang dapat dihitung dan pemulihan yang lebih bertanggung jawab.",
       "potential": "Hilangnya komponen dominan dapat memperlebar interval keluaran; beberapa komponen lain mungkin tidak memengaruhi recall sama sekali.",
       "minimum_output": "Metode batas keluaran, dua pembanding pengisian nilai, evaluasi ketepatan dan lebar interval, serta contoh yang dihitung manual.",
-      "difficulty": "menengah",
-      "status": "ready",
-      "data": "sintetis",
-      "tags": [
-        "FAM",
-        "missing data",
-        "rekonstruksi",
-        "interval",
-        "max-min"
-      ],
-      "created": "2026-12-20",
-      "updated": "2026-12-20",
       "contribution": "Batas bawah dan atas keluaran yang dapat dibuktikan, ukuran lebar ketidakpastian, dan perbandingan adil dengan imputasi sederhana pada data hilang yang sama.",
       "exploration": [
         "Data hilang terarah dibandingkan acak",
@@ -425,7 +431,19 @@
       "related": [
         "S1-0011",
         "S1-0012"
-      ]
+      ],
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "missing data",
+        "rekonstruksi",
+        "interval",
+        "max-min"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
     },
     {
       "id": "S1-0015",
@@ -441,18 +459,6 @@
       "importance": "Penambahan informasi seharusnya tidak diam-diam merusak memori lama. Analisis perubahan matriks dan recall menunjukkan sebab, bukan hanya jumlah pola yang muat.",
       "potential": "Asosiasi baru yang berbagi komponen kuat dengan input lama tetapi memiliki target berbeda mungkin lebih mengganggu; sebagian penambahan bisa tidak mengubah keluaran lama.",
       "minimum_output": "Analisis perubahan matriks dan keluaran untuk penambahan satu pola, ukuran dampak, serta karakterisasi kondisi sederhana yang menjamin kestabilan.",
-      "difficulty": "menengah",
-      "status": "ready",
-      "data": "sintetis",
-      "tags": [
-        "FAM",
-        "stabilitas",
-        "pembaruan inkremental",
-        "interferensi",
-        "max-min"
-      ],
-      "created": "2026-12-20",
-      "updated": "2026-12-20",
       "contribution": "Syarat stabilitas yang dapat dihitung dari identitas pembaruan, ukuran dampak bagi setiap pola lama, dan diagnosis kasus stabil maupun tidak stabil.",
       "exploration": [
         "Penambahan beruntun",
@@ -465,7 +471,19 @@
         "S1-0011",
         "S1-0012",
         "S1-0013"
-      ]
+      ],
+      "difficulty": "menengah",
+      "status": "ready",
+      "data": "sintetis",
+      "tags": [
+        "FAM",
+        "stabilitas",
+        "pembaruan inkremental",
+        "interferensi",
+        "max-min"
+      ],
+      "created": "2026-12-20",
+      "updated": "2026-12-20"
     }
   ]
 }
