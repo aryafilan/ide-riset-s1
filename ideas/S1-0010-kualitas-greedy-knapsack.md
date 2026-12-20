@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Gagasan usulan awal: mahasiswa tidak hanya membandingkan hasil dua algoritma, tetapi mencari karakteristik data yang menyebabkan greedy berkinerja baik atau buruk terhadap solusi optimal pada knapsack 0–1.
+Mahasiswa tidak hanya membandingkan hasil dua algoritma, tetapi mencari karakteristik data yang menyebabkan greedy berkinerja baik atau buruk terhadap solusi optimal pada knapsack 0–1.
 
 ## Objek Penelitian
 

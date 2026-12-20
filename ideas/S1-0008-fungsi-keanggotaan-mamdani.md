@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Gagasan usulan awal: dua sistem fuzzy dapat menggunakan aturan linguistik yang sama tetapi bentuk keanggotaan berbeda. Fokus penelitian adalah mengukur pengaruh perubahan tersebut pada keluaran, bukan menentukan bentuk yang selalu terbaik.
+Dua sistem fuzzy dapat menggunakan aturan linguistik yang sama tetapi bentuk keanggotaan berbeda. Fokus penelitian adalah mengukur pengaruh perubahan tersebut pada keluaran, bukan menentukan bentuk yang selalu terbaik.
 
 ## Objek Penelitian
 

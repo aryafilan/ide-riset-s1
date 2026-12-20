@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Gagasan usulan awal untuk bank ide: pada suatu jaringan, sisi yang dihapus mungkin tidak memutus graf, tetapi tetap membuat banyak perjalanan menjadi lebih panjang. Penelitian membandingkan dua bentuk dampak tersebut secara sistematis.
+Pada suatu jaringan, sisi yang dihapus mungkin tidak memutus graf, tetapi tetap membuat banyak perjalanan menjadi lebih panjang. Penelitian membandingkan dua bentuk dampak tersebut secara sistematis.
 
 ## Objek Penelitian
 

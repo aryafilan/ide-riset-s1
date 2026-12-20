@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Gagasan usulan awal: suatu graf fuzzy dapat dipandang sebagai beberapa graf biasa berdasarkan ambang keanggotaan sisi. Ketika ambang dinaikkan, sisi tertentu dikeluarkan. Penelitian mendeskripsikan kapan struktur keterhubungan berubah.
+Suatu graf fuzzy dapat dipandang sebagai beberapa graf biasa berdasarkan ambang keanggotaan sisi. Ketika ambang dinaikkan, sisi tertentu dikeluarkan. Penelitian mendeskripsikan kapan struktur keterhubungan berubah.
 
 ## Objek Penelitian
 

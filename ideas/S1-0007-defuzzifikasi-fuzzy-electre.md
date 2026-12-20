@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Berasal dari ide pemilik: bagaimana jika metode defuzzifikasi pada Fuzzy ELECTRE diubah-ubah dan diuji memakai data dalam jumlah besar? Dugaan awal adalah bahwa pemilihan defuzzifikasi dapat berpengaruh terhadap perangkingan. Penelitian menguji dugaan tersebut tanpa mengasumsikan bahwa pengaruh pasti besar.
+Bagaimana jika metode defuzzifikasi pada Fuzzy ELECTRE diubah-ubah dan diuji memakai data dalam jumlah besar? Dugaan awal adalah bahwa pemilihan defuzzifikasi dapat berpengaruh terhadap perangkingan. Penelitian menguji dugaan tersebut tanpa mengasumsikan bahwa pengaruh pasti besar.
 
 ## Objek Penelitian
 

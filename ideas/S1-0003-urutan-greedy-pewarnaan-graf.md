@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Gagasan usulan awal: mahasiswa dapat mempelajari pewarnaan titik melalui satu algoritma yang sama, tetapi memasukkan titik dalam urutan yang berbeda. Fokusnya adalah kondisi yang menyebabkan hasil berbeda, bukan sekadar menjalankan algoritma.
+Mahasiswa dapat mempelajari pewarnaan titik melalui satu algoritma yang sama, tetapi memasukkan titik dalam urutan yang berbeda. Fokusnya adalah kondisi yang menyebabkan hasil berbeda, bukan sekadar menjalankan algoritma.
 
 ## Objek Penelitian
 

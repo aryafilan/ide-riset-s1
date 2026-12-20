@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Gagasan usulan awal: memilih $k$ posisi pada string biner agar tidak ada dua angka satu bertetangga. Dalam susunan melingkar, posisi pertama dan terakhir juga dihitung bertetangga. Penelitian menguraikan bagaimana kondisi batas mengubah pencacahan.
+Memilih $k$ posisi pada string biner agar tidak ada dua angka satu bertetangga. Dalam susunan melingkar, posisi pertama dan terakhir juga dihitung bertetangga. Penelitian menguraikan bagaimana kondisi batas mengubah pencacahan.
 
 ## Objek Penelitian
 

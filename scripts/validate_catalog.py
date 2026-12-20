@@ -30,6 +30,8 @@ HEADINGS_V2 = (
     "Data dan Perangkat", "Prasyarat", "Luaran Minimum", "Potensi Temuan", "Kelayakan untuk S1",
     "Bacaan Awal", "Pertanyaan Terbuka", "Riwayat Revisi",
 )
+# Label proses/asal ide yang tidak boleh muncul di uraian publik (di luar Riwayat Revisi).
+META_PHRASES = re.compile(r"gagasan usulan|usulan awal|bank ide|ide pemilik|berasal dari ide|rancangan ini", re.IGNORECASE)
 GLANCE_LABELS = ("**Masalah:**", "**Kontribusi:**", "**Ruang eksplorasi:**")
 # Potongan teks template yang menandakan bagian belum diisi.
 PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1", "[Judul menyebut objek")
@@ -115,6 +117,12 @@ def main():
         for label, key in (("ID", "id"), ("Bidang utama", "primary_field"), ("Tingkat kesulitan", "difficulty"), ("Status", "status"), ("Data", "data"), ("Dibuat", "created"), ("Diperbarui", "updated")):
             check(f"| {label} | {idea[key]} |" in text, f"{prefix}: Markdown metadata mismatch: {label}")
         lines = text.splitlines()
+        public = text.split("\n## Riwayat Revisi", 1)[0]
+        for found in sorted({m.group(0).lower() for m in META_PHRASES.finditer(public)}):
+            errors.append(f"{prefix}: process/meta phrase in public text: '{found}'")
+        for key in TEXT_FIELDS + ("contribution",):
+            if isinstance(idea.get(key), str) and META_PHRASES.search(idea[key]):
+                errors.append(f"{prefix}: process/meta phrase in catalog field {key}")
         for heading in (HEADINGS_V2 if v2 else HEADINGS):
             check(f"## {heading}" in lines, f"{prefix}: missing heading: {heading}")
         if v2:

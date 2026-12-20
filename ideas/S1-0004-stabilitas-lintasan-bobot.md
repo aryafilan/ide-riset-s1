@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Gagasan usulan awal: suatu lintasan terpendek dipilih berdasarkan bobot sisi. Bila bobot salah satu sisi berubah, kapan lintasan yang semula terpendek tidak lagi optimal? Pertanyaan dapat dijawab melalui contoh eksak kecil dan pengujian komputasional.
+Suatu lintasan terpendek dipilih berdasarkan bobot sisi. Bila bobot salah satu sisi berubah, kapan lintasan yang semula terpendek tidak lagi optimal? Pertanyaan dapat dijawab melalui contoh eksak kecil dan pengujian komputasional.
 
 ## Objek Penelitian
 

@@ -19,7 +19,7 @@
 - **Kontribusi:** [Satu kalimat: apa yang akan dihasilkan mahasiswa secara konkret (prosedur, kurva, karakterisasi, bukti terbatas, katalog kasus), tanpa klaim kebaruan.]
 - **Ruang eksplorasi:** [Satu kalimat berisi 3–5 cabang yang dapat dipilih setelah luaran minimum.]
 
-[Bagian ini dibaca pertama oleh mahasiswa dan ditampilkan sebagai kotak ringkasan. Tulis tanpa notasi yang belum didefinisikan.]
+[Bagian ini dibaca pertama oleh mahasiswa dan ditampilkan sebagai kotak ringkasan. Tulis tanpa notasi yang belum didefinisikan. Di seluruh uraian publik, langsung masuk ke isi tanpa label proses seperti "Gagasan usulan awal:" atau "Berasal dari ide pemilik:".]
 
 ## Masalah Penelitian
 
