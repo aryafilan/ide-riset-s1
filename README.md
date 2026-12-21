@@ -6,7 +6,7 @@ Katalog ini mengutamakan teori graf, disertai kombinatorika, optimasi, dan fuzzy
 
 ## Untuk Mahasiswa
 
-- Jelajahi [Katalog Penelitian](https://aryafilan.github.io/ide-riset-s1/) yang memuat ide baru dan riwayat penelitian mahasiswa beserta arah pengembangannya dalam satu daftar. Cari judul, kata kunci, atau nama penulis; filter bidang, status, dan tahun.
+- Jelajahi [Katalog Penelitian](https://aryafilan.github.io/ide-riset-s1/) yang memuat usulan topik dan riwayat penelitian mahasiswa beserta arah pengembangannya dalam satu daftar. Cari judul, kata kunci, atau nama penulis; filter bidang, status, dan tahun.
 - Baca uraian lengkap ide: masalah, contoh penerapan, usulan rumusan masalah, data, dan ruang lingkup.
 - Punya usulan masalah? Ajukan melalui [form usulan ide](https://github.com/aryafilan/ide-riset-s1/issues/new?template=usulan-ide.yml). Usulan ditinjau pengelola dan tidak otomatis masuk katalog.
 - Diskusikan pilihan dengan pembimbing. Ide yang terdaftar bukan jaminan tersedianya pembimbing, persetujuan judul, kebaruan, ataupun penerimaan publikasi.

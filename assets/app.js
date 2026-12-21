@@ -1,7 +1,7 @@
 "use strict";
 const REPO = "https://github.com/aryafilan/ide-riset-s1";
 const FIELD = {graf:"Teori Graf",fuzzy:"Fuzzy",optimasi:"Optimasi",kombinatorika:"Kombinatorika",aljabar:"Aljabar"};
-const STATUS = {new:"Ide Baru",developable:"Peluang Lanjutan",completed:"Selesai",archived:"Arsip"};
+const STATUS = {new:"Usulan Topik",developable:"Peluang Lanjutan",completed:"Selesai",archived:"Arsip"};
 const ORIGINS = {agent:"Usulan pengembangan",pemilik:"Usulan pengembangan",abstrak:"Saran pengembangan dari abstrak"};
 const DATA = {"tidak-diperlukan":"Tidak diperlukan",sintetis:"Sintetis",terbuka:"Terbuka","perlu-izin":"Perlu izin","belum-dipastikan":"Belum dipastikan"};
 const byId = id => document.getElementById(id);
@@ -156,7 +156,7 @@ function refreshCounts() {
   const n=state=>entries.filter(e=>statusOf(e)===state).length;
   stat.textContent=entries.length+" judul";
   syncPinFilter();
-  stat.title=n("new")+" ide baru · "+n("developable")+" peluang lanjutan · "+n("completed")+" selesai"+(n("archived")?" · "+n("archived")+" arsip":"");
+  stat.title=n("new")+" usulan topik · "+n("developable")+" peluang lanjutan · "+n("completed")+" selesai"+(n("archived")?" · "+n("archived")+" arsip":"");
   for(const f of ["all",...Object.keys(FIELD)]) {
     const node=document.querySelector('[data-count="'+f+'"]');
     if(node) node.textContent=String(f==="all"?entries.length:entries.filter(e=>e.data.fields.includes(f)).length);
@@ -181,7 +181,7 @@ function render() {
   if(cards.textContent.includes("$")) typeset(cards);   // rumus LaTeX pada judul, ringkasan, dan detail
   message.hidden=true;
   byId("reset").classList.toggle("is-idle",!(search.value.trim()||status.value!=="all"||year.value!=="all"||pinnedOnly||selectedField!=="all"));
-  results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" ide baru · "+filtered.filter(e=>statusOf(e)==="developable").length+" peluang lanjutan · "+filtered.filter(e=>statusOf(e)==="completed").length+" selesai"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
+  results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" usulan topik · "+filtered.filter(e=>statusOf(e)==="developable").length+" peluang lanjutan · "+filtered.filter(e=>statusOf(e)==="completed").length+" selesai"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
   if(!entries.length)showMessage("Belum ada judul yang tercatat","Ide dan riwayat penelitian akan tampil di sini setelah ditambahkan pengelola.");
   else if(!filtered.length)showMessage(pinnedOnly?"Tidak ada judul dipin yang cocok":"Tidak ada penelitian yang cocok",pinnedOnly?"Pin dulu judul yang menarik, atau ubah filter.":"Coba kata kunci lain atau hapus filter.");
 }
@@ -213,7 +213,7 @@ Promise.allSettled([fetchList("catalog.json","ideas"),fetchList("history/catalog
   }
   ideas=a.status==="fulfilled"?a.value:[];records=b.status==="fulfilled"?b.value:[];
   if(a.status==="rejected" || b.status==="rejected"){
-    const warning=byId("load-warning");warning.hidden=false;warning.textContent=(a.status==="rejected"?"Data ide baru":"Data riwayat penelitian")+" gagal dimuat, jadi daftar ini belum lengkap. Coba muat ulang halaman.";
+    const warning=byId("load-warning");warning.hidden=false;warning.textContent=(a.status==="rejected"?"Data usulan topik":"Data riwayat penelitian")+" gagal dimuat, jadi daftar ini belum lengkap. Coba muat ulang halaman.";
   }
   buildEntries();loaded=true;refreshCounts();render();route();
 });
