@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from math_check import problems as math_problems
 
 ROOT = Path(__file__).resolve().parents[1]
-FIELDS = {"graf", "kombinatorika", "optimasi", "fuzzy", "aljabar"}
+FIELDS = {"graf", "kombinatorika", "optimasi", "fuzzy"}
 ORIGINS = {"agent", "pemilik", "abstrak"}
 RECORD_KEYS = {"id", "title", "author", "year", "primary_field", "fields", "summary", "object", "method", "result", "tags", "sources", "source_group", "extensions", "updated"}
 EXT_KEYS = {"id", "title", "proposal", "importance", "minimum_output", "origin", "status", "idea_id", "created", "updated"}

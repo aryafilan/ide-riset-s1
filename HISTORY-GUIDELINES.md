@@ -11,7 +11,7 @@ Tampilkan judul resmi (sebagaimana tercatat pada sumber), nama penulis, tahun, b
 Sumber: workbook yang disediakan pemilik, *Tesis bimbingan Mohammad Nafie Jauhari 2020–2026.xlsx*, berisi data dari [indeks pembimbing E-Theses UIN Malang](https://etheses.uin-malang.ac.id/view/supervisor/Jauhari=3AMohammad_Nafie=3A=3A.html) yang tercatat diambil pada 19 Desember 2026. Gunakan tautan E-Theses masing-masing penelitian sebagai referensi bibliografis. Workbook asli tidak disalin ke repositori publik. Excel hanya dipakai untuk **impor perdana**; sejak itu GitHub menjadi sumber data utama. Tidak perlu mengedit, mengunggah ulang, atau menyinkronkan workbook saat memperbarui katalog.
 
 - 152 baris indeks utama dan enam entri varian nama ditelaah dari judul serta abstrak yang tersedia.
-- Pertahankan karya pada teori graf (termasuk graf aljabar), kombinatorika, fuzzy, optimasi algoritmik/penjadwalan dan aljabar yang jelas relevan. Topik kriptografi, statistik murni, model diferensial yang tidak terkait, pembelajaran mesin umum, dan topik di luar lingkup tidak dimasukkan.
+- Pertahankan karya pada teori graf (termasuk graf aljabar seperti graf dari ring atau grup, yang dikategorikan sebagai `graf`), kombinatorika, fuzzy, dan optimasi algoritmik/penjadwalan. Bidang `aljabar` tidak dipakai lagi; aljabar murni tanpa graf tidak dimasukkan. Topik kriptografi, statistik murni, model diferensial yang tidak terkait, pembelajaran mesin umum, dan topik di luar lingkup tidak dimasukkan.
 - Lembar penyaringan dalam workbook dipakai sebagai titik awal, bukan bukti pembimbing I. Tambahkan karya yang jelas berada pada rumpun keahlian walaupun tidak terpilih di lembar awal; judul dengan hubungan yang meragukan ditahan. Tidak menetapkan urutan pembimbing berdasarkan bidang.
 - Impor 70 baris relevan dari indeks utama; dua rekaman yang memiliki judul, penulis, tahun, dan abstrak sama (E-Print 71351 dan 71349) digabung dengan kedua URL sumber tetap tersedia. Tiga karya relevan dari varian nama ditambahkan. Hasil impor awal: 72 penelitian unik. Setelah pemilik mengonfirmasi empat karya bukan bimbingannya, keempatnya dikeluarkan dari katalog pada 20 Desember 2026. Jumlah aktual mengikuti JSON, bukan angka impor awal.
 - Nama penulis ditampilkan sesuai metadata bibliografis karya publik, termasuk penggabungan kolom nama depan dan keluarga; jika kedua kolom identik, gunakan sekali. Koreksi ejaan yang dikonfirmasi secara eksplisit oleh pemilik boleh diterapkan langsung pada entri yang sama, dengan sumber bibliografis dan ID tetap; catat alasan koreksi di riwayat Git. Tidak mengimpor NIM, kontak, data mahasiswa, atau abstrak lengkap.
@@ -77,7 +77,7 @@ Contoh lengkapnya adalah `RB-20942`. Setiap arah tetap memuat `title`, `proposal
       "author": "Nama penulis publik",
       "year": 2025,
       "primary_field": "graf",
-      "fields": ["graf", "aljabar"],
+      "fields": ["graf"],
       "summary": "Gagasan penelitian: pertanyaan atau tujuan yang dikerjakan, berdasarkan abstrak.",
       "object": "Objek penelitian: kelas graf, ring/grup, model, atau data yang dikaji.",
       "method": "Metode atau langkah utama yang dipakai.",
@@ -105,7 +105,7 @@ Contoh lengkapnya adalah `RB-20942`. Setiap arah tetap memuat `title`, `proposal
 }
 ```
 
-ID contoh tidak merupakan karya nyata. Bidang yang didukung: `graf`, `kombinatorika`, `optimasi`, `fuzzy`, `aljabar`. `fields` unik, bidang utama di posisi pertama. Sumber diisi dengan tautan bibliografis E-Theses; satu karya dapat memiliki lebih dari satu URL bila ada duplikasi. `source_group` adalah `utama` atau `varian-nama` (asal indeks) atau `tambahan` untuk impor karya baru yang telah dipublikasikan. `id` tetap berdasarkan salah satu ID sumber E-Theses.
+ID contoh tidak merupakan karya nyata. Bidang yang didukung: `graf`, `kombinatorika`, `optimasi`, `fuzzy`. `fields` unik, bidang utama di posisi pertama. Sumber diisi dengan tautan bibliografis E-Theses; satu karya dapat memiliki lebih dari satu URL bila ada duplikasi. `source_group` adalah `utama` atau `varian-nama` (asal indeks) atau `tambahan` untuk impor karya baru yang telah dipublikasikan. `id` tetap berdasarkan salah satu ID sumber E-Theses.
 
 Setiap penelitian ditampilkan selengkap kartu ide baru: Gagasan Penelitian (`summary`), Objek Penelitian (`object`), Metode (`method`), Hasil yang Dilaporkan (`result`), dan kata kunci (`tags`). Semua isinya diparafrasekan dari abstrak E-Theses dengan bahasa yang mudah dipahami mahasiswa. Cantumkan rumus atau angka hanya jika tertulis jelas dan konsisten di abstrak; jika abstrak terpotong, notasinya hilang, atau versi bahasanya berbeda, katakan demikian dan jangan menebak. Setiap arah pengembangan memuat `title`, `proposal`, `importance` (Mengapa Penting), dan `minimum_output` (Luaran Minimum).
 

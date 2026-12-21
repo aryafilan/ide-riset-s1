@@ -211,8 +211,7 @@
       "year": 2025,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Seperti apa bentuk graf pembagi nol dari beberapa modul atas $\\mathbb{Z}$, dan berapa bilangan kromatiknya?",
       "object": "Graf pembagi nol dari modul $\\mathbb{Z}_{pq}$, $\\mathbb{Z}_{p^2}$, dan $\\mathbb{Z}_{4p}$ atas ring $\\mathbb{Z}$, dengan $p$ dan $q$ bilangan prima lebih dari 2.",
@@ -653,8 +652,7 @@
       "year": 2024,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus energi detour graf invers dari grup quaternion diperumum?",
       "object": "Graf invers $\\Gamma_S(Q_{4n})$ dari grup quaternion diperumum $Q_{4n}$, yaitu grup nonabelian berorde $4n$, untuk $n \\ge 2$.",
@@ -772,8 +770,7 @@
       "year": 2024,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz untuk graf annihilator dari ring bilangan bulat modulo $p^m$?",
       "object": "Graf annihilator ring $\\mathbb{Z}_{p^m}$ dengan $p$ prima dan $m$ bilangan bulat positif; titiknya adalah pembagi nol tak nol, dan dua titik $x, y$ bertetangga jika $\\operatorname{ann}(x) \\cup \\operatorname{ann}(y) \\ne \\operatorname{ann}(xy)$.",
@@ -853,7 +850,6 @@
       "primary_field": "graf",
       "fields": [
         "graf",
-        "aljabar",
         "kombinatorika"
       ],
       "summary": "Bagaimana bentuk pelabelan $L(2,1)$ pada graf koprima dari grup bilangan bulat modulo $m$, dan berapa label terbesar yang paling kecil yang mungkin?",
@@ -970,8 +966,7 @@
       "year": 2024,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana bentuk umum indeks Randić dan sum-connectivity, beserta koindeksnya, pada graf total dari ring $\\mathbb{Z}_{2p}$?",
       "object": "Graf total ring komutatif $\\mathbb{Z}_{2p}$, dengan perhitungan kasus untuk $p = 3, 5, 7$, dan $11$.",
@@ -1011,8 +1006,7 @@
       "year": 2023,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus Additively Weighted Harary index untuk graf pembagi nol dari ring bilangan bulat modulo $p^3$?",
       "object": "Graf pembagi nol ring $\\mathbb{Z}_{p^3}$ dengan $p$ bilangan prima.",
@@ -1089,8 +1083,7 @@
       "year": 2023,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus umum F-index pada graf Jacobson dari ring bilangan bulat modulo $3p$?",
       "object": "Graf Jacobson ring $\\mathbb{Z}_{3p}$ dengan $p$ prima, $p \\ge 5$; titiknya adalah unsur di luar radikal Jacobson, dan dua titik $x, y$ bertetangga jika $1 - xy$ bukan unit.",
@@ -1208,8 +1201,7 @@
       "year": 2023,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus umum indeks Atom-Bond Connectivity versi keempat pada graf annihilator ring $\\mathbb{Z}_{pq}$?",
       "object": "Graf annihilator $AG(\\mathbb{Z}_{pq})$ dengan $p$ dan $q$ bilangan prima.",
@@ -1247,8 +1239,7 @@
       "year": 2023,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks jumlah jarak eksentrik pada graf invers grup quaternion diperumum?",
       "object": "Graf invers dari grup quaternion diperumum berorde $4n$, $n \\ge 2$.",
@@ -1326,8 +1317,7 @@
       "year": 2023,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana bentuk umum indeks Veerabhadraiah–Lokesha reciprocal status (VLRS) pada komplemen graf total diperumum ring $\\mathbb{Z}_{2p}$?",
       "object": "Komplemen graf total diperumum ring $\\mathbb{Z}_{2p}$ dengan $p$ prima, $p \\ge 3$; himpunan $H$ diambil sebagai himpunan pembagi nol atau himpunan unit.",
@@ -1405,8 +1395,7 @@
       "year": 2022,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana bentuk umum Degree Distance Index dan Gutman Index pada graf total ring $\\mathbb{Z}_{2p}$?",
       "object": "Graf total $T(\\Gamma(\\mathbb{Z}_{2p}))$ dari ring $\\mathbb{Z}_{2p}$ dengan $p$ prima, $p \\ge 3$.",
@@ -1485,8 +1474,7 @@
       "year": 2022,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus umum indeks dan koindeks eksentrisitas Zagreb pertama dan kedua pada graf total ring $\\mathbb{Z}_{2p}$?",
       "object": "Graf total ring komutatif $\\mathbb{Z}_{2p}$ dengan $p$ prima, $p \\ge 3$.",
@@ -1524,8 +1512,7 @@
       "year": 2022,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Seperti apa graf koprima dari grup matriks upper unitriangular $2 \\times 2$ modulo prima, dan berapa indeks eksentrisitas Zagreb pertama dan keduanya?",
       "object": "Graf koprima $\\Gamma(G_p)$, dengan $G_p$ grup perkalian matriks upper unitriangular $2 \\times 2$ atas bilangan bulat modulo $p$, $p$ prima, $p \\ge 3$.",
@@ -1563,8 +1550,7 @@
       "year": 2022,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks Gini derajat pada graf unit ring bilangan bulat modulo 3p?",
       "object": "Graf unit $G(\\mathbb{Z}_{3p})$ dengan $p$ prima.",
@@ -1602,8 +1588,7 @@
       "year": 2022,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana indeks Narumi–Katayama graf pangkat dari grup siklik $\\mathbb{Z}_{2p}$?",
       "object": "Graf pangkat $\\Gamma(\\mathbb{Z}_{2p})$ dari grup siklik, dengan perhitungan awal untuk $p = 2, 3, 5, 7$, dan $11$.",
@@ -1641,8 +1626,7 @@
       "year": 2022,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks Zagreb pertama dan kedua pada graf equal square dari grup quaternion diperumum?",
       "object": "Graf equal square $ES(Q_{4n})$: titiknya unsur-unsur $Q_{4n}$ (orde $4n$, $n \\ge 2$), dan dua titik $x, y$ bertetangga jika $x^2 = y^2$.",
@@ -1680,8 +1664,7 @@
       "year": 2022,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus jumlah jarak eksentrik pada digraf Cayley dari grup dihedral?",
       "object": "Digraf Cayley $\\operatorname{Cay}(D_{2n})$ dari grup dihedral $D_{2n}$.",
@@ -1840,8 +1823,7 @@
       "year": 2021,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Berapa bilangan dominasi graf pembagi nol dari ring bilangan bulat modulo 4p?",
       "object": "Graf pembagi nol $\\Gamma(\\mathbb{Z}_{4p})$ dengan $p$ bilangan prima.",
@@ -1879,8 +1861,7 @@
       "year": 2021,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Berapa bilangan dominasi total pada graf tidak komutatif dari grup quaternion diperumum?",
       "object": "Graf tidak komutatif $\\Gamma(Q_{4n})$ dari grup quaternion diperumum $Q_{4n}$, $n \\ge 2$.",
@@ -1998,8 +1979,7 @@
       "year": 2021,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz pada graf Jacobson ring $\\mathbb{Z}_{2p}$?",
       "object": "Graf Jacobson $I_{\\mathbb{Z}_{2p}}$ dengan $p$ prima, $p \\ge 3$.",
@@ -2117,7 +2097,6 @@
       "primary_field": "graf",
       "fields": [
         "graf",
-        "aljabar",
         "kombinatorika"
       ],
       "summary": "Bagaimana pola banyak automorfisme graf identitas dari ring bilangan bulat modulo 2p dan 3p?",
@@ -2156,8 +2135,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana eksentrisitas total dan indeks konektivitas eksentrik pada graf non-nilradical dari ring komutatif dengan unsur kesatuan?",
       "object": "Graf non-nilradical dari ring komutatif dengan unsur kesatuan.",
@@ -2195,8 +2173,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Berapa eksentrisitas total dan indeks konektivitas eksentrik pada komplemen graf konjugasi dari grup dihedral?",
       "object": "Komplemen graf konjugasi dari grup dihedral $D_{2n}$, $n \\ge 3$.",
@@ -2235,8 +2212,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Seperti apa graf komutatif dari grup quaternion diperumum: bagaimana derajat titiknya, apakah graf Euler, dan berapa bilangan dominasinya?",
       "object": "Graf komutatif grup quaternion diperumum $Q_{4n}$ (orde $4n$, $n \\ge 2$): dua titik bertetangga jika unsur-unsurnya saling komutatif.",
@@ -2315,8 +2291,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks jarak derajat dan resiproknya pada graf unit ring bilangan bulat modulo prima?",
       "object": "Graf unit dari ring $\\mathbb{Z}_p$ dengan $p$ prima.",
@@ -2354,8 +2329,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana indeks jumlah jarak eksentrik pada komplemen graf konjugasi dari grup dihedral?",
       "object": "Komplemen graf konjugasi grup dihedral, dibentuk dari unsur-unsur grup dan kelas konjugasinya.",
@@ -2393,8 +2367,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks Schultz dan indeks Gutman pada graf annihilator ring bilangan bulat modulo 2p?",
       "object": "Graf annihilator $AG(\\mathbb{Z}_{2p})$ dengan $p$ prima, $p > 2$.",
@@ -2432,8 +2405,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks Wiener dan hiper-Wiener pada graf total pembagi nol dari ring komutatif dengan unsur kesatuan?",
       "object": "Graf total pembagi nol $ZT(\\mathbb{Z}_{4p})$ dengan $p$ prima.",
@@ -2471,8 +2443,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana indeks Wiener dan indeks terminal Wiener pada graf annihilator dari ring komutatif dengan unsur kesatuan modulo prima?",
       "object": "Graf annihilator ring komutatif dengan unsur kesatuan, dibentuk dari pembagi nol beserta derajatnya.",
@@ -2624,8 +2595,7 @@
       "year": 2020,
       "primary_field": "graf",
       "fields": [
-        "graf",
-        "aljabar"
+        "graf"
       ],
       "summary": "Bagaimana rumus indeks Randić dan reciprocal Randić pada graf unit ring bilangan bulat modulo prima?",
       "object": "Graf unit $G(\\mathbb{Z}_p)$ dengan $p$ prima, $p \\ge 3$.",
