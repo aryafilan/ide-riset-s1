@@ -14,25 +14,23 @@ FIELDS = {"graf", "kombinatorika", "optimasi", "fuzzy"}
 DIFFICULTIES = {"dasar", "menengah", "lanjut"}
 STATUSES = {"draft", "ready", "archived"}
 DATA_TYPES = {"tidak-diperlukan", "sintetis", "terbuka", "perlu-izin", "belum-dipastikan"}
-TEXT_FIELDS = ("title", "summary", "object", "importance", "potential", "minimum_output")
+TEXT_FIELDS = ("title", "summary", "object", "importance", "potential")
 KEYS = {
     "id", "title", "slug", "path", "primary_field", "fields", "summary",
-    "object", "importance", "potential", "minimum_output", "difficulty",
+    "object", "importance", "potential", "difficulty",
     "status", "data", "tags", "created", "updated",
 }
 # Kunci struktur v2 (templates/IDEA.md terbaru). Ide yang memuat `contribution`
 # dianggap memakai struktur v2 dan wajib memiliki `exploration` serta heading v2.
 OPTIONAL_KEYS = {"contribution", "exploration", "related", "applications"}
 HEADINGS = (
-    "Inti Ide", "Objek Penelitian", "Mengapa Masalah Ini Penting?", "Contoh Penerapan", "Rumusan Masalah",
-    "Ruang Lingkup", "Arah Metode", "Data dan Perangkat", "Prasyarat", "Luaran Minimum",
-    "Potensi Temuan", "Kelayakan untuk S1", "Bacaan Awal", "Pertanyaan Terbuka", "Riwayat Revisi",
+    "Inti Ide", "Objek Penelitian", "Mengapa Masalah Ini Penting?", "Contoh Penerapan", "Usulan Rumusan Masalah",
+    "Ruang Lingkup", "Arah Metode", "Data dan Perangkat", "Potensi Temuan", "Pertanyaan Terbuka", "Riwayat Revisi",
 )
 HEADINGS_V2 = (
     "Sekilas", "Masalah Penelitian", "Mengapa Masalah Ini Penting?", "Contoh Penerapan", "Kontribusi yang Diharapkan",
-    "Rumusan Masalah", "Arah Eksplorasi", "Objek Penelitian", "Ruang Lingkup", "Arah Metode",
-    "Data dan Perangkat", "Prasyarat", "Luaran Minimum", "Potensi Temuan", "Kelayakan untuk S1",
-    "Bacaan Awal", "Pertanyaan Terbuka", "Riwayat Revisi",
+    "Usulan Rumusan Masalah", "Arah Eksplorasi", "Objek Penelitian", "Ruang Lingkup", "Arah Metode",
+    "Data dan Perangkat", "Potensi Temuan", "Pertanyaan Terbuka", "Riwayat Revisi",
 )
 # Label proses/asal ide yang tidak boleh muncul di uraian publik (di luar Riwayat Revisi).
 META_PHRASES = re.compile(r"gagasan usulan|usulan awal|bank ide|ide pemilik|berasal dari ide|rancangan ini", re.IGNORECASE)
@@ -139,6 +137,10 @@ def main():
             check(f"## {heading}" in lines, f"{prefix}: missing heading: {heading}")
         apps = text.split("## Contoh Penerapan", 1)[-1].split("\n## ", 1)[0] if "## Contoh Penerapan" in lines else ""
         check(len(re.findall(r"(?m)^- \*\*", apps)) >= 4, f"{prefix}: Contoh Penerapan needs at least 4 bulleted applications")
+        usulan = text.split("## Usulan Rumusan Masalah", 1)[-1].split("\n## ", 1)[0] if "## Usulan Rumusan Masalah" in lines else ""
+        check(len(re.findall(r"(?m)^\d+\. ", usulan)) >= 5, f"{prefix}: Usulan Rumusan Masalah needs at least 5 numbered questions")
+        removed = [h for h in ("Rumusan Masalah", "Prasyarat", "Luaran Minimum", "Kelayakan untuk S1", "Bacaan Awal") if f"## {h}" in lines]
+        check(not removed, f"{prefix}: sections no longer used: {removed}")
         if v2:
             glance = text.split("## Sekilas", 1)[-1].split("\n## ", 1)[0]
             for label in GLANCE_LABELS:

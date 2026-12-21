@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Inti Ide
 
@@ -40,9 +40,16 @@ Bobot sisi menggambarkan waktu tempuh, biaya, atau risiko yang dapat berubah; ba
 
 Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Bagaimana perubahan bobot satu sisi memengaruhi kestabilan lintasan terpendek antara pasangan titik tertentu?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+
+1. Seberapa besar bobot satu sisi boleh berubah sebelum lintasan terpendek antara dua titik berganti?
+2. Sisi mana pada lintasan terpendek yang paling sensitif terhadap perubahan bobot, dan bagaimana kepekaannya dihitung tanpa mencoba semua nilai?
+3. Pada jaringan jalan nyata dengan waktu tempuh sebagai bobot, ruas mana yang kemacetan kecilnya sudah mengubah rute terbaik?
+4. Bagaimana batas kestabilan dinyatakan secara eksak dari selisih panjang lintasan terpendek dan lintasan alternatif terbaik?
+5. Apakah graf dengan banyak lintasan alternatif selalu lebih stabil daripada graf yang hampir berbentuk pohon?
+6. Bagaimana kestabilan berubah bila dua sisi berubah bobot bersamaan?
 
 ## Ruang Lingkup
 
@@ -63,14 +70,6 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 - **Perangkat:** Python, Dijkstra, enumerasi lintasan untuk graf kecil.
 - **Kendala:** jumlah lintasan dapat besar; enumerasi hanya digunakan untuk validasi kecil.
 
-## Prasyarat
-
-Teori graf berbobot, lintasan sederhana, algoritma Dijkstra, dan interpretasi fungsi linear sederhana.
-
-## Luaran Minimum
-
-Analisis manual beberapa graf kecil, pengukuran stabilitas berdasarkan perubahan bobot, dan eksperimen pada graf sintetis. Penelitian dianggap menjawab pertanyaan jika seluruh prosedur dan hasil pemeriksaan terdokumentasi, termasuk temuan yang tidak mendukung dugaan awal.
-
 ## Potensi Temuan
 
 - Penambahan bobot sisi pada lintasan awal dapat memunculkan lintasan alternatif yang lebih pendek.
@@ -78,14 +77,6 @@ Analisis manual beberapa graf kecil, pengukuran stabilitas berdasarkan perubahan
 - Opsional: turunkan interval analitis untuk struktur graf dengan hanya beberapa lintasan alternatif.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-Fokus pada satu sisi dan satu pasangan titik membuat pertanyaan terukur. Hasil minimum dapat berupa kombinasi analisis kecil dan eksperimen yang dapat diulang. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika kualitas hasil dan penulisan mendukung, bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-Literatur spesifik untuk ide ini belum ditelaah. Kata kunci: shortest path sensitivity analysis, edge weight perturbation, alternative shortest paths. Verifikasi definisi dan metode sebelum penelitian dimulai; tidak ada klaim kebaruan pada tahap ini.
 
 ## Pertanyaan Terbuka
 
@@ -95,3 +86,4 @@ Tetapkan grid perubahan bobot, kriteria ikatan, dan batas ukuran graf sebelum ek
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

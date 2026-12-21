@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Sekilas
 
@@ -49,19 +49,20 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 Hubungan urutan antara kedua operator adalah fakta dasar yang dipakai sebagai kontrol; kontribusinya terletak pada pemetaan kondisi dan penjelasannya.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Dalam konfigurasi pola fuzzy dan input uji apa pilihan min atau product menghasilkan perbedaan galat rekonstruksi FAM?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
 
-Subpertanyaan:
-
-1. Untuk pola dan input biner, apakah kedua operator selalu menghasilkan keluaran identik, dan mengapa?
-2. Bagaimana banyaknya nilai interior (antara 0 dan 1) dan tingkat tumpang tindih pola memengaruhi selisih galat kedua operator?
-3. Apakah urutan galat kedua operator bertahan ketika input diberi gangguan terkontrol?
+1. Pada konfigurasi pola apa pilihan t-norm minimum atau perkalian mengubah galat rekonstruksi FAM?
+2. Mengapa kedua operator memberi keluaran identik pada pola biner, dan seberapa jauh kesamaan itu bertahan bila pola mulai bernilai pecahan?
+3. Bagaimana banyaknya nilai interior dan tingkat tumpang tindih pola memengaruhi selisih galat kedua operator?
+4. Pada data klasifikasi mutu produk yang nyata, operator mana yang memberi pengenalan lebih tepat, atau keduanya setara?
+5. Tahap mana yang lebih menentukan perbedaan, encoding atau recall?
+6. Bagaimana t-norm Łukasiewicz dibandingkan dengan minimum dan perkalian?
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
 
 - **T-norm Łukasiewicz** — Bagaimana $T_L(u,v)=\max(0,u+v-1)$, yang lebih kecil lagi, mengubah galat dibandingkan minimum dan perkalian? Yang divariasikan: jenis t-norm.
 - **Encoding dan recall terpisah** — Tahap mana yang lebih menentukan perbedaan galat? Gunakan desain $2\times 2$: encoding min/product dan recall min/product. Yang divariasikan: operator pada tiap tahap.
@@ -113,31 +114,12 @@ Untuk satu asosiasi $a=(1,0.4)$, $b=(0.6,1)$, encoding minimum memberi $W_{\min}
 - **Perangkat:** Python (NumPy dan Matplotlib) atau implementasi operasi langsung; spreadsheet untuk menghitung contoh kecil.
 - **Keterulangan:** simpan parameter, pola, skrip, seed dan hasil mentah; cek hasil komputasi terhadap contoh manual.
 
-## Prasyarat
-
-Himpunan fuzzy, t-norm, matriks, operasi max-min dan perkalian, perhitungan galat, dasar Python. Materi FAM dapat dipelajari di tahap awal; tidak memerlukan pengalaman melatih jaringan saraf atau perangkat keras khusus.
-
-## Luaran Minimum
-
-Dua model FAM yang terverifikasi, tabel dan visualisasi galat pada pola bersih dan satu skenario gangguan, serta penjelasan perbedaan. Penelitian selesai secara substantif apabila prosedur, kasus uji, hasil, dan alasan matematis yang mendukung interpretasi terdokumentasi, terlepas dari apakah dugaan awal sesuai hasil.
-
 ## Potensi Temuan
 
 - Pola biner dapat menghasilkan keluaran identik pada input biner untuk min dan product; pola dengan nilai interior dapat membedakannya.
 - Tidak ada jaminan operator dengan keluaran terbesar atau terkecil menghasilkan galat terendah. Hasil tanpa pemenang tunggal tetap menjawab pertanyaan.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
-
-## Kelayakan untuk S1
-
-Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data sintetis memungkinkan mahasiswa mengendalikan variabel tanpa menunggu akses data. Mulai dari contoh manual, lalu implementasikan satu model utama dan eksperimen terbatas sebelum menambah perluasan. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika hasil dan tulisan mendukung; bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-- Marcos Eduardo Valle (2018), [Fuzzy Associative Memories: Theory and Applications](https://www.ime.unicamp.br/~valle/PDFfiles/Talk2018_WCCI_FuzzyAssociativeMemories.pdf), bahan tutorial WCCI. Bagian max-min, max-product, dan max-C menjelaskan konstruksi yang dipakai dalam penelitian ini.
-- Kata kunci pendalaman: fuzzy associative memory, max-min FAM, correlation-minimum encoding, t-norm, max-min, max-product, rekonstruksi.
-
-Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
 ## Ide Terkait
 
@@ -153,3 +135,4 @@ Sepakati desain kelompok pola dan tingkat gangguan; pembandingan tahap encoding 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

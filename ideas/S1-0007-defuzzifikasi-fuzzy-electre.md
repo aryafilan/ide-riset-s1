@@ -9,7 +9,7 @@
 | Status | draft |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Inti Ide
 
@@ -40,9 +40,16 @@ Fuzzy ELECTRE dipakai ketika penilaian berupa ungkapan seperti "baik" atau "cuku
 
 Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Seberapa sensitif peringkat alternatif terhadap pemilihan aturan defuzzifikasi dalam satu prosedur Fuzzy ELECTRE yang ditetapkan, pada berbagai karakteristik data?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+
+1. Seberapa sering peringkat alternatif Fuzzy ELECTRE berubah bila aturan defuzzifikasi diganti?
+2. Karakteristik data apa (lebar bilangan fuzzy, ketidaksimetrian, kedekatan nilai antaralternatif) yang membuat peringkat paling peka?
+3. Pada data seleksi beasiswa atau pemilihan pemasok yang nyata, apakah pemenang tetap sama untuk semua aturan defuzzifikasi?
+4. Apakah perubahan peringkat lebih sering terjadi pada posisi teratas atau posisi tengah?
+5. Bagaimana menyajikan hasil keputusan yang jujur bila peringkat bergantung pada pilihan defuzzifikasi?
+6. Apakah urutan pengaruh aturan defuzzifikasi sama pada metode keputusan fuzzy lain, misalnya fuzzy TOPSIS?
 
 ## Ruang Lingkup
 
@@ -63,14 +70,6 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 - **Perangkat:** Python, NumPy opsional, serta fungsi korelasi peringkat yang menangani ikatan.
 - **Kendala:** pastikan aturan normalisasi/ambang tidak berubah antar metode; simulasi bukan bukti performa pada semua masalah nyata.
 
-## Prasyarat
-
-Bilangan fuzzy segitiga, defuzzifikasi, pengambilan keputusan multikriteria, prinsip outranking ELECTRE, serta statistik deskriptif sederhana.
-
-## Luaran Minimum
-
-Perbandingan tiga aturan defuzzifikasi pada skenario simulasi yang sama, ukuran perubahan peringkat dan contoh kasus perubahan. Penelitian dianggap menjawab pertanyaan jika seluruh prosedur dan hasil pemeriksaan terdokumentasi, termasuk temuan yang tidak mendukung dugaan awal.
-
 ## Potensi Temuan
 
 - Perubahan peringkat mungkin lebih sering pada input yang berdekatan dan penilaian fuzzy asimetris.
@@ -78,14 +77,6 @@ Perbandingan tiga aturan defuzzifikasi pada skenario simulasi yang sama, ukuran 
 - Opsional: uji apakah pola bertahan pada satu dataset keputusan terbuka yang relevan setelah penelitian simulasi selesai.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-Penelitian memiliki variabel perlakuan tunggal dan pembanding berpasangan. Cakupan dapat dibatasi pada satu varian ELECTRE tanpa menuntut metode baru atau klaim kebaruan. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika kualitas hasil dan penulisan mendukung, bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-Literatur spesifik untuk ide ini belum ditelaah. Kata kunci: fuzzy ELECTRE defuzzification ranking, triangular fuzzy number defuzzification, rank sensitivity outranking. Verifikasi definisi dan metode sebelum penelitian dimulai; tidak ada klaim kebaruan pada tahap ini.
 
 ## Pertanyaan Terbuka
 
@@ -96,3 +87,4 @@ Tentukan varian ELECTRE dan aturan konversi relasi ke peringkat bersama pembimbi
 - 2026-12-20 — Rancangan penelitian awal disusun; pemilihan varian ELECTRE masih perlu dikonfirmasi.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

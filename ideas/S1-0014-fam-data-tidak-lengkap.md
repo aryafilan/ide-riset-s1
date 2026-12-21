@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Sekilas
 
@@ -49,19 +49,20 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 Batas interval bersifat deterministik, bukan model probabilistik; kontribusinya adalah pengukuran dan penjelasan ketidakpastian pada data terkontrol.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Bagaimana jumlah dan posisi komponen yang hilang memengaruhi lebar batas keluaran dan galat rekonstruksi pada FAM max-min?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
 
-Subpertanyaan:
-
-1. Bagaimana batas bawah dan atas keluaran dihitung, dan mengapa batas tersebut valid untuk setiap kemungkinan nilai yang hilang?
-2. Bagaimana proporsi dan posisi komponen yang hilang memengaruhi lebar interval keluaran?
-3. Kapan imputasi nol atau 0.5 menghasilkan galat besar dibandingkan recall dengan data lengkap?
+1. Bagaimana batas bawah dan atas keluaran FAM dihitung bila sebagian komponen input hilang, dan mengapa batas itu valid?
+2. Bagaimana banyak dan letak komponen yang hilang memengaruhi lebar interval keluaran?
+3. Kapan pengisian nol atau 0.5 menghasilkan galat besar dibandingkan recall dengan data lengkap?
+4. Pada data stasiun cuaca atau sensor pertanian yang memang memiliki data hilang, komponen keluaran mana yang tetap pasti?
+5. Syarat apa yang membuat suatu komponen keluaran tidak terpengaruh oleh data yang hilang?
+6. Apakah pengisian dengan median data latih lebih baik daripada nol atau 0.5?
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
 
 - **Kehilangan terarah** — Apakah hilangnya komponen bernilai tinggi memperlebar interval jauh lebih besar daripada kehilangan acak dengan jumlah sama? Yang divariasikan: lokasi komponen yang hilang.
 - **Imputasi dari data latih** — Apakah pengisian dengan median komponen pada data latih lebih baik daripada nol atau 0.5, tanpa memakai data lengkap uji? Yang divariasikan: aturan imputasi.
@@ -113,31 +114,12 @@ Gunakan $W=\begin{pmatrix}1&0.2\\0.3&1\end{pmatrix}$ dan input $(0.8,?)$. Jika k
 - **Perangkat:** Python (NumPy dan Matplotlib) atau implementasi operasi langsung; spreadsheet untuk menghitung contoh kecil.
 - **Keterulangan:** simpan parameter, pola, skrip, seed dan hasil mentah; cek hasil komputasi terhadap contoh manual.
 
-## Prasyarat
-
-Himpunan fuzzy, matriks, urutan komponen vektor, interval, monotonisitas, rata-rata galat, Python dasar. Materi FAM dapat dipelajari di tahap awal; tidak memerlukan pengalaman melatih jaringan saraf atau perangkat keras khusus.
-
-## Luaran Minimum
-
-Metode batas keluaran, dua pembanding pengisian nilai, evaluasi ketepatan dan lebar interval, serta contoh yang dihitung manual. Penelitian selesai secara substantif apabila prosedur, kasus uji, hasil, dan alasan matematis yang mendukung interpretasi terdokumentasi, terlepas dari apakah dugaan awal sesuai hasil.
-
 ## Potensi Temuan
 
 - Sebagian keluaran dapat tetap pasti walaupun ada data hilang; komponen penentu maksimum yang hilang dapat memperlebar batas.
 - Pengisian 0.5 tidak harus lebih baik daripada nol. Interval lebar tetap berguna untuk menunjukkan bahwa informasi yang tersisa kurang.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
-
-## Kelayakan untuk S1
-
-Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data sintetis memungkinkan mahasiswa mengendalikan variabel tanpa menunggu akses data. Mulai dari contoh manual, lalu implementasikan satu model utama dan eksperimen terbatas sebelum menambah perluasan. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika hasil dan tulisan mendukung; bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-- Marcos Eduardo Valle (2018), [Fuzzy Associative Memories: Theory and Applications](https://www.ime.unicamp.br/~valle/PDFfiles/Talk2018_WCCI_FuzzyAssociativeMemories.pdf), bahan tutorial WCCI. Bagian max-min, max-product, dan max-C menjelaskan konstruksi yang dipakai dalam penelitian ini.
-- Kata kunci pendalaman: fuzzy associative memory, max-min FAM, correlation-minimum encoding, missing data, rekonstruksi, interval, max-min.
-
-Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
 ## Ide Terkait
 
@@ -153,3 +135,4 @@ Pilih ukuran input, distribusi mask, dan definisi keluaran yang cukup pasti (mis
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

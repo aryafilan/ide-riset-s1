@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Inti Ide
 
@@ -40,9 +40,16 @@ Sistem Mamdani dipakai untuk kendali dan keputusan berbasis aturan seperti "jika
 
 Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Pada bagian domain input mana perubahan bentuk fungsi keanggotaan input menyebabkan perbedaan keluaran terkecil atau terbesar dalam satu sistem Mamdani tetap?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+
+1. Pada daerah input mana perubahan fungsi keanggotaan dari segitiga ke trapesium paling mengubah keluaran sistem Mamdani?
+2. Seberapa besar selisih keluaran maksimum dan rata-rata kedua bentuk, dan bagaimana selisih itu dijelaskan dari aktivasi aturan?
+3. Pada pengendali kipas, irigasi, atau perencanaan produksi dengan data nyata, bentuk mana yang memberi keluaran lebih dekat dengan keputusan operator?
+4. Bagaimana pengaruh lebar daerah tumpang tindih antarhimpunan fuzzy terhadap kehalusan keluaran?
+5. Apakah metode defuzzifikasi lain (misalnya mean of maximum) memperbesar atau memperkecil pengaruh bentuk fungsi keanggotaan?
+6. Bagaimana memilih bentuk fungsi keanggotaan secara sistematis bila tersedia data masukan dan keluaran yang diharapkan?
 
 ## Ruang Lingkup
 
@@ -63,14 +70,6 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 - **Perangkat:** Python atau spreadsheet untuk contoh kecil dan visualisasi.
 - **Kendala:** tidak membutuhkan data nyata; pilihan basis aturan merepresentasikan desain eksperimen, bukan validasi aplikasi tertentu.
 
-## Prasyarat
-
-Himpunan fuzzy, fungsi keanggotaan, inferensi Mamdani, defuzzifikasi centroid, serta dasar pemrograman.
-
-## Luaran Minimum
-
-Dua sistem dengan aturan sama, peta selisih keluaran, uji kasus batas, dan analisis sensitivitas. Penelitian dianggap menjawab pertanyaan jika seluruh prosedur dan hasil pemeriksaan terdokumentasi, termasuk temuan yang tidak mendukung dugaan awal.
-
 ## Potensi Temuan
 
 - Perbedaan mungkin lebih terlihat pada daerah peralihan antarkategori daripada pusat kategori.
@@ -78,14 +77,6 @@ Dua sistem dengan aturan sama, peta selisih keluaran, uji kasus batas, dan anali
 - Opsional: variasikan lebar plateau secara bertahap setelah eksperimen utama.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-Hanya ada dua sistem dengan perbedaan terkontrol. Skala grid dapat dipilih sesuai perangkat dan perhitungan manual mendukung validasi. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika kualitas hasil dan penulisan mendukung, bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-Literatur spesifik untuk ide ini belum ditelaah. Kata kunci: Mamdani fuzzy inference membership function sensitivity triangular trapezoidal, centroid defuzzification. Verifikasi definisi dan metode sebelum penelitian dimulai; tidak ada klaim kebaruan pada tahap ini.
 
 ## Pertanyaan Terbuka
 
@@ -95,3 +86,4 @@ Tentukan basis aturan dan parameter pembanding yang adil, terutama kesetaraan ba
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

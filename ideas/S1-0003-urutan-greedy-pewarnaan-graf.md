@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Inti Ide
 
@@ -40,9 +40,16 @@ Pewarnaan graf memodelkan pembagian sumber daya ketika dua hal yang bertentangan
 
 Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Pada kelas graf apa perubahan urutan titik menimbulkan perbedaan jumlah warna greedy, dan strategi urutan mana yang konsisten atau tidak konsisten?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+
+1. Pada kelas graf apa urutan titik mengubah banyak warna yang dihasilkan pewarnaan greedy, dan seberapa besar perbedaannya?
+2. Apakah urutan derajat menurun selalu lebih baik daripada urutan acak, atau ada kelas graf yang justru sebaliknya?
+3. Seberapa jauh banyak warna greedy dari bilangan kromatik eksak pada graf kecil dengan berbagai urutan?
+4. Pada data jadwal ujian nyata satu fakultas, urutan mana yang menghasilkan slot ujian paling sedikit, dan berapa slot yang dapat dihemat?
+5. Adakah urutan yang dapat dihitung cepat dan hampir selalu memberi hasil terbaik di antara urutan yang diuji?
+6. Bagaimana kepadatan graf memengaruhi seberapa besar pengaruh urutan terhadap banyak warna?
 
 ## Ruang Lingkup
 
@@ -63,14 +70,6 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 - **Perangkat:** Python; visualisasi dengan pustaka graf opsional.
 - **Kendala:** backtracking dibatasi pada graf kecil; pengujian besar tidak memerlukan solusi eksak.
 
-## Prasyarat
-
-Pewarnaan graf, derajat titik, algoritma greedy, dan dasar pemrograman.
-
-## Luaran Minimum
-
-Implementasi tiga strategi, validasi pewarnaan, pembanding eksak pada graf kecil, dan tabel perbandingan. Penelitian dianggap menjawab pertanyaan jika seluruh prosedur dan hasil pemeriksaan terdokumentasi, termasuk temuan yang tidak mendukung dugaan awal.
-
 ## Potensi Temuan
 
 - Urutan berbeda dapat menghasilkan jumlah warna yang berbeda pada graf yang sama.
@@ -78,14 +77,6 @@ Implementasi tiga strategi, validasi pewarnaan, pembanding eksak pada graf kecil
 - Opsional: tambahkan strategi urutan berdasarkan saturasi setelah eksperimen utama selesai.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-Metode inti tunggal mudah dipahami, pengujian dapat dilakukan tanpa data eksternal, dan fokus evaluasinya jelas. Cocok untuk mahasiswa yang baru belajar komputasi graf. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika kualitas hasil dan penulisan mendukung, bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-Literatur spesifik untuk ide ini belum ditelaah. Kata kunci: greedy graph coloring vertex ordering, largest first graph coloring, coloring heuristic evaluation. Verifikasi definisi dan metode sebelum penelitian dimulai; tidak ada klaim kebaruan pada tahap ini.
 
 ## Pertanyaan Terbuka
 
@@ -95,3 +86,4 @@ Tentukan jumlah graf dan pengulangan acak sesuai kemampuan perangkat, serta atur
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

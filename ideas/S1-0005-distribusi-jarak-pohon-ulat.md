@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | tidak-diperlukan |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Sekilas
 
@@ -49,19 +49,20 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 Fakta bahwa jumlah seluruh $N_k$ sama dengan $\binom{|V|}{2}$ dan bahwa lintasan dan bintang adalah ekstrem indeks Wiener di antara pohon sudah dikenal; keduanya dipakai sebagai pemeriksaan.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Bagaimana letak dan banyak percabangan di sepanjang batang menentukan sebaran jarak pasangan titik pada jaringan berbentuk pohon?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
 
-Subpertanyaan:
-
-1. Bagaimana $N_k$ dinyatakan dari panjang batang dan vektor banyak cabang?
-2. Bagaimana sebaran berubah ketika cabang dipindahkan dari ujung ke tengah batang dengan banyak titik tetap?
-3. Syarat apa yang membuat dua susunan cabang berbeda memiliki rata-rata jarak sama, dan apakah sebarannya juga dapat sama?
+1. Bagaimana rumus banyak pasangan titik pada setiap jarak, $N_k$, dinyatakan dari panjang batang dan vektor banyak cabang?
+2. Bagaimana sebaran jarak berubah ketika cabang dipindahkan dari ujung ke tengah batang dengan banyak titik tetap?
+3. Syarat apa yang membuat dua susunan cabang berbeda memiliki rata-rata jarak sama, dan dapatkah sebarannya juga sama?
+4. Pada struktur organisasi nyata atau jaringan distribusi radial, berapa pasangan unit yang berjarak jauh, dan bagaimana perubahan letak satu cabang mengurangi jumlah itu?
+5. Apakah sebaran jarak membedakan molekul alkana yang memiliki indeks Wiener sama?
+6. Bagaimana rumus berubah bila cabang dapat memiliki cabang lagi?
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
 
 - **Cabang bertingkat** — Bagaimana rumus berubah jika cabang dapat memiliki cabang lagi (pohon dengan kedalaman cabang dua)? Yang divariasikan: kedalaman cabang.
 - **Sebaran sama, pohon berbeda** — Adakah dua pohon tak isomorfik dengan sebaran jarak yang persis sama, dan berapa ukuran terkecilnya? Yang divariasikan: banyak titik.
@@ -105,28 +106,12 @@ Contoh pada bagian Masalah Penelitian memakai batang $x_1x_2x_3$ dengan vektor c
 - **Perangkat:** perhitungan manual dan Python (misalnya NetworkX) opsional.
 - **Kendala:** batasi variasi banyak cabang agar interpretasi mudah.
 
-## Prasyarat
-
-Pohon, jarak dalam graf, kombinasi, dan teknik pencacahan berbasis klasifikasi kasus.
-
-## Luaran Minimum
-
-Rumus atau prosedur pencacahan terverifikasi untuk keluarga pohon yang ditetapkan, perbandingan beberapa susunan cabang, dan sedikitnya satu contoh terperiksa dengan rata-rata jarak sama tetapi sebaran berbeda. Penelitian dianggap menjawab pertanyaan jika seluruh prosedur dan hasil pemeriksaan terdokumentasi, termasuk temuan yang tidak mendukung dugaan awal.
-
 ## Potensi Temuan
 
 - Pasangan cabang–cabang yang menempel pada titik batang sama perlu dipisahkan dari yang menempel pada titik berbeda; pemisahan ini kemungkinan menjelaskan perbedaan sebaran.
 - Memindahkan cabang ke ujung batang mungkin menambah pasangan berjarak jauh meskipun jumlah jarak tetap; bila tidak, contoh penyangkal tersebut tetap bernilai.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-Objek dapat digambar dan dihitung manual, dan pencacahan dapat diturunkan dari struktur lintasan tunggal; formula untuk keluarga terpilih sudah merupakan luaran yang memadai. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika kualitas hasil dan penulisan mendukung, bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-Literatur spesifik untuk ide ini belum ditelaah. Kata kunci: caterpillar tree distance distribution, distance polynomial, Wiener index caterpillar, Wiener index trees, distance-equivalent trees. Verifikasi definisi dan metode sebelum penelitian dimulai; tidak ada klaim kebaruan pada tahap ini.
 
 ## Pertanyaan Terbuka
 
@@ -137,3 +122,4 @@ Tetapkan apakah kasus tanpa cabang dan batang dengan satu titik disertakan sebag
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Dirumuskan ulang: judul menyebut pengaruh letak percabangan terhadap sebaran jarak; pohon ulat menjadi kasus uji awal; ditambahkan Sekilas, masalah penelitian dengan contoh rata-rata sama tetapi sebaran berbeda, kontribusi, subpertanyaan, dan arah eksplorasi.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

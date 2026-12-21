@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Inti Ide
 
@@ -40,9 +40,16 @@ Knapsack 0–1 memodelkan pemilihan barang atau kegiatan dengan anggaran atau ka
 
 Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Bagaimana pola hubungan antara bobot dan nilai item serta tingkat kapasitas memengaruhi kualitas greedy terhadap optimum knapsack 0–1?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+
+1. Pada pola data apa algoritma greedy rasio nilai per bobot memberi solusi optimal pada knapsack 0–1, dan kapan hasilnya jauh dari optimal?
+2. Bagaimana proporsi kapasitas terhadap total bobot memengaruhi kualitas solusi greedy?
+3. Pada data usulan program desa atau pemuatan barang yang nyata, berapa nilai yang hilang bila memakai greedy dibandingkan solusi eksak?
+4. Apakah perbaikan sederhana, misalnya membandingkan hasil greedy dengan barang bernilai tertinggi, cukup untuk menutup sebagian besar selisih?
+5. Bagaimana keterkaitan antara bobot dan nilai barang memengaruhi selisih greedy dan optimum?
+6. Kapan waktu komputasi solusi eksak masih wajar sehingga greedy tidak diperlukan?
 
 ## Ruang Lingkup
 
@@ -63,14 +70,6 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 - **Perangkat:** Python; penyimpanan hasil dan visualisasi sederhana.
 - **Kendala:** kapasitas terlalu besar meningkatkan kebutuhan memori; tetapkan batas melalui uji pendahuluan.
 
-## Prasyarat
-
-Pemodelan optimasi diskret, greedy, relasi rekurensi atau dynamic programming dasar, dan pemrograman.
-
-## Luaran Minimum
-
-Implementasi greedy dan dynamic programming eksak, kasus penyangkal, serta analisis rasio nilai solusi pada skenario terkontrol. Penelitian dianggap menjawab pertanyaan jika seluruh prosedur dan hasil pemeriksaan terdokumentasi, termasuk temuan yang tidak mendukung dugaan awal.
-
 ## Potensi Temuan
 
 - Greedy mungkin mendekati optimum pada beberapa distribusi, tetapi dapat mengalami selisih pada skenario lain.
@@ -78,14 +77,6 @@ Implementasi greedy dan dynamic programming eksak, kasus penyangkal, serta anali
 - Opsional: tambahkan aturan greedy pembanding, misalnya nilai terbesar, setelah keluaran inti selesai.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-Solusi optimum dapat diperoleh pada skala yang dikendalikan, sehingga perbandingan tidak bergantung pada klaim subjektif. Analisis skenario memberikan kedalaman melebihi sekadar implementasi algoritma. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika kualitas hasil dan penulisan mendukung, bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-Literatur spesifik untuk ide ini belum ditelaah. Kata kunci: 0–1 knapsack greedy ratio heuristic, knapsack dynamic programming, instance characteristics heuristic performance. Verifikasi definisi dan metode sebelum penelitian dimulai; tidak ada klaim kebaruan pada tahap ini.
 
 ## Pertanyaan Terbuka
 
@@ -96,3 +87,4 @@ Tentukan distribusi generator dan proporsi kapasitas secara eksplisit; hindari k
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

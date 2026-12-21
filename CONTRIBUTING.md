@@ -31,7 +31,6 @@ Slug huruf kecil ASCII, angka dan tanda hubung; pertahankan path tetap setelah d
       "object": "Objek yang diteliti.",
       "importance": "Mengapa masalah tersebut penting.",
       "potential": "Potensi temuan, bukan hasil yang telah terbukti.",
-      "minimum_output": "Luaran minimum yang realistis.",
       "applications": ["Penerapan 1", "Penerapan 2", "Penerapan 3", "Penerapan 4"],
       "contribution": "Kontribusi konkret yang diharapkan.",
       "exploration": ["Cabang eksplorasi 1", "Cabang eksplorasi 2", "Cabang eksplorasi 3"],

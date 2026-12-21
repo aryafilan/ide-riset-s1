@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | tidak-diperlukan |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Sekilas
 
@@ -49,19 +49,21 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 Bilangan dominasi graf tangga tanpa pintasan sudah dikenal di literatur dan dipakai sebagai pembanding; fakta bahwa penambahan sisi tidak menaikkan bilangan dominasi hanya dipakai sebagai pemeriksaan.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Bagaimana pola penempatan sisi pintasan pada graf berpola berulang menentukan besar penurunan bilangan dominasi?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
 
-Subpertanyaan:
-
-1. Berapa bilangan dominasi eksak untuk setiap pola pintasan pada ukuran kecil, dan pola periodik apa yang tampak?
-2. Untuk pola mana batas atas konstruktif dan batas bawah dapat dibuktikan bertemu?
-3. Pola pintasan mana yang memberi penghematan terbesar per sisi tambahan, dan pada ukuran berapa penambahan sisi tidak menghemat apa pun?
+1. Berapa bilangan dominasi eksak graf tangga untuk beberapa pola sisi pintasan pada ukuran kecil, dan pola periodik apa yang muncul?
+2. Untuk pola pintasan mana batas atas konstruktif dan batas bawah dapat dibuktikan bertemu sehingga diperoleh rumus umum?
+3. Pola pintasan mana yang memberi penghematan titik dominasi terbesar per sisi tambahan?
+4. Dengan anggaran $b$ sisi tambahan, di mana sisi harus diletakkan agar banyak pos layanan pada denah kawasan berblok berkurang paling banyak?
+5. Apakah pola penghematan pada graf tangga juga muncul pada graf prisma, kisi tiga baris, atau tangga Möbius?
+6. Bagaimana penghematan berubah bila yang dihitung adalah dominasi total atau dominasi terhubung?
+7. Pada denah gudang atau kompleks nyata, berapa kamera atau penjaga yang dapat dihemat dengan menambah satu lorong silang?
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
 
 - **Graf dasar lain** — Apakah pola penghematan serupa muncul pada graf prisma (dua siklus), kisi tiga baris, atau tangga Möbius? Yang divariasikan: graf dasar.
 - **Acak dibandingkan teratur** — Apakah sejumlah pintasan yang ditempatkan acak menghemat lebih sedikit daripada pola teratur dengan jumlah sisi sama? Yang divariasikan: cara penempatan.
@@ -104,14 +106,6 @@ Contoh pada bagian Masalah Penelitian diperoleh dengan enumerasi semua himpunan 
 - **Perangkat:** kertas, Python untuk enumerasi, dan visualisasi graf opsional.
 - **Kendala:** pencarian eksak dapat meningkat cepat; batasi nilai $n$.
 
-## Prasyarat
-
-Himpunan, kombinatorika dasar, teori graf, dominasi, dan teknik pembuktian dasar. Kemampuan Python membantu tetapi bukan syarat mutlak.
-
-## Luaran Minimum
-
-Definisi keluarga graf dan pola pintasan, bilangan dominasi eksak untuk ukuran kecil, konstruksi himpunan dominasi, batas yang terbukti, dan perbandingan efisiensi antarpola. Penelitian dianggap menjawab pertanyaan jika seluruh prosedur dan hasil pemeriksaan terdokumentasi, termasuk temuan yang tidak mendukung dugaan awal.
-
 ## Potensi Temuan
 
 - Penghematan dapat bersifat periodik terhadap $n$, dengan ukuran kecil sebagai pengecualian.
@@ -119,14 +113,6 @@ Definisi keluarga graf dan pola pintasan, bilangan dominasi eksak untuk ukuran k
 - Pola periodik dari nilai eksak kecil tidak boleh dianggap sebagai teorema tanpa pembuktian.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-Skripsi dapat selesai melalui konstruksi, batas, dan nilai eksak pada rentang terbatas tanpa harus menemukan formula tertutup untuk seluruh $n$. Graf tangga cukup kecil untuk dihitung manual, sehingga mahasiswa dapat memeriksa setiap langkah. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika kualitas hasil dan penulisan mendukung, bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-Literatur spesifik untuk ide ini belum ditelaah. Kata kunci: domination number ladder graph, domination triangulated ladder, domination edge addition, domination grid graphs, minimum dominating set. Verifikasi definisi dan metode sebelum penelitian dimulai; tidak ada klaim kebaruan pada tahap ini.
 
 ## Pertanyaan Terbuka
 
@@ -137,3 +123,4 @@ Pilih batas maksimum $n$ untuk enumerasi setelah uji waktu awal; pisahkan hasil 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Dirumuskan ulang: judul menyebut fenomena penghematan akibat sisi pintasan; graf tangga menjadi kasus uji awal; ditambahkan Sekilas, masalah penelitian, kontribusi, subpertanyaan, dan arah eksplorasi.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

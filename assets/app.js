@@ -47,7 +47,7 @@ function buildEntries() {
   ].map(entry=>{
     const d=entry.data;
     const related=entry.kind==="idea" ? (parents.get(d.id)||[]) : [];
-    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.method,d.result,d.importance,d.potential,d.minimum_output,d.contribution,...(d.exploration||[]),...(d.applications||[]),
+    const text=[d.id,d.title,d.summary,d.author,d.year,d.object,d.method,d.result,d.importance,d.potential,d.contribution,...(d.exploration||[]),...(d.applications||[]),
       ...(d.tags||[]),...d.fields.map(f=>FIELD[f]||f),...d.fields,
       ...(d.extensions||[]).flatMap(p=>[p.id,p.title,p.proposal]),...related.flatMap(r=>[r.title,r.author,r.year,r.summary])];
     return {...entry,haystack:normalize(text.join(" "))};
@@ -86,7 +86,7 @@ function ideaDetail(d) {
     d.tags.forEach(t=>tags.append(element("span",t,"history-field"))); research.append(tags);
   }
   const development=element("section");
-  development.append(element("h2","Mengapa Penting"),element("p",d.importance),element("h2","Potensi Temuan"),element("p",d.potential),element("h2","Luaran Minimum"),element("p",d.minimum_output));
+  development.append(element("h2","Mengapa Penting"),element("p",d.importance),element("h2","Potensi Temuan"),element("p",d.potential));
   const related=parents.get(d.id)||[];
   if(related.length){
     research.append(element("h2","Dikembangkan dari Penelitian"));

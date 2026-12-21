@@ -18,7 +18,7 @@
 - **Masalah:** [Satu kalimat: apa yang belum jelas, belum diketahui, atau sering keliru dipahami pada objek ini.]
 - **Kontribusi:** [Satu kalimat: apa yang akan dihasilkan mahasiswa secara konkret (prosedur, kurva, karakterisasi, bukti terbatas, katalog kasus), tanpa klaim kebaruan.]
 - **Penerapan:** [Satu kalimat yang menyebut bidang-bidang penerapan dari bagian Contoh Penerapan.]
-- **Ruang eksplorasi:** [Satu kalimat berisi 3–5 cabang yang dapat dipilih setelah luaran minimum.]
+- **Ruang eksplorasi:** [Satu kalimat berisi 3–5 cabang yang dapat dipilih setelah pertanyaan pilihan terjawab.]
 
 [Bagian ini dibaca pertama oleh mahasiswa dan ditampilkan sebagai kotak ringkasan. Tulis tanpa notasi yang belum didefinisikan. Semua ekspresi matematika, termasuk variabel tunggal seperti $n$, ditulis sebagai LaTeX `$...$`. Di seluruh uraian publik, langsung masuk ke isi tanpa label proses seperti "Gagasan usulan awal:" atau "Berasal dari ide pemilik:".]
 
@@ -49,19 +49,20 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 [Satu kalimat yang membedakan apa yang dihasilkan dari apa yang sudah diketahui (misalnya sifat yang hanya dipakai sebagai pemeriksaan). Kontribusi S1 boleh berupa analisis, pembandingan, atau karakterisasi terbatas; tidak perlu metode baru.]
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** [satu pertanyaan yang dapat dijawab dalam cakupan S1.]
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
 
-Subpertanyaan:
-
-1. [Subpertanyaan yang menjadi langkah pertama menjawab pertanyaan utama.]
-2. [Subpertanyaan tentang faktor atau variabel yang divariasikan.]
-3. [Subpertanyaan tentang penjelasan atau kondisi; opsional.]
+1. [Pertanyaan yang dapat dijawab dengan contoh kecil, pembuktian terbatas, atau eksperimen terkontrol.]
+2. [Pertanyaan tentang faktor atau kondisi yang memengaruhi hasil.]
+3. [Pertanyaan yang diuji pada data atau kasus nyata, dengan menyebut jenis datanya.]
+4. [Pertanyaan tentang perbandingan dengan metode, operator, atau model lain.]
+5. [Pertanyaan tentang syarat, batas, atau penjelasan mengapa suatu pola muncul.]
+6. [Opsional: pertanyaan lanjutan. Tulis minimal lima pertanyaan yang benar-benar berbeda, bukan satu pertanyaan yang dipecah.]
 
 ## Arah Eksplorasi
 
-[Satu kalimat pengantar: cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.]
+[Satu kalimat pengantar: cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.]
 
 - **[Nama cabang]** — [pertanyaan yang ingin dijawab]. Yang divariasikan: [parameter/kondisi].
 - **[Nama cabang]** — [pertanyaan]. Yang divariasikan: [parameter/kondisi].
@@ -100,28 +101,12 @@ Subpertanyaan:
 - **Perangkat:** [alat yang dapat dipelajari dan diakses mahasiswa; bila tidak diperlukan, tuliskan alasannya.]
 - **Kendala akses/etika:** [bila ada, sertakan alternatif.]
 
-## Prasyarat
-
-[Konsep mata kuliah yang diperlukan, tingkat pemrograman bila relevan, dan pengetahuan yang dapat dipelajari di awal.]
-
-## Luaran Minimum
-
-[Luaran yang cukup untuk menjawab pertanyaan utama. Nyatakan kriteria selesai, bukan sekadar mengharapkan hasil tertentu.]
-
 ## Potensi Temuan
 
 - [Dugaan hasil yang mungkin ditemukan serta maknanya.]
 - [Hasil alternatif, termasuk tidak ditemukan perbedaan atau contoh penyangkal, serta kemungkinan interpretasinya.]
 
 Semua potensi di atas adalah hipotesis/kemungkinan, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-[Alasan bahwa cakupan, metode, data, dan prasyarat realistis; risiko utama dan versi yang disederhanakan. Jika layak dan hasil memadai, artikel setara SINTA 4 dapat menjadi sasaran tambahan, bukan syarat atau jaminan.]
-
-## Bacaan Awal
-
-[Referensi terverifikasi bila tersedia. Jika belum: tuliskan bahwa literatur belum diperiksa dan daftar kata kunci yang dapat dicari. Jangan membuat referensi fiktif atau mengklaim novelty.]
 
 ## Ide Terkait
 

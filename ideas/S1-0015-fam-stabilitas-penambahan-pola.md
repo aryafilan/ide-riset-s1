@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Sekilas
 
@@ -49,19 +49,20 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 Identitas pembaruan adalah akibat langsung sifat distributif minimum terhadap maksimum dan dipakai sebagai dasar analisis, bukan diklaim sebagai hasil baru.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Dalam kondisi apa penambahan satu asosiasi baru tidak mengubah atau paling banyak mengubah recall asosiasi lama pada FAM max-min?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
 
-Subpertanyaan:
-
-1. Elemen matriks mana yang berubah ketika satu asosiasi ditambahkan, dan kapan perubahan itu aktif pada input lama?
-2. Bagaimana kemiripan input dan perbedaan target kandidat baru memengaruhi besar dampak terhadap pola lama?
-3. Apakah syarat stabilitas dapat dipakai untuk menilai kandidat sebelum memori diperbarui?
+1. Kapan penambahan satu asosiasi baru tidak mengubah recall asosiasi lama pada FAM max-min?
+2. Elemen matriks mana yang berubah ketika satu asosiasi ditambahkan, dan kapan perubahan itu aktif pada input lama?
+3. Bagaimana kemiripan input dan perbedaan target kandidat baru memengaruhi besar dampak terhadap pola lama?
+4. Dapatkah syarat stabilitas dipakai untuk menyaring kandidat sebelum memori diperbarui?
+5. Pada sistem rekomendasi atau penyaring pesan dengan data nyata yang terus bertambah, berapa banyak pembaruan yang aman tanpa merusak pengenalan lama?
+6. Bagaimana dampak menumpuk bila beberapa asosiasi ditambahkan berurutan?
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
 
 - **Penambahan beruntun** — Bagaimana dampak menumpuk jika beberapa kandidat ditambahkan berurutan, bukan satu per satu dari memori awal? Kaitkan dengan [S1-0013](S1-0013-fam-kapasitas-penyimpanan.md). Yang divariasikan: jumlah dan urutan pembaruan.
 - **Kestabilan dengan toleransi** — Jika kestabilan persis terlalu ketat, berapa banyak kandidat yang lolos ketika perubahan recall boleh hingga $\varepsilon$? Yang divariasikan: nilai toleransi $\varepsilon$.
@@ -113,31 +114,12 @@ Simpan $a=(1,0.2)$, $b=(1,0)$ dengan $W=\begin{pmatrix}1&0.2\\0&0\end{pmatrix}$.
 - **Perangkat:** Python (NumPy dan Matplotlib) atau implementasi operasi langsung; spreadsheet untuk menghitung contoh kecil.
 - **Keterulangan:** simpan parameter, pola, skrip, seed dan hasil mentah; cek hasil komputasi terhadap contoh manual.
 
-## Prasyarat
-
-Himpunan fuzzy, max-min, matriks, identitas distributif minimum terhadap maksimum, ukuran galat, pemrograman dasar. Materi FAM dapat dipelajari di tahap awal; tidak memerlukan pengalaman melatih jaringan saraf atau perangkat keras khusus.
-
-## Luaran Minimum
-
-Analisis perubahan matriks dan keluaran untuk penambahan satu pola, ukuran dampak, serta karakterisasi kondisi sederhana yang menjamin kestabilan. Penelitian selesai secara substantif apabila prosedur, kasus uji, hasil, dan alasan matematis yang mendukung interpretasi terdokumentasi, terlepas dari apakah dugaan awal sesuai hasil.
-
 ## Potensi Temuan
 
 - Perubahan banyak elemen matriks belum tentu menyebabkan perubahan recall lama.
 - Pasangan dengan target berbeda dan input yang tumpang tindih berpotensi menghasilkan interferensi; contoh penyangkal atas dugaan tersebut dapat dijelaskan menggunakan identitas pembaruan.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
-
-## Kelayakan untuk S1
-
-Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data sintetis memungkinkan mahasiswa mengendalikan variabel tanpa menunggu akses data. Mulai dari contoh manual, lalu implementasikan satu model utama dan eksperimen terbatas sebelum menambah perluasan. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika hasil dan tulisan mendukung; bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-- Marcos Eduardo Valle (2018), [Fuzzy Associative Memories: Theory and Applications](https://www.ime.unicamp.br/~valle/PDFfiles/Talk2018_WCCI_FuzzyAssociativeMemories.pdf), bahan tutorial WCCI. Bagian max-min, max-product, dan max-C menjelaskan konstruksi yang dipakai dalam penelitian ini.
-- Kata kunci pendalaman: fuzzy associative memory, max-min FAM, correlation-minimum encoding, stabilitas, pembaruan inkremental, interferensi, max-min.
-
-Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
 ## Ide Terkait
 
@@ -155,3 +137,4 @@ Sepakati ukuran kemiripan input, kriteria target berbeda, dan apakah hanya kesta
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

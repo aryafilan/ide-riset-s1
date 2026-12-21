@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Inti Ide
 
@@ -40,9 +40,16 @@ Derajat keanggotaan sisi menggambarkan kekuatan hubungan; ambang menentukan hubu
 
 Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Bagaimana peningkatan ambang keanggotaan sisi memengaruhi jumlah dan ukuran komponen terhubung pada beberapa topologi graf fuzzy?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+
+1. Bagaimana banyak dan ukuran komponen terhubung berubah ketika ambang keanggotaan sisi dinaikkan pada beberapa bentuk graf fuzzy?
+2. Pada ambang berapa graf fuzzy pertama kali terpecah, dan sisi mana yang menentukan ambang itu?
+3. Dalam jaringan interaksi media sosial yang kekuatan hubungannya diukur dari frekuensi interaksi, kelompok tertutup apa yang tetap utuh pada ambang tinggi?
+4. Apakah urutan pecahnya komponen sama dengan hasil pengelompokan hierarki single-linkage pada data yang sama?
+5. Bagaimana sebaran nilai keanggotaan sisi (seragam, terpusat, atau dua puncak) memengaruhi pola pecahnya graf?
+6. Pada jaringan jalan dengan tingkat kelayakan ruas saat musim hujan, berapa standar minimum kelayakan agar seluruh desa tetap terhubung?
 
 ## Ruang Lingkup
 
@@ -63,14 +70,6 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 - **Perangkat:** Python dan algoritma DFS/BFS.
 - **Kendala:** model sintetis tidak dapat langsung digeneralisasi ke jaringan nyata.
 
-## Prasyarat
-
-Graf terhubung, komponen, himpunan fuzzy, dan konsep alpha-cut.
-
-## Luaran Minimum
-
-Definisi graf potongan ambang, tabel jumlah komponen, analisis beberapa graf, dan verifikasi keruntutan perubahan. Penelitian dianggap menjawab pertanyaan jika seluruh prosedur dan hasil pemeriksaan terdokumentasi, termasuk temuan yang tidak mendukung dugaan awal.
-
 ## Potensi Temuan
 
 - Perubahan komponen hanya perlu diperiksa di sekitar nilai keanggotaan sisi yang relevan.
@@ -78,14 +77,6 @@ Definisi graf potongan ambang, tabel jumlah komponen, analisis beberapa graf, da
 - Opsional: bandingkan ambang yang mempertahankan komponen terbesar dengan ambang keterhubungan penuh.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
-
-## Kelayakan untuk S1
-
-Cukup menggunakan transformasi sederhana ke graf biasa dan algoritma komponen. Mahasiswa dapat membuktikan sifat monoton dasar dan mengembangkan eksperimen terkontrol. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika kualitas hasil dan penulisan mendukung, bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-Literatur spesifik untuk ide ini belum ditelaah. Kata kunci: fuzzy graph alpha cut connectivity, threshold graph filtration connected components, fuzzy graph connectedness. Verifikasi definisi dan metode sebelum penelitian dimulai; tidak ada klaim kebaruan pada tahap ini.
 
 ## Pertanyaan Terbuka
 
@@ -96,3 +87,4 @@ Pilih konvensi keanggotaan sisi dan cara menyajikan interval ambang agar kasus n
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

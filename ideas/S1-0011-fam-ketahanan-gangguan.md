@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Sekilas
 
@@ -49,19 +49,20 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 Sifat pada butir terakhir dipakai sebagai kontrol, bukan diklaim sebagai temuan. Kontribusi utama bersifat analitis-eksperimental pada model dan data terkontrol.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Bagaimana tingkat dan arah gangguan pada vektor input memengaruhi galat rekonstruksi FAM max-min dengan matriks memori tetap?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
 
-Subpertanyaan:
-
-1. Berapa galat bawaan setiap pola pada input bersih, dan bagaimana galat itu dipisahkan dari galat akibat gangguan?
-2. Pada tingkat gangguan berapa recall setiap pola melewati ambang toleransi, dan apakah gangguan menurun, meningkat, atau dua arah memberi pola kesalahan berbeda?
-3. Komponen input mana yang paling menentukan perubahan keluaran, dan mengapa?
+1. Bagaimana tingkat dan arah gangguan pada vektor input memengaruhi galat recall FAM max-min dengan matriks memori tetap?
+2. Bagaimana galat bawaan memori pada input bersih dipisahkan dari galat tambahan akibat gangguan?
+3. Pada tingkat gangguan berapa recall setiap pola melewati ambang toleransi, dan pola mana yang paling rentan?
+4. Komponen input mana yang paling menentukan perubahan keluaran, dan mengapa?
+5. Pada data sensor getaran mesin atau citra pindaian yang berderau, seberapa besar derau yang masih dapat ditoleransi untuk pengenalan yang benar?
+6. Apakah FAM max-product lebih tahan gangguan daripada max-min pada data yang sama?
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
 
 - **Arah gangguan** — Apakah gangguan yang hanya menurunkan nilai lebih merusak daripada gangguan yang hanya menaikkan nilai pada besar yang sama? Yang divariasikan: tanda gangguan.
 - **Gangguan terarah** — Apakah mengganggu hanya komponen yang mencapai maksimum pada recall lebih berbahaya daripada gangguan acak pada jumlah komponen yang sama? Yang divariasikan: lokasi komponen yang diganggu.
@@ -113,31 +114,12 @@ Ambil dua asosiasi $a^1=(1,0.2)$ dengan $b^1=(1,0)$ dan $a^2=(0.3,1)$ dengan $b^
 - **Perangkat:** Python (NumPy dan Matplotlib) atau implementasi operasi langsung; spreadsheet untuk menghitung contoh kecil.
 - **Keterulangan:** simpan parameter, pola, skrip, seed dan hasil mentah; cek hasil komputasi terhadap contoh manual.
 
-## Prasyarat
-
-Himpunan fuzzy, operasi minimum dan maksimum, matriks, nilai mutlak, dasar Python dan membaca grafik. Materi FAM dapat dipelajari di tahap awal; tidak memerlukan pengalaman melatih jaringan saraf atau perangkat keras khusus.
-
-## Luaran Minimum
-
-Perhitungan manual, kurva galat terhadap besar gangguan, batas toleransi empiris, dan analisis penyebab kegagalan. Penelitian selesai secara substantif apabila prosedur, kasus uji, hasil, dan alasan matematis yang mendukung interpretasi terdokumentasi, terlepas dari apakah dugaan awal sesuai hasil.
-
 ## Potensi Temuan
 
 - Recall dapat bertahan pada gangguan kecil tetapi berubah ketika komponen dominan terganggu.
 - Gangguan positif dan negatif dapat memberi pola kesalahan berbeda. Bila pengaruhnya rendah atau tidak teratur, jelaskan berdasarkan konfigurasi $W$ dan galat awal.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
-
-## Kelayakan untuk S1
-
-Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data sintetis memungkinkan mahasiswa mengendalikan variabel tanpa menunggu akses data. Mulai dari contoh manual, lalu implementasikan satu model utama dan eksperimen terbatas sebelum menambah perluasan. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika hasil dan tulisan mendukung; bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-- Marcos Eduardo Valle (2018), [Fuzzy Associative Memories: Theory and Applications](https://www.ime.unicamp.br/~valle/PDFfiles/Talk2018_WCCI_FuzzyAssociativeMemories.pdf), bahan tutorial WCCI. Bagian max-min, max-product, dan max-C menjelaskan konstruksi yang dipakai dalam penelitian ini.
-- Kata kunci pendalaman: fuzzy associative memory, max-min FAM, correlation-minimum encoding, ketahanan, noise, sensitivitas, max-min.
-
-Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
 ## Ide Terkait
 
@@ -155,3 +137,4 @@ Pilih nilai toleransi yang bermakna bagi target fuzzy serta cara membentuk pola 
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

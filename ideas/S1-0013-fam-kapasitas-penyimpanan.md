@@ -9,7 +9,7 @@
 | Status | ready |
 | Data | sintetis |
 | Dibuat | 2026-12-20 |
-| Diperbarui | 2026-12-20 |
+| Diperbarui | 2026-12-22 |
 
 ## Sekilas
 
@@ -49,19 +49,20 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 Sifat monoton pada butir terakhir adalah alat pemeriksaan; kontribusi utamanya adalah besarnya peningkatan galat dan struktur yang menyebabkannya.
 
-## Rumusan Masalah
+## Usulan Rumusan Masalah
 
-**Pertanyaan utama:** Bagaimana jumlah dan tingkat tumpang tindih pola memengaruhi kapasitas efektif FAM max-min pada ukuran matriks tetap?
+Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
 
-Subpertanyaan:
-
-1. Bagaimana galat maksimum $E_K$ berkembang ketika pasangan pola ditambahkan satu per satu?
-2. Bagaimana tingkat tumpang tindih dan kepadatan pola input memengaruhi kapasitas efektif $K^*$?
-3. Seberapa sensitif $K^*$ terhadap pilihan ambang $\tau$?
+1. Bagaimana galat maksimum recall FAM max-min berkembang ketika pasangan pola ditambahkan satu per satu?
+2. Bagaimana tingkat tumpang tindih dan kepadatan pola memengaruhi kapasitas efektif $K^*$?
+3. Seberapa peka kapasitas efektif terhadap pilihan ambang galat $\tau$?
+4. Pada data pengenalan rambu atau simbol yang nyata, berapa kelas yang dapat dikenali dengan andal oleh satu matriks memori?
+5. Apakah urutan penambahan pola mengubah kapasitas efektif?
+6. Apakah FAM max-product menyimpan lebih banyak pola sebelum melewati ambang galat?
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memilih satu atau dua.
+Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
 
 - **Kepadatan pola** — Apakah pola jarang (sedikit komponen bernilai tinggi) menghasilkan kapasitas lebih besar daripada pola rapat? Yang divariasikan: proporsi komponen bernilai positif.
 - **Dimensi input** — Bagaimana kapasitas efektif berubah ketika dimensi input diperbesar dengan skema pembentukan pola yang sama? Yang divariasikan: dimensi $n$.
@@ -113,31 +114,12 @@ Simpan $a^1=(1,0)$ dan $b^1=(1,0)$: recall pola pertama adalah $(1,0)$. Tambahka
 - **Perangkat:** Python (NumPy dan Matplotlib) atau implementasi operasi langsung; spreadsheet untuk menghitung contoh kecil.
 - **Keterulangan:** simpan parameter, pola, skrip, seed dan hasil mentah; cek hasil komputasi terhadap contoh manual.
 
-## Prasyarat
-
-Himpunan fuzzy, matriks, operasi max-min, konsep maksimum, ukuran galat, dasar simulasi Python. Materi FAM dapat dipelajari di tahap awal; tidak memerlukan pengalaman melatih jaringan saraf atau perangkat keras khusus.
-
-## Luaran Minimum
-
-Definisi kapasitas efektif, eksperimen jumlah pola bertambah, kurva galat bersih, dan interpretasi dari kasus kecil. Penelitian selesai secara substantif apabila prosedur, kasus uji, hasil, dan alasan matematis yang mendukung interpretasi terdokumentasi, terlepas dari apakah dugaan awal sesuai hasil.
-
 ## Potensi Temuan
 
 - Pola dengan komponen input yang banyak bertumpang tindih dapat lebih cepat menimbulkan interferensi, terutama jika target berbeda.
 - Bila kapasitas tidak banyak berbeda antar kondisi, jelaskan apakah desain target, ambang, atau ukuran pola yang membatasi perbedaan.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
-
-## Kelayakan untuk S1
-
-Operasi dasar FAM berupa minimum/perkalian dan maksimum pada matriks kecil. Data sintetis memungkinkan mahasiswa mengendalikan variabel tanpa menunggu akses data. Mulai dari contoh manual, lalu implementasikan satu model utama dan eksperimen terbatas sebelum menambah perluasan. Artikel setara SINTA 4 dapat menjadi sasaran tambahan jika hasil dan tulisan mendukung; bukan syarat atau jaminan.
-
-## Bacaan Awal
-
-- Marcos Eduardo Valle (2018), [Fuzzy Associative Memories: Theory and Applications](https://www.ime.unicamp.br/~valle/PDFfiles/Talk2018_WCCI_FuzzyAssociativeMemories.pdf), bahan tutorial WCCI. Bagian max-min, max-product, dan max-C menjelaskan konstruksi yang dipakai dalam penelitian ini.
-- Kata kunci pendalaman: fuzzy associative memory, max-min FAM, correlation-minimum encoding, kapasitas, interferensi, cross-talk, max-min.
-
-Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel untuk pertanyaan khusus belum lengkap. Tidak ada klaim kebaruan.
 
 ## Ide Terkait
 
@@ -155,3 +137,4 @@ Tentukan ambang utama, rentang $K$, dan definisi tumpang tindih (misalnya rata-r
 - 2026-12-20 — Struktur diperbarui: ringkasan sekilas, masalah penelitian, kontribusi yang diharapkan, subpertanyaan, arah eksplorasi, dan ide terkait dipertegas; pengantar teori dipindahkan ke Bekal Teori.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
+- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.

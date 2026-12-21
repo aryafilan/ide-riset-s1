@@ -10,11 +10,10 @@
       "fields": [
         "graf"
       ],
-      "summary": "Sisi mana yang paling berpengaruh kalau dihapus? Ada sisi yang membuat graf terputus, ada pula yang hanya membuat jarak antartitik makin jauh.",
+      "summary": "Saat satu jalur putus, sebagian titik bisa kehilangan hubungan sama sekali, sementara yang lain hanya harus memutar lebih jauh. Bagaimana memetakan kedua jenis dampak itu secara terpisah?",
       "object": "Graf sederhana, tak berarah, dan terhubung, khususnya pohon, siklus, graf tangga, dan graf acak yang terhubung.",
       "importance": "Sisi yang bukan jembatan pun tidak sama pengaruhnya terhadap jarak. Dengan analisis ini kita bisa membedakan sisi yang memutus hubungan dari sisi yang sekadar membuat lintasan lebih panjang.",
       "potential": "Menghapus jembatan pasti memisahkan sebagian pasangan titik, sedangkan menghapus sisi lain bisa memperpanjang jarak dengan kadar yang berbeda-beda.",
-      "minimum_output": "Peta dampak setiap sisi, analisis pada sedikitnya tiga kelas graf, dan pengecekan dengan kasus-kasus kecil.",
       "applications": [
         "Penangkalan disinformasi",
         "Jalur evakuasi dan banjir",
@@ -22,9 +21,20 @@
         "Pengendalian penyebaran penyakit",
         "Rantai pasok"
       ],
+      "contribution": "Dua ukuran dampak yang dilaporkan terpisah untuk setiap sisi, peta sisi paling kritis menurut masing-masing ukuran, dan perbandingannya pada graf buatan maupun jaringan nyata.",
+      "exploration": [
+        "Penghapusan beberapa sisi",
+        "Ukuran gabungan tanpa menyembunyikan jenis kerusakan",
+        "Jaringan berarah",
+        "Kaitan dengan kestabilan rute"
+      ],
+      "related": [
+        "S1-0004",
+        "S1-0006"
+      ],
       "difficulty": "menengah",
       "status": "ready",
-      "data": "sintetis",
+      "data": "terbuka",
       "tags": [
         "konektivitas",
         "jembatan",
@@ -32,7 +42,7 @@
         "kerentanan"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0002",
@@ -48,7 +58,6 @@
       "object": "Graf berpola berulang dengan sisi pintasan menurut pola tertentu; graf tangga dua baris menjadi kasus uji awal.",
       "importance": "Banyak jaringan dibangun dari pola berulang. Mengetahui kapan sisi tambahan benar-benar mengurangi kebutuhan titik pengawas menunjukkan bahwa lebih banyak koneksi tidak selalu berarti lebih efisien.",
       "potential": "Penghematan dapat bersifat periodik terhadap ukuran graf, dan pola dengan sisi lebih sedikit mungkin lebih efisien per sisi; pada beberapa ukuran penambahan sisi tidak menghemat apa pun.",
-      "minimum_output": "Bilangan dominasi eksak untuk ukuran kecil, konstruksi dan batas terbukti untuk setiap pola pintasan, serta perbandingan efisiensi antarpola.",
       "applications": [
         "Pos pemadam kebakaran atau ambulans",
         "Kamera dan penjaga gudang",
@@ -76,7 +85,7 @@
         "batas"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0003",
@@ -92,7 +101,6 @@
       "object": "Graf sederhana tak berarah, yaitu pohon, siklus, graf bipartit, dan graf acak dengan ukuran yang dikendalikan.",
       "importance": "Algoritma greedy mudah dijalankan, tetapi hasilnya bisa berbeda hanya karena urutan titiknya berbeda. Jadi, pilihan urutan ikut menentukan bagus tidaknya pewarnaan.",
       "potential": "Akan terlihat selisih banyak warna dan perbedaan kinerja di tiap keluarga graf. Bisa jadi tidak ada satu urutan yang selalu paling baik.",
-      "minimum_output": "Program untuk ketiga strategi, pengecekan bahwa pewarnaannya sah, pembanding hasil optimal pada graf kecil, dan tabel perbandingan.",
       "applications": [
         "Penjadwalan ujian",
         "Pembagian frekuensi pemancar",
@@ -110,7 +118,7 @@
         "eksperimen"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0004",
@@ -126,7 +134,6 @@
       "object": "Graf sederhana terhubung berbobot positif, satu pasangan titik asal dan tujuan, serta satu sisi yang bobotnya diubah-ubah.",
       "importance": "Dalam praktik, bobot sisi sering tidak pasti. Lintasan terbaik bisa berganti walaupun bentuk grafnya sama. Penelitian ini membantu memahami seberapa stabil pilihan rute.",
       "potential": "Rentang perubahan bobot yang membuat suatu lintasan tetap optimal, dan kondisi saat lintasan lain mengambil alih.",
-      "minimum_output": "Perhitungan manual pada beberapa graf kecil, ukuran stabilitas berdasarkan perubahan bobot, dan percobaan pada graf sintetis.",
       "applications": [
         "Navigasi dan ojek daring",
         "Rute evakuasi",
@@ -144,7 +151,7 @@
         "bobot"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0005",
@@ -160,7 +167,6 @@
       "object": "Pohon yang tersusun dari batang berupa lintasan dengan cabang langsung pada titik-titiknya (pohon ulat) sebagai kasus uji awal.",
       "importance": "Rata-rata jarak atau indeks Wiener sering dipakai sebagai ringkasan tunggal, padahal dapat gagal membedakan dua struktur. Sebaran jarak menunjukkan berapa pasangan yang dekat dan berapa yang berjauhan.",
       "potential": "Rumus pencacahan dari letak cabang, serta contoh pohon dengan rata-rata jarak sama tetapi sebaran berbeda yang dijelaskan melalui jenis pasangan titik.",
-      "minimum_output": "Rumus atau prosedur pencacahan terverifikasi, perbandingan beberapa susunan cabang, dan sedikitnya satu contoh terperiksa dengan rata-rata sama tetapi sebaran berbeda.",
       "applications": [
         "Struktur organisasi",
         "Deskriptor molekul",
@@ -186,7 +192,7 @@
         "pencacahan"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0006",
@@ -202,7 +208,6 @@
       "object": "Graf fuzzy dengan derajat keanggotaan titik 1 dan derajat keanggotaan sisi antara 0 dan 1.",
       "importance": "Ambang yang berbeda bisa memberi gambaran jaringan yang berbeda pula. Penelitian ini memperlihatkan informasi keterhubungan apa yang hilang ketika sisi-sisi lemah diabaikan.",
       "potential": "Nilai ambang saat banyak komponen berubah, ambang terakhir saat graf masih terhubung, dan pola kepekaan pada bentuk graf yang berbeda.",
-      "minimum_output": "Definisi graf potongan ambang, tabel banyak komponen, analisis beberapa graf, dan pengecekan bahwa perubahannya berjalan runtut.",
       "applications": [
         "Ruang gema dan disinformasi",
         "Deteksi komunitas",
@@ -220,7 +225,7 @@
         "konektivitas"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0007",
@@ -236,7 +241,6 @@
       "object": "Matriks keputusan berisi bilangan fuzzy segitiga, bobot kriteria, dan satu prosedur ELECTRE yang sudah ditetapkan.",
       "importance": "Metode defuzzifikasi biasanya dipilih begitu saja saat merancang metode. Padahal penting untuk tahu kapan pilihan itu membuat keputusan tetap sama dan kapan membuatnya berbeda.",
       "potential": "Kondisi penilaian yang berdekatan atau tidak simetris yang memicu perubahan peringkat, serta skenario yang peringkatnya tetap.",
-      "minimum_output": "Perbandingan tiga aturan defuzzifikasi pada skenario simulasi yang sama, ukuran perubahan peringkat, dan contoh kasus saat peringkat berubah.",
       "applications": [
         "Seleksi beasiswa",
         "Pemilihan pemasok",
@@ -255,7 +259,7 @@
         "perangkingan"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0008",
@@ -270,7 +274,6 @@
       "object": "Sistem Mamdani sederhana dengan dua input, satu output, aturan yang sama, dan dua rancangan fungsi keanggotaan.",
       "importance": "Bentuk fungsi keanggotaan adalah pilihan pemodel. Pilihan ini bisa mengubah keluaran, terutama di daerah peralihan antarkategori.",
       "potential": "Daerah input yang menghasilkan perbedaan keluaran besar, dan daerah yang hasilnya hampir sama untuk kedua rancangan.",
-      "minimum_output": "Dua sistem dengan aturan yang sama, peta selisih keluaran, uji pada kasus batas, dan analisis sensitivitas.",
       "applications": [
         "Pengendali kipas atau AC",
         "Irigasi pertanian",
@@ -288,7 +291,7 @@
         "inferensi fuzzy"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0010",
@@ -304,7 +307,6 @@
       "object": "Masalah knapsack 0–1 dengan bobot dan nilai barang positif serta kapasitas berupa bilangan bulat.",
       "importance": "Greedy cepat dan sederhana, tetapi untuk knapsack 0–1 hasilnya perlu dibandingkan dengan solusi eksak agar kualitasnya bisa dinilai.",
       "potential": "Pola sebaran bobot, nilai, dan kapasitas yang membuat selisih dengan solusi optimal menjadi besar atau kecil.",
-      "minimum_output": "Program greedy dan dynamic programming eksak, contoh penyangkal, serta analisis rasio nilai solusi pada skenario yang terkendali.",
       "applications": [
         "Pemilihan program dana desa",
         "Pemuatan truk atau kontainer",
@@ -322,7 +324,7 @@
         "rasio solusi"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0011",
@@ -337,7 +339,6 @@
       "object": "FAM heteroasosiatif max-min dengan pasangan vektor fuzzy dan matriks memori tetap.",
       "importance": "Pola yang tersimpan dan pola yang diterima tidak selalu identik. Perlu dibedakan kesalahan bawaan memori dan kesalahan akibat gangguan baru.",
       "potential": "Pola dengan sebagian komponen kuat yang khas mungkin lebih tahan; hasil juga dapat menunjukkan bahwa jenis gangguan yang berbeda memberi dampak berbeda.",
-      "minimum_output": "Perhitungan manual, kurva galat terhadap besar gangguan, batas toleransi empiris, dan analisis penyebab kegagalan.",
       "applications": [
         "Deteksi kerusakan mesin",
         "Pengenalan huruf hasil pindai",
@@ -369,7 +370,7 @@
         "max-min"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0012",
@@ -384,7 +385,6 @@
       "object": "FAM max-min dan max-product dengan pasangan pola fuzzy yang sama; t-norm Łukasiewicz sebagai perluasan.",
       "importance": "Operator fuzzy merupakan pilihan matematika, bukan sekadar pengaturan perangkat lunak. Perbandingan yang adil dapat menjelaskan dampaknya terhadap keluaran.",
       "potential": "Operator mungkin berbeda terutama ketika derajat keanggotaan berada di antara 0 dan 1; peringkat galat tidak harus sama pada semua pola.",
-      "minimum_output": "Dua model FAM yang terverifikasi, tabel dan visualisasi galat pada pola bersih dan satu skenario gangguan, serta penjelasan perbedaan.",
       "applications": [
         "Sistem pakar kendaraan",
         "Klasifikasi mutu produk",
@@ -415,7 +415,7 @@
         "rekonstruksi"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0013",
@@ -430,7 +430,6 @@
       "object": "FAM heteroasosiatif max-min dengan satu matriks berukuran tetap dan jumlah pasangan latih bertambah.",
       "importance": "Banyak pola dapat berbagi komponen sehingga menimbulkan interferensi. Kapasitas harus didefinisikan berdasarkan kualitas recall, bukan sekadar jumlah pola yang dapat dimasukkan.",
       "potential": "Kapasitas efektif mungkin dipengaruhi tumpang tindih pola dan dimensi input; pola yang tidak banyak berbagi komponen mungkin lebih tahan.",
-      "minimum_output": "Definisi kapasitas efektif, eksperimen jumlah pola bertambah, kurva galat bersih, dan interpretasi dari kasus kecil.",
       "applications": [
         "Perangkat bermemori terbatas",
         "Basis pengetahuan sistem pakar",
@@ -462,7 +461,7 @@
         "max-min"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0014",
@@ -477,7 +476,6 @@
       "object": "FAM max-min dengan matriks tetap dan sebagian komponen input tidak diketahui, direpresentasikan sebagai interval [0,1].",
       "importance": "Nilai hilang berbeda dari nilai nol. Pemisahan keduanya memungkinkan batas keluaran yang dapat dihitung dan pemulihan yang lebih bertanggung jawab.",
       "potential": "Hilangnya komponen dominan dapat memperlebar interval keluaran; beberapa komponen lain mungkin tidak memengaruhi recall sama sekali.",
-      "minimum_output": "Metode batas keluaran, dua pembanding pengisian nilai, evaluasi ketepatan dan lebar interval, serta contoh yang dihitung manual.",
       "applications": [
         "Sensor pemantauan yang mati",
         "Survei dengan jawaban kosong",
@@ -508,7 +506,7 @@
         "max-min"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "S1-0015",
@@ -523,7 +521,6 @@
       "object": "FAM heteroasosiatif max-min dengan pembaruan inkremental satu asosiasi dan sekumpulan pola lama tetap.",
       "importance": "Penambahan informasi seharusnya tidak diam-diam merusak memori lama. Analisis perubahan matriks dan recall menunjukkan sebab, bukan hanya jumlah pola yang muat.",
       "potential": "Asosiasi baru yang berbagi komponen kuat dengan input lama tetapi memiliki target berbeda mungkin lebih mengganggu; sebagian penambahan bisa tidak mengubah keluaran lama.",
-      "minimum_output": "Analisis perubahan matriks dan keluaran untuk penambahan satu pola, ukuran dampak, serta karakterisasi kondisi sederhana yang menjamin kestabilan.",
       "applications": [
         "Sistem rekomendasi",
         "Penambahan aturan sistem pakar",
@@ -555,7 +552,7 @@
         "max-min"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     }
   ]
 }
