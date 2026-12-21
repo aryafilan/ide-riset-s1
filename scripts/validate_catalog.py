@@ -1,5 +1,9 @@
 """Validate the public thesis-idea catalog using Python's standard library."""
 import json
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parent))
+from math_check import problems as math_problems
 import re
 import sys
 from datetime import date
@@ -120,9 +124,15 @@ def main():
             check(f"| {label} | {idea[key]} |" in text, f"{prefix}: Markdown metadata mismatch: {label}")
         lines = text.splitlines()
         public = text.split("\n## Riwayat Revisi", 1)[0]
+        body = "\n".join(l for l in public.splitlines()[1:] if not l.startswith("|"))   # tanpa judul dan tabel metadata
+        bad = sorted(set(math_problems(body)))
+        if bad:
+            errors.append(f"{prefix}: math outside LaTeX in Markdown: {bad[:8]}")
         for found in sorted({m.group(0).lower() for m in META_PHRASES.finditer(public)}):
             errors.append(f"{prefix}: process/meta phrase in public text: '{found}'")
         for key in TEXT_FIELDS + ("contribution",):
+            if isinstance(idea.get(key), str) and math_problems(idea[key]):
+                errors.append(f"{prefix}: math outside LaTeX in catalog field {key}: {sorted(set(math_problems(idea[key])))[:6]}")
             if isinstance(idea.get(key), str) and META_PHRASES.search(idea[key]):
                 errors.append(f"{prefix}: process/meta phrase in catalog field {key}")
         for heading in (HEADINGS_V2 if v2 else HEADINGS):

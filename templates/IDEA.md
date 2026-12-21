@@ -20,7 +20,7 @@
 - **Penerapan:** [Satu kalimat yang menyebut bidang-bidang penerapan dari bagian Contoh Penerapan.]
 - **Ruang eksplorasi:** [Satu kalimat berisi 3–5 cabang yang dapat dipilih setelah luaran minimum.]
 
-[Bagian ini dibaca pertama oleh mahasiswa dan ditampilkan sebagai kotak ringkasan. Tulis tanpa notasi yang belum didefinisikan. Di seluruh uraian publik, langsung masuk ke isi tanpa label proses seperti "Gagasan usulan awal:" atau "Berasal dari ide pemilik:".]
+[Bagian ini dibaca pertama oleh mahasiswa dan ditampilkan sebagai kotak ringkasan. Tulis tanpa notasi yang belum didefinisikan. Semua ekspresi matematika, termasuk variabel tunggal seperti $n$, ditulis sebagai LaTeX `$...$`. Di seluruh uraian publik, langsung masuk ke isi tanpa label proses seperti "Gagasan usulan awal:" atau "Berasal dari ide pemilik:".]
 
 ## Masalah Penelitian
 

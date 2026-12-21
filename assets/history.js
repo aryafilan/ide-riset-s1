@@ -82,8 +82,21 @@ function recordDetail(record) {
   return detail;
 }
 function normalize(value) {
-  return String(value ?? "").toLocaleLowerCase("id").normalize("NFKD")
+  return String(value ?? "").replace(/\\(mathbb|mathfrak|mathrm|operatorname|text|dfrac|tfrac|frac|sqrt|cdot|left|right|langle|rangle)/g," ").toLocaleLowerCase("id").normalize("NFKD")
     .replace(/[\u0300-\u036f]/g,"").replace(/['’‘`ʼ]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+}
+// Rumus ditulis sebagai LaTeX ($...$) dan dirender dengan KaTeX, sama seperti katalog utama.
+const KATEX="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+let katexPromise=null;
+function loadKatex(){
+  if(katexPromise) return katexPromise;
+  const add=(tag,attrs)=>new Promise((ok,fail)=>{const n=document.createElement(tag);Object.assign(n,attrs);n.onload=ok;n.onerror=fail;document.head.append(n);});
+  katexPromise=add("link",{rel:"stylesheet",href:KATEX+"katex.min.css"}).then(()=>add("script",{src:KATEX+"katex.min.js"})).then(()=>add("script",{src:KATEX+"contrib/auto-render.min.js"})).catch(()=>null);
+  return katexPromise;
+}
+function typeset(node){
+  if(!node.textContent.includes("$")) return;
+  loadKatex().then(()=>{if(typeof window.renderMathInElement==="function")window.renderMathInElement(node,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});});
 }
 function matches(record) {
   if(pinnedOnly && !prefs.hasPin(record.id)) return false;
@@ -111,6 +124,7 @@ function render() {
   message.hidden=shown.length!==0;
   message.textContent=records.length===0?"Belum ada riwayat penelitian yang tercatat.":"Tidak ada penelitian yang cocok. Coba ubah filter.";
   count.textContent=shown.length+" dari "+records.length+" penelitian";
+  typeset(list);
 }
 function syncPinFilter(){prefs.updatePinFilter(pinFilter,records.filter(r=>prefs.hasPin(r.id)).length,pinnedOnly);}
 function resetInputs() { search.value="";field.value="all";year.value="all";state.value="all";pinnedOnly=false;syncPinFilter(); }
@@ -132,7 +146,7 @@ function openHistoryReader(record){
   record.fields.forEach(f=>meta.append(el("span",FIELDS[f]||f,"tag")));
   const title=el("h2",record.title);title.id="reader-title";
   readerHead.replaceChildren(meta,title,el("p",record.author+" · "+record.year,"reader-dates"));
-  readerBody.replaceChildren(recordDetail(record));
+  readerBody.replaceChildren(recordDetail(record));typeset(readerHead);typeset(readerBody);
   prefs.bindPinButton(document.getElementById("reader-pin"),record.id,record.title);
   if(!reader.open){lastFocus=document.activeElement;reader.showModal();}
   readerLayout.scrollTop=0;

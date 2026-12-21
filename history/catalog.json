@@ -177,7 +177,7 @@
       "summary": "Bagaimana merancang rekomendasi film multikriteria yang tetap akurat tetapi juga beragam? Algoritma greedy diberi diversity penalty, lalu pengaruh bobot kriteria dan parameter lambda dianalisis.",
       "object": "Rekomendasi film dengan dataset MovieLens untuk 610 pengguna, memakai empat kriteria: kecocokan genre, rata-rata rating dengan peluruhan waktu, popularitas, dan kebaruan film.",
       "method": "Greedy dengan diversity penalty, dievaluasi memakai Genre Match Ratio, Intra-List Diversity (ILD), dan Precision@K.",
-      "result": "Precision@K tertinggi (0,082) tercapai pada λ = 0,05 dengan bobot popularitas 0,50. ILD tertinggi (0,993) tercapai pada λ = 0,50 dengan bobot genre 0,55. Ada tarik-ulur yang jelas antara akurasi dan keragaman.",
+      "result": "Precision@K tertinggi (0,082) tercapai pada $\\lambda = 0{,}05$ dengan bobot popularitas 0,50. ILD tertinggi (0,993) tercapai pada $\\lambda = 0{,}50$ dengan bobot genre 0,55. Ada tarik-ulur yang jelas antara akurasi dan keragaman.",
       "tags": [
         "sistem rekomendasi",
         "greedy",
@@ -192,9 +192,9 @@
         {
           "id": "RB-85388-P01",
           "title": "Seperti apa kurva tarik-ulur antara akurasi dan keragaman rekomendasi?",
-          "proposal": "Coba serangkaian nilai lambda dengan pembagian data latih dan uji yang sama pada data terbuka. Cari konfigurasi yang tidak kalah di kedua sisi sekaligus, berdasarkan Precision@K dan intra-list diversity.",
+          "proposal": "Coba serangkaian nilai $\\lambda$ dengan pembagian data latih dan uji yang sama pada data terbuka. Cari konfigurasi yang tidak kalah di kedua sisi sekaligus, berdasarkan Precision@K dan intra-list diversity.",
           "importance": "Penelitian asal menemukan tarik-ulur akurasi dan keragaman. Kurva tarik-ulur yang lengkap membantu memilih konfigurasi sesuai kebutuhan, bukan hanya satu titik terbaik.",
-          "minimum_output": "Grafik tarik-ulur Precision@K terhadap keragaman untuk berbagai nilai lambda, beserta daftar konfigurasi yang tidak didominasi.",
+          "minimum_output": "Grafik tarik-ulur Precision@K terhadap keragaman untuk berbagai nilai $\\lambda$, beserta daftar konfigurasi yang tidak didominasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -214,10 +214,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Seperti apa bentuk graf pembagi nol dari beberapa modul atas Z, dan berapa bilangan kromatiknya?",
-      "object": "Graf pembagi nol dari modul Z_pq, Z_p², dan Z_4p atas ring Z, dengan p dan q bilangan prima lebih dari 2.",
+      "summary": "Seperti apa bentuk graf pembagi nol dari beberapa modul atas $\\mathbb{Z}$, dan berapa bilangan kromatiknya?",
+      "object": "Graf pembagi nol dari modul $\\mathbb{Z}_{pq}$, $\\mathbb{Z}_{p^2}$, dan $\\mathbb{Z}_{4p}$ atas ring $\\mathbb{Z}$, dengan $p$ dan $q$ bilangan prima lebih dari 2.",
       "method": "Menentukan himpunan pembagi nol setiap modul, menyajikan hubungannya sebagai graf, mengenali pola grafnya, lalu menerapkan teorema-teorema yang relevan.",
-      "result": "Graf dari Z_pq dan Z_4p berbentuk bipartit dengan bilangan kromatik 2, sedangkan graf dari Z_p² berupa graf lengkap dengan bilangan kromatik p − 1.",
+      "result": "Graf dari $\\mathbb{Z}_{pq}$ dan $\\mathbb{Z}_{4p}$ berbentuk bipartit dengan bilangan kromatik 2, sedangkan graf dari $\\mathbb{Z}_{p^2}$ berupa graf lengkap dengan bilangan kromatik $p - 1$.",
       "tags": [
         "graf pembagi nol",
         "modul",
@@ -297,8 +297,8 @@
       ],
       "summary": "Bagaimana laju penguapan feromon memengaruhi rute distribusi susu yang dihasilkan Ant Colony Optimization?",
       "object": "Rute distribusi produk susu Jabmilk ke 13 toko Jabmart di Kabupaten Malang; jarak diambil dari Google Maps dan disusun sebagai graf tak berarah.",
-      "method": "Simulasi ACO dengan α = 1 dan β = 2, sementara laju penguapan ρ divariasikan dari 0.1 sampai 1 selama 13 iterasi, lalu dianalisis dengan korelasi Spearman.",
-      "result": "Nilai ρ memang mengubah rute yang dihasilkan, tetapi korelasinya dengan panjang rute terpendek hanya lemah dan negatif.",
+      "method": "Simulasi ACO dengan $\\alpha = 1$ dan $\\beta = 2$, sementara laju penguapan $\\rho$ divariasikan dari 0.1 sampai 1 selama 13 iterasi, lalu dianalisis dengan korelasi Spearman.",
+      "result": "Nilai $\\rho$ memang mengubah rute yang dihasilkan, tetapi korelasinya dengan panjang rute terpendek hanya lemah dan negatif.",
       "tags": [
         "ant colony optimization",
         "penguapan feromon",
@@ -314,7 +314,7 @@
           "id": "RB-76304-P01",
           "title": "Lebih baik mana: penguapan feromon tetap atau adaptif?",
           "proposal": "Bandingkan rho yang tetap dengan rho yang berubah seiring iterasi pada TSP sintetis, dengan parameter lain dan jumlah perhitungan yang sama. Periksa apakah perbaikannya konsisten pada beberapa kelas graf.",
-          "importance": "Hubungan ρ tetap dengan kualitas rute ternyata lemah. Penguapan yang berubah seiring iterasi sering dipakai dalam praktik, jadi layak diuji apakah memberi perbaikan yang konsisten.",
+          "importance": "Hubungan $\\rho$ tetap dengan kualitas rute ternyata lemah. Penguapan yang berubah seiring iterasi sering dipakai dalam praktik, jadi layak diuji apakah memberi perbaikan yang konsisten.",
           "minimum_output": "Perbandingan rho tetap dan adaptif pada beberapa kelas graf, dengan jumlah perhitungan yang sama dan uji statistik.",
           "origin": "agent",
           "status": "open",
@@ -336,10 +336,10 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Bagaimana variasi parameter penguapan feromon (ρ) memengaruhi rute pengiriman paket terpendek di Kantor Pos Malang?",
+      "summary": "Bagaimana variasi parameter penguapan feromon ($\\rho$) memengaruhi rute pengiriman paket terpendek di Kantor Pos Malang?",
       "object": "Jarak antar sepuluh lokasi kantor pos di Malang.",
-      "method": "Ant Colony Optimization disimulasikan dengan ρ = 0.3, 0.5, dan 0.7, lalu signifikansi perbedaannya diuji dengan ANOVA satu arah.",
-      "result": "Rute terpendek 177.70 km diperoleh pada ρ = 0.5, dibandingkan 180 km pada ρ = 0.3 dan 183 km pada ρ = 0.7. Namun ANOVA (F hitung 0.7539 < F tabel 3.8853) menunjukkan perbedaannya tidak signifikan.",
+      "method": "Ant Colony Optimization disimulasikan dengan $\\rho = 0.3$, $0.5$, dan $0.7$, lalu signifikansi perbedaannya diuji dengan ANOVA satu arah.",
+      "result": "Rute terpendek 177.70 km diperoleh pada $\\rho = 0.5$, dibandingkan 180 km pada $\\rho = 0.3$ dan 183 km pada $\\rho = 0.7$. Namun ANOVA ($F_{\\text{hitung}} = 0.7539 < F_{\\text{tabel}} = 3.8853$) menunjukkan perbedaannya tidak signifikan.",
       "tags": [
         "ant colony optimization",
         "parameter rho",
@@ -353,10 +353,10 @@
       "extensions": [
         {
           "id": "RB-76803-P01",
-          "title": "Apakah nilai ρ terbaik tetap sama jika ukuran masalah bertambah?",
-          "proposal": "Ulangi perbandingan nilai ρ pada beberapa graf sintetis dengan banyak lokasi yang berbeda (misalnya 10, 30, dan 60 titik), dengan jumlah semut dan iterasi yang sama. Catat panjang rute dan sebaran hasil dari banyak percobaan, bukan hanya rute terbaik.",
-          "importance": "Pada sepuluh lokasi, perbedaan antarnilai ρ tidak signifikan. Bisa jadi perbedaan baru muncul saat masalahnya lebih besar, dan itu penting untuk memilih parameter di kasus nyata.",
-          "minimum_output": "Tabel dan grafik panjang rute untuk setiap nilai ρ dan ukuran graf, uji statistik yang sesuai, serta kesimpulan kapan pilihan ρ mulai berpengaruh.",
+          "title": "Apakah nilai $\\rho$ terbaik tetap sama jika ukuran masalah bertambah?",
+          "proposal": "Ulangi perbandingan nilai $\\rho$ pada beberapa graf sintetis dengan banyak lokasi yang berbeda (misalnya 10, 30, dan 60 titik), dengan jumlah semut dan iterasi yang sama. Catat panjang rute dan sebaran hasil dari banyak percobaan, bukan hanya rute terbaik.",
+          "importance": "Pada sepuluh lokasi, perbedaan antarnilai $\\rho$ tidak signifikan. Bisa jadi perbedaan baru muncul saat masalahnya lebih besar, dan itu penting untuk memilih parameter di kasus nyata.",
+          "minimum_output": "Tabel dan grafik panjang rute untuk setiap nilai $\\rho$ dan ukuran graf, uji statistik yang sesuai, serta kesimpulan kapan pilihan $\\rho$ mulai berpengaruh.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -415,7 +415,7 @@
         "fuzzy"
       ],
       "summary": "Apakah fungsi fuzzy pada ruang topologi-tri memenuhi sifat kekontinuan, dan bagaimana membuktikan teorema-teorema yang terkait?",
-      "object": "Fungsi fuzzy pada ruang topologi-tri (X, τ₁, τ₂, τ₃) dengan X himpunan tak kosong.",
+      "object": "Fungsi fuzzy pada ruang topologi-tri $(X, \\tau_1, \\tau_2, \\tau_3)$ dengan $X$ himpunan tak kosong.",
       "method": "Kajian teoretis melalui pembuktian formal teorema-teorema yang relevan.",
       "result": "Fungsi fuzzy pada ruang topologi-tri terbukti memenuhi sifat kekontinuan menurut definisi yang dipakai, yang ditunjukkan melalui rangkaian pembuktian.",
       "tags": [
@@ -657,9 +657,9 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus energi detour graf invers dari grup quaternion diperumum?",
-      "object": "Graf invers Γ_S(Q_4n) dari grup quaternion diperumum Q_4n, yaitu grup nonabelian berorde 4n, untuk n ≥ 2.",
+      "object": "Graf invers $\\Gamma_S(Q_{4n})$ dari grup quaternion diperumum $Q_{4n}$, yaitu grup nonabelian berorde $4n$, untuk $n \\ge 2$.",
       "method": "Analisis aljabar dan teori graf: menyusun matriks detour, menghitung nilai eigennya, lalu menjumlahkan nilai mutlaknya sebagai energi detour.",
-      "result": "Energi detour graf tersebut adalah E_DD(Γ_S(Q_4n)) = 32n² − 16n + 2 untuk n ≥ 2.",
+      "result": "Energi detour graf tersebut adalah $E_{DD}(\\Gamma_S(Q_{4n})) = 32n^2 - 16n + 2$ untuk $n \\ge 2$.",
       "tags": [
         "energi detour",
         "graf invers",
@@ -674,9 +674,9 @@
         {
           "id": "RB-70673-P01",
           "title": "Bagaimana sebaran spektrum detour pada graf invers?",
-          "proposal": "Cek dulu rumus energi detour yang dilaporkan untuk nilai n kecil. Setelah itu, kelompokkan nilai eigen dan multiplisitasnya menurut struktur graf, lalu uji polanya secara analitis pada satu keluarga terbatas.",
+          "proposal": "Cek dulu rumus energi detour yang dilaporkan untuk nilai $n$ kecil. Setelah itu, kelompokkan nilai eigen dan multiplisitasnya menurut struktur graf, lalu uji polanya secara analitis pada satu keluarga terbatas.",
           "importance": "Rumus energi detour sudah diketahui. Memahami sebaran nilai eigennya menjelaskan dari mana rumus itu muncul dan dapat dipakai untuk keluarga graf lain.",
-          "minimum_output": "Verifikasi rumus untuk n kecil, tabel nilai eigen dan multiplisitasnya, serta dugaan atau bukti pola spektrum untuk satu keluarga.",
+          "minimum_output": "Verifikasi rumus untuk $n$ kecil, tabel nilai eigen dan multiplisitasnya, serta dugaan atau bukti pola spektrum untuk satu keluarga.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -714,7 +714,7 @@
         {
           "id": "RB-71263-P01",
           "title": "Bagaimana pengaruh inisialisasi parameter ACO terhadap rute distribusi?",
-          "proposal": "Ambil kasus distribusi dengan banyak titik sedang (data terbuka atau sintetis), lalu jalankan ACO dengan beberapa kombinasi α, β, ρ, dan banyak semut. Bandingkan panjang rute dan kestabilannya dengan rute dari heuristik sederhana seperti Nearest Neighbor.",
+          "proposal": "Ambil kasus distribusi dengan banyak titik sedang (data terbuka atau sintetis), lalu jalankan ACO dengan beberapa kombinasi $\\alpha$, $\\beta$, $\\rho$, dan banyak semut. Bandingkan panjang rute dan kestabilannya dengan rute dari heuristik sederhana seperti Nearest Neighbor.",
           "importance": "Penelitian asalnya menekankan bahwa parameter awal sangat berpengaruh, tetapi hasil akhirnya tidak terbaca dari abstrak. Pengujian yang sistematis memberi pedoman praktis memilih parameter.",
           "minimum_output": "Tabel hasil untuk setiap kombinasi parameter, pembanding heuristik sederhana, dan rekomendasi rentang parameter yang memberi rute stabil.",
           "origin": "agent",
@@ -775,10 +775,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz untuk graf annihilator dari ring bilangan bulat modulo p^m?",
-      "object": "Graf annihilator ring Z_(p^m) dengan p prima dan m bilangan bulat positif; titiknya adalah pembagi nol tak nol, dan dua titik x, y bertetangga jika ann(x) ∪ ann(y) ≠ ann(xy).",
+      "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz untuk graf annihilator dari ring bilangan bulat modulo $p^m$?",
+      "object": "Graf annihilator ring $\\mathbb{Z}_{p^m}$ dengan $p$ prima dan $m$ bilangan bulat positif; titiknya adalah pembagi nol tak nol, dan dua titik $x, y$ bertetangga jika $\\operatorname{ann}(x) \\cup \\operatorname{ann}(y) \\ne \\operatorname{ann}(xy)$.",
       "method": "Membentuk graf, menghitung derajat dan eksentrisitas setiap titik, menghitung indeksnya untuk beberapa kasus, menyusun dugaan rumus umum, lalu membuktikannya.",
-      "result": "Diperoleh rumus ξ^E_c(AG(Z_(p^m))) = p^(3m−3) − 5p^(2m−2) + 8p^(m−1) − 4.",
+      "result": "Diperoleh rumus $\\xi^{E}_{c}(AG(\\mathbb{Z}_{p^m})) = p^{3m-3} - 5p^{2m-2} + 8p^{m-1} - 4$.",
       "tags": [
         "graf annihilator",
         "indeks Ediz",
@@ -793,8 +793,8 @@
         {
           "id": "RB-70679-P01",
           "title": "Pola eksentrisitas graf annihilator untuk modulus dengan dua faktor prima",
-          "proposal": "Pilih keluarga Z_(p^m q) atau Z_(pq) setelah memeriksa literatur, bentuk graf annihilatornya untuk beberapa nilai kecil dengan bantuan komputasi (misalnya SageMath), lalu kelompokkan titik menurut derajat dan eksentrisitas sebelum merumuskan indeks Ediz secara umum.",
-          "importance": "Pada Z_(p^m), struktur pembagi nolnya bertingkat menurut pangkat p. Modulus dengan dua faktor prima memberi struktur yang berbeda, sehingga cara mengelompokkan titik dan bentuk rumusnya ikut berubah; ini latihan yang baik untuk memahami asal-usul rumus, bukan sekadar mengganti angka.",
+          "proposal": "Pilih keluarga $\\mathbb{Z}_{p^m q}$ atau $\\mathbb{Z}_{pq}$ setelah memeriksa literatur, bentuk graf annihilatornya untuk beberapa nilai kecil dengan bantuan komputasi (misalnya SageMath), lalu kelompokkan titik menurut derajat dan eksentrisitas sebelum merumuskan indeks Ediz secara umum.",
+          "importance": "Pada $\\mathbb{Z}_{p^m}$, struktur pembagi nolnya bertingkat menurut pangkat $p$. Modulus dengan dua faktor prima memberi struktur yang berbeda, sehingga cara mengelompokkan titik dan bentuk rumusnya ikut berubah; ini latihan yang baik untuk memahami asal-usul rumus, bukan sekadar mengganti angka.",
           "minimum_output": "Tabel derajat dan eksentrisitas untuk kasus kecil, dugaan rumus yang dicek secara komputasi, dan bukti untuk keluarga yang dipilih.",
           "origin": "agent",
           "status": "open",
@@ -847,7 +847,7 @@
     },
     {
       "id": "RB-65932",
-      "title": "Pelabelan L(2, 1) pada graf koprima dari grup bilangan bulat modulo m",
+      "title": "Pelabelan $L(2, 1)$ pada graf koprima dari grup bilangan bulat modulo $m$",
       "author": "Siti Nur Kamila",
       "year": 2024,
       "primary_field": "graf",
@@ -856,10 +856,10 @@
         "aljabar",
         "kombinatorika"
       ],
-      "summary": "Bagaimana bentuk pelabelan L(2,1) pada graf koprima dari grup bilangan bulat modulo m, dan berapa label terbesar yang paling kecil yang mungkin?",
-      "object": "Graf koprima dari grup Z_m; penelitian ini bersifat teoretis tanpa data empiris.",
-      "method": "Menentukan bentuk graf koprima Z_m, lalu memberi label pada titik-titiknya mengikuti aturan L(2,1): titik bertetangga berbeda label sedikitnya 2, dan titik berjarak dua berbeda sedikitnya 1.",
-      "result": "Diperoleh rumus nilai λ_(2,1) untuk keluarga graf yang dikaji. Penulisan modulus pada abstrak berbeda antara versi bahasa Indonesia dan Inggris, jadi rumus persisnya perlu dicek di naskah lengkap.",
+      "summary": "Bagaimana bentuk pelabelan $L(2,1)$ pada graf koprima dari grup bilangan bulat modulo $m$, dan berapa label terbesar yang paling kecil yang mungkin?",
+      "object": "Graf koprima dari grup $\\mathbb{Z}_m$; penelitian ini bersifat teoretis tanpa data empiris.",
+      "method": "Menentukan bentuk graf koprima $\\mathbb{Z}_m$, lalu memberi label pada titik-titiknya mengikuti aturan $L(2,1)$: titik bertetangga berbeda label sedikitnya 2, dan titik berjarak dua berbeda sedikitnya 1.",
+      "result": "Diperoleh rumus nilai $\\lambda_{2,1}$ untuk keluarga graf yang dikaji. Penulisan modulus pada abstrak berbeda antara versi bahasa Indonesia dan Inggris, jadi rumus persisnya perlu dicek di naskah lengkap.",
       "tags": [
         "pelabelan L(2,1)",
         "graf koprima",
@@ -872,10 +872,10 @@
       "extensions": [
         {
           "id": "RB-65932-P01",
-          "title": "Pelabelan L(2,1) graf koprima untuk bentuk modulus yang lebih umum",
-          "proposal": "Tetapkan dulu keluarga modulus yang benar-benar dikaji di naskah. Lalu pilih bentuk lain, misalnya m = pq atau m = p^k, hitung λ_(2,1) untuk nilai kecil dengan pencarian komputasi, dan cari pola yang bisa dibuktikan dengan batas bawah dan konstruksi pelabelan.",
-          "importance": "Graf koprima strukturnya ditentukan oleh faktor prima m. Melihat bagaimana λ_(2,1) berubah ketika faktorisasi m berubah memberi pemahaman yang lebih utuh daripada satu keluarga saja.",
-          "minimum_output": "Nilai λ_(2,1) untuk beberapa m kecil, dugaan pola, dan bukti (batas bawah dan konstruksi) untuk satu keluarga modulus.",
+          "title": "Pelabelan $L(2,1)$ graf koprima untuk bentuk modulus yang lebih umum",
+          "proposal": "Tetapkan dulu keluarga modulus yang benar-benar dikaji di naskah. Lalu pilih bentuk lain, misalnya $m = pq$ atau $m = p^k$, hitung $\\lambda_{2,1}$ untuk nilai kecil dengan pencarian komputasi, dan cari pola yang bisa dibuktikan dengan batas bawah dan konstruksi pelabelan.",
+          "importance": "Graf koprima strukturnya ditentukan oleh faktor prima $m$. Melihat bagaimana $\\lambda_{2,1}$ berubah ketika faktorisasi $m$ berubah memberi pemahaman yang lebih utuh daripada satu keluarga saja.",
+          "minimum_output": "Nilai $\\lambda_{2,1}$ untuk beberapa $m$ kecil, dugaan pola, dan bukti (batas bawah dan konstruksi) untuk satu keluarga modulus.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -973,10 +973,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana bentuk umum indeks Randić dan sum-connectivity, beserta koindeksnya, pada graf total dari ring Z_2p?",
-      "object": "Graf total ring komutatif Z_2p, dengan perhitungan kasus untuk p = 3, 5, 7, dan 11.",
+      "summary": "Bagaimana bentuk umum indeks Randić dan sum-connectivity, beserta koindeksnya, pada graf total dari ring $\\mathbb{Z}_{2p}$?",
+      "object": "Graf total ring komutatif $\\mathbb{Z}_{2p}$, dengan perhitungan kasus untuk $p = 3, 5, 7$, dan $11$.",
       "method": "Menggambar graf total, menentukan derajat setiap titik dan pasangan titik yang bertetangga maupun tidak, menghitung indeks dan koindeksnya, mencari pola, lalu merumuskannya sebagai teorema.",
-      "result": "Diperoleh teorema bentuk umum indeks dan koindeks Randić serta sum-connectivity untuk graf total Z_2p dengan p prima. Rumus eksplisitnya tidak tercantum di abstrak. Di repositori ada dua rekaman dengan judul, penulis, tahun, dan abstrak yang sama.",
+      "result": "Diperoleh teorema bentuk umum indeks dan koindeks Randić serta sum-connectivity untuk graf total $\\mathbb{Z}_{2p}$ dengan $p$ prima. Rumus eksplisitnya tidak tercantum di abstrak. Di repositori ada dua rekaman dengan judul, penulis, tahun, dan abstrak yang sama.",
       "tags": [
         "indeks Randić",
         "sum-connectivity",
@@ -992,7 +992,7 @@
         {
           "id": "RB-71351-P01",
           "title": "Hubungan indeks dan koindeks pada graf total",
-          "proposal": "Setelah rumus indeks dan koindeks untuk Z_2p tersedia, selidiki apakah ada hubungan umum di antara keduanya (misalnya melalui graf komplemen) yang bisa dibuktikan tanpa menghitung ulang dari awal. Uji hubungan itu pada keluarga lain seperti Z_3p secara komputasi.",
+          "proposal": "Setelah rumus indeks dan koindeks untuk $\\mathbb{Z}_{2p}$ tersedia, selidiki apakah ada hubungan umum di antara keduanya (misalnya melalui graf komplemen) yang bisa dibuktikan tanpa menghitung ulang dari awal. Uji hubungan itu pada keluarga lain seperti $\\mathbb{Z}_{3p}$ secara komputasi.",
           "importance": "Koindeks dihitung dari pasangan titik yang tidak bertetangga, jadi ia berkaitan erat dengan komplemen graf. Hubungan umum seperti ini lebih bermakna daripada sekadar menambah satu rumus baru.",
           "minimum_output": "Pernyataan dan bukti hubungan indeks–koindeks, verifikasi komputasi pada dua keluarga ring, dan contoh perhitungan.",
           "origin": "agent",
@@ -1006,7 +1006,7 @@
     },
     {
       "id": "RB-60512",
-      "title": "Additively weighted harary index pada graf pembagi nol dari ring bilangan bulat modulo p³",
+      "title": "Additively weighted harary index pada graf pembagi nol dari ring bilangan bulat modulo $p^3$",
       "author": "Sularaswati",
       "year": 2023,
       "primary_field": "graf",
@@ -1014,8 +1014,8 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana rumus Additively Weighted Harary index untuk graf pembagi nol dari ring bilangan bulat modulo p³?",
-      "object": "Graf pembagi nol ring Z_(p³) dengan p bilangan prima.",
+      "summary": "Bagaimana rumus Additively Weighted Harary index untuk graf pembagi nol dari ring bilangan bulat modulo $p^3$?",
+      "object": "Graf pembagi nol ring $\\mathbb{Z}_{p^3}$ dengan $p$ bilangan prima.",
       "method": "Analisis matematis: menentukan himpunan pembagi nol tak nol, menghitung derajat titik, dan menghitung jarak antartitik.",
       "result": "Penelitian menurunkan rumus indeks tersebut, tetapi abstrak di E-Theses terpotong sehingga rumusnya tidak dapat dikutip di sini.",
       "tags": [
@@ -1031,9 +1031,9 @@
         {
           "id": "RB-60512-P01",
           "title": "Hubungan kelas pembagi nol dengan sebaran jarak pada ring pangkat prima",
-          "proposal": "Mulai dari Z_p³ dan Z_p⁴ untuk beberapa bilangan prima. Kelompokkan titik berdasarkan keterbagian oleh p, hitung banyak pasangan titik menurut derajat dan jaraknya, lalu cek indeks berbobotnya dengan rumus hasil pengelompokan itu.",
-          "importance": "Abstrak penelitian asal terpotong sehingga rumusnya tidak terbaca. Pendekatan berbasis kelas pembagi nol dapat memverifikasi rumus lama sekaligus memperluasnya ke Z_p⁴.",
-          "minimum_output": "Klasifikasi titik menurut keterbagian oleh p, verifikasi rumus untuk Z_p³, dan rumus untuk Z_p⁴ beserta bukti.",
+          "proposal": "Mulai dari $\\mathbb{Z}_{p^3}$ dan $\\mathbb{Z}_{p^4}$ untuk beberapa bilangan prima. Kelompokkan titik berdasarkan keterbagian oleh $p$, hitung banyak pasangan titik menurut derajat dan jaraknya, lalu cek indeks berbobotnya dengan rumus hasil pengelompokan itu.",
+          "importance": "Abstrak penelitian asal terpotong sehingga rumusnya tidak terbaca. Pendekatan berbasis kelas pembagi nol dapat memverifikasi rumus lama sekaligus memperluasnya ke $\\mathbb{Z}_{p^4}$.",
+          "minimum_output": "Klasifikasi titik menurut keterbagian oleh $p$, verifikasi rumus untuk $\\mathbb{Z}_{p^3}$, dan rumus untuk $\\mathbb{Z}_{p^4}$ beserta bukti.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1084,7 +1084,7 @@
     },
     {
       "id": "RB-58048",
-      "title": "F-index pada graf Jacobson dari ring bilangan bulat modulo 3p",
+      "title": "F-index pada graf Jacobson dari ring bilangan bulat modulo $3p$",
       "author": "Shahnaz Latifatul Jannah",
       "year": 2023,
       "primary_field": "graf",
@@ -1092,10 +1092,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana rumus umum F-index pada graf Jacobson dari ring bilangan bulat modulo 3p?",
-      "object": "Graf Jacobson ring Z_3p dengan p prima, p ≥ 5; titiknya adalah unsur di luar radikal Jacobson, dan dua titik x, y bertetangga jika 1 − xy bukan unit.",
+      "summary": "Bagaimana rumus umum F-index pada graf Jacobson dari ring bilangan bulat modulo $3p$?",
+      "object": "Graf Jacobson ring $\\mathbb{Z}_{3p}$ dengan $p$ prima, $p \\ge 5$; titiknya adalah unsur di luar radikal Jacobson, dan dua titik $x, y$ bertetangga jika $1 - xy$ bukan unit.",
       "method": "Mengidentifikasi derajat titik dan pola ketetanggaan graf, lalu menjumlahkan pangkat tiga derajat untuk memperoleh F-index.",
-      "result": "Diperoleh F(I_Z3p) = (2p − 2)(p + 1)³ + (p − 3)·3³ + 2(p − 1)³ + 2⁴.",
+      "result": "Diperoleh $F(I_{\\mathbb{Z}_{3p}}) = (2p - 2)(p + 1)^3 + (p - 3)\\cdot 3^3 + 2(p - 1)^3 + 2^4$.",
       "tags": [
         "F-index",
         "graf Jacobson",
@@ -1109,10 +1109,10 @@
       "extensions": [
         {
           "id": "RB-58048-P01",
-          "title": "Indeks berbasis derajat pada graf Jacobson untuk Z_pq",
-          "proposal": "Gunakan klasifikasi derajat yang sama untuk ring Z_pq dengan dua prima berbeda. Tentukan dulu kelas-kelas derajat titik secara umum, lalu turunkan beberapa indeks berbasis derajat sekaligus (F-index, Zagreb pertama, dan Zagreb kedua) dari klasifikasi itu.",
+          "title": "Indeks berbasis derajat pada graf Jacobson untuk $\\mathbb{Z}_{pq}$",
+          "proposal": "Gunakan klasifikasi derajat yang sama untuk ring $\\mathbb{Z}_{pq}$ dengan dua prima berbeda. Tentukan dulu kelas-kelas derajat titik secara umum, lalu turunkan beberapa indeks berbasis derajat sekaligus (F-index, Zagreb pertama, dan Zagreb kedua) dari klasifikasi itu.",
           "importance": "Setelah pola derajat diketahui, banyak indeks dapat dihitung dari satu klasifikasi yang sama. Pendekatan ini lebih efisien dan menunjukkan bahwa yang penting adalah memahami struktur derajatnya.",
-          "minimum_output": "Klasifikasi derajat yang terbukti, rumus beberapa indeks untuk Z_pq, dan verifikasi komputasi untuk beberapa pasangan prima kecil.",
+          "minimum_output": "Klasifikasi derajat yang terbukti, rumus beberapa indeks untuk $\\mathbb{Z}_{pq}$, dan verifikasi komputasi untuk beberapa pasangan prima kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1211,10 +1211,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana rumus umum indeks Atom-Bond Connectivity versi keempat pada graf annihilator ring Z_pq?",
-      "object": "Graf annihilator AG(Z_pq) dengan p dan q bilangan prima.",
+      "summary": "Bagaimana rumus umum indeks Atom-Bond Connectivity versi keempat pada graf annihilator ring $\\mathbb{Z}_{pq}$?",
+      "object": "Graf annihilator $AG(\\mathbb{Z}_{pq})$ dengan $p$ dan $q$ bilangan prima.",
       "method": "Studi literatur dari buku dan jurnal ilmiah, lalu penurunan dan pembuktian rumus.",
-      "result": "Diperoleh ABC₄(AG(Z_pq)) = (p − 1)(q − 1)·√[(2(p − 1)(q − 1) − 2) / ((p − 1)²(q − 1)²)].",
+      "result": "Diperoleh $ABC_4(AG(\\mathbb{Z}_{pq})) = (p - 1)(q - 1)\\sqrt{\\dfrac{2(p - 1)(q - 1) - 2}{(p - 1)^2(q - 1)^2}}$.",
       "tags": [
         "indeks ABC",
         "graf annihilator",
@@ -1228,9 +1228,9 @@
         {
           "id": "RB-59216-P01",
           "title": "Membandingkan versi-versi indeks ABC pada graf annihilator",
-          "proposal": "Hitung indeks ABC klasik dan versi keempat untuk AG(Z_pq), lalu bandingkan perilakunya ketika p dan q membesar. Periksa apakah salah satu bisa dinyatakan atau dibatasi oleh yang lain untuk keluarga ini.",
+          "proposal": "Hitung indeks ABC klasik dan versi keempat untuk $AG(\\mathbb{Z}_{pq})$, lalu bandingkan perilakunya ketika $p$ dan $q$ membesar. Periksa apakah salah satu bisa dinyatakan atau dibatasi oleh yang lain untuk keluarga ini.",
           "importance": "Indeks ABC punya beberapa versi dengan definisi berbeda. Membandingkannya pada keluarga graf yang strukturnya sudah diketahui membantu memahami apa yang sebenarnya diukur setiap versi.",
-          "minimum_output": "Rumus ABC klasik untuk AG(Z_pq), tabel perbandingan dengan versi keempat, dan pernyataan hubungan atau batas yang terbukti.",
+          "minimum_output": "Rumus ABC klasik untuk $AG(\\mathbb{Z}_{pq})$, tabel perbandingan dengan versi keempat, dan pernyataan hubungan atau batas yang terbukti.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1251,7 +1251,7 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus indeks jumlah jarak eksentrik pada graf invers grup quaternion diperumum?",
-      "object": "Graf invers dari grup quaternion diperumum berorde 4n, n ≥ 2.",
+      "object": "Graf invers dari grup quaternion diperumum berorde $4n$, $n \\ge 2$.",
       "method": "Menentukan pola ketetanggaan, jarak, dan eksentrisitas titik-titik graf, lalu menurunkan rumus umumnya.",
       "result": "Penelitian menghasilkan rumus umum indeks jumlah jarak eksentrik untuk keluarga graf tersebut. Rumus eksplisitnya tidak tercantum di abstrak.",
       "tags": [
@@ -1267,9 +1267,9 @@
         {
           "id": "RB-50448-P01",
           "title": "Indeks jarak lain pada graf invers grup quaternion diperumum",
-          "proposal": "Manfaatkan data jarak dan eksentrisitas yang sudah dihitung untuk menurunkan indeks jarak lain, misalnya indeks Wiener dan total eksentrisitas. Bandingkan pertumbuhan ketiga indeks terhadap n dan verifikasi secara komputasi.",
+          "proposal": "Manfaatkan data jarak dan eksentrisitas yang sudah dihitung untuk menurunkan indeks jarak lain, misalnya indeks Wiener dan total eksentrisitas. Bandingkan pertumbuhan ketiga indeks terhadap $n$ dan verifikasi secara komputasi.",
           "importance": "Perhitungan jarak dan eksentrisitas adalah bagian tersulit; setelah tersedia, beberapa indeks dapat diturunkan sekaligus dan dibandingkan.",
-          "minimum_output": "Tabel jarak dan eksentrisitas untuk n kecil, rumus dua indeks tambahan beserta bukti, dan verifikasi komputasi.",
+          "minimum_output": "Tabel jarak dan eksentrisitas untuk $n$ kecil, rumus dua indeks tambahan beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1329,10 +1329,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana bentuk umum indeks Veerabhadraiah–Lokesha reciprocal status (VLRS) pada komplemen graf total diperumum ring Z_2p?",
-      "object": "Komplemen graf total diperumum ring Z_2p dengan p prima, p ≥ 3; himpunan H diambil sebagai himpunan pembagi nol atau himpunan unit.",
+      "summary": "Bagaimana bentuk umum indeks Veerabhadraiah–Lokesha reciprocal status (VLRS) pada komplemen graf total diperumum ring $\\mathbb{Z}_{2p}$?",
+      "object": "Komplemen graf total diperumum ring $\\mathbb{Z}_{2p}$ dengan $p$ prima, $p \\ge 3$; himpunan $H$ diambil sebagai himpunan pembagi nol atau himpunan unit.",
       "method": "Menentukan himpunan pembagi nol dan unit, menghitung jarak antartitik dan reciprocal status setiap titik, lalu menurunkan indeks VLRS.",
-      "result": "Diperoleh bentuk umum indeks VLRS untuk kedua pilihan H. Rumus eksplisitnya tidak tercantum di abstrak.",
+      "result": "Diperoleh bentuk umum indeks VLRS untuk kedua pilihan $H$. Rumus eksplisitnya tidak tercantum di abstrak.",
       "tags": [
         "indeks reciprocal status",
         "graf total diperumum",
@@ -1345,9 +1345,9 @@
       "extensions": [
         {
           "id": "RB-59272-P01",
-          "title": "Pengaruh pilihan himpunan H pada graf total diperumum",
-          "proposal": "Bandingkan secara sistematis struktur komplemen graf total diperumum ketika H berupa himpunan pembagi nol dan ketika H berupa himpunan unit: derajat, diameter, dan keterhubungan. Jelaskan mengapa rumus indeksnya berbeda dan uji pada Z_3p secara komputasi.",
-          "importance": "Penelitian asal sudah memisahkan dua pilihan H. Menjelaskan perbedaan strukturnya membuat hasil rumus lebih bermakna dan membuka jalan ke keluarga ring lain.",
+          "title": "Pengaruh pilihan himpunan $H$ pada graf total diperumum",
+          "proposal": "Bandingkan secara sistematis struktur komplemen graf total diperumum ketika $H$ berupa himpunan pembagi nol dan ketika $H$ berupa himpunan unit: derajat, diameter, dan keterhubungan. Jelaskan mengapa rumus indeksnya berbeda dan uji pada $\\mathbb{Z}_{3p}$ secara komputasi.",
+          "importance": "Penelitian asal sudah memisahkan dua pilihan $H$. Menjelaskan perbedaan strukturnya membuat hasil rumus lebih bermakna dan membuka jalan ke keluarga ring lain.",
           "minimum_output": "Perbandingan sifat struktural kedua graf, penjelasan perbedaan rumus, dan verifikasi pada satu keluarga ring tambahan.",
           "origin": "agent",
           "status": "open",
@@ -1408,10 +1408,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana bentuk umum Degree Distance Index dan Gutman Index pada graf total ring Z_2p?",
-      "object": "Graf total T(Γ(Z_2p)) dari ring Z_2p dengan p prima, p ≥ 3.",
+      "summary": "Bagaimana bentuk umum Degree Distance Index dan Gutman Index pada graf total ring $\\mathbb{Z}_{2p}$?",
+      "object": "Graf total $T(\\Gamma(\\mathbb{Z}_{2p}))$ dari ring $\\mathbb{Z}_{2p}$ dengan $p$ prima, $p \\ge 3$.",
       "method": "Studi pustaka, lalu menghitung jarak dan derajat setiap pasangan titik untuk menurunkan rumus.",
-      "result": "Diperoleh DD(T(Γ(Z_2p))) = 6p³ − 4p² dan Gut(T(Γ(Z_2p))) = 3p⁴ − 2p³.",
+      "result": "Diperoleh $DD(T(\\Gamma(\\mathbb{Z}_{2p}))) = 6p^3 - 4p^2$ dan $\\operatorname{Gut}(T(\\Gamma(\\mathbb{Z}_{2p}))) = 3p^4 - 2p^3$.",
       "tags": [
         "degree distance",
         "indeks Gutman",
@@ -1425,10 +1425,10 @@
       "extensions": [
         {
           "id": "RB-37380-P01",
-          "title": "Indeks jarak-derajat pada graf total Z_3p",
-          "proposal": "Gunakan langkah yang sama, yaitu klasifikasi pasangan titik menurut derajat dan jarak, untuk ring Z_3p. Periksa apakah diameter dan pola derajat masih sesederhana pada Z_2p, lalu turunkan kedua indeks dan cek dengan komputasi.",
-          "importance": "Pada Z_2p, struktur graf totalnya sangat teratur. Z_3p memiliki lebih banyak kelas unsur, sehingga terlihat apakah metodenya masih bekerja ketika strukturnya lebih kaya.",
-          "minimum_output": "Klasifikasi pasangan titik untuk Z_3p, rumus DD dan Gutman beserta bukti, dan verifikasi komputasi.",
+          "title": "Indeks jarak-derajat pada graf total $\\mathbb{Z}_{3p}$",
+          "proposal": "Gunakan langkah yang sama, yaitu klasifikasi pasangan titik menurut derajat dan jarak, untuk ring $\\mathbb{Z}_{3p}$. Periksa apakah diameter dan pola derajat masih sesederhana pada $\\mathbb{Z}_{2p}$, lalu turunkan kedua indeks dan cek dengan komputasi.",
+          "importance": "Pada $\\mathbb{Z}_{2p}$, struktur graf totalnya sangat teratur. $\\mathbb{Z}_{3p}$ memiliki lebih banyak kelas unsur, sehingga terlihat apakah metodenya masih bekerja ketika strukturnya lebih kaya.",
+          "minimum_output": "Klasifikasi pasangan titik untuk $\\mathbb{Z}_{3p}$, rumus DD dan Gutman beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1488,10 +1488,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana rumus umum indeks dan koindeks eksentrisitas Zagreb pertama dan kedua pada graf total ring Z_2p?",
-      "object": "Graf total ring komutatif Z_2p dengan p prima, p ≥ 3.",
+      "summary": "Bagaimana rumus umum indeks dan koindeks eksentrisitas Zagreb pertama dan kedua pada graf total ring $\\mathbb{Z}_{2p}$?",
+      "object": "Graf total ring komutatif $\\mathbb{Z}_{2p}$ dengan $p$ prima, $p \\ge 3$.",
       "method": "Studi literatur dari buku dan jurnal ilmiah, lalu analisis struktur graf untuk menurunkan rumus.",
-      "result": "Diperoleh rumus indeks dan koindeks eksentrisitas Zagreb pertama dan kedua dalam p. Penulisan rumus di abstrak memuat salah ketik, jadi rumus persisnya sebaiknya dilihat di naskah lengkap.",
+      "result": "Diperoleh rumus indeks dan koindeks eksentrisitas Zagreb pertama dan kedua dalam $p$. Penulisan rumus di abstrak memuat salah ketik, jadi rumus persisnya sebaiknya dilihat di naskah lengkap.",
       "tags": [
         "indeks eksentrisitas Zagreb",
         "koindeks",
@@ -1504,9 +1504,9 @@
       "extensions": [
         {
           "id": "RB-38676-P01",
-          "title": "Indeks eksentrisitas Zagreb pada graf total Z_pq",
-          "proposal": "Tentukan eksentrisitas setiap titik graf total Z_pq (dua prima berbeda) dengan memeriksa jaraknya ke semua titik lain, lalu turunkan indeks dan koindeks eksentrisitas Zagreb. Cocokkan dengan perhitungan komputasi.",
-          "importance": "Pada Z_2p hampir semua titik memiliki eksentrisitas yang sama. Pada Z_pq polanya bisa lebih beragam, sehingga indeks berbasis eksentrisitas lebih informatif.",
+          "title": "Indeks eksentrisitas Zagreb pada graf total $\\mathbb{Z}_{pq}$",
+          "proposal": "Tentukan eksentrisitas setiap titik graf total $\\mathbb{Z}_{pq}$ (dua prima berbeda) dengan memeriksa jaraknya ke semua titik lain, lalu turunkan indeks dan koindeks eksentrisitas Zagreb. Cocokkan dengan perhitungan komputasi.",
+          "importance": "Pada $\\mathbb{Z}_{2p}$ hampir semua titik memiliki eksentrisitas yang sama. Pada $\\mathbb{Z}_{pq}$ polanya bisa lebih beragam, sehingga indeks berbasis eksentrisitas lebih informatif.",
           "minimum_output": "Tabel eksentrisitas, rumus indeks dan koindeks beserta bukti, dan verifikasi komputasi untuk beberapa pasangan prima.",
           "origin": "agent",
           "status": "open",
@@ -1527,10 +1527,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Seperti apa graf koprima dari grup matriks upper unitriangular 2×2 modulo prima, dan berapa indeks eksentrisitas Zagreb pertama dan keduanya?",
-      "object": "Graf koprima Γ(G_p), dengan G_p grup perkalian matriks upper unitriangular 2×2 atas bilangan bulat modulo p, p prima, p ≥ 3.",
+      "summary": "Seperti apa graf koprima dari grup matriks upper unitriangular $2 \\times 2$ modulo prima, dan berapa indeks eksentrisitas Zagreb pertama dan keduanya?",
+      "object": "Graf koprima $\\Gamma(G_p)$, dengan $G_p$ grup perkalian matriks upper unitriangular $2 \\times 2$ atas bilangan bulat modulo $p$, $p$ prima, $p \\ge 3$.",
       "method": "Penelitian kepustakaan: menentukan bentuk graf koprima, lalu menghitung eksentrisitas titik dan indeksnya.",
-      "result": "Bentuk graf koprima Γ(G_p) berhasil ditentukan, beserta rumus indeks eksentrisitas Zagreb pertama dan kedua dalam p.",
+      "result": "Bentuk graf koprima $\\Gamma(G_p)$ berhasil ditentukan, beserta rumus indeks eksentrisitas Zagreb pertama dan kedua dalam $p$.",
       "tags": [
         "graf koprima",
         "matriks upper unitriangular",
@@ -1544,9 +1544,9 @@
         {
           "id": "RB-34794-P01",
           "title": "Graf koprima grup matriks unitriangular berukuran lebih besar",
-          "proposal": "Lanjutkan ke grup matriks upper unitriangular 3×3 modulo p yang tidak abelian. Tentukan orde unsur-unsurnya dengan bantuan komputasi, bentuk graf koprimanya untuk p kecil, lalu cari pola strukturnya sebelum menghitung indeks.",
-          "importance": "Grup 2×2 masih abelian dan strukturnya sederhana. Versi 3×3 adalah grup Heisenberg yang tidak abelian, sehingga graf koprimanya bisa lebih menarik.",
-          "minimum_output": "Deskripsi graf koprima untuk p kecil, dugaan pola struktur, dan rumus satu indeks untuk keluarga tersebut.",
+          "proposal": "Lanjutkan ke grup matriks upper unitriangular $3 \\times 3$ modulo $p$ yang tidak abelian. Tentukan orde unsur-unsurnya dengan bantuan komputasi, bentuk graf koprimanya untuk $p$ kecil, lalu cari pola strukturnya sebelum menghitung indeks.",
+          "importance": "Grup $2 \\times 2$ masih abelian dan strukturnya sederhana. Versi $3 \\times 3$ adalah grup Heisenberg yang tidak abelian, sehingga graf koprimanya bisa lebih menarik.",
+          "minimum_output": "Deskripsi graf koprima untuk $p$ kecil, dugaan pola struktur, dan rumus satu indeks untuk keluarga tersebut.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1567,9 +1567,9 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus indeks Gini derajat pada graf unit ring bilangan bulat modulo 3p?",
-      "object": "Graf unit G(Z_3p) dengan p prima.",
-      "method": "Menentukan unsur unit Z_3p dan derajat setiap titik graf unit, lalu menghitung indeks Gini derajatnya.",
-      "result": "Indeks Gini derajatnya 0 untuk p = 2 dan 1/24 untuk p = 3, sedangkan untuk p > 3 diperoleh rumus dalam p. Penulisan pecahan untuk kasus p > 3 di abstrak kurang jelas pengelompokannya.",
+      "object": "Graf unit $G(\\mathbb{Z}_{3p})$ dengan $p$ prima.",
+      "method": "Menentukan unsur unit $\\mathbb{Z}_{3p}$ dan derajat setiap titik graf unit, lalu menghitung indeks Gini derajatnya.",
+      "result": "Indeks Gini derajatnya $0$ untuk $p = 2$ dan $\\tfrac{1}{24}$ untuk $p = 3$, sedangkan untuk $p > 3$ diperoleh rumus dalam $p$. Penulisan pecahan untuk kasus $p > 3$ di abstrak kurang jelas pengelompokannya.",
       "tags": [
         "indeks Gini derajat",
         "graf unit",
@@ -1583,7 +1583,7 @@
         {
           "id": "RB-43094-P01",
           "title": "Sebaran derajat graf unit untuk keluarga modulus lain",
-          "proposal": "Setelah memeriksa literatur, pilih satu keluarga lain, misalnya Z_pq, dan tentukan kelas-kelas derajatnya. Bandingkan Gini derajat dan proporsi setiap kelas, baik secara eksak maupun komputasi.",
+          "proposal": "Setelah memeriksa literatur, pilih satu keluarga lain, misalnya $\\mathbb{Z}_{pq}$, dan tentukan kelas-kelas derajatnya. Bandingkan Gini derajat dan proporsi setiap kelas, baik secara eksak maupun komputasi.",
           "importance": "Indeks Gini derajat mengukur ketimpangan derajat. Keluarga modulus lain dengan pola derajat yang lebih beragam membuat indeks ini lebih informatif.",
           "minimum_output": "Klasifikasi derajat untuk keluarga yang dipilih, rumus indeks Gini derajat beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
@@ -1605,10 +1605,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana indeks Narumi–Katayama graf pangkat dari grup siklik Z_2p?",
-      "object": "Graf pangkat Γ(Z_2p) dari grup siklik, dengan perhitungan awal untuk p = 2, 3, 5, 7, dan 11.",
-      "method": "Menghitung indeks untuk beberapa nilai p, menentukan derajat setiap titik, menyusun dugaan, lalu merumuskan bentuk umumnya.",
-      "result": "Diperoleh NK(Γ(Z_2p)) = (2p − 1)^p untuk p = 2 dan (2p − 1)^p·(2p − 2)^(p−1) untuk p ≥ 3.",
+      "summary": "Bagaimana indeks Narumi–Katayama graf pangkat dari grup siklik $\\mathbb{Z}_{2p}$?",
+      "object": "Graf pangkat $\\Gamma(\\mathbb{Z}_{2p})$ dari grup siklik, dengan perhitungan awal untuk $p = 2, 3, 5, 7$, dan $11$.",
+      "method": "Menghitung indeks untuk beberapa nilai $p$, menentukan derajat setiap titik, menyusun dugaan, lalu merumuskan bentuk umumnya.",
+      "result": "Diperoleh $NK(\\Gamma(\\mathbb{Z}_{2p})) = (2p - 1)^p$ untuk $p = 2$ dan $(2p - 1)^p\\,(2p - 2)^{p-1}$ untuk $p \\ge 3$.",
       "tags": [
         "indeks Narumi-Katayama",
         "graf pangkat",
@@ -1622,9 +1622,9 @@
         {
           "id": "RB-43223-P01",
           "title": "Graf pangkat grup siklik dengan orde berfaktor lebih banyak",
-          "proposal": "Kaji graf pangkat Z_n untuk n = p², pq, atau 2pq. Tentukan kelas-kelas derajat titik dari struktur subgrup Z_n, lalu turunkan indeks Narumi–Katayama dan bandingkan dengan pola pada Z_2p.",
-          "importance": "Derajat titik pada graf pangkat ditentukan oleh orde unsur dan subgrup siklik. Mengamati n dengan faktorisasi berbeda menunjukkan bagaimana struktur subgrup tercermin pada indeks.",
-          "minimum_output": "Klasifikasi derajat untuk keluarga n yang dipilih, rumus indeks beserta bukti, dan verifikasi komputasi.",
+          "proposal": "Kaji graf pangkat $\\mathbb{Z}_n$ untuk $n = p^2$, $pq$, atau $2pq$. Tentukan kelas-kelas derajat titik dari struktur subgrup $\\mathbb{Z}_n$, lalu turunkan indeks Narumi–Katayama dan bandingkan dengan pola pada $\\mathbb{Z}_{2p}$.",
+          "importance": "Derajat titik pada graf pangkat ditentukan oleh orde unsur dan subgrup siklik. Mengamati $n$ dengan faktorisasi berbeda menunjukkan bagaimana struktur subgrup tercermin pada indeks.",
+          "minimum_output": "Klasifikasi derajat untuk keluarga $n$ yang dipilih, rumus indeks beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1645,9 +1645,9 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus indeks Zagreb pertama dan kedua pada graf equal square dari grup quaternion diperumum?",
-      "object": "Graf equal square ES(Q_4n): titiknya unsur-unsur Q_4n (orde 4n, n ≥ 2), dan dua titik x, y bertetangga jika x² = y².",
-      "method": "Menunjukkan bahwa ES(Q_4n) isomorfik dengan gabungan graf lengkap dan graf bipartit lengkap, dengan bentuk berbeda untuk n genap dan ganjil, lalu menurunkan rumus indeks Zagreb dari struktur tersebut.",
-      "result": "Diperoleh rumus M₁ dan M₂ yang dipisahkan menurut paritas n, misalnya untuk n ganjil M₁ = 2n(2n − 1)² + 2n.",
+      "object": "Graf equal square $ES(Q_{4n})$: titiknya unsur-unsur $Q_{4n}$ (orde $4n$, $n \\ge 2$), dan dua titik $x, y$ bertetangga jika $x^2 = y^2$.",
+      "method": "Menunjukkan bahwa $ES(Q_{4n})$ isomorfik dengan gabungan graf lengkap dan graf bipartit lengkap, dengan bentuk berbeda untuk $n$ genap dan ganjil, lalu menurunkan rumus indeks Zagreb dari struktur tersebut.",
+      "result": "Diperoleh rumus $M_1$ dan $M_2$ yang dipisahkan menurut paritas $n$, misalnya untuk $n$ ganjil $M_1 = 2n(2n - 1)^2 + 2n$.",
       "tags": [
         "indeks Zagreb",
         "graf equal square",
@@ -1661,9 +1661,9 @@
         {
           "id": "RB-43342-P01",
           "title": "Graf equal square pada grup dihedral",
-          "proposal": "Terapkan definisi equal square yang sama pada grup dihedral D_2n. Tentukan kelas unsur yang kuadratnya sama, buktikan bentuk grafnya (gabungan graf lengkap atau bentuk lain), lalu bandingkan struktur dan indeks Zagreb-nya dengan hasil pada Q_4n.",
+          "proposal": "Terapkan definisi equal square yang sama pada grup dihedral $D_{2n}$. Tentukan kelas unsur yang kuadratnya sama, buktikan bentuk grafnya (gabungan graf lengkap atau bentuk lain), lalu bandingkan struktur dan indeks Zagreb-nya dengan hasil pada $Q_{4n}$.",
           "importance": "Grup dihedral dan grup quaternion diperumum sama-sama berorde genap dengan subgrup siklik besar, tetapi perilaku kuadrat unsurnya berbeda. Perbandingan ini memperlihatkan bagaimana struktur grup menentukan bentuk graf.",
-          "minimum_output": "Teorema bentuk graf equal square D_2n, rumus indeks Zagreb, dan perbandingan dengan Q_4n.",
+          "minimum_output": "Teorema bentuk graf equal square $D_{2n}$, rumus indeks Zagreb, dan perbandingan dengan $Q_{4n}$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1684,9 +1684,9 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus jumlah jarak eksentrik pada digraf Cayley dari grup dihedral?",
-      "object": "Digraf Cayley Cay(D_2n) dari grup dihedral D_2n.",
+      "object": "Digraf Cayley $\\operatorname{Cay}(D_{2n})$ dari grup dihedral $D_{2n}$.",
       "method": "Menghitung eksentrisitas dan jumlah jarak setiap titik, lalu menggabungkannya menjadi jumlah jarak eksentrik.",
-      "result": "Diperoleh ξ^ds(Cay(D_2n)) = (n⁴ + 5n³ − n² − 5n)/2 untuk n ganjil, n ≥ 3, dan (n⁴ + 6n³ + 4n² − 8n)/2 untuk n genap, n ≥ 4.",
+      "result": "Diperoleh $\\xi^{ds}(\\operatorname{Cay}(D_{2n})) = \\dfrac{n^4 + 5n^3 - n^2 - 5n}{2}$ untuk $n$ ganjil, $n \\ge 3$, dan $\\dfrac{n^4 + 6n^3 + 4n^2 - 8n}{2}$ untuk $n$ genap, $n \\ge 4$.",
       "tags": [
         "jumlah jarak eksentrik",
         "digraf Cayley",
@@ -1844,9 +1844,9 @@
         "aljabar"
       ],
       "summary": "Berapa bilangan dominasi graf pembagi nol dari ring bilangan bulat modulo 4p?",
-      "object": "Graf pembagi nol Γ(Z_4p) dengan p bilangan prima.",
+      "object": "Graf pembagi nol $\\Gamma(\\mathbb{Z}_{4p})$ dengan $p$ bilangan prima.",
       "method": "Menentukan pembagi nol dan ketetanggaannya, lalu mencari himpunan dominasi terkecil dan membuktikan nilainya.",
-      "result": "γ(Γ(Z_4p)) = 1 untuk p = 2 dan γ(Γ(Z_4p)) = 2 untuk p > 2.",
+      "result": "$\\gamma(\\Gamma(\\mathbb{Z}_{4p})) = 1$ untuk $p = 2$ dan $\\gamma(\\Gamma(\\mathbb{Z}_{4p})) = 2$ untuk $p > 2$.",
       "tags": [
         "bilangan dominasi",
         "graf pembagi nol",
@@ -1859,8 +1859,8 @@
       "extensions": [
         {
           "id": "RB-33679-P01",
-          "title": "Jenis dominasi lain pada graf pembagi nol Z_4p",
-          "proposal": "Gunakan struktur graf yang sudah diketahui untuk menentukan bilangan dominasi total, dominasi terhubung, atau dominasi lokasi pada Γ(Z_4p). Bandingkan dengan bilangan dominasi biasa dan jelaskan kapan nilainya sama atau berbeda.",
+          "title": "Jenis dominasi lain pada graf pembagi nol $\\mathbb{Z}_{4p}$",
+          "proposal": "Gunakan struktur graf yang sudah diketahui untuk menentukan bilangan dominasi total, dominasi terhubung, atau dominasi lokasi pada $\\Gamma(\\mathbb{Z}_{4p})$. Bandingkan dengan bilangan dominasi biasa dan jelaskan kapan nilainya sama atau berbeda.",
           "importance": "Variasi dominasi mengukur syarat yang lebih ketat, misalnya himpunan pendominasi harus terhubung atau dapat membedakan setiap titik. Hasilnya memberi gambaran struktur yang lebih rinci.",
           "minimum_output": "Nilai dua jenis dominasi beserta bukti (batas bawah dan konstruksi), dan perbandingan dengan bilangan dominasi biasa.",
           "origin": "agent",
@@ -1883,9 +1883,9 @@
         "aljabar"
       ],
       "summary": "Berapa bilangan dominasi total pada graf tidak komutatif dari grup quaternion diperumum?",
-      "object": "Graf tidak komutatif Γ(Q_4n) dari grup quaternion diperumum Q_4n, n ≥ 2.",
+      "object": "Graf tidak komutatif $\\Gamma(Q_{4n})$ dari grup quaternion diperumum $Q_{4n}$, $n \\ge 2$.",
       "method": "Mengidentifikasi unsur-unsur yang tidak saling komutatif, membentuk grafnya, mencari himpunan dominasi total, lalu menyusun dan membuktikan dugaan.",
-      "result": "Bilangan dominasi totalnya γ_t(Γ(Q_4n)) = 2 untuk semua n ≥ 2.",
+      "result": "Bilangan dominasi totalnya $\\gamma_t(\\Gamma(Q_{4n})) = 2$ untuk semua $n \\ge 2$.",
       "tags": [
         "dominasi total",
         "graf tidak komutatif",
@@ -1899,9 +1899,9 @@
         {
           "id": "RB-32847-P01",
           "title": "Dominasi total pada graf tidak komutatif grup dihedral",
-          "proposal": "Lakukan langkah yang sama untuk grup dihedral D_2n: tentukan unsur yang tidak komutatif, bentuk grafnya, dan cari bilangan dominasi totalnya untuk n ganjil dan genap. Bandingkan dengan hasil pada Q_4n.",
-          "importance": "Pusat grup dihedral berbeda untuk n ganjil dan genap, sehingga graf tidak komutatifnya juga berbeda. Ini menguji apakah nilai 2 pada Q_4n merupakan pola umum atau kebetulan struktural.",
-          "minimum_output": "Nilai dominasi total untuk D_2n beserta bukti, dan perbandingan dengan hasil Q_4n.",
+          "proposal": "Lakukan langkah yang sama untuk grup dihedral $D_{2n}$: tentukan unsur yang tidak komutatif, bentuk grafnya, dan cari bilangan dominasi totalnya untuk $n$ ganjil dan genap. Bandingkan dengan hasil pada $Q_{4n}$.",
+          "importance": "Pusat grup dihedral berbeda untuk $n$ ganjil dan genap, sehingga graf tidak komutatifnya juga berbeda. Ini menguji apakah nilai 2 pada $Q_{4n}$ merupakan pola umum atau kebetulan struktural.",
+          "minimum_output": "Nilai dominasi total untuk $D_{2n}$ beserta bukti, dan perbandingan dengan hasil $Q_{4n}$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -1922,9 +1922,9 @@
         "kombinatorika"
       ],
       "summary": "Berapa bilangan kromatik titik pada graf dual dari graf berlian?",
-      "object": "Graf berlian Br_n dan graf dualnya Br_n* sebagai graf planar.",
+      "object": "Graf berlian $Br_n$ dan graf dualnya $Br_n^*$ sebagai graf planar.",
       "method": "Membentuk graf dual dari gambar planar graf berlian, lalu menentukan pewarnaan titik minimum dan membuktikannya.",
-      "result": "Bilangan kromatik titik Br_n* adalah 3 untuk n = 2 dan n ≥ 4, serta 4 untuk n = 3.",
+      "result": "Bilangan kromatik titik $Br_n^*$ adalah 3 untuk $n = 2$ dan $n \\ge 4$, serta 4 untuk $n = 3$.",
       "tags": [
         "pewarnaan titik",
         "bilangan kromatik",
@@ -2001,10 +2001,10 @@
         "graf",
         "aljabar"
       ],
-      "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz pada graf Jacobson ring Z_2p?",
-      "object": "Graf Jacobson I_(Z_2p) dengan p prima, p ≥ 3.",
+      "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz pada graf Jacobson ring $\\mathbb{Z}_{2p}$?",
+      "object": "Graf Jacobson $I_{\\mathbb{Z}_{2p}}$ dengan $p$ prima, $p \\ge 3$.",
       "method": "Membentuk graf Jacobson, menghitung indeksnya untuk beberapa kasus, menyusun dugaan, lalu membuktikannya.",
-      "result": "Diperoleh ξ^ad(I_(Z_2p)) = (p³ − p² + p − 3)/2 + (p² + p − 6)/3 untuk p prima, p ≥ 3.",
+      "result": "Diperoleh $\\xi^{ad}(I_{\\mathbb{Z}_{2p}}) = \\dfrac{p^3 - p^2 + p - 3}{2} + \\dfrac{p^2 + p - 6}{3}$ untuk $p$ prima, $p \\ge 3$.",
       "tags": [
         "indeks Ediz",
         "graf Jacobson",
@@ -2017,10 +2017,10 @@
       "extensions": [
         {
           "id": "RB-28335-P01",
-          "title": "Indeks Ediz pada graf Jacobson Z_3p",
-          "proposal": "Bentuk graf Jacobson Z_3p untuk beberapa prima kecil, tentukan kelas titik menurut derajat dan eksentrisitas, lalu turunkan indeks Ediz secara umum. Bandingkan pola kelas titiknya dengan Z_2p.",
-          "importance": "Indeks Ediz bergantung pada jumlah derajat tetangga dan eksentrisitas, dua besaran yang sangat dipengaruhi struktur radikal Jacobson. Z_3p memberi struktur yang cukup berbeda untuk diamati.",
-          "minimum_output": "Klasifikasi titik untuk Z_3p, rumus indeks beserta bukti, dan verifikasi komputasi.",
+          "title": "Indeks Ediz pada graf Jacobson $\\mathbb{Z}_{3p}$",
+          "proposal": "Bentuk graf Jacobson $\\mathbb{Z}_{3p}$ untuk beberapa prima kecil, tentukan kelas titik menurut derajat dan eksentrisitas, lalu turunkan indeks Ediz secara umum. Bandingkan pola kelas titiknya dengan $\\mathbb{Z}_{2p}$.",
+          "importance": "Indeks Ediz bergantung pada jumlah derajat tetangga dan eksentrisitas, dua besaran yang sangat dipengaruhi struktur radikal Jacobson. $\\mathbb{Z}_{3p}$ memberi struktur yang cukup berbeda untuk diamati.",
+          "minimum_output": "Klasifikasi titik untuk $\\mathbb{Z}_{3p}$, rumus indeks beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -2041,9 +2041,9 @@
         "kombinatorika"
       ],
       "summary": "Apakah graf Petersen diperumum dapat diberi pelabelan harmonis genap sejati, dan bagaimana rumus umum pelabelannya?",
-      "object": "Graf Petersen diperumum GP(n,1).",
+      "object": "Graf Petersen diperumum $GP(n,1)$.",
       "method": "Memberi notasi pada titik dan sisi, mencoba pelabelan, mencari pola yang sesuai, menyusun rumus umum, lalu membuktikannya.",
-      "result": "Graf GP(n,1) dengan n ganjil, n ≥ 3, terbukti merupakan graf harmonis genap sejati.",
+      "result": "Graf $GP(n,1)$ dengan $n$ ganjil, $n \\ge 3$, terbukti merupakan graf harmonis genap sejati.",
       "tags": [
         "pelabelan harmonis genap sejati",
         "graf Petersen diperumum",
@@ -2057,9 +2057,9 @@
         {
           "id": "RB-28991-P01",
           "title": "Pelabelan pada graf Petersen diperumum dengan parameter genap",
-          "proposal": "Cek dulu definisi dan batasan pasangan parameter di naskah. Lakukan enumerasi untuk n genap yang kecil dengan pencarian terkontrol, lalu cari konstruksi umum atau contoh penyangkal yang bisa dijelaskan.",
-          "importance": "Pelabelan harmonis genap sejati sudah terbukti untuk n ganjil. Kasus n genap belum diketahui dan bisa memberi konstruksi baru atau justru contoh penyangkal.",
-          "minimum_output": "Hasil enumerasi untuk n genap kecil, lalu konstruksi umum yang terbukti atau contoh penyangkal yang dijelaskan.",
+          "proposal": "Cek dulu definisi dan batasan pasangan parameter di naskah. Lakukan enumerasi untuk $n$ genap yang kecil dengan pencarian terkontrol, lalu cari konstruksi umum atau contoh penyangkal yang bisa dijelaskan.",
+          "importance": "Pelabelan harmonis genap sejati sudah terbukti untuk $n$ ganjil. Kasus $n$ genap belum diketahui dan bisa memberi konstruksi baru atau justru contoh penyangkal.",
+          "minimum_output": "Hasil enumerasi untuk $n$ genap kecil, lalu konstruksi umum yang terbukti atau contoh penyangkal yang dijelaskan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -2121,9 +2121,9 @@
         "kombinatorika"
       ],
       "summary": "Bagaimana pola banyak automorfisme graf identitas dari ring bilangan bulat modulo 2p dan 3p?",
-      "object": "Graf identitas pada himpunan unit Z_2p dan Z_3p dengan p prima.",
+      "object": "Graf identitas pada himpunan unit $\\mathbb{Z}_{2p}$ dan $\\mathbb{Z}_{3p}$ dengan $p$ prima.",
       "method": "Menentukan unsur dan unit ring, menggambar graf identitasnya, mencari bijeksi pada himpunan titik yang mempertahankan ketetanggaan, menyusun dugaan pola, lalu membuktikannya secara umum.",
-      "result": "Diperoleh rumus banyak automorfisme graf identitas untuk Z_2p dan Z_3p dalam bentuk perkalian pangkat dua dan faktorial. Notasi rumus di abstrak kurang jelas, jadi bentuk persisnya perlu dicek di naskah lengkap.",
+      "result": "Diperoleh rumus banyak automorfisme graf identitas untuk $\\mathbb{Z}_{2p}$ dan $\\mathbb{Z}_{3p}$ dalam bentuk perkalian pangkat dua dan faktorial. Notasi rumus di abstrak kurang jelas, jadi bentuk persisnya perlu dicek di naskah lengkap.",
       "tags": [
         "automorfisme graf",
         "graf identitas",
@@ -2137,9 +2137,9 @@
         {
           "id": "RB-22530-P01",
           "title": "Grup automorfisme graf identitas, bukan hanya ukurannya",
-          "proposal": "Tentukan struktur grup automorfisme graf identitas Z_2p, misalnya sebagai hasil kali langsung atau wreath product dari grup-grup kecil. Cocokkan ordenya dengan rumus banyak automorfisme yang sudah ada, lalu cek dengan perangkat lunak teori grup.",
+          "proposal": "Tentukan struktur grup automorfisme graf identitas $\\mathbb{Z}_{2p}$, misalnya sebagai hasil kali langsung atau wreath product dari grup-grup kecil. Cocokkan ordenya dengan rumus banyak automorfisme yang sudah ada, lalu cek dengan perangkat lunak teori grup.",
           "importance": "Banyaknya automorfisme hanya ukuran grup. Mengetahui struktur grupnya menjelaskan dari mana rumus itu berasal dan membuka jalan ke keluarga ring lain.",
-          "minimum_output": "Deskripsi struktur grup automorfisme beserta bukti, kecocokan dengan rumus lama, dan verifikasi komputasi untuk p kecil.",
+          "minimum_output": "Deskripsi struktur grup automorfisme beserta bukti, kecocokan dengan rumus lama, dan verifikasi komputasi untuk $p$ kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -2199,9 +2199,9 @@
         "aljabar"
       ],
       "summary": "Berapa eksentrisitas total dan indeks konektivitas eksentrik pada komplemen graf konjugasi dari grup dihedral?",
-      "object": "Komplemen graf konjugasi dari grup dihedral D_2n, n ≥ 3.",
+      "object": "Komplemen graf konjugasi dari grup dihedral $D_{2n}$, $n \\ge 3$.",
       "method": "Menentukan unsur-unsur yang saling konjugat untuk membentuk graf konjugasi dan komplemennya, lalu menghitung eksentrisitas dan derajat titik.",
-      "result": "Eksentrisitas total bernilai 4n − 1 untuk n ganjil dan 4n − 2 untuk n genap. Indeks konektivitas eksentriknya 6n² − 6n + 3 untuk n ganjil dan 7n² − 8n + 6 untuk n genap.",
+      "result": "Eksentrisitas total bernilai $4n - 1$ untuk $n$ ganjil dan $4n - 2$ untuk $n$ genap. Indeks konektivitas eksentriknya $6n^2 - 6n + 3$ untuk $n$ ganjil dan $7n^2 - 8n + 6$ untuk $n$ genap.",
       "tags": [
         "eksentrisitas total",
         "indeks konektivitas eksentrik",
@@ -2216,8 +2216,8 @@
         {
           "id": "RB-17522-P01",
           "title": "Komplemen graf konjugasi pada grup quaternion diperumum",
-          "proposal": "Tentukan kelas konjugasi grup quaternion diperumum Q_4n, bentuk graf konjugasi dan komplemennya, lalu hitung eksentrisitas total dan indeks konektivitas eksentrik. Bandingkan pola ganjil-genapnya dengan hasil pada grup dihedral.",
-          "importance": "Pada grup dihedral, hasilnya bergantung pada paritas n karena struktur kelas konjugasinya. Grup quaternion diperumum punya kelas konjugasi yang mirip tetapi tidak sama, sehingga perbandingannya informatif.",
+          "proposal": "Tentukan kelas konjugasi grup quaternion diperumum $Q_{4n}$, bentuk graf konjugasi dan komplemennya, lalu hitung eksentrisitas total dan indeks konektivitas eksentrik. Bandingkan pola ganjil-genapnya dengan hasil pada grup dihedral.",
+          "importance": "Pada grup dihedral, hasilnya bergantung pada paritas $n$ karena struktur kelas konjugasinya. Grup quaternion diperumum punya kelas konjugasi yang mirip tetapi tidak sama, sehingga perbandingannya informatif.",
           "minimum_output": "Deskripsi kelas konjugasi, rumus kedua indeks beserta bukti, dan perbandingan dengan grup dihedral.",
           "origin": "agent",
           "status": "open",
@@ -2239,9 +2239,9 @@
         "aljabar"
       ],
       "summary": "Seperti apa graf komutatif dari grup quaternion diperumum: bagaimana derajat titiknya, apakah graf Euler, dan berapa bilangan dominasinya?",
-      "object": "Graf komutatif grup quaternion diperumum Q_4n (orde 4n, n ≥ 2): dua titik bertetangga jika unsur-unsurnya saling komutatif.",
-      "method": "Bekerja dari presentasi grup Q_4n untuk menentukan pasangan unsur yang saling komutatif, lalu menghitung derajat titik dan sifat-sifat grafnya.",
-      "result": "Titik a^(2n) dan a^n berderajat 4n − 1, titik a^i lainnya berderajat 2n − 1, dan titik a^i b berderajat 3. Graf ini bukan graf Euler, dan bilangan dominasinya 1.",
+      "object": "Graf komutatif grup quaternion diperumum $Q_{4n}$ (orde $4n$, $n \\ge 2$): dua titik bertetangga jika unsur-unsurnya saling komutatif.",
+      "method": "Bekerja dari presentasi grup $Q_{4n}$ untuk menentukan pasangan unsur yang saling komutatif, lalu menghitung derajat titik dan sifat-sifat grafnya.",
+      "result": "Titik $a^{2n}$ dan $a^n$ berderajat $4n - 1$, titik $a^i$ lainnya berderajat $2n - 1$, dan titik $a^i b$ berderajat 3. Graf ini bukan graf Euler, dan bilangan dominasinya 1.",
       "tags": [
         "graf komutatif",
         "grup quaternion diperumum",
@@ -2255,10 +2255,10 @@
       "extensions": [
         {
           "id": "RB-20941-P01",
-          "title": "Sifat Hamilton dan pewarnaan graf komutatif Q_4n",
-          "proposal": "Dengan pola derajat yang sudah diketahui, selidiki apakah graf komutatif Q_4n merupakan graf Hamilton dan berapa bilangan kromatiknya. Gunakan struktur subgrup siklik ⟨a⟩ yang membentuk graf lengkap sebagai titik awal.",
+          "title": "Sifat Hamilton dan pewarnaan graf komutatif $Q_{4n}$",
+          "proposal": "Dengan pola derajat yang sudah diketahui, selidiki apakah graf komutatif $Q_{4n}$ merupakan graf Hamilton dan berapa bilangan kromatiknya. Gunakan struktur subgrup siklik $\\langle a \\rangle$ yang membentuk graf lengkap sebagai titik awal.",
           "importance": "Sifat Euler dan dominasi sudah diketahui. Sifat Hamilton dan pewarnaan melengkapi gambaran struktur graf dengan alat yang berbeda.",
-          "minimum_output": "Pembuktian sifat Hamilton (atau contoh penyangkal), nilai bilangan kromatik beserta bukti, dan contoh untuk n kecil.",
+          "minimum_output": "Pembuktian sifat Hamilton (atau contoh penyangkal), nilai bilangan kromatik beserta bukti, dan contoh untuk $n$ kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -2319,8 +2319,8 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus indeks jarak derajat dan resiproknya pada graf unit ring bilangan bulat modulo prima?",
-      "object": "Graf unit dari ring Z_p dengan p prima.",
-      "method": "Menentukan unsur unit Z_p, aturan ketetanggaan, lalu derajat dan jarak setiap titik.",
+      "object": "Graf unit dari ring $\\mathbb{Z}_p$ dengan $p$ prima.",
+      "method": "Menentukan unsur unit $\\mathbb{Z}_p$, aturan ketetanggaan, lalu derajat dan jarak setiap titik.",
       "result": "Penelitian menurunkan rumus kedua indeks, tetapi rumus dan definisinya hilang pada salinan abstrak di E-Theses, sehingga tidak dapat dikutip di sini.",
       "tags": [
         "indeks jarak derajat",
@@ -2334,10 +2334,10 @@
       "extensions": [
         {
           "id": "RB-20254-P01",
-          "title": "Indeks jarak derajat pada graf unit Z_pq",
-          "proposal": "Mulai dari rumus untuk Z_p yang ada di naskah lengkap. Lalu bentuk graf unit Z_pq untuk beberapa pasangan prima kecil, kelompokkan titik menurut derajat dan jarak, dan turunkan kedua indeks secara umum.",
-          "importance": "Graf unit Z_p sangat sederhana karena semua unsur tak nol adalah unit. Pada Z_pq muncul pembagi nol, sehingga pola derajat dan jaraknya lebih menarik.",
-          "minimum_output": "Klasifikasi titik untuk Z_pq, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
+          "title": "Indeks jarak derajat pada graf unit $\\mathbb{Z}_{pq}$",
+          "proposal": "Mulai dari rumus untuk $\\mathbb{Z}_p$ yang ada di naskah lengkap. Lalu bentuk graf unit $\\mathbb{Z}_{pq}$ untuk beberapa pasangan prima kecil, kelompokkan titik menurut derajat dan jarak, dan turunkan kedua indeks secara umum.",
+          "importance": "Graf unit $\\mathbb{Z}_p$ sangat sederhana karena semua unsur tak nol adalah unit. Pada $\\mathbb{Z}_{pq}$ muncul pembagi nol, sehingga pola derajat dan jaraknya lebih menarik.",
+          "minimum_output": "Klasifikasi titik untuk $\\mathbb{Z}_{pq}$, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -2397,9 +2397,9 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus indeks Schultz dan indeks Gutman pada graf annihilator ring bilangan bulat modulo 2p?",
-      "object": "Graf annihilator AG(Z_2p) dengan p prima, p > 2.",
+      "object": "Graf annihilator $AG(\\mathbb{Z}_{2p})$ dengan $p$ prima, $p > 2$.",
       "method": "Menghitung derajat dan jarak setiap pasangan titik, lalu menerapkan definisi indeks Schultz dan Gutman.",
-      "result": "Menurut abstrak berbahasa Indonesia, indeks Schultz bernilai 3p² − 7p + 4 dan indeks Gutman bernilai 2p² − 5p + 3. Penulis menyarankan kajian indeks lain seperti Randić dan Zagreb.",
+      "result": "Menurut abstrak berbahasa Indonesia, indeks Schultz bernilai $3p^2 - 7p + 4$ dan indeks Gutman bernilai $2p^2 - 5p + 3$. Penulis menyarankan kajian indeks lain seperti Randić dan Zagreb.",
       "tags": [
         "indeks Schultz",
         "indeks Gutman",
@@ -2413,9 +2413,9 @@
         {
           "id": "RB-24811-P01",
           "title": "Satu klasifikasi pasangan titik untuk banyak indeks graf annihilator",
-          "proposal": "Susun satu klasifikasi pasangan titik menurut derajat dan jarak untuk Z_2p, lalu pakai klasifikasi itu untuk menghitung dan memeriksa indeks lain yang belum dibahas. Cek riwayat bimbingan dan literatur supaya topiknya tidak berulang.",
+          "proposal": "Susun satu klasifikasi pasangan titik menurut derajat dan jarak untuk $\\mathbb{Z}_{2p}$, lalu pakai klasifikasi itu untuk menghitung dan memeriksa indeks lain yang belum dibahas. Cek riwayat bimbingan dan literatur supaya topiknya tidak berulang.",
           "importance": "Penulis asal menyarankan kajian indeks lain. Satu klasifikasi pasangan titik yang rapi memungkinkan banyak indeks dihitung dengan konsisten.",
-          "minimum_output": "Klasifikasi pasangan titik yang terbukti untuk AG(Z_2p) dan rumus sedikitnya dua indeks tambahan beserta bukti.",
+          "minimum_output": "Klasifikasi pasangan titik yang terbukti untuk $AG(\\mathbb{Z}_{2p})$ dan rumus sedikitnya dua indeks tambahan beserta bukti.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
@@ -2436,9 +2436,9 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus indeks Wiener dan hiper-Wiener pada graf total pembagi nol dari ring komutatif dengan unsur kesatuan?",
-      "object": "Graf total pembagi nol ZT(Z_4p) dengan p prima.",
+      "object": "Graf total pembagi nol $ZT(\\mathbb{Z}_{4p})$ dengan $p$ prima.",
       "method": "Studi literatur, lalu mengidentifikasi titik dan sisi, menggambar graf, menghitung jarak, menghitung kedua indeks, menyusun dugaan rumus, dan membuktikannya.",
-      "result": "Untuk graf yang terhubung, diperoleh W(ZT(Z_4p)) = (2p − 2)² dan WW(ZT(Z_4p)) = 6p² − 13p + 7.",
+      "result": "Untuk graf yang terhubung, diperoleh $W(ZT(\\mathbb{Z}_{4p})) = (2p - 2)^2$ dan $WW(ZT(\\mathbb{Z}_{4p})) = 6p^2 - 13p + 7$.",
       "tags": [
         "indeks Wiener",
         "indeks hiper-Wiener",
@@ -2452,8 +2452,8 @@
         {
           "id": "RB-20752-P01",
           "title": "Indeks Wiener graf total pembagi nol untuk modulus lain",
-          "proposal": "Bentuk graf total pembagi nol untuk Z_(p²) atau Z_pq, tentukan kapan grafnya terhubung, lalu turunkan indeks Wiener dan hiper-Wiener. Bandingkan pertumbuhannya dengan hasil pada Z_4p.",
-          "importance": "Keterhubungan dan diameter graf total pembagi nol bergantung pada struktur ring. Mengkaji modulus lain menunjukkan kapan rumus sederhana seperti pada Z_4p masih berlaku.",
+          "proposal": "Bentuk graf total pembagi nol untuk $\\mathbb{Z}_{p^2}$ atau $\\mathbb{Z}_{pq}$, tentukan kapan grafnya terhubung, lalu turunkan indeks Wiener dan hiper-Wiener. Bandingkan pertumbuhannya dengan hasil pada $\\mathbb{Z}_{4p}$.",
+          "importance": "Keterhubungan dan diameter graf total pembagi nol bergantung pada struktur ring. Mengkaji modulus lain menunjukkan kapan rumus sederhana seperti pada $\\mathbb{Z}_{4p}$ masih berlaku.",
           "minimum_output": "Syarat keterhubungan, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
@@ -2513,10 +2513,10 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Bagaimana pola jumlah jarak eksentrik pada graf lily Ly(m,1)?",
-      "object": "Graf lily Ly(m,n) dengan m ≥ 2, khususnya keluarga Ly(m,1).",
-      "method": "Menerapkan definisi jumlah jarak eksentrik ξ^ds(G) = Σ e(u)·D(u), dengan e(u) eksentrisitas dan D(u) jumlah jarak titik u, lalu merumuskan polanya sebagai teorema.",
-      "result": "Untuk Ly(m,1) diperoleh 2m(5m + 4) saat m = 2, 3m(12m − 13) saat m = 3, dan m(43m − 49) saat m ≥ 4. Penulis menyarankan mencari rumus untuk Ly(m,n) dengan n ≠ 1.",
+      "summary": "Bagaimana pola jumlah jarak eksentrik pada graf lily $Ly(m,1)$?",
+      "object": "Graf lily $Ly(m,n)$ dengan $m \\ge 2$, khususnya keluarga $Ly(m,1)$.",
+      "method": "Menerapkan definisi jumlah jarak eksentrik $\\xi^{ds}(G) = \\sum_{u} e(u)\\,D(u)$, dengan $e(u)$ eksentrisitas dan $D(u)$ jumlah jarak titik $u$, lalu merumuskan polanya sebagai teorema.",
+      "result": "Untuk $Ly(m,1)$ diperoleh $2m(5m + 4)$ saat $m = 2$, $3m(12m - 13)$ saat $m = 3$, dan $m(43m - 49)$ saat $m \\ge 4$. Penulis menyarankan mencari rumus untuk $Ly(m,n)$ dengan $n \\ne 1$.",
       "tags": [
         "jumlah jarak eksentrik",
         "graf lily",
@@ -2529,10 +2529,10 @@
       "extensions": [
         {
           "id": "RB-24606-P01",
-          "title": "Jumlah jarak eksentrik graf lily Ly(m,2)",
-          "proposal": "Gunakan definisi graf lily yang sama dengan naskah. Mulai dari n = 2: hitung jarak dan eksentrisitas secara komputasi untuk m kecil, lalu kelompokkan titik-titiknya supaya polanya bisa dibuktikan.",
-          "importance": "Penulis asal secara eksplisit menyarankan kajian untuk n ≠ 1. Ly(m,2) adalah langkah terdekat untuk melihat bagaimana rumus berubah ketika n bertambah.",
-          "minimum_output": "Tabel jarak dan eksentrisitas untuk m kecil, dugaan rumus untuk Ly(m,2), dan buktinya.",
+          "title": "Jumlah jarak eksentrik graf lily $Ly(m,2)$",
+          "proposal": "Gunakan definisi graf lily yang sama dengan naskah. Mulai dari $n = 2$: hitung jarak dan eksentrisitas secara komputasi untuk $m$ kecil, lalu kelompokkan titik-titiknya supaya polanya bisa dibuktikan.",
+          "importance": "Penulis asal secara eksplisit menyarankan kajian untuk $n \\ne 1$. $Ly(m,2)$ adalah langkah terdekat untuk melihat bagaimana rumus berubah ketika $n$ bertambah.",
+          "minimum_output": "Tabel jarak dan eksentrisitas untuk $m$ kecil, dugaan rumus untuk $Ly(m,2)$, dan buktinya.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
@@ -2592,9 +2592,9 @@
         "aljabar"
       ],
       "summary": "Bagaimana rumus indeks Randić dan reciprocal Randić pada graf unit ring bilangan bulat modulo prima?",
-      "object": "Graf unit G(Z_p) dengan p prima, p ≥ 3.",
+      "object": "Graf unit $G(\\mathbb{Z}_p)$ dengan $p$ prima, $p \\ge 3$.",
       "method": "Studi literatur dari buku dan artikel, lalu mengelompokkan titik berdasarkan derajatnya untuk menurunkan kedua indeks.",
-      "result": "Diperoleh rumus indeks Randić dan reciprocal Randić dalam p. Sebagian tanda kurung pada abstrak tidak terbaca dengan baik, jadi rumus persisnya sebaiknya dilihat di naskah lengkap.",
+      "result": "Diperoleh rumus indeks Randić dan reciprocal Randić dalam $p$. Sebagian tanda kurung pada abstrak tidak terbaca dengan baik, jadi rumus persisnya sebaiknya dilihat di naskah lengkap.",
       "tags": [
         "indeks Randić",
         "reciprocal Randić",
@@ -2608,8 +2608,8 @@
         {
           "id": "RB-24734-P01",
           "title": "Indeks Randić graf unit pada ring dengan pembagi nol",
-          "proposal": "Bentuk graf unit Z_pq atau Z_(p²) untuk beberapa nilai kecil, tentukan kelas-kelas derajat titik, lalu turunkan indeks Randić dan reciprocal Randić. Bandingkan dengan kasus Z_p yang strukturnya hampir teratur.",
-          "importance": "Pada Z_p hampir semua titik berderajat sama, sehingga indeks Randić kurang informatif. Ring dengan pembagi nol memberi variasi derajat yang membuat indeks ini lebih bermakna.",
+          "proposal": "Bentuk graf unit $\\mathbb{Z}_{pq}$ atau $\\mathbb{Z}_{p^2}$ untuk beberapa nilai kecil, tentukan kelas-kelas derajat titik, lalu turunkan indeks Randić dan reciprocal Randić. Bandingkan dengan kasus $\\mathbb{Z}_p$ yang strukturnya hampir teratur.",
+          "importance": "Pada $\\mathbb{Z}_p$ hampir semua titik berderajat sama, sehingga indeks Randić kurang informatif. Ring dengan pembagi nol memberi variasi derajat yang membuat indeks ini lebih bermakna.",
           "minimum_output": "Klasifikasi derajat, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
@@ -2668,9 +2668,9 @@
         "aljabar"
       ],
       "summary": "Bagaimana hubungan modul Noetherian dengan submodul dan modul hasil baginya?",
-      "object": "Modul atas ring komutatif R, dengan M suatu R-modul dan N submodul dari M.",
+      "object": "Modul atas ring komutatif $R$, dengan $M$ suatu $R$-modul dan $N$ submodul dari $M$.",
       "method": "Kajian teoretis melalui definisi dan sifat-sifat modul Noetherian.",
-      "result": "M Noetherian jika dan hanya jika setiap submodulnya dibangun secara berhingga, dan M Noetherian jika dan hanya jika N dan M/N sama-sama Noetherian.",
+      "result": "$M$ Noetherian jika dan hanya jika setiap submodulnya dibangun secara berhingga, dan $M$ Noetherian jika dan hanya jika $N$ dan $M/N$ sama-sama Noetherian.",
       "tags": [
         "modul Noetherian",
         "submodul",

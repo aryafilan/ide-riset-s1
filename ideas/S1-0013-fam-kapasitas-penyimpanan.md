@@ -73,7 +73,7 @@ Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memil
 
 - **Objek matematika:** FAM heteroasosiatif max-min dengan satu matriks berukuran tetap dan jumlah pasangan latih bertambah.
 - **Input/kondisi:** pasangan pola latih dan input recall.
-- **Fokus analisis:** Jumlah asosiasi K dalam awalan urutan latih; ukuran matriks dan aturan encoding/recall tetap dalam satu percobaan.
+- **Fokus analisis:** Jumlah asosiasi $K$ dalam awalan urutan latih; ukuran matriks dan aturan encoding/recall tetap dalam satu percobaan.
 - **Keluaran:** Galat recall bersih bagi semua pola yang disimpan, kapasitas efektif menurut ambang, dan pengaruh bentuk pola.
 
 ## Bekal Teori
@@ -95,17 +95,17 @@ Simpan $a^1=(1,0)$ dan $b^1=(1,0)$: recall pola pertama adalah $(1,0)$. Tambahka
 
 ## Ruang Lingkup
 
-- Gunakan input latih normal, output fuzzy, dimensi misalnya input 10 dan output 5; variasikan K antara 1 dan 30.
-- Bentuk himpunan latih bersarang: K berikutnya menambahkan satu pasangan, tanpa menghapus pola sebelumnya.
+- Gunakan input latih normal, output fuzzy, dimensi misalnya input 10 dan output 5; variasikan $K$ antara 1 dan 30.
+- Bentuk himpunan latih bersarang: $K$ berikutnya menambahkan satu pasangan, tanpa menghapus pola sebelumnya.
 - Evaluasi recall pada semua input bersih; fokus bukan generalisasi ke data tak dikenal atau kapasitas arsitektur FAM lain.
 
 ## Arah Metode
 
 1. Verifikasi kasus satu pasangan dan contoh interferensi dua pasangan secara manual.
 2. Buat beberapa urutan pasangan sintetis dengan pemilihan indeks puncak serta kepadatan nilai positif yang terkontrol. Jaga target sama pada perbandingan skenario jika memungkinkan.
-3. Untuk tiap K, bentuk matriks $W^{(K)}$ dan hitung MAE tiap pola. Definisikan $E_K=\max_{r\le K}\operatorname{MAE}(F_W(a^r),b^r)$. Tetapkan $K^*$ sebagai K terbesar dalam rentang uji dengan $E_K\le\tau$ (0 jika tidak ada). Misalnya gunakan $\tau=0.1$ dan cek sensitivitas pada 0.05 dan 0.2.
-4. Ulangi dengan seed tercatat, misalnya 30 urutan latih per kondisi; laporkan kurva $E_K$, median dan rentang $K^*$, dan kasus jika masih lulus pada batas K maksimum (kapasitas di luar batas belum diketahui).
-5. Gunakan fakta bahwa pada input normal, recall memuat paling sedikit kontribusi pola sendiri sehingga tidak lebih rendah dari target, dan W hanya meningkat ketika pola ditambah. Karena itu $E_K$ tidak turun pada urutan bersarang; selidiki besarnya peningkatan dan struktur yang menyebabkan interferensi.
+3. Untuk tiap $K$, bentuk matriks $W^{(K)}$ dan hitung MAE tiap pola. Definisikan $E_K=\max_{r\le K}\operatorname{MAE}(F_W(a^r),b^r)$. Tetapkan $K^*$ sebagai $K$ terbesar dalam rentang uji dengan $E_K\le\tau$ (0 jika tidak ada). Misalnya gunakan $\tau=0.1$ dan cek sensitivitas pada 0.05 dan 0.2.
+4. Ulangi dengan seed tercatat, misalnya 30 urutan latih per kondisi; laporkan kurva $E_K$, median dan rentang $K^*$, dan kasus jika masih lulus pada batas $K$ maksimum (kapasitas di luar batas belum diketahui).
+5. Gunakan fakta bahwa pada input normal, recall memuat paling sedikit kontribusi pola sendiri sehingga tidak lebih rendah dari target, dan $W$ hanya meningkat ketika pola ditambah. Karena itu $E_K$ tidak turun pada urutan bersarang; selidiki besarnya peningkatan dan struktur yang menyebabkan interferensi.
 
 ## Data dan Perangkat
 
@@ -147,7 +147,7 @@ Konstruksi dasar telah diperiksa pada bahan pengantar tersebut; tinjauan artikel
 
 ## Pertanyaan Terbuka
 
-Tentukan ambang utama, rentang K, dan definisi tumpang tindih (misalnya rata-rata minimum antarpasangan input); bukan pengukuran kapasitas mutlak.
+Tentukan ambang utama, rentang $K$, dan definisi tumpang tindih (misalnya rata-rata minimum antarpasangan input); bukan pengukuran kapasitas mutlak.
 
 ## Riwayat Revisi
 

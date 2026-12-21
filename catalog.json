@@ -300,7 +300,7 @@
         "kombinatorika"
       ],
       "summary": "Ada berapa string biner dengan banyak angka 1 tertentu yang tidak memuat dua angka 1 berdampingan? Bandingkan jawabannya untuk susunan lurus dan melingkar.",
-      "object": "String biner sepanjang n dengan tepat k angka 1, tanpa dua angka 1 yang bertetangga.",
+      "object": "String biner sepanjang $n$ dengan tepat $k$ angka 1, tanpa dua angka 1 yang bertetangga.",
       "importance": "Menyambung ujung susunan lurus menjadi lingkaran mengubah syarat di bagian ujung. Masalah ini melatih pencacahan, pemisahan kasus, dan rekurensi.",
       "potential": "Rumus atau rekurensi yang sudah dicek, hubungan antara kedua model, dan kasus-kasus ekstrem yang menjelaskan perbedaannya.",
       "minimum_output": "Rumus atau rekurensi untuk kedua model beserta buktinya, dan pengecekan dengan enumerasi untuk ukuran kecil.",

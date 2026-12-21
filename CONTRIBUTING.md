@@ -60,6 +60,8 @@ Semua field contoh di atas wajib untuk ide baru dan ide yang direvisi ke struktu
 
 Tulis ringkasan dan empat bidang uraian singkat untuk dibaca langsung pada HTML, menggunakan teks biasa. Jangan masukkan HTML atau markup matematika yang harus dirender agar dapat dimengerti; detail notasi berada di Markdown. Gunakan ringkasan yang konsisten dengan isi Markdown. Data status dan kategori bukan penilaian kebaruan.
 
+Semua ekspresi matematika di Markdown maupun JSON ditulis sebagai LaTeX `$...$`; lihat aturan lengkap di AGENTS.md. Dalam JSON, garis miring terbalik ditulis ganda (`"$\\mathbb{Z}_{pq}$"`).
+
 ## 3. Revisi, Arsip, dan Katalog
 
 - Jika masukan baru memperdalam ide yang ada, revisi berkas dan satu entri JSON dengan ID sama. Perbarui tanggal `updated` dan riwayat revisi dengan redaksi akademik netral, tanpa menyebut agent/AI atau alur kerja internal. Bagian Riwayat Revisi diperlukan oleh validator tetapi disembunyikan di pembaca publik.

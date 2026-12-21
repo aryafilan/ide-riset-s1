@@ -91,7 +91,7 @@ Proses membentuk matriks disebut encoding, sedangkan proses memperoleh keluaran 
 
 ### Contoh Numerik
 
-Simpan $a=(1,0.2)$, $b=(1,0)$ dengan $W=\begin{pmatrix}1&0.2\\0&0\end{pmatrix}$. Recall bersih adalah $(1,0)$. Penambahan $a^*=(0,1), b^*=(0,1)$ membuat baris kedua $(0,1)$: recall lama berubah menjadi $(1,0.2)$. Apabila komponen kedua input lama bernilai 0, penambahan yang sama tidak akan mengubah recall lama. Jadi yang menentukan bukan hanya apakah W berubah, melainkan apakah perubahan tersebut aktif pada input lama.
+Simpan $a=(1,0.2)$, $b=(1,0)$ dengan $W=\begin{pmatrix}1&0.2\\0&0\end{pmatrix}$. Recall bersih adalah $(1,0)$. Penambahan $a^*=(0,1), b^*=(0,1)$ membuat baris kedua $(0,1)$: recall lama berubah menjadi $(1,0.2)$. Apabila komponen kedua input lama bernilai 0, penambahan yang sama tidak akan mengubah recall lama. Jadi yang menentukan bukan hanya apakah $W$ berubah, melainkan apakah perubahan tersebut aktif pada input lama.
 
 ## Ruang Lingkup
 
@@ -104,7 +104,7 @@ Simpan $a=(1,0.2)$, $b=(1,0)$ dengan $W=\begin{pmatrix}1&0.2\\0&0\end{pmatrix}$.
 1. Bangun memori awal $W$ dan hitung recall serta MAE tiap pola lama. Untuk satu pasangan baru, bentuk $C_{ij}=\min(b_i^*,a_j^*)$ dan $W'_{ij}=\max(W_{ij},C_{ij})$.
 2. Uji secara manual dan turunkan identitas $F_{W'}(x)_i=\max(F_W(x)_i,F_C(x)_i)$. Maka recall tidak berubah tepat ketika $F_C(x)_i\le F_W(x)_i$ untuk seluruh komponen. Gunakan identitas sebagai kontrol dan dasar analisis, bukan klaim novelty.
 3. Buat kandidat pasangan baru dengan kombinasi kemiripan input dan perbedaan target tinggi/rendah. Misalnya ukur kemiripan input melalui $1-\operatorname{MAE}(a,a^*)$ terhadap satu pola lama acuan dan ukur perbedaan target melalui MAE; laporkan dampak pada semua pola lama.
-4. Untuk setiap kandidat, laporkan jumlah elemen W yang naik, perubahan recall maksimum/MAE lama, proporsi pola lama yang tepat tidak berubah (toleransi komputasi eksplisit), serta MAE pola baru. Simpan seed, memori awal dan semua kandidat.
+4. Untuk setiap kandidat, laporkan jumlah elemen $W$ yang naik, perubahan recall maksimum/MAE lama, proporsi pola lama yang tepat tidak berubah (toleransi komputasi eksplisit), serta MAE pola baru. Simpan seed, memori awal dan semua kandidat.
 5. Telusuri contoh stabil dan tidak stabil memakai identitas tadi. Jika kemiripan tinggi tidak selalu menyebabkan perubahan, jelaskan bagaimana nilai dan letak komponen yang mencapai maksimum berperan.
 
 ## Data dan Perangkat

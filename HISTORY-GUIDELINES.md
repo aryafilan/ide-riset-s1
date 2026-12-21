@@ -48,6 +48,10 @@ Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan men
 6. Jika pemilik mengusulkan kembali arah yang ditutup, ubah status arah yang sama ke `open`, simpan alasan/perubahan melalui riwayat Git, dan perbarui tanggal. Jangan mengarang keputusan pemilik atau mengklaim seseorang telah mengambil judul.
 7. Jalankan validator, baca HEAD aktual, simpan perubahan pada GitHub dan verifikasi situs setelah deployment. Operasi riwayat tidak mengubah isi penelitian yang sudah selesai atau menyatakan bahwa hasil lama benar tanpa telaah.
 
+## Penulisan Matematika
+
+**Semua ekspresi matematika ditulis sebagai LaTeX** `$...$` (atau `$$...$$` untuk rumus terpisah), di mana pun ia muncul: berkas ide, judul, `catalog.json`, dan `history/catalog.json` (ringkasan, objek, metode, hasil, judul resmi, serta usulan pengembangan). Ini mencakup variabel tunggal (`$n$`, `$p$`), indeks dan pangkat (`$\mathbb{Z}_{pq}$`, `$p^2$`), huruf Yunani (`$\rho$`), relasi (`$n \ge 2$`), notasi fungsi atau graf (`$GP(n,1)$`, `$AG(\mathbb{Z}_{2p})$`), dan rumus. Jangan memakai simbol Unicode (², ≥, ρ, ×, −) atau gaya teks seperti `Z_pq` dan `p^2`. Ring bilangan bulat modulo ditulis `$\mathbb{Z}_{n}$`. Nama metode, indeks, atau uji (misalnya F-index, Mann-Whitney U, C-Means, Precision@K) dan angka hasil biasa tetap ditulis sebagai teks. Validator (`scripts/math_check.py`) menolak pola yang dikenali; situs merender LaTeX dengan KaTeX di kartu, ringkasan, dan pembaca. Judul resmi karya terdahulu tetap mengikuti sumber; hanya penulisan notasinya yang diubah ke LaTeX, tanpa mengubah isi.
+
 ## Skema Data
 
 `history/catalog.json` adalah sumber utama data riwayat dan dibaca bersama `catalog.json` pada halaman utama `index.html`. Halaman lama `history.html` tetap berfungsi hanya untuk riwayat; struktur:

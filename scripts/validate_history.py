@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import urlparse
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from math_check import problems as math_problems
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {"graf", "kombinatorika", "optimasi", "fuzzy", "aljabar"}
@@ -93,6 +95,9 @@ def main():
             continue
         if any(isinstance(e,dict) and e.get("status")=="open" for e in r["extensions"]):
             developable+=1
+        for k in ("title","summary","object","method","result"):
+            bad=sorted(set(math_problems(r.get(k,""))))
+            check(not bad,f"{prefix}: math outside LaTeX in {k}: {bad[:6]}")
         for e in r["extensions"]:
             if not check(isinstance(e,dict) and EXT_KEYS<=set(e)<=EXT_KEYS|OPTIONAL_EXT,f"{prefix}: extension keys invalid"):
                 continue
@@ -102,6 +107,9 @@ def main():
             check(eid not in seen_ext,f"{eid}: duplicate extension id");seen_ext.add(eid)
             check(all(valid_text(e[k]) for k in ("title","proposal","importance","minimum_output")),f"{eid}: missing description")
             check(not re.search(r"\banalisis\b",str(e["title"]),re.IGNORECASE),f"{eid}: extension title must not use the word 'Analisis'")
+            for k in ("title","proposal","importance","minimum_output"):
+                bad=sorted(set(math_problems(e.get(k,""))))
+                check(not bad,f"{eid}: math outside LaTeX in {k}: {bad[:6]}")
             check(e["origin"] in ORIGINS,f"{eid}: origin invalid")
             check(e["status"] in {"open","closed"},f"{eid}: invalid status")
             if e["status"]=="closed":

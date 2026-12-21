@@ -73,7 +73,7 @@ Cabang berikut dikerjakan setelah luaran minimum tercapai; mahasiswa cukup memil
 
 - **Objek matematika:** FAM max-min dengan matriks tetap dan sebagian komponen input tidak diketahui, direpresentasikan sebagai interval [0,1].
 - **Input/kondisi:** pasangan pola latih dan input recall.
-- **Fokus analisis:** Proporsi dan lokasi komponen yang hilang saat recall; encoding menggunakan data lengkap dan W tidak berubah.
+- **Fokus analisis:** Proporsi dan lokasi komponen yang hilang saat recall; encoding menggunakan data lengkap dan $W$ tidak berubah.
 - **Keluaran:** Vektor batas bawah dan atas keluaran, lebar interval, galat point estimate terhadap target dan keluaran lengkap.
 
 ## Bekal Teori

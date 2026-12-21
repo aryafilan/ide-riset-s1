@@ -33,7 +33,7 @@ function statusOf(entry) {
   return entry.data.extensions.some(p=>p.status==="open") ? "developable" : "completed";
 }
 function normalize(value) {
-  return String(value ?? "").toLocaleLowerCase("id").normalize("NFKD")
+  return String(value ?? "").replace(/\\(mathbb|mathfrak|mathrm|operatorname|text|dfrac|tfrac|frac|sqrt|cdot|left|right|langle|rangle)/g," ").toLocaleLowerCase("id").normalize("NFKD")
     .replace(/[\u0300-\u036f]/g,"").replace(/['’‘`ʼ]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 }
 function buildEntries() {
@@ -176,6 +176,7 @@ function render() {
     cards.append(heading);
     filtered.forEach(entry=>{const node=entryNode(entry);if(!prefs.isCards() && expanded.has(node.id))node.open=true;cards.append(node);});
   }
+  if(cards.textContent.includes("$")) typeset(cards);   // rumus LaTeX pada judul, ringkasan, dan detail
   message.hidden=true;
   byId("reset").classList.toggle("is-idle",!(search.value.trim()||status.value!=="all"||year.value!=="all"||pinnedOnly||selectedField!=="all"));
   results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" ide baru · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" selesai"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
@@ -393,7 +394,7 @@ readerBody.addEventListener("click",ev=>{             // tautan jangkar di dalam
 function openReader(idea) {
   const token=prepareReader("idea",idea.id,idea.title);
   const title=element("h2",idea.title);title.id="reader-title";   // kepala pembaca hanya berisi judul
-  readerHead.replaceChildren(title);
+  readerHead.replaceChildren(title);typeset(readerHead);
   readerToc.replaceChildren();
   readerBody.replaceChildren(element("p","Memuat uraian lengkap…","reader-loading"));
   showReader();
@@ -419,7 +420,7 @@ function openHistoryReader(record) {
   prepareReader("history",record.id,record.title);
   const title=element("h2",record.title);title.id="reader-title";   // judul + penulis dan tahun karya terdahulu
   readerHead.replaceChildren(title,element("p",record.author+" · "+record.year,"reader-dates"));
-  readerToc.replaceChildren();readerBody.replaceChildren(historyDetail(record));showReader();
+  readerToc.replaceChildren();readerBody.replaceChildren(historyDetail(record));showReader();typeset(readerHead);typeset(readerBody);
 }
 function openCard(entry) {
   const hash=entry.kind==="idea"?"#ide/"+entry.data.id:"#"+entry.data.id;

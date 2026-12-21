@@ -105,7 +105,7 @@ Ambil dua asosiasi $a^1=(1,0.2)$ dengan $b^1=(1,0)$ dan $a^2=(0.3,1)$ dengan $b^
 2. Untuk setiap pola asli, catat keluaran dan galat MAE terhadap target; catat juga perubahan keluaran $d_\infty(y,y_0)=\max_i|y_i-y_{0i}|$.
 3. Buat input $x_j=\min(1,\max(0,a_j+\eta_j))$ dengan $\eta_j$ dari gangguan terbatas $[-\delta,\delta]$ atau interval satu arah. Uji $\delta=0,0.05,\ldots,0.5$, misalnya 30 realisasi per pola per tingkat dan seed tercatat.
 4. Buat kurva rata-rata dan maksimum galat, serta persentase recall dengan MAE tidak melebihi toleransi yang disepakati (misalnya 0.1). Bila pola telah gagal pada $\delta=0$, laporkan terpisah.
-5. Periksa secara analitis bahwa untuk W tetap, perubahan keluaran max-min tidak melebihi perubahan input dalam norma maksimum; gunakan sebagai pemeriksaan program, bukan klaim temuan baru. Identifikasi komponen yang mencapai maksimum pada recall dan jelaskan kasus kegagalan.
+5. Periksa secara analitis bahwa untuk $W$ tetap, perubahan keluaran max-min tidak melebihi perubahan input dalam norma maksimum; gunakan sebagai pemeriksaan program, bukan klaim temuan baru. Identifikasi komponen yang mencapai maksimum pada recall dan jelaskan kasus kegagalan.
 
 ## Data dan Perangkat
 
@@ -124,7 +124,7 @@ Perhitungan manual, kurva galat terhadap besar gangguan, batas toleransi empiris
 ## Potensi Temuan
 
 - Recall dapat bertahan pada gangguan kecil tetapi berubah ketika komponen dominan terganggu.
-- Gangguan positif dan negatif dapat memberi pola kesalahan berbeda. Bila pengaruhnya rendah atau tidak teratur, jelaskan berdasarkan konfigurasi W dan galat awal.
+- Gangguan positif dan negatif dapat memberi pola kesalahan berbeda. Bila pengaruhnya rendah atau tidak teratur, jelaskan berdasarkan konfigurasi $W$ dan galat awal.
 
 Potensi hasil di atas bukan temuan penelitian yang telah diverifikasi; contoh numerik hanya ilustrasi.
 
