@@ -2568,18 +2568,54 @@
       "extensions": [
         {
           "id": "RB-20942-P01",
-          "title": "Sensitivitas produksi optimal terhadap harga dan kapasitas",
-          "proposal": "Susun ulang model keuntungan dengan kendala yang jelas, lalu ubah satu per satu harga jual, biaya bahan, dan kapasitas produksi. Amati kapan kendala menjadi aktif atau tidak aktif dan bagaimana jumlah produksi optimal bergeser. Verifikasi solusi dengan perangkat lunak optimasi.",
-          "importance": "Usaha kecil perlu tahu seberapa tahan keputusan produksinya terhadap perubahan harga atau bahan baku, bukan hanya satu angka optimal.",
-          "minimum_output": "Model yang terdokumentasi, solusi optimal yang terverifikasi, tabel atau grafik sensitivitas, dan interpretasi kendala aktif.",
+          "title": "Harga bayangan bahan baku dan kapasitas dari pengali Kuhn-Tucker",
+          "proposal": "Susun ulang model keuntungan keempat bentuk kerupuk dengan kendala bahan baku, jam kerja, dan kapasitas penggorengan yang dinyatakan eksplisit. Hitung pengali Kuhn-Tucker $\\lambda_j$ setiap kendala pada solusi optimal, lalu tafsirkan sebagai tambahan keuntungan bila sumber daya $j$ ditambah satu satuan. Periksa tafsiran itu dengan menaikkan kapasitas sedikit demi sedikit dan menghitung ulang solusi, serta catat kapan suatu kendala berubah dari aktif menjadi tidak aktif.",
+          "importance": "Jawaban penelitian asal berupa satu angka produksi. Pengali Kuhn-Tucker mengubahnya menjadi panduan keputusan: apakah layak membeli tepung tambahan, menambah jam lembur, atau membeli wajan baru, dan berapa harga maksimum yang masih menguntungkan. Model dan metodenya tetap sama, sehingga mudah dikerjakan, tetapi hasilnya jauh lebih bermakna.",
+          "minimum_output": "Model yang terdokumentasi, solusi optimal dan nilai $\\lambda_j$ yang terverifikasi, tabel perubahan keuntungan terhadap penambahan setiap sumber daya, dan tafsiran kendala aktif.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20942-P02",
+          "title": "Produksi optimal ketika harga jual turun bila produksi bertambah",
+          "proposal": "Ganti harga jual tetap dengan harga yang turun seiring banyaknya produk di pasar, misalnya $p_i(x_i) = a_i - b_i x_i$ untuk bentuk kerupuk ke-$i$, sehingga keuntungan menjadi fungsi kuadrat cekung. Tentukan solusi optimal dengan syarat Kuhn-Tucker, lalu bandingkan dengan model harga tetap: berapa yang diproduksi, berapa keuntungannya, dan kendala mana yang masih aktif. Perkirakan $a_i$ dan $b_i$ dari data penjualan sederhana atau dari skenario yang wajar.",
+          "importance": "Pada model harga tetap, solusi cenderung memaksimalkan produksi sampai batas kendala. Kenyataannya pasar kerupuk terbatas: memproduksi lebih banyak bisa memaksa harga turun. Perubahan ini menjadikan model benar-benar nonlinier sehingga syarat Kuhn-Tucker diperlukan, bukan sekadar pengganti metode linier, dan sering menghasilkan rekomendasi produksi yang lebih kecil tetapi lebih menguntungkan.",
+          "minimum_output": "Model keuntungan kuadrat dengan asumsi harga yang jelas, solusi optimal yang memenuhi syarat Kuhn-Tucker beserta pemeriksaan kecekungan, dan perbandingan rekomendasi dengan model harga tetap.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20942-P03",
+          "title": "Kerugian akibat membulatkan solusi optimal menjadi bungkus utuh",
+          "proposal": "Solusi Kuhn-Tucker umumnya berupa bilangan pecahan, padahal produksi dihitung per bungkus atau per adonan. Bandingkan tiga cara: membulatkan solusi kontinu ke bawah, membulatkan ke bilangan bulat terdekat lalu memeriksa kelayakan, dan mencari optimum bilangan bulat yang sebenarnya dengan enumerasi atau branch and bound pada model kecil. Ukur selisih keuntungan dan catat kasus ketika pembulatan melanggar kendala.",
+          "importance": "Mahasiswa dan pelaku usaha biasanya membulatkan hasil optimasi tanpa memeriksa akibatnya. Penelitian ini menunjukkan kapan pembulatan aman dan kapan merugikan, serta menjembatani pemrograman nonlinier dengan pemrograman bilangan bulat, dua topik yang jarang dipertemukan pada tingkat S1.",
+          "minimum_output": "Solusi kontinu dan solusi bilangan bulat untuk beberapa skenario ukuran adonan, tabel selisih keuntungan untuk setiap cara pembulatan, dan penjelasan kasus pembulatan yang tidak layak.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20942-P04",
+          "title": "Rencana produksi ketika permintaan tidak pasti",
+          "proposal": "Ganti permintaan yang dianggap pasti dengan beberapa skenario, misalnya permintaan rendah, sedang, dan tinggi dengan peluang masing-masing. Untuk setiap skenario $k$, penjualan $s_{ik}$ tidak boleh melebihi produksi $x_i$ maupun permintaan $D_{ik}$, dan kerupuk yang tidak terjual menanggung biaya simpan atau rusak. Maksimumkan keuntungan harapan, lalu bandingkan dengan rencana yang hanya memakai permintaan rata-rata.",
+          "importance": "Kerupuk diproduksi sebelum permintaan diketahui, sehingga rencana yang optimal untuk permintaan rata-rata dapat merugi pada bulan sepi. Model skenario tetap dapat diselesaikan dengan perangkat lunak optimasi biasa, tetapi menjawab pertanyaan yang lebih realistis: berapa nilai dari memperhitungkan ketidakpastian.",
+          "minimum_output": "Model skenario yang terdokumentasi, solusi optimal yang terverifikasi, perbandingan keuntungan harapan dengan rencana berbasis rata-rata, dan analisis sensitivitas terhadap peluang skenario.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-24734",

@@ -27,7 +27,7 @@ function link(label, href) {
 }
 function statusLabel(record) {
   const n=record.extensions.filter(p=>p.status==="open").length;
-  return n ? "Bisa Dikembangkan ("+n+")" : "Selesai";
+  return n ? "Bisa Dikembangkan"+(n>1?" ("+n+")":"") : "Selesai";   // angka hanya bila usulan lebih dari satu
 }
 function recordNode(record) {
   const box=el("details",null,"history-record");
