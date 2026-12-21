@@ -19,7 +19,7 @@ Sumber: workbook yang disediakan pemilik, *Tesis bimbingan Mohammad Nafie Jauhar
 
 ## Pengecualian Karya yang Bukan Bimbingan
 
-`history/excluded.json` menyimpan ID eprint karya yang secara eksplisit dikonfirmasi pemilik bukan penelitian bimbingannya. Jangan menambahkan kembali ID atau URL sumber yang dikecualikan, meskipun muncul pada workbook atau indeks pembimbing. Validator menolak entri dengan ID/sumber tersebut. Karya yang keliru dimasukkan harus dihapus dari katalog publik beserta arah pengembangan yang melekat, bukan diberi status Selesai/Arsip; pastikan tidak ada tautan silang yang rusak. Jangan menyimpulkan peran pembimbing hanya dari relevansi bidang. Koreksi pengecualian hanya jika pemilik mengonfirmasi secara eksplisit.
+`history/excluded.json` menyimpan ID eprint karya yang secara eksplisit dikonfirmasi pemilik bukan penelitian bimbingannya, termasuk karya yang pemilik hanya menjadi pembimbing kedua dan tidak ingin ditampilkan. Jangan menambahkan kembali ID atau URL sumber yang dikecualikan, meskipun muncul pada workbook atau indeks pembimbing. Validator menolak entri dengan ID/sumber tersebut. Karya yang keliru dimasukkan harus dihapus dari katalog publik beserta arah pengembangan yang melekat, bukan diberi status Selesai/Arsip; pastikan tidak ada tautan silang yang rusak. Jangan menyimpulkan peran pembimbing hanya dari relevansi bidang. Koreksi pengecualian hanya jika pemilik mengonfirmasi secara eksplisit.
 
 ## Penambahan dan Koreksi Setelah Impor Perdana
 
