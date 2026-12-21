@@ -291,39 +291,6 @@
       "updated": "2026-12-20"
     },
     {
-      "id": "S1-0009",
-      "title": "Pencacahan String Biner Tanpa Dua Angka Satu Bertetangga pada Susunan Linear dan Melingkar",
-      "slug": "string-biner-tanpa-satu-bertetangga",
-      "path": "ideas/S1-0009-string-biner-tanpa-satu-bertetangga.md",
-      "primary_field": "kombinatorika",
-      "fields": [
-        "kombinatorika"
-      ],
-      "summary": "Ada berapa string biner dengan banyak angka 1 tertentu yang tidak memuat dua angka 1 berdampingan? Bandingkan jawabannya untuk susunan lurus dan melingkar.",
-      "object": "String biner sepanjang $n$ dengan tepat $k$ angka 1, tanpa dua angka 1 yang bertetangga.",
-      "importance": "Menyambung ujung susunan lurus menjadi lingkaran mengubah syarat di bagian ujung. Masalah ini melatih pencacahan, pemisahan kasus, dan rekurensi.",
-      "potential": "Rumus atau rekurensi yang sudah dicek, hubungan antara kedua model, dan kasus-kasus ekstrem yang menjelaskan perbedaannya.",
-      "minimum_output": "Rumus atau rekurensi untuk kedua model beserta buktinya, dan pengecekan dengan enumerasi untuk ukuran kecil.",
-      "applications": [
-        "Tempat duduk berjarak",
-        "Jadwal tugas jaga",
-        "Penempatan pemancar",
-        "Kode penyimpanan data",
-        "Pola tanam dan dekorasi"
-      ],
-      "difficulty": "dasar",
-      "status": "ready",
-      "data": "tidak-diperlukan",
-      "tags": [
-        "pencacahan",
-        "rekurensi",
-        "string biner",
-        "kombinasi"
-      ],
-      "created": "2026-12-20",
-      "updated": "2026-12-20"
-    },
-    {
       "id": "S1-0010",
       "title": "Kondisi yang Memengaruhi Kualitas Solusi Greedy pada Masalah Knapsack 0–1",
       "slug": "kualitas-greedy-knapsack",
