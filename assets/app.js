@@ -377,6 +377,19 @@ function showReader() {
   if(!reader.open){lastFocus=document.activeElement;reader.showModal();}
   readerLayout.scrollTop=0;
 }
+// Geser hanya panel isi pembaca. scrollIntoView ikut menggeser jendela dialog
+// sehingga header terdorong keluar dan muncul ruang kosong di bawah.
+function scrollReaderTo(target) {
+  if(!target)return;
+  const top=target.getBoundingClientRect().top-readerLayout.getBoundingClientRect().top+readerLayout.scrollTop-8;
+  readerLayout.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+}
+readerBody.addEventListener("click",ev=>{             // tautan jangkar di dalam uraian (#bagian-...)
+  const a=ev.target.closest('a[href^="#"]');
+  if(!a || a.getAttribute("href").startsWith("#ide/"))return;
+  const target=document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+  if(target && readerBody.contains(target)){ev.preventDefault();scrollReaderTo(target);}
+});
 function openReader(idea) {
   const token=prepareReader("idea",idea.id,idea.title);
   const title=element("h2",idea.title);title.id="reader-title";   // kepala pembaca hanya berisi judul
@@ -392,7 +405,7 @@ function openReader(idea) {
       readerBody.innerHTML=html;
       toc.forEach(([id,label])=>{
         const a=element("a",label);a.href="#"+id;
-        a.addEventListener("click",ev=>{ev.preventDefault();document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});});
+        a.addEventListener("click",ev=>{ev.preventDefault();scrollReaderTo(document.getElementById(id));});
         readerToc.append(a);
       });
       typeset(readerBody);
