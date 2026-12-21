@@ -15,7 +15,6 @@ PATTERNS = [
     re.compile(r"\b[A-Z][A-Za-z]{0,3}\([a-z](?:[,\s]*[a-z0-9])*\)"),  # GP(n,1), Ly(m,2), AG(x)
 ]
 SINGLE = re.compile(r"(?<![\w$\\/@.-])[a-zA-Z](?![\w$/@'.-])")
-ALLOWED_SINGLE = {"a", "A", "di", "e"}  # tidak dipakai; huruf tunggal dinilai lewat konteks di bawah
 
 def strip(text: str) -> str:
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
