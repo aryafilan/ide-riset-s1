@@ -27,7 +27,7 @@ function link(label, href) {
 }
 function statusLabel(record) {
   const n=record.extensions.filter(p=>p.status==="open").length;
-  return n ? "Bisa Dikembangkan" : "Selesai";
+  return n ? "Peluang Lanjutan" : "Selesai";
 }
 function statusNode(record) {   // label status + lencana angka bila arah pengembangan lebih dari satu
   const n=record.extensions.filter(p=>p.status==="open").length;
@@ -191,7 +191,7 @@ fetch("history/catalog.json",{cache:"no-cache"})
     if(data.schema_version!==1 || !Array.isArray(data.records))throw new Error("Format riwayat tidak didukung");
     records=[...data.records].sort((a,b)=>b.year-a.year||a.title.localeCompare(b.title,"id"));
     const available=records.filter(r=>statusOf(r)==="developable").length;
-    stats.replaceChildren(el("strong",records.length+" penelitian"),el("span",available+" bisa dikembangkan","available"),el("span",(records.length-available)+" selesai"));
+    stats.replaceChildren(el("strong",records.length+" penelitian"),el("span",available+" peluang lanjutan","available"),el("span",(records.length-available)+" selesai"));
     [...new Set(records.map(r=>r.year))].sort((a,b)=>b-a).forEach(y=>{const option=el("option",String(y));option.value=String(y);year.append(option);});
     loaded=true;syncPinFilter();render();openHash();
   })
