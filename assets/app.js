@@ -379,12 +379,8 @@ function showReader() {
 }
 function openReader(idea) {
   const token=prepareReader("idea",idea.id,idea.title);
-  const meta=element("div",null,"card-meta");
-  meta.append(badge(idea.id,"card-id"),badge(FIELD[idea.primary_field],"badge"),badge(STATUS[statusOf({kind:"idea",data:idea})],"badge "+idea.status),badge("Data: "+DATA[idea.data],"tag"));
-  idea.fields.slice(1).forEach(f=>meta.append(badge("+ "+FIELD[f],"tag")));
-  const title=element("h2",idea.title);title.id="reader-title";
-  const sub=element("p","Dibuat "+idea.created+" · diperbarui "+idea.updated,"reader-dates");
-  readerHead.replaceChildren(meta,title,sub);
+  const title=element("h2",idea.title);title.id="reader-title";   // kepala pembaca hanya berisi judul
+  readerHead.replaceChildren(title);
   readerToc.replaceChildren();
   readerBody.replaceChildren(element("p","Memuat uraian lengkap…","reader-loading"));
   showReader();
@@ -408,12 +404,8 @@ function openReader(idea) {
 }
 function openHistoryReader(record) {
   prepareReader("history",record.id,record.title);
-  const meta=element("div",null,"card-meta"),state=statusOf({kind:"history",data:record});
-  const n=record.extensions.filter(p=>p.status==="open").length;
-  meta.append(element("span",STATUS[state]+(n?" ("+n+")":""),"history-status "+state));
-  record.fields.forEach(f=>meta.append(badge(FIELD[f]||f,"tag")));
-  const title=element("h2",record.title);title.id="reader-title";
-  readerHead.replaceChildren(meta,title,element("p",record.author+" · "+record.year,"reader-dates"));
+  const title=element("h2",record.title);title.id="reader-title";   // judul + penulis dan tahun karya terdahulu
+  readerHead.replaceChildren(title,element("p",record.author+" · "+record.year,"reader-dates"));
   readerToc.replaceChildren();readerBody.replaceChildren(historyDetail(record));showReader();
 }
 function openCard(entry) {

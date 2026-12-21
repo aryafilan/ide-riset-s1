@@ -329,3 +329,5 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Jendela pembaca tidak pernah menggulir sendiri; hanya panel isi (.reader-layout) yang menggulir.
    Mencegah scroll bar ganda akibat pembulatan piksel pada skala tampilan 125%/150%. */
 .reader, .reader-shell { overflow: hidden; }
+.reader-head h2 { margin: 0; }
+.reader-head .reader-dates { margin-top: 4px; }
