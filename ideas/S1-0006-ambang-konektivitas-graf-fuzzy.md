@@ -22,7 +22,7 @@ Suatu graf fuzzy dapat dipandang sebagai beberapa graf biasa berdasarkan ambang 
 - **Fokus analisis:** graf potongan $G_\alpha$ yang mempertahankan sisi dengan $\mu(u,v)\ge\alpha$.
 - **Keluaran:** jumlah dan ukuran komponen, status keterhubungan, dan ambang terakhir yang mempertahankan graf terhubung jika ada.
 
-Semua titik tetap dipertahankan dalam setiap potongan. Untuk $\alpha_1<\alpha_2$, himpunan sisi $G_{\alpha_2}$ merupakan subhimpunan sisi $G_{\alpha_1}$; mahasiswa dapat menggunakan hubungan ini untuk memeriksa hasil.
+Semua titik tetap dipertahankan dalam setiap potongan. Untuk $\alpha_1<\alpha_2$, himpunan sisi $G_{\alpha_2}$ merupakan subhimpunan sisi $G_{\alpha_1}$; hubungan ini berguna untuk memeriksa hasil perhitungan.
 
 ## Mengapa Masalah Ini Penting?
 
@@ -42,7 +42,7 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Bagaimana banyak dan ukuran komponen terhubung berubah ketika ambang keanggotaan sisi dinaikkan pada beberapa bentuk graf fuzzy?
 2. Pada ambang berapa graf fuzzy pertama kali terpecah, dan sisi mana yang menentukan ambang itu?

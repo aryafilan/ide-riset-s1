@@ -42,7 +42,7 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Pada daerah input mana perubahan fungsi keanggotaan dari segitiga ke trapesium paling mengubah keluaran sistem Mamdani?
 2. Seberapa besar selisih keluaran maksimum dan rata-rata kedua bentuk, dan bagaimana selisih itu dijelaskan dari aktivasi aturan?

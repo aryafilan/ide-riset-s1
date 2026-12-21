@@ -2565,7 +2565,7 @@
           "id": "RB-20942-P03",
           "title": "Kerugian akibat membulatkan solusi optimal menjadi bungkus utuh",
           "proposal": "Solusi Kuhn-Tucker umumnya berupa bilangan pecahan, padahal produksi dihitung per bungkus atau per adonan. Bandingkan tiga cara: membulatkan solusi kontinu ke bawah, membulatkan ke bilangan bulat terdekat lalu memeriksa kelayakan, dan mencari optimum bilangan bulat yang sebenarnya dengan enumerasi atau branch and bound pada model kecil. Ukur selisih keuntungan dan catat kasus ketika pembulatan melanggar kendala.",
-          "importance": "Mahasiswa dan pelaku usaha biasanya membulatkan hasil optimasi tanpa memeriksa akibatnya. Penelitian ini menunjukkan kapan pembulatan aman dan kapan merugikan, serta menjembatani pemrograman nonlinier dengan pemrograman bilangan bulat, dua topik yang jarang dipertemukan pada tingkat S1.",
+          "importance": "Hasil optimasi berupa pecahan sering langsung dibulatkan tanpa diperiksa akibatnya, baik di tugas kuliah maupun di usaha kecil. Penelitian ini menunjukkan kapan pembulatan aman dan kapan merugikan, sekaligus mempertemukan pemrograman nonlinier dengan pemrograman bilangan bulat.",
           "minimum_output": "Solusi kontinu dan solusi bilangan bulat untuk beberapa skenario ukuran adonan, tabel selisih keuntungan untuk setiap cara pembulatan, dan penjelasan kasus pembulatan yang tidak layak.",
           "origin": "agent",
           "status": "open",

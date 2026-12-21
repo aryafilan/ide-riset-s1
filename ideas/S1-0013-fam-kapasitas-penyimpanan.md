@@ -51,7 +51,7 @@ Sifat monoton pada butir terakhir adalah alat pemeriksaan; kontribusi utamanya a
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Bagaimana galat maksimum recall FAM max-min berkembang ketika pasangan pola ditambahkan satu per satu?
 2. Bagaimana tingkat tumpang tindih dan kepadatan pola memengaruhi kapasitas efektif $K^*$?
@@ -62,7 +62,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
+Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
 - **Kepadatan pola** — Apakah pola jarang (sedikit komponen bernilai tinggi) menghasilkan kapasitas lebih besar daripada pola rapat? Yang divariasikan: proporsi komponen bernilai positif.
 - **Dimensi input** — Bagaimana kapasitas efektif berubah ketika dimensi input diperbesar dengan skema pembentukan pola yang sama? Yang divariasikan: dimensi $n$.

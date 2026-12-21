@@ -51,7 +51,7 @@ Identitas pembaruan adalah akibat langsung sifat distributif minimum terhadap ma
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Kapan penambahan satu asosiasi baru tidak mengubah recall asosiasi lama pada FAM max-min?
 2. Elemen matriks mana yang berubah ketika satu asosiasi ditambahkan, dan kapan perubahan itu aktif pada input lama?
@@ -62,7 +62,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
+Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
 - **Penambahan beruntun** — Bagaimana dampak menumpuk jika beberapa kandidat ditambahkan berurutan, bukan satu per satu dari memori awal? Kaitkan dengan [S1-0013](S1-0013-fam-kapasitas-penyimpanan.md). Yang divariasikan: jumlah dan urutan pembaruan.
 - **Kestabilan dengan toleransi** — Jika kestabilan persis terlalu ketat, berapa banyak kandidat yang lolos ketika perubahan recall boleh hingga $\varepsilon$? Yang divariasikan: nilai toleransi $\varepsilon$.

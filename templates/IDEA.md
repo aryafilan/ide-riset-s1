@@ -51,7 +51,7 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. [Pertanyaan yang dapat dijawab dengan contoh kecil, pembuktian terbatas, atau eksperimen terkontrol.]
 2. [Pertanyaan tentang faktor atau kondisi yang memengaruhi hasil.]
@@ -62,7 +62,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-[Satu kalimat pengantar: cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.]
+[Satu kalimat pengantar, misalnya: cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.]
 
 - **[Nama cabang]** — [pertanyaan yang ingin dijawab]. Yang divariasikan: [parameter/kondisi].
 - **[Nama cabang]** — [pertanyaan]. Yang divariasikan: [parameter/kondisi].

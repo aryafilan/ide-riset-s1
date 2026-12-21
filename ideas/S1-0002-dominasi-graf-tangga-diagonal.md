@@ -51,7 +51,7 @@ Bilangan dominasi graf tangga tanpa pintasan sudah dikenal di literatur dan dipa
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Berapa bilangan dominasi eksak graf tangga untuk beberapa pola sisi pintasan pada ukuran kecil, dan pola periodik apa yang muncul?
 2. Untuk pola pintasan mana batas atas konstruktif dan batas bawah dapat dibuktikan bertemu sehingga diperoleh rumus umum?
@@ -63,7 +63,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
+Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
 - **Graf dasar lain** — Apakah pola penghematan serupa muncul pada graf prisma (dua siklus), kisi tiga baris, atau tangga Möbius? Yang divariasikan: graf dasar.
 - **Acak dibandingkan teratur** — Apakah sejumlah pintasan yang ditempatkan acak menghemat lebih sedikit daripada pola teratur dengan jumlah sisi sama? Yang divariasikan: cara penempatan.

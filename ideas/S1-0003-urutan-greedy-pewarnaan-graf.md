@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Mahasiswa dapat mempelajari pewarnaan titik melalui satu algoritma yang sama, tetapi memasukkan titik dalam urutan yang berbeda. Fokusnya adalah kondisi yang menyebabkan hasil berbeda, bukan sekadar menjalankan algoritma.
+Pewarnaan greedy memberi warna pada titik satu per satu, selalu dengan warna terkecil yang masih boleh dipakai. Algoritmanya sama dan grafnya sama, tetapi banyak warna yang dihasilkan bisa berbeda hanya karena titik diproses dalam urutan lain. Yang menarik bukan menjalankan algoritmanya, melainkan memahami kapan dan mengapa urutan itu berpengaruh.
 
 ## Objek Penelitian
 
@@ -42,7 +42,7 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Pada kelas graf apa urutan titik mengubah banyak warna yang dihasilkan pewarnaan greedy, dan seberapa besar perbedaannya?
 2. Apakah urutan derajat menurun selalu lebih baik daripada urutan acak, atau ada kelas graf yang justru sebaliknya?

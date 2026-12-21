@@ -51,7 +51,7 @@ Hubungan urutan antara kedua operator adalah fakta dasar yang dipakai sebagai ko
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Pada konfigurasi pola apa pilihan t-norm minimum atau perkalian mengubah galat rekonstruksi FAM?
 2. Mengapa kedua operator memberi keluaran identik pada pola biner, dan seberapa jauh kesamaan itu bertahan bila pola mulai bernilai pecahan?
@@ -62,7 +62,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
+Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
 - **T-norm Łukasiewicz** — Bagaimana $T_L(u,v)=\max(0,u+v-1)$, yang lebih kecil lagi, mengubah galat dibandingkan minimum dan perkalian? Yang divariasikan: jenis t-norm.
 - **Encoding dan recall terpisah** — Tahap mana yang lebih menentukan perbedaan galat? Gunakan desain $2\times 2$: encoding min/product dan recall min/product. Yang divariasikan: operator pada tiap tahap.

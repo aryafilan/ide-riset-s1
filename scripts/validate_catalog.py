@@ -34,6 +34,8 @@ HEADINGS_V2 = (
 )
 # Label proses/asal ide yang tidak boleh muncul di uraian publik (di luar Riwayat Revisi).
 META_PHRASES = re.compile(r"gagasan usulan|usulan awal|bank ide|ide pemilik|berasal dari ide|rancangan ini", re.IGNORECASE)
+# Narasi yang menyuruh atau menggambarkan apa yang dilakukan mahasiswa ("mahasiswa dapat ...").
+STUDENT_NARRATION = re.compile(r"\bmahasiswa\s+(?:dapat|diharapkan|memilih|cukup|perlu|harus|akan|tidak hanya|bisa|boleh|sebaiknya|wajib|mampu|diminta|mempelajari|mencari|membandingkan|menghitung|menyusun|mengerjakan)\b|\bdiharapkan\s+mahasiswa\b", re.IGNORECASE)
 GLANCE_LABELS = ("**Masalah:**", "**Kontribusi:**", "**Penerapan:**", "**Ruang eksplorasi:**")
 # Potongan teks template yang menandakan bagian belum diisi.
 PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1", "[Judul menyebut objek", "[Bidang penerapan]")
@@ -126,6 +128,8 @@ def main():
         bad = sorted(set(math_problems(body)))
         if bad:
             errors.append(f"{prefix}: math outside LaTeX in Markdown: {bad[:8]}")
+        for found in sorted({m.group(0).lower() for m in STUDENT_NARRATION.finditer(public)}):
+            errors.append(f"{prefix}: describe the research, not what students do: '{found}'")
         for found in sorted({m.group(0).lower() for m in META_PHRASES.finditer(public)}):
             errors.append(f"{prefix}: process/meta phrase in public text: '{found}'")
         for key in TEXT_FIELDS + ("contribution",):

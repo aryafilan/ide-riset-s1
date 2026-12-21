@@ -51,7 +51,7 @@ Fakta bahwa jumlah seluruh $N_k$ sama dengan $\binom{|V|}{2}$ dan bahwa lintasan
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Bagaimana rumus banyak pasangan titik pada setiap jarak, $N_k$, dinyatakan dari panjang batang dan vektor banyak cabang?
 2. Bagaimana sebaran jarak berubah ketika cabang dipindahkan dari ujung ke tengah batang dengan banyak titik tetap?
@@ -62,7 +62,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
+Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
 - **Cabang bertingkat** — Bagaimana rumus berubah jika cabang dapat memiliki cabang lagi (pohon dengan kedalaman cabang dua)? Yang divariasikan: kedalaman cabang.
 - **Sebaran sama, pohon berbeda** — Adakah dua pohon tak isomorfik dengan sebaran jarak yang persis sama, dan berapa ukuran terkecilnya? Yang divariasikan: banyak titik.

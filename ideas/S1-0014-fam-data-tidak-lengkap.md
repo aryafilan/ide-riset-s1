@@ -51,7 +51,7 @@ Batas interval bersifat deterministik, bukan model probabilistik; kontribusinya 
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Bagaimana batas bawah dan atas keluaran FAM dihitung bila sebagian komponen input hilang, dan mengapa batas itu valid?
 2. Bagaimana banyak dan letak komponen yang hilang memengaruhi lebar interval keluaran?
@@ -62,7 +62,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
+Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
 - **Kehilangan terarah** — Apakah hilangnya komponen bernilai tinggi memperlebar interval jauh lebih besar daripada kehilangan acak dengan jumlah sama? Yang divariasikan: lokasi komponen yang hilang.
 - **Imputasi dari data latih** — Apakah pengisian dengan median komponen pada data latih lebih baik daripada nol atau 0.5, tanpa memakai data lengkap uji? Yang divariasikan: aturan imputasi.

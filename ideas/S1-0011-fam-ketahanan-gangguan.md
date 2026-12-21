@@ -51,7 +51,7 @@ Sifat pada butir terakhir dipakai sebagai kontrol, bukan diklaim sebagai temuan.
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Bagaimana tingkat dan arah gangguan pada vektor input memengaruhi galat recall FAM max-min dengan matriks memori tetap?
 2. Bagaimana galat bawaan memori pada input bersih dipisahkan dari galat tambahan akibat gangguan?
@@ -62,7 +62,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
+Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
 - **Arah gangguan** — Apakah gangguan yang hanya menurunkan nilai lebih merusak daripada gangguan yang hanya menaikkan nilai pada besar yang sama? Yang divariasikan: tanda gangguan.
 - **Gangguan terarah** — Apakah mengganggu hanya komponen yang mencapai maksimum pada recall lebih berbahaya daripada gangguan acak pada jumlah komponen yang sama? Yang divariasikan: lokasi komponen yang diganggu.

@@ -13,7 +13,7 @@
 
 ## Inti Ide
 
-Mahasiswa tidak hanya membandingkan hasil dua algoritma, tetapi mencari karakteristik data yang menyebabkan greedy berkinerja baik atau buruk terhadap solusi optimal pada knapsack 0–1.
+Algoritma greedy untuk knapsack 0–1 memilih barang dengan rasio nilai per bobot tertinggi lebih dulu. Cara ini cepat dan sering tepat, tetapi ada kalanya hasilnya jauh dari optimal. Yang dicari adalah ciri data yang membuat greedy berhasil atau gagal, bukan sekadar membandingkan hasil dua algoritma.
 
 ## Objek Penelitian
 
@@ -42,7 +42,7 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Pada pola data apa algoritma greedy rasio nilai per bobot memberi solusi optimal pada knapsack 0–1, dan kapan hasilnya jauh dari optimal?
 2. Bagaimana proporsi kapasitas terhadap total bobot memengaruhi kualitas solusi greedy?

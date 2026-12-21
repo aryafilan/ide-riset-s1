@@ -42,7 +42,7 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Seberapa besar bobot satu sisi boleh berubah sebelum lintasan terpendek antara dua titik berganti?
 2. Sisi mana pada lintasan terpendek yang paling sensitif terhadap perubahan bobot, dan bagaimana kepekaannya dihitung tanpa mencoba semua nilai?

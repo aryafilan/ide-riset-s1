@@ -50,7 +50,7 @@ Sifat bahwa hanya jembatan yang dapat memisahkan pasangan titik sudah dikenal da
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih satu, lalu menyempitkannya bersama pembimbing.
+Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
 1. Bagaimana sebaran $A(e)$ dan $B(e)$ pada pohon, siklus, graf tangga, dan graf acak terhubung, dan pada kelas mana peringkat sisi menurut kedua ukuran paling berbeda?
 2. Sisi mana pada jaringan jalan suatu kecamatan yang paling memperpanjang perjalanan bila ditutup, dan apakah sisi itu sama dengan sisi yang memutus wilayah?
@@ -62,7 +62,7 @@ Setiap pertanyaan berikut dapat menjadi fokus satu skripsi. Mahasiswa memilih sa
 
 ## Arah Eksplorasi
 
-Cabang berikut dikerjakan setelah pertanyaan pilihan terjawab; mahasiswa cukup memilih satu atau dua.
+Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
 - **Penghapusan beberapa sisi** — Bagaimana dampak berubah bila dua sisi terputus bersamaan, misalnya karena banjir di satu kawasan? Yang divariasikan: banyak dan letak sisi yang dihapus.
 - **Ukuran gabungan** — Setelah kedua ukuran dipahami terpisah, adakah cara menggabungkannya tanpa menyembunyikan jenis kerusakan? Yang divariasikan: bobot penggabungan.

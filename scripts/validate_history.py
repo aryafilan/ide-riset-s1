@@ -7,6 +7,7 @@ import sys
 from urllib.parse import urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from math_check import problems as math_problems
+STUDENT_NARRATION = re.compile(r"\bmahasiswa\s+(?:dapat|diharapkan|memilih|cukup|perlu|harus|akan|tidak hanya|bisa|boleh|sebaiknya|wajib|mampu|diminta|mempelajari|mencari|membandingkan|menghitung|menyusun|mengerjakan)\b|\bdiharapkan\s+mahasiswa\b", re.IGNORECASE)
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {"graf", "kombinatorika", "optimasi", "fuzzy"}
@@ -108,6 +109,7 @@ def main():
             check(all(valid_text(e[k]) for k in ("title","proposal","importance","minimum_output")),f"{eid}: missing description")
             check(not re.search(r"\banalisis\b",str(e["title"]),re.IGNORECASE),f"{eid}: extension title must not use the word 'Analisis'")
             for k in ("title","proposal","importance","minimum_output"):
+                check(not STUDENT_NARRATION.search(str(e.get(k,""))),f"{eid}: describe the research, not what students do ({k})")
                 bad=sorted(set(math_problems(e.get(k,""))))
                 check(not bad,f"{eid}: math outside LaTeX in {k}: {bad[:6]}")
             check(e["origin"] in ORIGINS,f"{eid}: origin invalid")
