@@ -81,7 +81,7 @@ Setelah tersimpan, laporkan ID, judul, status, kategori utama, link berkas, dan 
 
 ## 5. Pengembangan Penelitian Terdahulu
 
-Bila ide berawal dari skripsi yang sudah dikerjakan, baca [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md) dan catat arah pada `history/catalog.json`. Jika arah dipromosikan menjadi ide S1 lengkap, gunakan prosedur di atas lalu isi `idea_id` pada arah terkait. Simpan kedua perubahan dalam commit yang sama bila memungkinkan. Jalankan juga `python scripts/validate_history.py`.
+Bila ide berawal dari skripsi yang sudah dikerjakan, baca [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md) dan catat arah pada `history/catalog.json`. Arah harus mayor tetapi terjangkau dan saling berbeda jenis (lihat bagian Mutu Arah Pengembangan di HISTORY-GUIDELINES.md; contoh `RB-20942` dengan empat arah). Nomor arah dan lencana jumlah dibuat otomatis oleh situs, jadi jangan ditulis di data. Jika arah dipromosikan menjadi ide S1 lengkap, gunakan prosedur di atas lalu isi `idea_id` pada arah terkait. Simpan kedua perubahan dalam commit yang sama bila memungkinkan. Jalankan juga `python scripts/validate_history.py`.
 
 ## 6. Etika Kontribusi Publik
 

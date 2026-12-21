@@ -36,7 +36,7 @@ Semua penelitian di riwayat merupakan karya yang telah dikerjakan. Status pada t
 | **Selesai** | Tidak ada arah pengembangan aktif yang tercatat. Daftar pengembangan kosong atau seluruh arah sudah ditutup. |
 | **Bisa Dikembangkan** | Sedikitnya satu arah pengembangan berstatus `open`. |
 
-Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan menyimpan atau mengubah label secara manual. Suatu karya berstatus selesai dapat sewaktu-waktu menjadi bisa dikembangkan bila pemilik atau agent menemukan arah yang konkret. Jangan memaksakan arah pengembangan hanya demi memberi semua karya status tersebut.
+Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan menyimpan atau mengubah label secara manual. Suatu karya berstatus selesai dapat sewaktu-waktu menjadi bisa dikembangkan bila pemilik atau agent menemukan arah yang konkret. Jangan memaksakan arah pengembangan hanya demi memberi semua karya status tersebut. Bila suatu karya memiliki dua arah terbuka atau lebih, situs menambahkan lencana angka pada label dan memberi setiap arah kotak berwarna dengan label **Arah n**; jangan menulis angka atau nomor arah secara manual di data.
 
 ## Ketika Muncul Ide Lanjutan
 
@@ -47,6 +47,17 @@ Status dihitung langsung dari `extensions` di `history/catalog.json`. Jangan men
 5. Jika arah ditutup (telah dikerjakan, ditolak, digabung dengan arah lain, atau ditunda tanpa rencana aktif), ubah `status` menjadi `closed`, tambahkan `closed_reason` dan perbarui tanggal. Jangan menghapus riwayat. Jika penelitian lanjutan sudah terdaftar sebagai skripsi baru di riwayat, catat `result_record_id` bila relevan. Status judul kembali **Selesai** setelah tidak ada arah aktif.
 6. Jika pemilik mengusulkan kembali arah yang ditutup, ubah status arah yang sama ke `open`, simpan alasan/perubahan melalui riwayat Git, dan perbarui tanggal. Jangan mengarang keputusan pemilik atau mengklaim seseorang telah mengambil judul.
 7. Jalankan validator, baca HEAD aktual, simpan perubahan pada GitHub dan verifikasi situs setelah deployment. Operasi riwayat tidak mengubah isi penelitian yang sudah selesai atau menyatakan bahwa hasil lama benar tanpa telaah.
+
+## Mutu Arah Pengembangan
+
+Arah pengembangan yang baik bersifat **mayor tetapi terjangkau**: mengubah pertanyaan atau struktur model, bukan sekadar mengganti data, kasus, indeks, atau parameter, namun tetap dapat diselesaikan mahasiswa S1 dengan alat yang sudah dikenalnya. Satu karya boleh memiliki hingga sekitar empat arah, dan setiap arah harus berbeda jenisnya, misalnya:
+
+1. **Menafsirkan ulang hasil** yang sebenarnya sudah dihitung menjadi panduan keputusan (contoh: pengali Kuhn-Tucker sebagai harga bayangan sumber daya).
+2. **Mengganti asumsi yang tidak realistis** sehingga sifat model berubah (contoh: harga jual yang turun bila produksi bertambah membuat model benar-benar nonlinier).
+3. **Menguji jarak antara solusi teoretis dan praktik** (contoh: kerugian akibat membulatkan solusi pecahan menjadi bilangan bulat).
+4. **Memasukkan ketidakpastian atau sudut pandang lain** (contoh: rencana produksi dengan skenario permintaan).
+
+Contoh lengkapnya adalah `RB-20942`. Setiap arah tetap memuat `title`, `proposal`, `importance`, dan `minimum_output` yang jelas; `importance` menjelaskan mengapa arah itu mayor, dan `minimum_output` menjaga agar tetap terjangkau.
 
 ## Penulisan Matematika
 
