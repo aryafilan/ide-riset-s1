@@ -169,3 +169,19 @@
 /* Lencana jumlah arah pengembangan (hanya bila lebih dari satu). */
 .history-status { display: inline-flex; align-items: center; gap: 6px; }
 .count-badge { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; font-size: .72rem; font-weight: 800; line-height: 1; background: var(--status-dev-fg, #215a42); color: var(--status-dev-bg, #e6f3e9); }
+
+/* Setiap arah pengembangan diberi warna latar bergantian dan nomor "Arah n",
+   supaya beberapa arah tidak terbaca sebagai satu uraian panjang. */
+:root { --arah-1-bg: #eef6f0; --arah-1-line: #5f9e7a; --arah-2-bg: #edf3fb; --arah-2-line: #5b86b8;
+        --arah-3-bg: #fbf4e8; --arah-3-line: #c18a3c; --arah-4-bg: #f4effa; --arah-4-line: #8b6bb8; }
+:root[data-theme="dark"] { --arah-1-bg: #1d2a23; --arah-1-line: #6fb58c; --arah-2-bg: #1c2532; --arah-2-line: #6f9bd0;
+        --arah-3-bg: #2c251a; --arah-3-line: #d29d50; --arah-4-bg: #261f30; --arah-4-line: #a687d1; }
+.history-proposal-list { counter-reset: arah; gap: 10px; }
+.history-proposal { counter-increment: arah; padding: 10px 12px; border-left-width: 4px; }
+.history-proposal:nth-child(4n+1) { background: var(--arah-1-bg); border-color: var(--arah-1-line); }
+.history-proposal:nth-child(4n+2) { background: var(--arah-2-bg); border-color: var(--arah-2-line); }
+.history-proposal:nth-child(4n+3) { background: var(--arah-3-bg); border-color: var(--arah-3-line); }
+.history-proposal:nth-child(4n+4) { background: var(--arah-4-bg); border-color: var(--arah-4-line); }
+.history-proposal-list:has(> .history-proposal:nth-child(2)) .history-proposal::before {
+  content: "Arah " counter(arah); display: block; margin-bottom: 3px; font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+.history-proposal.closed { background: var(--soft); border-color: var(--proposal-closed-line, #b7c2bc); }
