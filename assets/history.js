@@ -27,7 +27,13 @@ function link(label, href) {
 }
 function statusLabel(record) {
   const n=record.extensions.filter(p=>p.status==="open").length;
-  return n ? "Bisa Dikembangkan"+(n>1?" ("+n+")":"") : "Selesai";   // angka hanya bila usulan lebih dari satu
+  return n ? "Bisa Dikembangkan" : "Selesai";
+}
+function statusNode(record) {   // label status + lencana angka bila arah pengembangan lebih dari satu
+  const n=record.extensions.filter(p=>p.status==="open").length;
+  const node=el("span",statusLabel(record),"history-status "+statusOf(record));
+  if(n>1){const c=el("span",String(n),"count-badge");c.title=n+" arah pengembangan terbuka";c.setAttribute("aria-label",n+" arah pengembangan");node.append(c);}
+  return node;
 }
 function recordNode(record) {
   const box=el("details",null,"history-record");
@@ -39,7 +45,7 @@ function recordNode(record) {
   author.append(el("span",String(record.year),"history-year"));
   const fields=el("span",null,"history-fields");
   record.fields.forEach(f=>fields.append(el("span",FIELDS[f],"history-field")));
-  row.append(title,author,fields,el("span",statusLabel(record),"history-status "+statusOf(record)),prefs.pinButton(record.id,record.title),el("span",record.summary,"history-preview"));
+  row.append(title,author,fields,statusNode(record),prefs.pinButton(record.id,record.title),el("span",record.summary,"history-preview"));
   prefs.bindCardSummary(row,()=>openHistoryCard(record));
   box.append(row,recordDetail(record));return box;
 }
@@ -142,7 +148,7 @@ function setReaderFullscreen(full){
 fullscreenButton.addEventListener("click",()=>setReaderFullscreen(!reader.classList.contains("reader-fullscreen")));
 function openHistoryReader(record){
   readerHash="#"+record.id;
-  const meta=el("div",null,"card-meta");meta.append(el("span",statusLabel(record),"history-status "+statusOf(record)));
+  const meta=el("div",null,"card-meta");meta.append(statusNode(record));
   record.fields.forEach(f=>meta.append(el("span",FIELDS[f]||f,"tag")));
   const title=el("h2",record.title);title.id="reader-title";
   readerHead.replaceChildren(meta,title,el("p",record.author+" · "+record.year,"reader-dates"));

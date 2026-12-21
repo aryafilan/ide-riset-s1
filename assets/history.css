@@ -165,3 +165,7 @@
 .reader.history-reader .history-detail p { line-height: 1.55; font-size: .97rem; }
 @media (max-width: 620px) { .reader.history-reader .history-detail { padding: 12px 14px; gap: 14px; } }
 .history-proposal h4 { font-size: .74rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; opacity: .72; margin: 10px 0 2px; }
+
+/* Lencana jumlah arah pengembangan (hanya bila lebih dari satu). */
+.history-status { display: inline-flex; align-items: center; gap: 6px; }
+.count-badge { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; font-size: .72rem; font-weight: 800; line-height: 1; background: var(--status-dev-fg, #215a42); color: var(--status-dev-bg, #e6f3e9); }

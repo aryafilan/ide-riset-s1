@@ -145,7 +145,8 @@ function entryNode(entry) {
   const fields=element("span",null,"history-fields");
   d.fields.forEach(f=>fields.append(element("span",FIELD[f]||f,"history-field")));
   const n=entry.kind==="history"?d.extensions.filter(p=>p.status==="open").length:0;
-  const label=element("span",STATUS[state]+(n>1?" ("+n+")":""),"history-status "+state);   // angka hanya bila usulan lebih dari satu
+  const label=element("span",STATUS[state],"history-status "+state);
+  if(n>1){const c=element("span",String(n),"count-badge");c.title=n+" arah pengembangan terbuka";c.setAttribute("aria-label",n+" arah pengembangan");label.append(c);}   // lencana angka hanya bila lebih dari satu
   label.title={new:"Ide baru yang belum pernah diteliti",developable:"Penelitian terdahulu yang masih bisa dilanjutkan",completed:"Penelitian terdahulu yang belum punya arah lanjutan",archived:"Ide yang sudah diarsipkan"}[state];
   row.append(title,author,fields,label,prefs.pinButton(d.id,d.title),element("span",d.summary,"history-preview"));
   prefs.bindCardSummary(row,()=>openCard(entry));
