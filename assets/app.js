@@ -169,7 +169,8 @@ function refreshCounts() {
 function render() {
   if(!loaded) return;
   const expanded=new Set([...cards.querySelectorAll("details[open]")].map(n=>n.id));
-  const filtered=entries.filter(matches);
+  // Judul yang dipin (tersimpan lokal di browser ini) selalu di atas; urutan lain tidak berubah.
+  const filtered=entries.filter(matches).map((e,i)=>[e,i]).sort((a,b)=>(prefs.hasPin(b[0].data.id)-prefs.hasPin(a[0].data.id))||(a[1]-b[1])).map(x=>x[0]);
   cards.replaceChildren();
   if(filtered.length){
     const heading=element("div",null,"history-headings");
@@ -195,7 +196,7 @@ function syncPinFilter() {
 }
 function resetInputs() {search.value="";status.value="all";year.value="all";pinnedOnly=false;syncPinFilter();chooseField("all");}
 pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
-document.addEventListener("catalog-pins-change",()=>{syncPinFilter();if(pinnedOnly)render();});
+document.addEventListener("catalog-pins-change",()=>{syncPinFilter();render();});   // pin memindahkan judul ke atas
 document.addEventListener("catalog-view-change",()=>prefs.syncCatalogView(cards));
 fieldOptions.addEventListener("click",event=>{
   const button=event.target.closest("button[data-field]");if(!button)return;chooseField(button.dataset.field);render();

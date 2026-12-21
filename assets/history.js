@@ -115,7 +115,8 @@ function matches(record) {
 function render() {
   if(!loaded) return;
   const expanded=new Set([...list.querySelectorAll("details[open]")].map(n=>n.id));
-  const shown=records.filter(matches);
+  // Judul yang dipin selalu di atas; urutan lain tidak berubah.
+  const shown=records.filter(matches).map((r,i)=>[r,i]).sort((a,b)=>(prefs.hasPin(b[0].id)-prefs.hasPin(a[0].id))||(a[1]-b[1])).map(x=>x[0]);
   const headings=el("div",null,"history-headings");
   headings.append(el("span","Judul Penelitian"),el("span","Penulis · Tahun"),el("span","Bidang"),el("span","Pengembangan"),prefs.pinHeading());
   list.replaceChildren();
@@ -135,7 +136,7 @@ function render() {
 function syncPinFilter(){prefs.updatePinFilter(pinFilter,records.filter(r=>prefs.hasPin(r.id)).length,pinnedOnly);}
 function resetInputs() { search.value="";field.value="all";year.value="all";state.value="all";pinnedOnly=false;syncPinFilter(); }
 pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
-document.addEventListener("catalog-pins-change",()=>{syncPinFilter();if(pinnedOnly)render();});
+document.addEventListener("catalog-pins-change",()=>{syncPinFilter();render();});   // pin memindahkan judul ke atas
 document.addEventListener("catalog-view-change",()=>prefs.syncCatalogView(list));
 const reader=document.getElementById("reader"),readerHead=document.getElementById("reader-head"),readerBody=document.getElementById("reader-body"),readerLayout=document.getElementById("reader-layout"),fullscreenButton=document.getElementById("reader-fullscreen");
 let readerHash="",lastFocus=null;
