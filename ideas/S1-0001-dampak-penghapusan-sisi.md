@@ -13,9 +13,9 @@
 
 ## Sekilas
 
-- **Masalah:** Sisi yang hilang dapat memutus hubungan atau memperpanjang rute pengganti.
-- **Penerapan:** Jalan, jaringan komputer, angkutan umum, dan distribusi barang.
-- **Ruang eksplorasi:** Letak cabang pada siklus, sisi cadangan, panjang sisi, dan dua sisi yang gagal.
+- **Masalah:** Satu ruas ditutup. Sebagian pasangan titik terputus; pasangan lain harus memutar. Apa yang menentukan besar kedua akibat itu?
+- **Penerapan:** Menilai gangguan pada jalan, jaringan komputer, angkutan umum, dan distribusi barang.
+- **Ruang eksplorasi:** Letak cabang pada siklus, sisi cadangan, panjang ruas, dan dua sisi yang gagal.
 
 ## Masalah Penelitian
 
@@ -131,3 +131,4 @@ Pada data jalan, apakah jarak diukur dengan banyak ruas atau panjang ruas? Pilih
 - 2026-12-22 — Dirumuskan ulang dengan narasi masalah yang lebih runtut, Sekilas, kontribusi, usulan rumusan masalah, arah eksplorasi, contoh numerik, dan pengujian pada jaringan nyata; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.
 - 2026-12-22 — Ditulis ulang agar lebih mudah dibaca: kalimat dipendekkan, kedua kerugian diberi nama sejak awal, simbol dipakai setelah dikenalkan, dan usulan rumusan masalah diarahkan ke keluarga graf berparameter.
 - 2026-12-22 — Fokus diarahkan pada ukuran dan letak cabang; akibat penghapusan jembatan dan sisi lain dipisahkan secara tegas.
+- 2026-12-22 — Sekilas dipadatkan dengan contoh penutupan ruas dan pertanyaan tentang dua akibatnya.
