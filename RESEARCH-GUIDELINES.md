@@ -25,6 +25,8 @@ Satu ide adalah wilayah masalah, bukan satu rumusan skripsi. Karena itu berkas i
 
 **Kriteria minat pembimbing.** Bank ide ini hanya memuat ide dengan aplikasi dunia nyata yang jelas dan dapat diujicobakan pada data atau kasus nyata. Kombinatorika tetap termasuk bidang pemilik, tetapi teka-teki pencacahan murni yang menariknya hanya bagi komunitas kombinatorika (misalnya menghitung string biner dengan pola terlarang tanpa konteks penerapan) tidak dicatat. Sebelum mencatat ide, tanyakan: masalah nyata apa yang dijawab, data atau kasus apa yang dapat dipakai untuk mengujinya, dan apakah hasilnya mengubah suatu keputusan.
 
+**Kontribusi harus matematis.** Ide bukan penerapan metode untuk menghasilkan satu keluaran (satu rute, satu jadwal, satu peringkat), karena di situ matematika hanya menjadi alat. Inti ide adalah suatu **keluarga objek matematis dengan parameter**: besaran yang diamati ketika parameter divariasikan, pola yang muncul, lalu rumus, batas, karakterisasi, atau contoh penyangkal yang dibuktikan sejauh mungkin. Komputasi dipakai untuk menjelajah parameter dan menyusun dugaan, bukan sebagai hasil akhir. Data nyata berperan sebagai motivasi dan bahan uji bagi hasil matematis tersebut. Contoh yang sesuai: S1-0013 (kapasitas FAM terhadap tumpang tindih pola) dan S1-0002 (penghematan dominasi terhadap pola sisi pintasan).
+
 ### Masalah, Kontribusi, dan Ruang Eksplorasi
 
 Mahasiswa memilih topik dari tiga hal: masalah apa yang belum jelas, apa yang akan ia hasilkan, dan ke mana ia dapat melangkah setelah itu. Ketiganya harus tampak di awal berkas melalui kotak **Sekilas**, sebelum pengantar teori.
