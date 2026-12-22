@@ -688,9 +688,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-82297-P02",
+          "title": "Standar antropometri WHO sebagai pembanding wajib",
+          "proposal": "Stunting didefinisikan dari skor-$z$ tinggi badan menurut umur, yaitu $\\text{HAZ} < -2$ terhadap standar WHO, sehingga umur merupakan variabel yang menentukan. Hitung skor-$z$ setiap balita dari data yang tersedia, terapkan aturan WHO secara langsung, lalu bandingkan dengan keluaran FAM. Periksa kasus yang diklasifikasikan berbeda dan jelaskan peran variabel berat lahir dan panjang lahir yang tidak dipakai dalam definisi WHO.",
+          "importance": "Tanpa pembanding ini, tidak jelas apa yang ditambahkan FAM terhadap aturan baku yang sudah ada. Jika FAM hanya mendekati aturan WHO, nilainya terbatas. Jika FAM menangkap risiko yang belum tampak pada skor-$z$, misalnya dari riwayat lahir, nilainya justru besar. Kedua kemungkinan itu merupakan temuan penting.",
+          "minimum_output": "Skor-$z$ dan klasifikasi WHO setiap balita, tabel kesesuaian dengan keluaran FAM, dan pembahasan kasus yang berbeda.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-82297-P03",
+          "title": "Kapasitas penyimpanan aturan dan gangguan silang",
+          "proposal": "Dengan pengodean correlation-product $M = \\mathbf{a}^{\\top}\\mathbf{b}$, pemanggilan satu aturan menghasilkan $h(A)\\,\\mathbf{b}$, sehingga pemanggilan sempurna jika himpunan masukan normal ($h(A) = 1$). Ketika banyak aturan digabung dengan operasi maksimum, aturan-aturan saling mengganggu. Uji pemanggilan setiap aturan yang tersimpan, hitung proporsi aturan yang dipanggil kembali dengan benar, dan hubungkan proporsi itu dengan kemiripan antarmasukan.",
+          "importance": "Akurasi $77{,}55\\%$ mungkin sebagian berasal dari gangguan silang antaraturan, bukan dari kekurangan variabel. Arah ini menghubungkan penelitian terapan dengan kajian matematis FAM pada usulan topik S1-0011 sampai S1-0015.",
+          "minimum_output": "Bukti sifat pemanggilan satu aturan, proporsi pemanggilan benar pada data stunting, dan analisis hubungannya dengan kemiripan antarmasukan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-82297-P04",
+          "title": "Kelas tidak seimbang: kepekaan terhadap balita berisiko",
+          "proposal": "Dari 53 balita, kelompok berisiko kemungkinan jauh lebih kecil, sehingga akurasi dapat tinggi meskipun banyak balita berisiko tidak terdeteksi. Hitung kepekaan, spesifisitas, dan nilai prediksi positif. Gunakan derajat keanggotaan keluaran sebagai skor, geser ambang keputusan untuk memperoleh kurva ROC, lalu pilih ambang yang memprioritaskan kepekaan.",
+          "importance": "Dalam penapisan stunting, melewatkan balita berisiko jauh lebih merugikan daripada salah menandai balita sehat. Mengganti winner-take-all dengan ambang yang dapat diatur mengubah alat klasifikasi menjadi alat penapisan yang sesuai dengan kebutuhan posyandu.",
+          "minimum_output": "Matriks konfusi, kepekaan, spesifisitas, kurva ROC beserta luas di bawah kurva, dan rekomendasi ambang.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-76088",
@@ -726,9 +762,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-76088-P02",
+          "title": "Kekontinuan-tri dan topologi gabungan",
+          "proposal": "Bandingkan kekontinuan pada ruang topologi-tri dengan kekontinuan terhadap topologi gabungan, yaitu topologi terkecil yang memuat $\\tau_1 \\cup \\tau_2 \\cup \\tau_3$, dan terhadap irisan $\\tau_1 \\cap \\tau_2 \\cap \\tau_3$. Buktikan implikasi yang berlaku dan bangun contoh penyangkal untuk implikasi yang tidak berlaku. Tentukan syarat agar kekontinuan-tri setara dengan kekontinuan biasa terhadap salah satu topologi tersebut.",
+          "importance": "Jika kekontinuan-tri setara dengan kekontinuan terhadap satu topologi tunggal, banyak teorema dapat diturunkan langsung dari teori topologi fuzzy biasa. Jika tidak setara, contoh penyangkal menunjukkan apa yang benar-benar baru. Kedua hasil itu memperjelas kedudukan konsep ini.",
+          "minimum_output": "Teorema implikasi antara kekontinuan-tri dan kekontinuan terhadap topologi gabungan dan irisan, beserta contoh penyangkal untuk setiap implikasi yang gagal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76088-P03",
+          "title": "Penjelajahan komputasional pada himpunan berhingga",
+          "proposal": "Pada himpunan berhingga kecil dengan nilai keanggotaan terbatas, misalnya $X = \\{a, b\\}$ dan keanggotaan di $\\{0, \\tfrac{1}{2}, 1\\}$, semua topologi fuzzy dapat dienumerasi dengan program. Enumerasi semua tripel topologi dan semua fungsi antara dua ruang kecil, lalu uji dugaan-dugaan tentang kekontinuan secara menyeluruh. Gunakan hasilnya untuk menemukan contoh penyangkal dan menyusun dugaan baru yang kemudian dibuktikan.",
+          "importance": "Kajian topologi fuzzy biasanya hanya memakai pembuktian manual, sehingga contoh penyangkal sulit ditemukan. Enumerasi berhingga memberi alat yang sistematis untuk menguji dugaan sebelum dibuktikan, dan banyak topologi fuzzy pada himpunan kecil itu sendiri merupakan hasil kombinatorika yang menarik.",
+          "minimum_output": "Program enumerasi yang terdokumentasi, banyak topologi fuzzy dan tripel topologi pada beberapa himpunan kecil, serta daftar dugaan yang terverifikasi atau tersangkal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76088-P04",
+          "title": "Komposisi dan ruang hasil kali",
+          "proposal": "Buktikan atau sangkal bahwa komposisi dua fungsi fuzzy kontinu-tri kembali kontinu-tri, dan definisikan topologi-tri hasil kali pada $X \\times Y$ sedemikian sehingga proyeksi kontinu-tri. Periksa apakah sifat universal hasil kali berlaku, yaitu fungsi ke ruang hasil kali kontinu-tri jika dan hanya jika setiap komponennya kontinu-tri.",
+          "importance": "Komposisi dan hasil kali adalah sifat struktural yang diharapkan dari konsep kekontinuan yang baik. Jika salah satunya gagal, definisi kekontinuan-tri perlu dipertanyakan. Arah ini melengkapi penelitian asal dengan teorema yang menentukan apakah konsep tersebut layak dikembangkan lebih jauh.",
+          "minimum_output": "Teorema atau contoh penyangkal untuk komposisi, definisi topologi-tri hasil kali, dan bukti sifat universal atau penjelasan kegagalannya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-76126",
@@ -766,9 +838,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-76126-P02",
+          "title": "Pilihan metode pemeringkatan bilangan fuzzy mengubah prioritas",
+          "proposal": "Pendekatan TFN memerlukan cara mengurutkan bilangan fuzzy, misalnya centroid, rata-rata berbobot (graded mean), atau perbandingan potongan-$\\alpha$. Terapkan beberapa metode pada hasil Fuzzy Weight Product, ukur kesesuaian peringkat dengan korelasi Kendall, dan buktikan syarat agar dua metode memberi urutan yang sama untuk dua TFN, misalnya ketika keduanya tidak saling tumpang-tindih.",
+          "importance": "Kesimpulan bahwa pendekatan TFN lebih mampu membedakan prioritas mungkin bergantung pada metode pemeringkatan yang dipakai. Syarat kesamaan urutan memberi hasil matematis kecil yang menjelaskan kapan pilihan metode tidak berpengaruh.",
+          "minimum_output": "Tabel peringkat 165 objek pajak menurut beberapa metode, korelasi Kendall antarmetode, dan teorema syarat kesamaan urutan beserta buktinya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76126-P03",
+          "title": "Pembalikan peringkat saat objek pajak bertambah atau berkurang",
+          "proposal": "Pada Weighted Product tegas, nilai preferensi setiap alternatif tidak bergantung pada alternatif lain kecuali melalui faktor normalisasi yang sama untuk semua, sehingga urutan tidak berubah ketika alternatif ditambah atau dihapus. Buktikan sifat ini, lalu periksa apakah tetap berlaku pada versi fuzzy, terutama setelah normalisasi dan pemeringkatan bilangan fuzzy. Uji dengan menghapus atau menambah objek pajak secara acak.",
+          "importance": "Daftar prioritas penagihan yang berubah hanya karena satu objek pajak baru terdaftar sulit dipertanggungjawabkan. Pembuktian sifat bebas pembalikan peringkat memberi jaminan matematis yang penting bagi pengguna metode ini.",
+          "minimum_output": "Bukti sifat bebas pembalikan peringkat pada versi tegas, hasil pemeriksaan versi fuzzy berupa bukti atau contoh penyangkal, dan hasil uji penambahan dan penghapusan objek.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76126-P04",
+          "title": "Validasi dengan perilaku pembayaran tahun berikutnya",
+          "proposal": "Gunakan data 2020–2023 untuk menyusun peringkat prioritas, lalu periksa apakah objek berprioritas tinggi memang masih menunggak pada 2024. Bandingkan daya prediksi pendekatan TFN dan pendekatan derajat keanggotaan dengan ukuran seperti presisi pada $k$ objek teratas.",
+          "importance": "Penelitian asal menilai kedua pendekatan dari keragaman keluarannya, bukan dari ketepatannya. Validasi dengan data masa depan menunjukkan pendekatan mana yang benar-benar membantu dinas pajak memilih objek yang perlu ditagih.",
+          "minimum_output": "Peringkat dari data 2020–2023, tabel presisi pada $k$ teratas terhadap status tunggakan 2024 untuk kedua pendekatan, dan pembahasan objek yang salah diprioritaskan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-74995",
@@ -1227,9 +1335,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-71220-P02",
+          "title": "Tipikalitas rendah sebagai penanda daerah yang berbeda dari semua klaster",
+          "proposal": "FPCM menghasilkan dua nilai untuk setiap daerah: derajat keanggotaan $u_{ik}$ yang jumlahnya satu, dan tipikalitas $t_{ik}$ yang tidak harus berjumlah satu. Daerah dengan tipikalitas rendah terhadap semua klaster tidak mirip dengan klaster mana pun. Identifikasi daerah-daerah tersebut, jelaskan karakteristiknya, dan bandingkan dengan pencilan menurut jarak Mahalanobis.",
+          "importance": "Penelitian asal hanya memakai keanggotaan untuk membentuk tiga klaster. Tipikalitas adalah keunggulan khas FPCM dan dapat menunjukkan daerah dengan pola stunting yang tidak lazim, yang memerlukan perhatian khusus.",
+          "minimum_output": "Daftar daerah dengan tipikalitas rendah beserta profil indikatornya, perbandingan dengan pencilan Mahalanobis, dan tafsiran kebijakannya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-71220-P03",
+          "title": "Klasterisasi yang memperhitungkan kedekatan wilayah",
+          "proposal": "Kabupaten yang bertetangga cenderung memiliki prevalensi stunting serupa. Ukur autokorelasi spasial hasil klaster dengan indeks Moran, lalu tambahkan suku spasial pada fungsi objektif, misalnya penalti bila daerah bertetangga berada di klaster berbeda. Bandingkan klaster spasial dengan klaster asal dari sisi kekompakan wilayah dan nilai MPC.",
+          "importance": "Asumsi bahwa setiap daerah saling bebas diganti dengan struktur ketetanggaan wilayah. Klaster yang kompak secara wilayah lebih mudah dijadikan dasar program intervensi lintas kabupaten.",
+          "minimum_output": "Nilai indeks Moran untuk klaster asal, fungsi objektif dengan suku spasial, dan peta perbandingan klaster asal dan klaster spasial.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-71220-P04",
+          "title": "Peta MPC terhadap pangkat fuzzy dan tingkah laku batasnya",
+          "proposal": "Hitung MPC untuk kisi nilai pangkat fuzzy $m$ dan banyak klaster $c$. Buktikan dua tingkah laku batas: ketika $m \\to 1$ keanggotaan menjadi tegas sehingga MPC mendekati satu, dan ketika $m \\to \\infty$ semua keanggotaan mendekati $1/c$ sehingga MPC mendekati nol. Gunakan hasil ini untuk menilai apakah nilai MPC $0{,}70261$ mencerminkan struktur data atau terutama pilihan $m$.",
+          "importance": "Ukuran validitas yang sangat bergantung pada parameter tidak dapat dipakai untuk membandingkan klaster begitu saja. Arah ini memadukan eksplorasi parameter dengan pembuktian sederhana dan memberi cara membaca MPC yang lebih hati-hati.",
+          "minimum_output": "Bukti kedua tingkah laku batas MPC, peta MPC pada kisi $(m, c)$, dan pembahasan kesimpulan penelitian asal berdasarkan peta tersebut.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-70679",
@@ -1420,9 +1564,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-70760-P02",
+          "title": "Pemain kunci atau efek banyak umpan: pembanding jaringan acak",
+          "proposal": "Centrality yang tinggi dapat terjadi hanya karena pemain tersebut sering menerima dan memberi umpan. Bangkitkan jaringan acak yang mempertahankan banyak umpan keluar dan masuk setiap pemain (model konfigurasi berarah), hitung centrality pada jaringan acak tersebut, lalu nyatakan centrality pengamatan sebagai skor-$z$. Bandingkan pemain kunci menurut nilai mentah dan menurut skor-$z$.",
+          "importance": "Tanpa pembanding acak, centrality hanya mengulang statistik banyak umpan. Skor-$z$ menunjukkan pemain yang posisinya dalam jaringan benar-benar istimewa, sehingga kesimpulan tentang pemain kunci menjadi lebih kuat.",
+          "minimum_output": "Prosedur pembangkitan jaringan acak, skor-$z$ setiap pemain untuk beberapa ukuran centrality, dan perbandingan peringkat dengan nilai mentah.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-70760-P03",
+          "title": "Peluang umpan berakhir menjadi tembakan: model rantai Markov",
+          "proposal": "Modelkan penguasaan bola sebagai rantai Markov: keadaan transien adalah pemain, dan keadaan serap adalah tembakan dan kehilangan bola. Peluang transisi diperkirakan dari data umpan. Hitung matriks fundamental $N = (I - Q)^{-1}$ dan peluang serap ke tembakan dari setiap pemain, lalu bandingkan peringkat pemain menurut ukuran ini dengan centrality statis dan dinamis.",
+          "importance": "Centrality mengukur posisi dalam jaringan umpan, sedangkan pelatih peduli pada sumbangan terhadap peluang mencetak gol. Rantai Markov serap adalah alat matematis yang tepat untuk pertanyaan itu dan memberi ukuran baru yang mudah ditafsirkan.",
+          "minimum_output": "Matriks transisi dari data, matriks fundamental dan peluang serap ke tembakan untuk setiap pemain, serta perbandingan peringkat dengan centrality.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-70760-P04",
+          "title": "Bobot umpan dan cara mengubahnya menjadi jarak",
+          "proposal": "Betweenness dan closeness memerlukan jarak, sehingga banyak umpan $w$ harus diubah menjadi jarak, misalnya $1/w$, $-\\ln(w/W)$, atau $\\max w - w$. Hitung centrality dengan setiap transformasi, ukur perubahan peringkat pemain, dan buktikan transformasi mana yang mempertahankan urutan lintasan terpendek untuk jenis graf tertentu.",
+          "importance": "Pilihan transformasi jarang dilaporkan padahal dapat mengubah siapa pemain kunci. Arah ini mengungkap sumber ketidakpastian dalam analisis jaringan berbobot dan memberi pedoman pelaporan yang lebih jujur.",
+          "minimum_output": "Tabel centrality pemain untuk setiap transformasi, ukuran perubahan peringkat, dan hasil matematis tentang transformasi yang mempertahankan lintasan terpendek.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-69895",
@@ -1459,9 +1639,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-69895-P02",
+          "title": "Indikator yang saling berkorelasi dan jarak Mahalanobis",
+          "proposal": "Ketujuh indikator kemungkinan saling berkorelasi, misalnya persentase gizi kurang dan stunting, sehingga jarak Euclid menghitung informasi yang sama lebih dari sekali. Hitung matriks korelasi indikator, lalu bandingkan klaster C-Means dan Fuzzy C-Means dengan jarak Euclid pada data standar, jarak Mahalanobis, dan komponen utama.",
+          "importance": "Pilihan jarak sering tidak dipertanyakan padahal menentukan klaster. Jika hasil berubah besar, kesimpulan penelitian asal tentang puskesmas berisiko tinggi perlu ditinjau. Arah ini juga menunjukkan hubungan antara statistik multivariat dan klasterisasi fuzzy.",
+          "minimum_output": "Matriks korelasi indikator, hasil klaster untuk ketiga pilihan jarak, dan ukuran kesesuaian antarhasil, misalnya indeks Rand yang disesuaikan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-69895-P03",
+          "title": "Apakah pusat klaster dapat diurutkan menjadi tingkat kerentanan",
+          "proposal": "Penamaan klaster sebagai kerentanan tinggi, sedang, dan rendah mengandaikan bahwa pusat klaster terurut pada semua indikator. Periksa urutan dominansi Pareto antarpusat klaster: pusat $A$ lebih rentan daripada $B$ jika $A$ tidak lebih baik pada satu indikator pun. Jika pusat tidak sebanding, susun urutan parsial dan diagram Hasse-nya, lalu bandingkan dengan penamaan penelitian asal.",
+          "importance": "Pelabelan tingkat kerentanan adalah klaim matematis tentang urutan yang belum diperiksa. Arah ini menguji klaim tersebut dengan teori urutan parsial dan dapat mengungkap klaster yang lebih rentan pada sebagian indikator tetapi lebih baik pada indikator lain.",
+          "minimum_output": "Tabel pusat klaster, relasi dominansi antarpusat, diagram Hasse, dan pembahasan kesesuaian dengan label kerentanan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-69895-P04",
+          "title": "Kestabilan keanggotaan klaster dengan bootstrap",
+          "proposal": "Dengan hanya 26 puskesmas, klaster dapat berubah karena satu atau dua puskesmas. Lakukan bootstrap: ambil sampel ulang puskesmas, jalankan kedua metode, dan catat berapa kali setiap pasangan puskesmas berada dalam klaster yang sama. Dari matriks ko-keanggotaan ini, identifikasi puskesmas yang keanggotaannya stabil dan yang berpindah-pindah.",
+          "importance": "Keputusan intervensi pada puskesmas yang klasternya tidak stabil berisiko keliru. Ukuran kestabilan melengkapi hasil penelitian asal dengan tingkat kepercayaan untuk setiap puskesmas.",
+          "minimum_output": "Matriks ko-keanggotaan untuk kedua metode, daftar puskesmas stabil dan tidak stabil, dan perbandingan kestabilan C-Means dengan Fuzzy C-Means.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-71351",
@@ -1576,9 +1792,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-52584-P02",
+          "title": "Normalisasi kookurensi: sentral karena penting atau karena sering",
+          "proposal": "Kata kunci yang sangat sering muncul otomatis memiliki banyak tetangga. Normalisasi bobot kookurensi dengan kekuatan asosiasi $c_{ij} / (c_i c_j)$, cosinus, atau indeks Jaccard, lalu hitung ulang centrality dan modularity. Periksa apakah Wiener index tetap paling sentral setelah normalisasi.",
+          "importance": "Jika peringkat berubah, kesimpulan penelitian asal sebagian mencerminkan frekuensi, bukan posisi struktural. Normalisasi adalah langkah baku dalam bibliometrika yang mengubah cara membaca jaringan kata kunci.",
+          "minimum_output": "Definisi ketiga normalisasi, tabel peringkat centrality sebelum dan sesudah normalisasi, dan perbandingan komunitas yang terbentuk.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-52584-P03",
+          "title": "Tulang punggung jaringan dengan filter disparitas",
+          "proposal": "Jaringan dengan 225 titik dan $5.109$ sisi sangat padat, sehingga banyak sisi hanya mencerminkan kebetulan. Terapkan filter disparitas, yang mempertahankan sisi yang bobotnya signifikan secara statistik dibandingkan pembagian bobot acak di setiap titik. Bandingkan centrality dan komunitas pada tulang punggung dengan jaringan lengkap untuk beberapa tingkat signifikansi.",
+          "importance": "Ukuran centrality pada jaringan yang hampir lengkap kurang membedakan titik. Tulang punggung jaringan menonjolkan hubungan yang bermakna dan menghasilkan peta topik yang lebih mudah ditafsirkan.",
+          "minimum_output": "Penjelasan matematis filter disparitas, banyak sisi yang tersisa untuk beberapa tingkat signifikansi, serta centrality dan komunitas pada tulang punggung.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-52584-P04",
+          "title": "Meramalkan pasangan kata kunci yang akan muncul",
+          "proposal": "Gunakan data hingga tahun tertentu untuk meramalkan pasangan kata kunci yang belum pernah muncul bersama tetapi akan muncul pada tahun-tahun berikutnya. Bandingkan skor prediksi tautan seperti tetangga bersama, Jaccard, Adamic-Adar, dan alokasi sumber daya dengan ukuran AUC dan presisi pada $k$ teratas.",
+          "importance": "Analisis penelitian asal menggambarkan keadaan saat ini. Prediksi tautan mengubahnya menjadi alat untuk menemukan kombinasi topik yang menjanjikan, yang juga berguna bagi pembimbing untuk merancang topik penelitian indeks topologi.",
+          "minimum_output": "Pembagian data latih dan uji menurut tahun, nilai AUC dan presisi pada $k$ teratas untuk setiap skor, serta daftar pasangan kata kunci dengan skor tertinggi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-58048",
@@ -1654,9 +1906,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-56152-P02",
+          "title": "Ukuran galat yang tepat untuk curah hujan",
+          "proposal": "MAPE tidak terdefinisi ketika curah hujan aktual nol, padahal hari tanpa hujan sangat banyak. Jelaskan secara matematis masalah ini dan cara pengolahan data pada penelitian asal. Hitung ulang kinerja dengan MAE, RMSE, dan skor keterampilan relatif terhadap dua pembanding sederhana: persistensi (hujan hari ini sama dengan kemarin) dan klimatologi (rata-rata bulan yang sama).",
+          "importance": "Galat $15\\%$ tidak dapat ditafsirkan tanpa mengetahui bagaimana nilai nol diperlakukan dan tanpa pembanding. Jika FAM tidak lebih baik daripada persistensi, kesimpulan penelitian asal berubah. Arah ini memberi dasar evaluasi yang benar untuk semua penelitian peramalan curah hujan.",
+          "minimum_output": "Pembahasan matematis kelemahan MAPE pada data bernilai nol, tabel MAE, RMSE, dan skor keterampilan FAM terhadap kedua pembanding.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-56152-P03",
+          "title": "Satu aturan per data: pemadatan basis aturan",
+          "proposal": "Membuat satu aturan untuk setiap data sama dengan menghafal data latih. Gabungkan aturan dengan anteseden yang sama, selesaikan aturan yang bertentangan dengan derajat aturan seperti pada metode Wang-Mendel, lalu ukur kinerja pada data uji sebagai fungsi banyak aturan. Tentukan banyak aturan yang memberi kinerja terbaik pada data uji.",
+          "importance": "Basis aturan yang tumbuh sebanding dengan banyak data tidak dapat ditafsirkan dan cenderung berkinerja buruk pada data baru. Pemadatan aturan menghubungkan FAM dengan konsep generalisasi dan menghasilkan aturan yang dapat dibaca petugas BMKG.",
+          "minimum_output": "Algoritma pemadatan aturan, grafik kinerja data latih dan data uji terhadap banyak aturan, dan contoh aturan hasil pemadatan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-56152-P04",
+          "title": "Model dua tahap: terjadi hujan, lalu berapa banyak",
+          "proposal": "Curah hujan harian memiliki banyak nilai nol dan sebaran nilai positif yang miring. Pisahkan masalah menjadi klasifikasi apakah hujan terjadi, lalu estimasi besar curah hujan hanya untuk hari hujan, keduanya dengan FAM. Bandingkan dengan model satu tahap dari sisi ketepatan kejadian hujan dan galat besar curah hujan.",
+          "importance": "Satu model yang memperlakukan nol dan nilai positif sekaligus cenderung meremehkan hujan lebat dan melebihkan hujan ringan. Struktur dua tahap adalah perubahan model yang wajar untuk data jenis ini dan memberi informasi yang lebih berguna.",
+          "minimum_output": "Rancangan model dua tahap, ketepatan klasifikasi kejadian hujan, galat estimasi pada hari hujan, dan perbandingan dengan model satu tahap.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-59456",
@@ -1694,9 +1982,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-59456-P02",
+          "title": "Menyimpulkan bobot dari keputusan panitia",
+          "proposal": "Balik arah masalahnya: cari bobot kriteria yang membuat Fuzzy SAW paling sesuai dengan keputusan panitia beasiswa. Rumuskan sebagai pemrograman linear yang memaksimalkan selisih minimum antara skor pelamar yang lolos dan yang tidak lolos, dengan variabel slack untuk pelamar yang tidak dapat dipisahkan. Bandingkan bobot hasil dengan bobot yang dipakai penelitian asal.",
+          "importance": "Kecocokan $85{,}45\\%$ menunjukkan ada perbedaan antara bobot yang diasumsikan dan bobot yang sebenarnya dipakai panitia. Masalah balikan ini mengungkap prioritas panitia secara kuantitatif dan merupakan aplikasi pemrograman linear yang elegan.",
+          "minimum_output": "Formulasi pemrograman linear, bobot hasil beserta tingkat kecocokannya, dan daftar pelamar yang tetap tidak dapat dipisahkan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-59456-P03",
+          "title": "Kompensasi antarkriteria dan syarat minimum",
+          "proposal": "Pada SAW, IPK yang sangat tinggi dapat menutupi kondisi ekonomi yang tidak memenuhi syarat beasiswa. Bandingkan SAW dengan aturan nonkompensatori: syarat minimum per kriteria, urutan leksikografis, dan model campuran berupa SAW setelah penyaringan syarat minimum. Identifikasi pelamar yang keputusannya berubah dan alasannya.",
+          "importance": "Beasiswa berbasis kebutuhan seharusnya tidak dapat dimenangkan hanya dengan prestasi akademik. Perbedaan model kompensatori dan nonkompensatori merupakan isu dasar pengambilan keputusan multikriteria yang berdampak langsung pada keadilan seleksi.",
+          "minimum_output": "Perumusan ketiga aturan nonkompensatori, tabel keputusan untuk setiap aturan, dan pembahasan pelamar yang keputusannya berubah.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-59456-P04",
+          "title": "Pelamar di garis batas: perubahan bobot terkecil yang membalik keputusan",
+          "proposal": "Untuk setiap pelamar, hitung perubahan bobot terkecil yang membuat keputusannya berbalik dari lolos menjadi tidak lolos atau sebaliknya. Masalah ini dapat dirumuskan sebagai optimasi kecil dengan kendala urutan skor. Pelamar dengan nilai kecil berada di garis batas dan keputusannya sangat bergantung pada bobot.",
+          "importance": "Seleksi yang adil memerlukan perhatian khusus pada pelamar di garis batas. Ukuran ini memberi daftar pelamar yang perlu ditinjau manual dan menjadi alat audit yang dapat dipakai pada setiap seleksi berbasis skor.",
+          "minimum_output": "Formulasi masalah perubahan bobot terkecil, nilai tersebut untuk setiap pelamar, dan daftar pelamar di garis batas.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-59216",
@@ -1810,9 +2134,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-51972-P02",
+          "title": "Bobot ROC sebagai pusat massa dan peluang menjadi prioritas",
+          "proposal": "Bobot ROC adalah pusat massa daerah bobot $\\{w : w_1 \\ge w_2 \\ge \\dots \\ge w_n \\ge 0,\\ \\sum w_j = 1\\}$. Buktikan sifat ini, lalu ganti enumerasi 24 urutan dengan pendekatan peluang: ambil bobot secara acak dari daerah yang sesuai dengan urutan kriteria, atau dari seluruh simpleks bila urutan tidak pasti, dan hitung peluang setiap kabupaten menempati peringkat pertama atau berada di lima teratas.",
+          "importance": "Enumerasi urutan hanya menghitung berapa kali suatu kabupaten menjadi prioritas, tanpa memperhitungkan bahwa setiap urutan mewakili himpunan bobot yang berbeda. Pendekatan peluang memberi ukuran ketahanan peringkat yang memiliki dasar geometris yang jelas.",
+          "minimum_output": "Bukti bahwa ROC adalah pusat massa daerah bobot terurut, peluang peringkat untuk setiap kabupaten, dan perbandingan dengan hasil 24 urutan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-51972-P03",
+          "title": "Kriteria yang saling memengaruhi: integral Choquet",
+          "proposal": "SAW mengasumsikan sumbangan setiap kriteria saling bebas, padahal angka harapan hidup dan angka melek huruf saling berkaitan. Ganti agregasi aditif dengan integral Choquet terhadap ukuran fuzzy yang memodelkan interaksi antarkriteria. Tetapkan ukuran fuzzy dari beberapa skenario interaksi, lalu bandingkan peringkatnya dengan FSAW.",
+          "importance": "Interaksi antarkriteria adalah asumsi yang paling sering dilanggar dalam metode skor. Integral Choquet adalah perluasan matematis yang wajar dan masih dapat dihitung tangan untuk empat kriteria.",
+          "minimum_output": "Definisi ukuran fuzzy untuk setiap skenario, peringkat dengan integral Choquet, dan perbandingan dengan FSAW beserta tafsirannya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-51972-P04",
+          "title": "Kesesuaian dengan angka kemiskinan resmi",
+          "proposal": "Bandingkan peringkat FSAW-ROC dengan persentase penduduk miskin resmi dari BPS untuk setiap kabupaten dan kota. Hitung korelasi peringkat Spearman dan Kendall, lalu identifikasi daerah yang peringkatnya sangat berbeda. Periksa peran kriteria jumlah penduduk, yang lebih mencerminkan ukuran daerah daripada tingkat kemiskinan.",
+          "importance": "Peringkat yang dimaksudkan untuk menyalurkan bantuan kemiskinan seharusnya berkaitan dengan ukuran kemiskinan resmi. Validasi ini menguji apakah pilihan kriteria sudah tepat dan memberi alasan kuantitatif untuk memperbaikinya.",
+          "minimum_output": "Tabel peringkat FSAW-ROC dan persentase penduduk miskin, nilai korelasi peringkat, dan pembahasan daerah dengan perbedaan besar serta peran kriteria jumlah penduduk.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-59272",
@@ -1888,9 +2248,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-37747-P02",
+          "title": "Peringkat rata-rata dari perluasan linear urutan parsial",
+          "proposal": "Diagram Hasse tidak memberi peringkat tunggal karena banyak daerah tidak sebanding. Setiap perluasan linear adalah urutan total yang konsisten dengan urutan parsial. Hitung atau perkirakan banyak perluasan linear, lalu hitung peringkat rata-rata dan peluang setiap daerah berada di atas daerah lain atas semua perluasan linear.",
+          "importance": "Peringkat rata-rata atas perluasan linear memberi urutan prioritas tanpa memilih bobot kriteria secara sembarang. Arah ini memakai kombinatorika urutan parsial secara langsung dan memberi hasil yang dapat dipakai pemerintah daerah.",
+          "minimum_output": "Banyak perluasan linear secara eksak atau dengan perkiraan sampel, tabel peringkat rata-rata setiap daerah, dan matriks peluang dominansi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-37747-P03",
+          "title": "Indikator mana yang menyebabkan ketidaksebandingan",
+          "proposal": "Ukur tinggi dan lebar urutan parsial serta banyak pasangan yang tidak sebanding. Hapus satu indikator setiap kali, lalu catat perubahan ukuran-ukuran tersebut. Indikator yang penghapusannya paling mengurangi ketidaksebandingan adalah indikator yang paling bertentangan dengan indikator lain.",
+          "importance": "Ketidaksebandingan menunjukkan konflik antarindikator, misalnya daerah dengan rasio Gini tinggi tetapi pengangguran rendah. Mengetahui sumber konflik membantu memahami struktur kemiskinan di Jawa Timur dan memilih indikator kebijakan.",
+          "minimum_output": "Tabel tinggi, lebar, dan banyak pasangan tidak sebanding untuk urutan parsial lengkap dan setiap penghapusan indikator, beserta tafsirannya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-37747-P04",
+          "title": "Dominansi dengan toleransi",
+          "proposal": "Selisih kecil antarindikator, misalnya angka harapan hidup yang berbeda $0{,}1$ tahun, mungkin tidak bermakna. Definisikan dominansi-$\\varepsilon$: daerah $A$ mendominasi $B$ jika $A$ tidak lebih buruk dari $B$ lebih dari $\\varepsilon$ pada setiap indikator. Relasi ini tidak selalu transitif. Selidiki sifat-sifat relasi tersebut dan petakan banyak pasangan sebanding serta pelanggaran transitivitas terhadap $\\varepsilon$.",
+          "importance": "Arah ini mengeksplorasi parameter dengan isi matematis yang jelas: relasi yang secara praktis masuk akal ternyata tidak selalu memenuhi sifat urutan. Hasilnya memberi batas $\\varepsilon$ yang masih aman dipakai.",
+          "minimum_output": "Definisi dan sifat-sifat dominansi-$\\varepsilon$ beserta contoh penyangkal transitivitas, serta grafik banyak pasangan sebanding dan pelanggaran transitivitas terhadap $\\varepsilon$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-37380",
