@@ -13,104 +13,119 @@
 
 ## Sekilas
 
-- **Masalah:** Ketika satu jalur dalam jaringan terputus, ada dua akibat yang sangat berbeda: sebagian titik kehilangan hubungan sama sekali, atau semua titik masih terhubung tetapi perjalanannya menjadi lebih jauh. Keduanya sering dirangkum dalam satu angka sehingga jalur yang paling berbahaya tidak terlihat.
-- **Kontribusi:** Dua ukuran dampak yang dilaporkan terpisah untuk setiap sisi, peta sisi paling kritis menurut masing-masing ukuran, dan perbandingannya pada graf buatan maupun jaringan nyata.
+- **Masalah:** Menghapus satu sisi graf menimbulkan dua jenis kerugian: pasangan titik yang terputus, dan tambahan jarak pada pasangan yang masih terhubung. Keduanya berbeda sifat dan perlu diukur terpisah.
+- **Kontribusi:** Rumus dan pola kedua kerugian pada beberapa keluarga graf, serta penjelasan kapan sisi yang paling merugikan menurut keduanya berbeda.
 - **Penerapan:** Penangkalan disinformasi, jalur evakuasi dan banjir, jaringan komputer, pengendalian penyebaran penyakit, dan rantai pasok.
-- **Ruang eksplorasi:** Jaringan jalan nyata, jaringan sosial terbuka, penghapusan beberapa sisi, sisi berbobot, dan strategi menambah satu sisi cadangan.
+- **Ruang eksplorasi:** Penghapusan dua sisi, sisi cadangan, graf berbobot, dan jaringan berarah.
 
 ## Masalah Penelitian
 
-Bayangkan sebuah jembatan di kota ditutup karena perbaikan. Bagi sebagian warga, penutupan itu berarti tidak ada lagi jalan menuju pusat kota. Bagi warga lain, jalan masih ada, hanya harus memutar lebih jauh. Dalam bahasa graf, menutup jembatan berarti menghapus satu sisi, dan akibatnya bisa berupa terputusnya hubungan antartitik atau bertambahnya jarak antartitik.
+Bayangkan sebuah jembatan ditutup untuk perbaikan.
 
-Kedua akibat itu tidak sama beratnya, dan sisi yang paling berbahaya menurut yang satu belum tentu paling berbahaya menurut yang lain. Pada lintasan enam titik, menghapus sisi di tengah memisahkan sembilan pasang titik. Pada siklus enam titik, menghapus sisi mana pun tidak memisahkan siapa pun, tetapi jumlah jarak seluruh pasangan bertambah delapan. Jika kedua akibat ini dijumlahkan menjadi satu skor, informasi tentang jenis kerusakannya hilang. Masalahnya adalah mengukur dan memetakan kedua jenis dampak secara terpisah, lalu memahami struktur jaringan seperti apa yang membuat suatu sisi kritis menurut ukuran pertama, ukuran kedua, atau keduanya.
+Sebagian warga kini tidak punya jalan ke pusat kota. Warga lain masih bisa sampai, tetapi harus memutar lebih jauh. Penutupan yang sama menimbulkan dua kerugian yang berbeda jenis.
+
+Dalam bahasa graf, menutup jembatan berarti menghapus satu sisi. Kerugian pertama kita sebut **pasangan terputus**: banyak pasangan titik yang tadinya terhubung, lalu tidak lagi. Kerugian kedua kita sebut **tambahan jarak**: total jarak yang bertambah pada pasangan yang masih terhubung.
+
+Dua graf kecil memperlihatkan bedanya. Ambil enam titik yang tersusun berderet. Menghapus sisi di tengah memutus 9 pasangan, tetapi tidak menambah jarak siapa pun. Sekarang sambungkan kedua ujungnya sehingga menjadi lingkaran. Menghapus sisi mana pun tidak memutus siapa pun, tetapi total jaraknya bertambah 8.
+
+Jadi sisi yang paling merugikan bergantung pada jenis kerugian yang dilihat. Bila keduanya dijumlahkan menjadi satu skor, jenis kerugiannya tidak terlihat lagi.
+
+Masalahnya adalah memahami bagaimana bentuk graf menentukan kedua kerugian itu, dan kapan sisi yang paling merugikan menurut yang satu berbeda dari yang lain.
 
 ## Mengapa Masalah Ini Penting?
 
-Perencana jaringan perlu tahu jalur mana yang harus diberi cadangan karena putusnya memisahkan kelompok, dan jalur mana yang cukup dipantau karena putusnya hanya memperlambat. Ukuran yang memisahkan kedua akibat itu memberi dasar keputusan yang lebih tepat daripada satu skor kerentanan, dan cara menghitungnya cukup sederhana untuk dikerjakan pada jaringan nyata.
+Sisi yang memutus pasangan perlu diberi cadangan. Sisi yang hanya menambah jarak cukup dipantau. Satu skor gabungan tidak bisa membedakan keduanya, sehingga keputusan perbaikan bisa salah sasaran.
 
 ## Contoh Penerapan
 
-Sisi yang dihapus dapat dibaca sebagai jalur yang diputus, ditutup, atau diawasi. Ukuran $A(e)$ menunjukkan jalur yang memisahkan kelompok, sedangkan $B(e)$ menunjukkan jalur yang membuat perjalanan menjadi lebih panjang.
+Dalam setiap contoh, sisi adalah jalur penghubung yang bisa putus, ditutup, atau diawasi.
 
-- **Penangkalan disinformasi** — Jaringan akun media sosial dimodelkan sebagai graf, dengan sisi sebagai jalur penerusan pesan. Sisi dengan $A(e)$ besar adalah satu-satunya penghubung antarkelompok: bila jalur ini diawasi atau diberi klarifikasi fakta lebih dulu, hoaks tidak menyeberang ke kelompok lain. Sisi dengan $B(e)$ besar memperlambat penyebaran sehingga fakta punya waktu untuk menyebar lebih dahulu.
-- **Jalur evakuasi dan jalan rawan banjir** — Ruas jalan yang tergenang setara dengan sisi yang dihapus. Ruas yang memutus desa dari pusat layanan menjadi prioritas perbaikan dan jalur cadangan, sedangkan ruas yang hanya memperpanjang rute dapat ditangani belakangan.
-- **Jaringan komputer kampus atau kantor** — Kabel atau tautan dengan $A(e)$ besar perlu jalur cadangan karena putusnya memisahkan gedung; tautan dengan $B(e)$ besar menambah banyak lompatan sehingga memperlambat akses.
-- **Pengendalian penyebaran penyakit** — Rute perjalanan antarwilayah adalah sisi. Menutup atau memperketat rute dengan $B(e)$ besar memperlambat penyebaran dan memberi waktu bagi vaksinasi atau penyuluhan, tanpa harus mengisolasi seluruh wilayah.
-- **Rantai pasok dan distribusi** — Ruas pengiriman yang bila terganggu memutus gudang dari toko perlu pemasok alternatif; ruas yang hanya memperpanjang rute berpengaruh pada biaya dan waktu kirim.
+- **Penangkalan disinformasi** — Akun media sosial adalah titik, dan jalur penerusan pesan adalah sisi. Sisi yang memutus banyak pasangan adalah satu-satunya penghubung antarkelompok. Bila jalur itu diawasi atau diberi klarifikasi fakta lebih dulu, hoaks tidak menyeberang ke kelompok lain.
+- **Jalur evakuasi dan jalan rawan banjir** — Ruas yang tergenang sama dengan sisi yang dihapus. Ruas yang memutus desa didahulukan untuk diperbaiki. Ruas yang hanya membuat orang memutar bisa menyusul.
+- **Jaringan komputer** — Kabel yang memisahkan gedung bila putus perlu jalur cadangan. Kabel yang hanya menambah lompatan cukup dipantau kinerjanya.
+- **Pengendalian penyebaran penyakit** — Rute perjalanan antarwilayah adalah sisi. Memperketat rute yang menambah jarak besar memperlambat penyebaran tanpa harus mengisolasi seluruh wilayah.
+- **Rantai pasok** — Ruas yang memutus gudang dari toko membutuhkan pemasok alternatif. Ruas yang hanya memperpanjang rute berpengaruh pada biaya kirim.
 
 Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
 ## Kontribusi yang Diharapkan
 
-- Dua ukuran dampak untuk setiap sisi, yaitu banyak pasangan yang terpisah $A(e)$ dan tambahan jarak pada pasangan yang tetap terhubung $B(e)$, yang dihitung dan dilaporkan secara terpisah.
-- Peta sisi paling kritis menurut masing-masing ukuran pada beberapa kelas graf, beserta penjelasan mengapa peringkat kedua ukuran dapat berbeda.
-- Penerapan pada sedikitnya satu jaringan nyata yang terbuka, dengan tafsiran sisi-sisi kritisnya.
+- Rumus atau pola pasangan terputus dan tambahan jarak untuk keluarga graf berparameter, misalnya lintasan, siklus, graf tangga, dan graf roda.
+- Penjelasan kapan sisi dengan pasangan terputus terbesar berbeda dari sisi dengan tambahan jarak terbesar.
+- Pengujian pola tersebut pada satu jaringan nyata yang terbuka.
 
-Sifat bahwa hanya jembatan yang dapat memisahkan pasangan titik sudah dikenal dan dipakai sebagai pemeriksaan program, bukan diklaim sebagai temuan.
+Fakta bahwa hanya jembatan yang bisa memutus pasangan sudah dikenal. Fakta ini dipakai untuk memeriksa program, bukan sebagai temuan.
 
 ## Usulan Rumusan Masalah
 
 Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
 
-1. Bagaimana sebaran $A(e)$ dan $B(e)$ pada pohon, siklus, graf tangga, dan graf acak terhubung, dan pada kelas mana peringkat sisi menurut kedua ukuran paling berbeda?
-2. Sisi mana pada jaringan jalan suatu kecamatan yang paling memperpanjang perjalanan bila ditutup, dan apakah sisi itu sama dengan sisi yang memutus wilayah?
-3. Dalam jaringan sosial terbuka, sisi mana yang menjadi penghubung antarkelompok sehingga pengawasannya paling efektif untuk menahan penyebaran informasi keliru?
-4. Bagaimana rumus eksak $A(e)$ dan $B(e)$ untuk keluarga graf sederhana seperti siklus, graf tangga, atau graf roda?
-5. Jika hanya satu sisi cadangan boleh ditambahkan, di mana sisi itu harus diletakkan agar penghapusan sisi terburuk berdampak paling kecil?
-6. Seberapa besar perbedaan hasil bila jaringan diberi bobot (panjang jalan atau waktu tempuh) dibandingkan bila semua sisi dianggap sama?
-7. Apakah ukuran sentralitas sisi yang umum dipakai, misalnya betweenness, dapat memperkirakan $B(e)$ dengan baik, dan kapan perkiraan itu meleset?
+1. Berapa tambahan jarak akibat menghapus satu sisi pada siklus $C_n$, graf tangga, dan graf roda, sebagai fungsi banyak titik?
+2. Pada pohon, sisi mana yang memutus pasangan terbanyak, dan bagaimana jumlah itu ditentukan oleh ukuran kedua bagian pohon yang terpisah?
+3. Pada graf tangga dengan sebagian anak tangga dihilangkan, bagaimana letak anak tangga yang hilang mengubah sisi yang paling merugikan?
+4. Untuk graf dengan $n$ titik dan $m$ sisi, berapa tambahan jarak terbesar yang mungkin terjadi akibat menghapus satu sisi yang bukan jembatan, dan graf apa yang mencapainya?
+5. Jika satu sisi cadangan boleh ditambahkan, di mana sisi itu harus diletakkan agar kerugian terburuk menjadi sekecil mungkin, dan bagaimana jawabannya pada siklus dan graf tangga?
+6. Apakah sentralitas antara (betweenness) sisi selalu memberi peringkat yang sama dengan tambahan jarak? Cari contoh penyangkal kecil dan keluarga graf tempat keduanya sejalan.
+7. Apakah pola yang ditemukan pada keluarga graf di atas juga tampak pada jaringan jalan nyata suatu kecamatan?
 
 ## Arah Eksplorasi
 
 Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
 
-- **Penghapusan beberapa sisi** — Bagaimana dampak berubah bila dua sisi terputus bersamaan, misalnya karena banjir di satu kawasan? Yang divariasikan: banyak dan letak sisi yang dihapus.
-- **Ukuran gabungan** — Setelah kedua ukuran dipahami terpisah, adakah cara menggabungkannya tanpa menyembunyikan jenis kerusakan? Yang divariasikan: bobot penggabungan.
-- **Jaringan berarah** — Pada jalan satu arah atau jaringan penerusan pesan, apakah peta sisi kritis berubah? Yang divariasikan: arah sisi.
-- **Kestabilan rute** — Kaitkan dengan [S1-0004](S1-0004-stabilitas-lintasan-bobot.md): sisi yang penghapusannya menambah jarak besar mungkin juga sisi yang bobotnya paling sensitif. Yang divariasikan: bobot sisi.
+- **Penghapusan dua sisi** — Apakah kerugian dua sisi yang dihapus bersamaan sama dengan jumlah kerugian masing-masing? Yang divariasikan: jarak antara kedua sisi.
+- **Graf berbobot** — Bagaimana pola berubah bila sisi memiliki panjang berbeda? Yang divariasikan: pola bobot.
+- **Jaringan berarah** — Apakah sisi paling merugikan berubah pada jalan satu arah? Yang divariasikan: arah sisi.
+- **Kestabilan rute** — Menutup sisi adalah kasus ekstrem dari menaikkan bobotnya; kaitkan dengan [S1-0004](S1-0004-stabilitas-lintasan-bobot.md). Yang divariasikan: besar kenaikan bobot.
 
 ## Objek Penelitian
 
-- **Objek matematika:** graf sederhana tak berarah terhubung $G=(V,E)$ dan graf hasil penghapusan satu sisi $G-e$.
-- **Input/kondisi:** kelas graf atau jaringan nyata, banyak titik, dan sisi $e$ yang dihapus satu per satu.
-- **Fokus analisis:** banyak pasangan titik yang menjadi terpisah dan tambahan jarak pada pasangan yang tetap terhubung.
-- **Keluaran:** nilai $A(e)$ dan $B(e)$ untuk setiap sisi serta daftar sisi kritis menurut masing-masing ukuran.
+- **Objek matematika:** graf sederhana tak berarah terhubung $G=(V,E)$ dan graf $G-e$ hasil penghapusan sisi $e$.
+- **Parameter:** keluarga graf dan ukurannya, serta letak sisi yang dihapus.
+- **Besaran yang diamati:** pasangan terputus $A(e)$ dan tambahan jarak $B(e)$.
 
 ## Bekal Teori
 
-Jarak $d_G(u,v)$ adalah banyak sisi pada lintasan terpendek dari $u$ ke $v$. Untuk sisi $e$, definisikan
-$$
-A(e) = \bigl|\{\{u,v\} : u, v \text{ terhubung di } G \text{ tetapi terpisah di } G - e\}\bigr|,
-\qquad
-B(e) = \sum_{\{u,v\} \text{ tetap terhubung}} \bigl(d_{G-e}(u,v) - d_G(u,v)\bigr).
-$$
-Keduanya dilaporkan terpisah; jarak tak hingga tidak diganti dengan angka sembarang. Sisi $e$ memiliki $A(e) > 0$ tepat ketika $e$ adalah jembatan.
+Jarak $d_G(u,v)$ adalah banyak sisi pada lintasan terpendek dari $u$ ke $v$.
 
-Contoh: pada lintasan $P_6$, menghapus sisi tengah memberi $A(e) = 9$ dan $B(e) = 0$, sedangkan menghapus sisi ujung memberi $A(e) = 5$. Pada siklus $C_6$, menghapus sisi mana pun memberi $A(e) = 0$ dan $B(e) = 8$, karena jumlah jarak naik dari 27 menjadi 35.
+**Pasangan terputus.** $A(e)$ adalah banyak pasangan titik yang terhubung di $G$ tetapi tidak terhubung di $G-e$.
+
+**Tambahan jarak.** $B(e)$ adalah jumlah selisih jarak pada pasangan yang tetap terhubung:
+$$
+B(e) = \sum_{\{u,v\}\ \text{tetap terhubung}} \bigl(d_{G-e}(u,v) - d_G(u,v)\bigr).
+$$
+
+Kedua besaran dilaporkan terpisah. Jarak tak hingga tidak diganti dengan angka sembarang. Nilai $A(e)$ positif tepat ketika $e$ adalah jembatan.
+
+Contoh pada bagian Masalah Penelitian dapat diperiksa langsung:
+
+- Lintasan $P_6$, sisi tengah dihapus: $A(e) = 9$ dan $B(e) = 0$.
+- Lintasan $P_6$, sisi ujung dihapus: $A(e) = 5$ dan $B(e) = 0$.
+- Siklus $C_6$, sisi mana pun dihapus: $A(e) = 0$ dan $B(e) = 8$, karena total jarak naik dari 27 menjadi 35.
 
 ## Ruang Lingkup
 
-- Graf sederhana tak berarah yang awalnya terhubung; sisi berbobot dan jaringan berarah hanya sebagai eksplorasi.
-- Fokus pada penghapusan satu sisi.
-- Graf buatan dipakai untuk memahami pola, dan sedikitnya satu jaringan nyata dipakai untuk menguji tafsiran.
+- Graf sederhana tak berarah yang awalnya terhubung.
+- Penghapusan satu sisi; dua sisi hanya sebagai eksplorasi.
+- Keluarga graf berparameter menjadi inti; jaringan nyata dipakai untuk menguji pola.
 
 ## Arah Metode
 
-1. Hitung manual kedua ukuran pada lintasan, siklus, dan graf kecil yang memiliki jembatan.
-2. Hitung jarak dan komponen sebelum dan sesudah setiap penghapusan dengan pencarian melebar (BFS).
-3. Periksa program dengan hasil manual dan dengan sifat jembatan; normalisasi ukuran bila membandingkan graf berbeda ukuran, tanpa mencampur kedua ukuran.
-4. Bandingkan sebaran dan peringkat sisi antarkelas graf, lalu terapkan pada jaringan nyata dan tafsirkan sisi-sisi kritisnya.
+1. Hitung kedua besaran secara manual pada graf kecil.
+2. Hitung dengan program (pencarian melebar) untuk ukuran yang lebih besar, lalu cari polanya.
+3. Rumuskan dugaan dan buktikan untuk keluarga yang paling sederhana dahulu.
+4. Uji pola pada jaringan nyata.
 
 ## Data dan Perangkat
 
-- **Jenis dan sumber data:** graf buatan yang dibentuk dari definisi, serta jaringan nyata yang terbuka, misalnya jaringan jalan suatu wilayah dari OpenStreetMap atau jaringan sosial dari kumpulan data publik.
-- **Perangkat:** Python dengan NetworkX; OSMnx untuk mengambil jaringan jalan bila diperlukan.
-- **Kendala akses/etika:** gunakan data publik tanpa identitas pribadi; untuk jaringan jalan, batasi wilayah agar komputasi tetap ringan.
+- **Data:** graf yang dibentuk dari definisi, serta jaringan jalan terbuka dari OpenStreetMap.
+- **Perangkat:** Python dengan NetworkX; OSMnx untuk mengambil jaringan jalan.
+- **Catatan:** batasi wilayah jaringan jalan agar komputasi tetap ringan.
 
 ## Potensi Temuan
 
-- Kemungkinan ada sisi yang bukan jembatan tetapi menambah jarak sangat besar, sehingga perlu diperlakukan hampir sekritis jembatan.
-- Peringkat sisi menurut $A(e)$ dan $B(e)$ mungkin hanya sedikit beririsan; bila ternyata sangat mirip pada suatu kelas, hasil itu tetap bermakna.
+- Pada siklus, tambahan jarak tumbuh jauh lebih cepat daripada banyak titiknya (perhitungan awal memberi 8 untuk enam titik dan 70 untuk dua belas titik); bentuk tepatnya adalah bagian dari pertanyaan pertama.
+- Ada kemungkinan sisi yang bukan jembatan merugikan hampir sebesar jembatan.
+- Bila peringkat kedua besaran ternyata sama pada suatu keluarga graf, hasil itu tetap bermakna.
 
 Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
 
@@ -121,11 +136,13 @@ Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah
 
 ## Pertanyaan Terbuka
 
-Apakah ukuran jarak perlu dinormalisasi terhadap banyak pasangan yang tetap terhubung? Tetapkan sebelum membandingkan graf atau jaringan yang berbeda ukuran.
+Apakah tambahan jarak perlu dibagi dengan banyak pasangan agar graf berukuran berbeda bisa dibandingkan? Tetapkan sebelum membandingkan.
 
 ## Riwayat Revisi
+
 
 - 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
 - 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
 - 2026-12-20 — Ditambahkan Contoh Penerapan.
 - 2026-12-22 — Dirumuskan ulang dengan narasi masalah yang lebih runtut, Sekilas, kontribusi, usulan rumusan masalah, arah eksplorasi, contoh numerik, dan pengujian pada jaringan nyata; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.
+- 2026-12-22 — Ditulis ulang agar lebih mudah dibaca: kalimat dipendekkan, kedua kerugian diberi nama sejak awal, simbol dipakai setelah dikenalkan, dan usulan rumusan masalah diarahkan ke keluarga graf berparameter.

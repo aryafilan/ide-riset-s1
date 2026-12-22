@@ -10,10 +10,10 @@
       "fields": [
         "graf"
       ],
-      "summary": "Saat satu jalur putus, sebagian titik bisa kehilangan hubungan sama sekali, sementara yang lain hanya harus memutar lebih jauh. Bagaimana memetakan kedua jenis dampak itu secara terpisah?",
-      "object": "Graf sederhana, tak berarah, dan terhubung, khususnya pohon, siklus, graf tangga, dan graf acak yang terhubung.",
-      "importance": "Sisi yang bukan jembatan pun tidak sama pengaruhnya terhadap jarak. Dengan analisis ini kita bisa membedakan sisi yang memutus hubungan dari sisi yang sekadar membuat lintasan lebih panjang.",
-      "potential": "Menghapus jembatan pasti memisahkan sebagian pasangan titik, sedangkan menghapus sisi lain bisa memperpanjang jarak dengan kadar yang berbeda-beda.",
+      "summary": "Bila satu sisi dihapus, sebagian titik bisa terputus, atau semua tetap terhubung tetapi jaraknya bertambah. Bagaimana bentuk graf menentukan kedua kerugian itu?",
+      "object": "Graf sederhana tak berarah terhubung dan graf hasil penghapusan satu sisi, pada keluarga graf berparameter seperti lintasan, siklus, graf tangga, dan graf roda.",
+      "importance": "Sisi yang memutus pasangan perlu diberi cadangan, sedangkan sisi yang hanya menambah jarak cukup dipantau. Satu skor gabungan tidak bisa membedakan keduanya.",
+      "potential": "Rumus tambahan jarak pada siklus dan graf tangga, serta kemungkinan adanya sisi bukan jembatan yang merugikan hampir sebesar jembatan.",
       "applications": [
         "Penangkalan disinformasi",
         "Jalur evakuasi dan banjir",
@@ -21,10 +21,10 @@
         "Pengendalian penyebaran penyakit",
         "Rantai pasok"
       ],
-      "contribution": "Dua ukuran dampak yang dilaporkan terpisah untuk setiap sisi, peta sisi paling kritis menurut masing-masing ukuran, dan perbandingannya pada graf buatan maupun jaringan nyata.",
+      "contribution": "Rumus dan pola pasangan terputus dan tambahan jarak pada keluarga graf berparameter, serta penjelasan kapan sisi paling merugikan menurut keduanya berbeda.",
       "exploration": [
-        "Penghapusan beberapa sisi",
-        "Ukuran gabungan tanpa menyembunyikan jenis kerusakan",
+        "Penghapusan dua sisi",
+        "Graf berbobot",
         "Jaringan berarah",
         "Kaitan dengan kestabilan rute"
       ],
