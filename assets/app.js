@@ -371,9 +371,12 @@ function setReaderMeta(data) {
   const fields=(data.fields||[]).map(f=>FIELD[f]||f);
   const tags=data.tags||[];
   readerMeta.replaceChildren();
-  if(fields.length) readerMeta.append(element("strong",fields.join(", ")));
-  if(fields.length && tags.length) readerMeta.append(document.createTextNode(" · "));
-  if(tags.length) readerMeta.append(document.createTextNode(tags.join(" · ")));
+  if(fields.length) readerMeta.append(element("span",fields.join(", "),"reader-meta-field"));
+  if(tags.length) readerMeta.append(element("span",(fields.length?"· ":"")+tags.join(" · "),"reader-meta-tags"));
+  readerMeta.setAttribute("aria-label",[
+    fields.length?"Kelompok: "+fields.join(", "):"",
+    tags.length?"Kata kunci: "+tags.join(", "):""
+  ].filter(Boolean).join(". "));
   readerMeta.hidden=!fields.length && !tags.length;
 }
 function prepareReader(kind,id,title) {
