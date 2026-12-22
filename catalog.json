@@ -10,23 +10,22 @@
       "fields": [
         "graf"
       ],
-      "summary": "Bila satu sisi dihapus, sebagian titik bisa terputus, atau semua tetap terhubung tetapi jaraknya bertambah. Bagaimana bentuk graf menentukan kedua kerugian itu?",
-      "object": "Graf sederhana tak berarah terhubung dan graf hasil penghapusan satu sisi, pada keluarga graf berparameter seperti lintasan, siklus, graf tangga, dan graf roda.",
-      "importance": "Sisi yang memutus pasangan perlu diberi cadangan, sedangkan sisi yang hanya menambah jarak cukup dipantau. Satu skor gabungan tidak bisa membedakan keduanya.",
-      "potential": "Rumus tambahan jarak pada siklus dan graf tangga, serta kemungkinan adanya sisi bukan jembatan yang merugikan hampir sebesar jembatan.",
+      "summary": "Penghapusan satu sisi dapat memutus pasangan titik atau memperpanjang rute pengganti. Bagaimana letak sisi dan cabang menentukan besar kedua akibat itu?",
+      "object": "Graf sederhana terhubung dengan satu siklus dan satu atau dua cabang lintasan; ukuran serta letak cabang divariasikan.",
+      "importance": "Jembatan memutus akses, sedangkan sisi lain dapat membuat rute pengganti jauh lebih panjang. Kedua risiko dilaporkan terpisah.",
+      "potential": "Rumus tambahan jarak pada siklus bercabang, pengaruh letak cabang terhadap peringkat sisi, serta kondisi beberapa sisi memberi nilai sama.",
       "applications": [
-        "Penangkalan disinformasi",
-        "Jalur evakuasi dan banjir",
+        "Jalan",
         "Jaringan komputer",
-        "Pengendalian penyebaran penyakit",
-        "Rantai pasok"
+        "Angkutan umum",
+        "Distribusi barang"
       ],
-      "contribution": "Rumus dan pola pasangan terputus dan tambahan jarak pada keluarga graf berparameter, serta penjelasan kapan sisi paling merugikan menurut keduanya berbeda.",
+      "contribution": "Rumus atau batas untuk dua akibat penghapusan sisi pada keluarga graf berparameter, beserta pengaruh ukuran dan letak cabang.",
       "exploration": [
-        "Penghapusan dua sisi",
-        "Graf berbobot",
-        "Jaringan berarah",
-        "Kaitan dengan kestabilan rute"
+        "Bentuk cabang",
+        "Sisi berbobot",
+        "Dua sisi gagal",
+        "Sisi cadangan"
       ],
       "related": [
         "S1-0004",
