@@ -371,7 +371,7 @@ function setReaderMeta(data) {
   const fields=(data.fields||[]).map(f=>FIELD[f]||f);
   const tags=data.tags||[];
   readerMeta.replaceChildren();
-  if(fields.length) readerMeta.append(element("span",fields.join(", "),"reader-meta-field"));
+  fields.forEach(f=>readerMeta.append(element("span",f,"reader-meta-field")));
   if(tags.length) readerMeta.append(element("span",(fields.length?"· ":"")+tags.join(" · "),"reader-meta-tags"));
   readerMeta.setAttribute("aria-label",[
     fields.length?"Kelompok: "+fields.join(", "):"",

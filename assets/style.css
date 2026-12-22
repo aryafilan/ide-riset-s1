@@ -123,7 +123,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .reader-body { padding: 8px 32px 24px 12px; max-width: 760px; }
 .reader-loading { color: var(--muted); }
 .reader-note { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 7px 16px; font-size: .78rem; color: var(--muted); background: #eef4ec; border-top: 1px solid var(--line); }
-.reader-meta-field { padding: 2px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font-weight: 600; }
+.reader-meta-field { padding: 2px 8px; border: 1px solid #0f766e; border-radius: 7px; background: #0f766e; color: #fff; font-weight: 600; }
+:root[data-theme="dark"] .reader-meta-field { border-color: #267a73; background: #17655f; color: #f4fffd; }
 .reader-meta-tags { margin-left: 2px; }
 .prose { font-size: 15px; line-height: 1.6; }
 .prose h3 { font-size: 1.2rem; letter-spacing: -.02em; margin: 22px 0 7px; padding-top: 4px; scroll-margin-top: 12px; }
