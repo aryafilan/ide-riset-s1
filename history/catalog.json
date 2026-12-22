@@ -1063,6 +1063,18 @@
           "idea_id": null,
           "created": "2026-12-22",
           "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76006-P05",
+          "title": "Dijkstra dengan penyisipan ulang: benar pada bobot negatif tetapi dapat eksponensial",
+          "proposal": "Alternatif alami bagi pembobotan ulang adalah mengubah Dijkstra: titik yang jaraknya mengecil setelah diambil dari antrean dimasukkan kembali. Buktikan bahwa versi ini berhenti dengan jarak yang benar pada graf berarah tanpa siklus negatif. Lalu tunjukkan bahwa banyak pengambilannya dapat eksponensial. Pada graf berarah asiklik dengan titik $v_0, v_1, \\dots, v_{n-1}$ dan sumber $v_0$, beri bobot $w(v_0, v_j) = 2^n (n - j)$ dan $w(v_i, v_j) = -2^n (j - i) - 2^{n-1-i}$ untuk $1 \\le i < j \\le n-1$. Buktikan dengan induksi bahwa titik $v_j$ diambil tepat $2^{j-1}$ kali, sehingga total pengambilan $2^{n-1}$. Bandingkan dengan jaminan waktu polinomial algoritma Johnson, dan selidiki batas atas banyak pengambilan sebagai fungsi banyak lintasan dari sumber.",
+          "importance": "Penelitian asal menunjukkan bahwa pembobotan ulang membuat Dijkstra dapat dipakai, tetapi tidak menjawab mengapa cara yang lebih sederhana tidak cukup. Arah ini memberi jawaban matematis: memperbaiki Dijkstra dengan penyisipan ulang tetap benar, tetapi kehilangan jaminan efisiensinya. Pada graf 31 titik seperti dalam penelitian asal, keluarga di atas memaksa $2^{30}$, atau sekitar satu miliar, pengambilan. Hasilnya berupa teorema kebenaran, konstruksi eksplisit, dan bukti induksi, bukan sekadar perbandingan waktu. Konstruksi itu telah diperiksa secara komputasi untuk $3 \\le n \\le 13$: jarak akhirnya sama dengan hasil Bellman-Ford, sedangkan Dijkstra biasa salah pada $n - 2$ titik.",
+          "minimum_output": "Bukti kebenaran Dijkstra dengan penyisipan ulang pada graf tanpa siklus negatif, bukti bahwa keluarga graf di atas memerlukan tepat $2^{n-1}$ pengambilan, program yang menghitung banyak pengambilan setiap titik, dan perbandingan banyak operasi dengan algoritma Johnson untuk beberapa $n$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
       "updated": "2026-12-22"
@@ -3322,6 +3334,18 @@
           "proposal": "Pohon merentang minimum hanya memakai titik yang sudah ada. Jika tiang sambung baru boleh dipasang, panjang kabel dapat berkurang lagi, yaitu masalah pohon Steiner. Hitung pohon Steiner untuk bagian jaringan dengan heuristik sederhana, bandingkan dengan pohon merentang minimum, dan kaitkan dengan hasil teoretis bahwa pada bidang Euclid rasio panjang pohon Steiner terhadap pohon merentang minimum paling kecil $\\sqrt{3}/2$.",
           "importance": "Arah ini memperkenalkan masalah optimasi klasik yang lebih kaya dan menjawab pertanyaan praktis: berapa penghematan tambahan dari menambah tiang. Hasil rasio $\\sqrt{3}/2$ memberi batas teoretis yang dapat dibandingkan dengan data.",
           "minimum_output": "Pohon Steiner untuk satu bagian jaringan, perbandingan panjangnya dengan pohon merentang minimum, dan pembahasan rasio terhadap batas $\\sqrt{3}/2$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-36928-P05",
+          "title": "Banyak pohon merentang minimum dan syarat keunikannya",
+          "proposal": "Kruskal dan Prim selalu menghasilkan panjang total yang sama, tetapi pohonnya dapat berbeda bila ada kabel yang panjangnya sama. Buktikan tiga hasil berikut. Pertama, pohon merentang minimum $T$ tunggal jika dan hanya jika setiap sisi $e \\notin T$ lebih berat daripada setiap sisi pada siklus yang dibentuk $e$ bersama $T$. Kedua, kelompokkan sisi menurut bobot dari yang terkecil. Untuk setiap bobot $w$, bentuk multigraf $H_w$ yang titiknya komponen-komponen subgraf sisi berbobot kurang dari $w$ dan sisinya sisi berbobot $w$, dengan gelang dibuang. Banyak pohon merentang minimum sama dengan $\\prod_{w} \\prod_{C} \\tau(C)$, dengan $C$ berjalan pada komponen $H_w$ dan $\\tau(C)$ banyak pohon merentang $C$ yang dihitung dengan teorema matriks-pohon Kirchhoff. Ketiga, setiap pohon merentang minimum merupakan keluaran Kruskal untuk suatu urutan pemecah seri, dan juga keluaran Prim. Terapkan ketiganya pada jaringan penyulang untuk menentukan apakah rancangan sepanjang 15.417 meter tunggal atau ada rancangan lain yang sama panjang.",
+          "importance": "Penelitian asal mencatat bahwa kedua algoritma memberi panjang yang sama, seolah-olah itu temuan empiris. Sebenarnya hal itu teorema, dan pertanyaan yang lebih tajam adalah apakah pohonnya sendiri sama. Arah ini mengubah pertanyaan perbandingan algoritma menjadi pertanyaan struktur: berapa banyak rancangan optimal yang ada dan kapan rancangan itu tunggal. Jawabannya memadukan sifat siklus, kontraksi graf, dan teorema matriks-pohon. Bila rancangan tidak tunggal, perencana memperoleh pilihan tambahan tanpa menambah panjang kabel. Rumus hitung dan kriteria keunikan telah dicocokkan dengan enumerasi semua pohon merentang pada 334 graf acak kecil berbobot bulat dengan banyak bobot kembar, dan tidak ada ketidakcocokan.",
+          "minimum_output": "Bukti kriteria keunikan, bukti rumus banyak pohon merentang minimum, bukti bahwa setiap pohon optimal dapat dihasilkan Kruskal, program yang dicocokkan dengan enumerasi pada graf kecil (misalnya $C_4$ dengan bobot sama memiliki 4 pohon optimal dan $K_4$ memiliki 16), serta banyak rancangan optimal jaringan penyulang Sunan Ampel.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
