@@ -2644,6 +2644,18 @@
           "idea_id": null,
           "created": "2026-12-22",
           "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-37747-P05",
+          "title": "Dimensi urutan parsial: berapa peringkat yang cukup untuk menyatakan dominansi",
+          "proposal": "Dimensi suatu urutan parsial adalah banyak minimum urutan linear yang irisannya sama dengan urutan parsial itu. Urutan dominansi pada $k$ indikator adalah irisan $k$ urutan menurut setiap indikator, sehingga dimensinya paling besar $k$. Dimensi sebenarnya dapat lebih kecil. Tentukan dimensi urutan parsial kabupaten/kota di Jawa Timur. Batas atas diperoleh dari realisator yang ditemukan, misalnya dengan pemecah SAT. Batas bawah diperoleh dari contoh baku $S_t$ yang termuat di dalamnya, karena $\\dim S_t = t$ dan dimensi tidak naik pada urutan bagian. Untuk dimensi 2, gunakan teorema Dushnik–Miller: $\\dim P \\le 2$ jika dan hanya jika graf ketaksebandingan $P$ adalah graf keterbandingan. Lengkapi dengan simulasi data sintetis yang mengubah banyak indikator $k$ dan korelasinya $\\rho$, lalu rumuskan dugaan tentang pola dimensinya.",
+          "importance": "Dimensi menjawab pertanyaan yang tajam: berapa banyak peringkat tunggal yang diperlukan agar tidak ada informasi dominansi yang hilang. Jika dimensinya 2, seluruh struktur dominansi dapat digambar sebagai titik pada bidang, meskipun data memuat empat indikator. Simulasi awal dengan 38 titik acak menunjukkan dimensi dapat lebih kecil daripada $k$ dan tidak monoton terhadap korelasi. Untuk $k = 5$, indikator yang saling bebas umumnya menghasilkan dimensi 3, sedangkan korelasi $\\rho = 0{,}6$ menghasilkan dimensi 4. Penjelasan awalnya teoretis: untuk indikator kontinu yang saling bebas, peluang dua daerah sebanding adalah $2^{1-k}$, sehingga urutan mendekati antirantai yang berdimensi 2. Arah ini berbeda dari tinggi dan lebar pada Arah 3 karena dimensi mengukur kerumitan struktur urutan, bukan ukurannya.",
+          "minimum_output": "Bukti bahwa dimensi urutan dominansi paling besar $k$ dan bukti peluang keterbandingan $2^{1-k}$, program penentu dimensi yang diuji pada contoh baku $S_t$, dimensi urutan parsial data Jawa Timur beserta realisator dan contoh baku sebagai sertifikatnya, serta tabel dimensi data sintetis menurut $k$ dan $\\rho$ dengan dugaan yang dirumuskan dari tabel tersebut.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
       "updated": "2026-12-22"
