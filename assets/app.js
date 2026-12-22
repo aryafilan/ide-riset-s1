@@ -227,6 +227,7 @@ const reader = document.getElementById("reader");
 const readerBody = document.getElementById("reader-body");
 const readerToc = document.getElementById("reader-toc");
 const readerHead = document.getElementById("reader-head");
+const readerMeta = byId("reader-meta");
 const readerLayout=byId("reader-layout");
 let activeReaderHash="", readerToken=0;
 const fullscreenButton=byId("reader-fullscreen");
@@ -366,6 +367,15 @@ function typeset(node) {
   });
 }
 function badge(text, cls) { return element("span", text, cls); }
+function setReaderMeta(data) {
+  const fields=(data.fields||[]).map(f=>FIELD[f]||f);
+  const tags=data.tags||[];
+  readerMeta.replaceChildren();
+  if(fields.length) readerMeta.append(element("strong",fields.join(", ")));
+  if(fields.length && tags.length) readerMeta.append(document.createTextNode(" · "));
+  if(tags.length) readerMeta.append(document.createTextNode(tags.join(" · ")));
+  readerMeta.hidden=!fields.length && !tags.length;
+}
 function prepareReader(kind,id,title) {
   reader.classList.toggle("history-reader",kind==="history");
   readerBody.classList.toggle("prose",kind==="idea");
@@ -395,6 +405,7 @@ readerBody.addEventListener("click",ev=>{             // tautan jangkar di dalam
 });
 function openReader(idea) {
   const token=prepareReader("idea",idea.id,idea.title);
+  setReaderMeta(idea);
   const title=element("h2",idea.title);title.id="reader-title";   // kepala pembaca hanya berisi judul
   readerHead.replaceChildren(title);typeset(readerHead);
   readerToc.replaceChildren();
@@ -420,6 +431,7 @@ function openReader(idea) {
 }
 function openHistoryReader(record) {
   prepareReader("history",record.id,record.title);
+  setReaderMeta(record);
   const title=element("h2",record.title);title.id="reader-title";   // judul + penulis dan tahun karya terdahulu
   readerHead.replaceChildren(title,element("p",record.author+" · "+record.year,"reader-dates"));
   readerToc.replaceChildren();readerBody.replaceChildren(historyDetail(record));showReader();typeset(readerHead);typeset(readerBody);
