@@ -10,9 +10,9 @@
       "fields": [
         "graf"
       ],
-      "summary": "Satu ruas ditutup: sebagian pasangan titik terputus, sedangkan pasangan lain masih terhubung melalui rute lebih panjang. Bagaimana letak sisi dan cabang menentukan besar akibatnya?",
+      "summary": "Penghapusan satu sisi dapat memutus hubungan antartitik atau memperpanjang lintasan terpendek. Bagaimana ukuran dan letak cabang menentukan besar akibatnya?",
       "object": "Graf sederhana terhubung dengan satu siklus dan satu atau dua cabang lintasan; ukuran serta letak cabang divariasikan.",
-      "importance": "Jembatan memutus akses, sedangkan sisi lain dapat membuat rute pengganti jauh lebih panjang. Kedua risiko dilaporkan terpisah.",
+      "importance": "Graf yang tetap terhubung dapat mengalami kenaikan jarak besar, sedangkan jembatan dapat memutus banyak pasangan meskipun tambahan jaraknya nol.",
       "potential": "Rumus tambahan jarak pada siklus bercabang, pengaruh letak cabang terhadap peringkat sisi, serta kondisi beberapa sisi memberi nilai sama.",
       "applications": [
         "Jalan",

@@ -13,23 +13,23 @@
 
 ## Sekilas
 
-- **Masalah:** Satu ruas ditutup. Sebagian pasangan titik terputus; pasangan lain harus memutar. Apa yang menentukan besar kedua akibat itu?
-- **Penerapan:** Menilai gangguan pada jalan, jaringan komputer, angkutan umum, dan distribusi barang.
-- **Ruang eksplorasi:** Letak cabang pada siklus, sisi cadangan, panjang ruas, dan dua sisi yang gagal.
+- **Masalah:** Penghapusan satu sisi dapat memutus hubungan antartitik atau memperpanjang lintasan terpendek. Bagaimana struktur graf menentukan besar kedua akibat itu?
+- **Penerapan:** Menilai risiko gangguan pada jalan, jaringan komputer, angkutan umum, dan distribusi barang.
+- **Ruang eksplorasi:** Letak cabang pada siklus, sisi cadangan, panjang sisi, dan dua sisi yang gagal.
 
 ## Masalah Penelitian
 
-Penutupan satu ruas jalan dapat memisahkan dua wilayah. Penutupan ruas lain mungkin tidak memutus hubungan, tetapi membuat perjalanan lebih jauh. Kedua akibat tersebut disebut **pasangan terputus** dan **tambahan jarak**.
+Di dalam suatu graf, satu sisi dapat menjadi satu-satunya penghubung dua bagian. Sisi lain memiliki lintasan pengganti, tetapi lintasan itu mungkin jauh lebih panjang. Menghapus sisi pertama memutus sebagian pasangan titik. Menghapus sisi kedua mempertahankan hubungan, tetapi menambah jarak.
 
-Tinjau graf berbentuk persegi dengan satu titik tambahan yang menempel pada satu sudut. Menghapus sisi menuju titik tambahan memutus empat pasangan. Menghapus sisi persegi di dekat sudut tersebut tidak memutus pasangan, tetapi jumlah jarak bertambah empat. Sisi persegi yang lebih jauh hanya menambah jumlah jarak sebesar dua.
+Perbedaan tersebut terlihat pada graf kecil. Tinjau sebuah siklus dengan empat titik. Satu titik tambahan dihubungkan ke salah satu titik siklus. Penghapusan sisi menuju titik tambahan memutus empat pasangan titik. Penghapusan sisi siklus yang bertemu titik bercabang tidak memutus pasangan, tetapi total jarak bertambah empat. Penghapusan sisi siklus lainnya hanya menambah total jarak dua.
 
-Perbedaan itu bukan kebetulan. Sisi yang merupakan jembatan dapat memutus pasangan, tetapi tidak menambah jarak pasangan yang tersisa. Sisi yang bukan jembatan tidak memutus pasangan, tetapi memperpanjang sedikitnya satu jarak.
+Kedua akibat itu mempunyai batas yang jelas. Penghapusan jembatan memutus pasangan tanpa mengubah jarak pasangan yang tersisa. Penghapusan sisi bukan jembatan tidak memutus pasangan, tetapi memperpanjang sedikitnya satu lintasan terpendek.
 
-Masalahnya adalah menentukan besar kedua akibat tersebut dari **letak sisi** dan **susunan cabang** pada suatu keluarga graf.
+Masalahnya adalah menentukan bagaimana **ukuran siklus**, **ukuran cabang**, dan **letak sisi** menentukan banyak pasangan terputus atau total tambahan jarak.
 
 ## Mengapa Masalah Ini Penting?
 
-Jembatan memerlukan perhatian karena putusnya akses. Sisi lain juga penting bila rute penggantinya terlalu panjang. Kedua risiko perlu dilaporkan secara terpisah.
+Graf dapat tetap terhubung setelah satu sisi dihapus, tetapi lintasan penggantinya jauh lebih panjang. Sebaliknya, penghapusan jembatan dapat memutus banyak pasangan titik meskipun tambahan jaraknya nol. Dua ukuran diperlukan untuk menangkap kedua bentuk kerentanan tersebut.
 
 ## Contoh Penerapan
 
@@ -87,7 +87,7 @@ $$
 
 Jika $e$ adalah jembatan yang membagi graf menjadi bagian berukuran $a$ dan $b$, maka $A(e)=ab$ dan $B(e)=0$. Jika $e$ bukan jembatan, maka $A(e)=0$ dan $B(e)>0$: jarak kedua ujungnya naik dari satu menjadi sedikitnya dua.
 
-Pada contoh persegi dengan satu titik tambahan, sisi cabang memberi $(A(e),B(e))=(4,0)$. Dua jenis sisi persegi masing-masing memberi $(0,4)$ dan $(0,2)$. Perhitungan ini dapat diperiksa dengan mencatat jarak seluruh pasangan sebelum dan sesudah sisi dihapus.
+Contoh pada bagian Masalah Penelitian dapat diperiksa dengan menghitung jarak setiap pasangan sebelum dan sesudah sisi dihapus.
 
 ## Ruang Lingkup
 
@@ -132,3 +132,4 @@ Pada data jalan, apakah jarak diukur dengan banyak ruas atau panjang ruas? Pilih
 - 2026-12-22 — Ditulis ulang agar lebih mudah dibaca: kalimat dipendekkan, kedua kerugian diberi nama sejak awal, simbol dipakai setelah dikenalkan, dan usulan rumusan masalah diarahkan ke keluarga graf berparameter.
 - 2026-12-22 — Fokus diarahkan pada ukuran dan letak cabang; akibat penghapusan jembatan dan sisi lain dipisahkan secara tegas.
 - 2026-12-22 — Sekilas dipadatkan dengan contoh penutupan ruas dan pertanyaan tentang dua akibatnya.
+- 2026-12-22 — Sekilas, uraian masalah, dan alasan pentingnya penelitian diperjelas melalui dua akibat penghapusan sisi; pengulangan contoh numerik dipangkas.
