@@ -107,7 +107,7 @@
           "id": "RB-87100-P01",
           "title": "Berapa banyak induk yang paling stabil untuk crossover TSP?",
           "proposal": "Bandingkan crossover dua induk dan tiga induk (boleh ditambah varian lain jika waktu cukup) dengan jumlah evaluasi yang sama pada beberapa benchmark berukuran kecil sampai menengah. Analisis kualitas rute dan seberapa bervariasi hasilnya.",
-          "importance": "Versi tiga induk lebih baik rata-ratanya tetapi kurang konsisten. Pilihan banyak induk yang tepat perlu mempertimbangkan keduanya, dan bisa saja berbeda untuk ukuran masalah yang berbeda.",
+          "importance": "Versi tiga induk lebih baik rata-ratanya tetapi kurang konsisten. Pilihan banyak induk yang tepat perlu mempertimbangkan keduanya, dan dapat saja berbeda untuk ukuran masalah yang berbeda.",
           "minimum_output": "Perbandingan kualitas dan variasi hasil untuk dua dan tiga induk pada beberapa benchmark, dengan jumlah evaluasi yang sama dan uji statistik.",
           "origin": "agent",
           "status": "open",
@@ -242,8 +242,8 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Bisakah rute distribusi Kantor Pos Cabang Malang diperbaiki dengan Multi-Start Nearest Neighbor, yaitu Nearest Neighbor yang memulai pencarian dari banyak titik awal?",
-      "object": "Rute distribusi barang Kantor Pos Cabang Malang, dimodelkan sebagai Asymmetric TSP karena jarak pergi dan pulang bisa berbeda.",
+      "summary": "Dapatkah rute distribusi Kantor Pos Cabang Malang diperbaiki dengan Multi-Start Nearest Neighbor, yaitu Nearest Neighbor yang memulai pencarian dari banyak titik awal?",
+      "object": "Rute distribusi barang Kantor Pos Cabang Malang, dimodelkan sebagai Asymmetric TSP karena jarak pergi dan pulang dapat berbeda.",
       "method": "Nearest Neighbor biasa dibandingkan dengan Multi-Start Nearest Neighbor, dan keduanya dibandingkan dengan rute yang dipakai saat itu.",
       "result": "Rute yang dipakai saat itu sepanjang 184.5 km, Nearest Neighbor biasa menghasilkan 192.1 km, dan Multi-Start Nearest Neighbor memberi rute terbaik sepanjang 182.2 km.",
       "tags": [
@@ -411,7 +411,7 @@
           "id": "RB-82412-P01",
           "title": "Pewarnaan graf pembagi nol modul untuk keluarga modulus lain",
           "proposal": "Pakai definisi ketetanggaan yang sama dengan naskah aslinya, lalu pilih satu keluarga modulus yang belum dibahas. Enumerasi graf-graf kecilnya, uji batas bawah dari clique, dan susun pewarnaannya. Pastikan dulu bahwa keluarga tersebut memang belum dibahas di naskah.",
-          "importance": "Rumus bilangan kromatik sudah ada untuk tiga keluarga modul. Keluarga lain bisa memperlihatkan apakah pola bipartit dan graf lengkap tetap muncul atau ada bentuk baru.",
+          "importance": "Rumus bilangan kromatik sudah ada untuk tiga keluarga modul. Keluarga lain dapat memperlihatkan apakah pola bipartit dan graf lengkap tetap muncul atau ada bentuk baru.",
           "minimum_output": "Bentuk graf dan bilangan kromatik untuk satu keluarga modulus baru beserta bukti (batas bawah dari clique dan konstruksi pewarnaan).",
           "origin": "agent",
           "status": "open",
@@ -488,7 +488,7 @@
           "id": "RB-75675-P01",
           "title": "Bagaimana bentuk graf dan parameter Ant System saling memengaruhi?",
           "proposal": "Rancang eksperimen terkontrol untuk melihat interaksi alpha dan beta pada graf dengan kepadatan atau sebaran bobot yang berbeda. Laporkan besar pengaruh dan kestabilan hasilnya, bukan hanya signifikan atau tidak.",
-          "importance": "Penelitian asal tidak menemukan pengaruh signifikan. Bisa jadi pengaruh parameter baru terlihat pada graf dengan karakter tertentu, sehingga interaksinya dengan bentuk graf perlu diuji.",
+          "importance": "Penelitian asal tidak menemukan pengaruh signifikan. Mungkin pengaruh parameter baru terlihat pada graf dengan karakter tertentu, sehingga interaksinya dengan bentuk graf perlu diuji.",
           "minimum_output": "Rancangan eksperimen terkontrol, tabel besar pengaruh untuk setiap kombinasi parameter dan jenis graf, serta interpretasinya.",
           "origin": "agent",
           "status": "open",
@@ -642,7 +642,7 @@
           "id": "RB-76803-P01",
           "title": "Apakah nilai $\\rho$ terbaik tetap sama jika ukuran masalah bertambah?",
           "proposal": "Ulangi perbandingan nilai $\\rho$ pada beberapa graf sintetis dengan banyak lokasi yang berbeda (misalnya 10, 30, dan 60 titik), dengan jumlah semut dan iterasi yang sama. Catat panjang rute dan sebaran hasil dari banyak percobaan, bukan hanya rute terbaik.",
-          "importance": "Pada sepuluh lokasi, perbedaan antarnilai $\\rho$ tidak signifikan. Bisa jadi perbedaan baru muncul saat masalahnya lebih besar, dan itu penting untuk memilih parameter di kasus nyata.",
+          "importance": "Pada sepuluh lokasi, perbedaan antarnilai $\\rho$ tidak signifikan. Mungkin perbedaan baru muncul saat masalahnya lebih besar, dan itu penting untuk memilih parameter di kasus nyata.",
           "minimum_output": "Tabel dan grafik panjang rute untuk setiap nilai $\\rho$ dan ukuran graf, uji statistik yang sesuai, serta kesimpulan kapan pilihan $\\rho$ mulai berpengaruh.",
           "origin": "agent",
           "status": "open",
@@ -698,7 +698,7 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Bisakah Fuzzy Associative Memory (FAM) dipakai sebagai cara alternatif untuk mendeteksi balita yang berisiko stunting?",
+      "summary": "Dapatkah Fuzzy Associative Memory (FAM) dipakai sebagai cara alternatif untuk mendeteksi balita yang berisiko stunting?",
       "object": "Data sekunder 53 balita dari Bulan Penimbangan Februari 2023 di Kelurahan Lowokwaru, Kota Malang, dengan variabel berat badan, tinggi badan, berat lahir, dan panjang lahir.",
       "method": "Setiap variabel difuzzifikasi ke himpunan rendah, sedang, dan tinggi; aturan dibentuk dengan encoding correlation-product untuk membangun sistem FAM; keluarannya ditentukan dengan defuzzifikasi winner-take-all.",
       "result": "Sistem FAM mengklasifikasikan status gizi balita dengan akurasi 77,55%. Penulis menyarankan menambah variabel dan memperbaiki fungsi keanggotaan untuk meningkatkan akurasi.",
@@ -925,7 +925,7 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Bisakah rute yang dibentuk Cheapest Insertion Heuristic (CIH) diperbaiki lagi dengan Tabu Search, sehingga jarak tempuh pengambilan retribusi parkir menjadi lebih pendek?",
+      "summary": "Dapatkah rute yang dibentuk Cheapest Insertion Heuristic (CIH) diperbaiki lagi dengan Tabu Search, sehingga jarak tempuh pengambilan retribusi parkir menjadi lebih pendek?",
       "object": "Titik-titik pengambilan retribusi parkir Dinas Perhubungan Kota Malang di Kecamatan Sukun, dengan jarak dari Google Maps.",
       "method": "CIH membentuk rute awal dengan menyisipkan titik yang menambah jarak paling kecil, lalu Tabu Search memperbaikinya dengan daftar tabu untuk menghindari optimum lokal. Jarak sebelum dan sesudah perbaikan dibandingkan dengan uji Wilcoxon karena data tidak berdistribusi normal.",
       "result": "Gabungan CIH dan Tabu Search menghasilkan rute yang secara signifikan lebih pendek daripada CIH saja.",
@@ -1001,7 +1001,7 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Bagaimana agar algoritma Dijkstra tetap bisa dipakai pada graf yang memiliki bobot negatif, tanpa mengorbankan ketepatan lintasan terpendeknya?",
+      "summary": "Bagaimana agar algoritma Dijkstra tetap dapat dipakai pada graf yang memiliki bobot negatif, tanpa mengorbankan ketepatan lintasan terpendeknya?",
       "object": "Dua graf berarah acak dengan 31 titik yang dibangkitkan dengan model Erdős–Rényi.",
       "method": "Pembobotan ulang ala Johnson: Bellman-Ford dipakai untuk membuat semua bobot menjadi nonnegatif, lalu Dijkstra dijalankan pada graf hasil pembobotan ulang.",
       "result": "Setelah pembobotan ulang, semua bobot menjadi nonnegatif sehingga Dijkstra dapat dipakai, dan lintasan terpendek yang dihasilkan sama dengan hasil Bellman-Ford.",
@@ -1155,7 +1155,7 @@
         "graf",
         "kombinatorika"
       ],
-      "summary": "Bagaimana memilih titik awal Cheapest Insertion Heuristic supaya rute bus sekolah lebih pendek, dan ukuran graf apa yang bisa membantu memilihnya?",
+      "summary": "Bagaimana memilih titik awal Cheapest Insertion Heuristic supaya rute bus sekolah lebih pendek, dan ukuran graf apa yang dapat membantu memilihnya?",
       "object": "Rute bus sekolah gratis di Kota Malang, dengan data jarak antarsekolah dari Dinas Perhubungan dan Pemerintah Kota Malang.",
       "method": "Setiap pasangan titik awal dicoba, lalu panjang rute yang dihasilkan dikorelasikan dengan jarak antartitik awal, eksentrisitas, betweenness, eigenvector, dan closeness centrality.",
       "result": "Pemilihan titik awal menjadi lebih efektif bila memperhatikan eigenvector centrality, yang memiliki hubungan paling kuat dengan panjang rute. Nilai korelasinya tidak tercantum jelas di abstrak.",
@@ -1172,15 +1172,15 @@
       "extensions": [
         {
           "id": "RB-65184-P01",
-          "title": "Bisakah centrality meramalkan pasangan titik awal CIH yang bagus?",
+          "title": "Dapatkah centrality meramalkan pasangan titik awal CIH yang baik?",
           "proposal": "Perluas pengujian ke graf sintetis atau benchmark dengan ukuran yang dikendalikan. Bandingkan peringkat pasangan titik berdasarkan centrality dengan hasil semua pasangan titik awal, lalu ukur korelasinya, selisih panjang rute, dan biaya memilihnya.",
-          "importance": "Jika centrality benar-benar bisa meramalkan titik awal yang baik, kita tidak perlu mencoba semua pasangan titik awal. Hal ini perlu diuji di luar satu kasus bus sekolah.",
+          "importance": "Jika centrality benar-benar dapat meramalkan titik awal yang baik, pencarian atas semua pasangan titik awal tidak lagi diperlukan. Hal ini perlu diuji di luar satu kasus bus sekolah.",
           "minimum_output": "Korelasi antara peringkat centrality dan kualitas rute pada beberapa graf, serta perbandingan biaya memilih titik awal dengan dan tanpa centrality.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-22"
         },
         {
           "id": "RB-65184-P02",
@@ -1625,7 +1625,7 @@
         {
           "id": "RB-65932-P01",
           "title": "Pelabelan $L(2,1)$ graf koprima untuk bentuk modulus yang lebih umum",
-          "proposal": "Tetapkan dulu keluarga modulus yang benar-benar dikaji di naskah. Lalu pilih bentuk lain, misalnya $m = pq$ atau $m = p^k$, hitung $\\lambda_{2,1}$ untuk nilai kecil dengan pencarian komputasi, dan cari pola yang bisa dibuktikan dengan batas bawah dan konstruksi pelabelan.",
+          "proposal": "Tetapkan dulu keluarga modulus yang benar-benar dikaji di naskah. Lalu pilih bentuk lain, misalnya $m = pq$ atau $m = p^k$, hitung $\\lambda_{2,1}$ untuk nilai kecil dengan pencarian komputasi, dan cari pola yang dapat dibuktikan dengan batas bawah dan konstruksi pelabelan.",
           "importance": "Graf koprima strukturnya ditentukan oleh faktor prima $m$. Melihat bagaimana $\\lambda_{2,1}$ berubah ketika faktorisasi $m$ berubah memberi pemahaman yang lebih utuh daripada satu keluarga saja.",
           "minimum_output": "Nilai $\\lambda_{2,1}$ untuk beberapa $m$ kecil, dugaan pola, dan bukti (batas bawah dan konstruksi) untuk satu keluarga modulus.",
           "origin": "agent",
@@ -1851,7 +1851,7 @@
         {
           "id": "RB-71351-P01",
           "title": "Hubungan indeks dan koindeks pada graf total",
-          "proposal": "Setelah rumus indeks dan koindeks untuk $\\mathbb{Z}_{2p}$ tersedia, selidiki apakah ada hubungan umum di antara keduanya (misalnya melalui graf komplemen) yang bisa dibuktikan tanpa menghitung ulang dari awal. Uji hubungan itu pada keluarga lain seperti $\\mathbb{Z}_{3p}$ secara komputasi.",
+          "proposal": "Setelah rumus indeks dan koindeks untuk $\\mathbb{Z}_{2p}$ tersedia, selidiki apakah ada hubungan umum di antara keduanya (misalnya melalui graf komplemen) yang dapat dibuktikan tanpa menghitung ulang dari awal. Uji hubungan itu pada keluarga lain seperti $\\mathbb{Z}_{3p}$ secara komputasi.",
           "importance": "Koindeks dihitung dari pasangan titik yang tidak bertetangga, jadi ia berkaitan erat dengan komplemen graf. Hubungan umum seperti ini lebih bermakna daripada sekadar menambah satu rumus baru.",
           "minimum_output": "Pernyataan dan bukti hubungan indeks–koindeks, verifikasi komputasi pada dua keluarga ring, dan contoh perhitungan.",
           "origin": "agent",
@@ -2300,7 +2300,7 @@
         {
           "id": "RB-59216-P01",
           "title": "Membandingkan versi-versi indeks ABC pada graf annihilator",
-          "proposal": "Hitung indeks ABC klasik dan versi keempat untuk $AG(\\mathbb{Z}_{pq})$, lalu bandingkan perilakunya ketika $p$ dan $q$ membesar. Periksa apakah salah satu bisa dinyatakan atau dibatasi oleh yang lain untuk keluarga ini.",
+          "proposal": "Hitung indeks ABC klasik dan versi keempat untuk $AG(\\mathbb{Z}_{pq})$, lalu bandingkan perilakunya ketika $p$ dan $q$ membesar. Periksa apakah salah satu dapat dinyatakan atau dibatasi oleh yang lain untuk keluarga ini.",
           "importance": "Indeks ABC punya beberapa versi dengan definisi berbeda. Membandingkannya pada keluarga graf yang strukturnya sudah diketahui membantu memahami apa yang sebenarnya diukur setiap versi.",
           "minimum_output": "Rumus ABC klasik untuk $AG(\\mathbb{Z}_{pq})$, tabel perbandingan dengan versi keempat, dan pernyataan hubungan atau batas yang terbukti.",
           "origin": "agent",
@@ -2601,7 +2601,7 @@
           "id": "RB-37747-P01",
           "title": "Bagaimana standardisasi data memengaruhi urutan parsial multikriteria?",
           "proposal": "Gunakan indikator sintetis dengan relasi dominasi yang didefinisikan jelas. Bandingkan pengaruh standardisasi terhadap bentuk graf Hasse, kestabilan klaster, dan banyaknya alternatif yang tidak dapat dibandingkan.",
-          "importance": "Urutan parsial bergantung pada skala data. Standardisasi yang berbeda bisa mengubah relasi dominasi dan klaster yang terbentuk.",
+          "importance": "Urutan parsial bergantung pada skala data. Standardisasi yang berbeda dapat mengubah relasi dominasi dan klaster yang terbentuk.",
           "minimum_output": "Perbandingan graf Hasse dan klaster untuk beberapa cara standardisasi, beserta banyak pasangan alternatif yang tidak dapat dibandingkan.",
           "origin": "agent",
           "status": "open",
@@ -2683,9 +2683,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-37380-P02",
+          "title": "Pada graf reguler, kedua indeks ditentukan oleh indeks Wiener",
+          "proposal": "Graf total $\\mathbb{Z}_{2p}$ adalah graf $p$-reguler berdiameter dua dengan $2p$ titik. Pada graf $r$-reguler, $DD = 2rW$ dan $\\operatorname{Gut} = r^2 W$. Pada diameter dua, $W = N(N-1) - m$. Dengan $N = 2p$, $r = p$, dan $m = p^2$, diperoleh $W = 3p^2 - 2p$, sehingga $DD = 6p^3 - 4p^2$ dan $\\operatorname{Gut} = 3p^4 - 2p^3$, tepat hasil penelitian asal. Buktikan semua langkah ini dan perluas ke graf reguler berdiameter dua lainnya.",
+          "importance": "Kedua rumus penelitian asal ternyata akibat langsung dari keteraturan dan diameter graf. Pengamatan ini menghemat banyak perhitungan dan menunjukkan bahwa kedua indeks tidak membawa informasi baru pada graf reguler.",
+          "minimum_output": "Bukti keteraturan dan diameter graf total $\\mathbb{Z}_{2p}$, lemma indeks pada graf reguler, dan penurunan ulang kedua rumus.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-37380-P03",
+          "title": "Graf total $\\mathbb{Z}_n$ hampir reguler untuk semua $n$",
+          "proposal": "Pemeriksaan komputasional menunjukkan bahwa derajat titik graf total $\\mathbb{Z}_n$ hanya bernilai $|Z(\\mathbb{Z}_n)| - 1$ atau $|Z(\\mathbb{Z}_n)|$, menurut apakah $2x$ termasuk $Z(\\mathbb{Z}_n)$. Buktikan sebaran derajat ini, tentukan $n$ yang membuat grafnya terhubung dan berdiameter dua, lalu turunkan indeks jarak derajat dan indeks Gutman untuk semua $n$ tersebut.",
+          "importance": "Kasus $\\mathbb{Z}_{2p}$ dan $\\mathbb{Z}_{3p}$ menjadi akibat dari satu teorema. Hasil ini sekaligus menggantikan arah pengembangan untuk $\\mathbb{Z}_{3p}$ dengan rumus yang berlaku untuk seluruh keluarga.",
+          "minimum_output": "Bukti sebaran derajat graf total $\\mathbb{Z}_n$, karakterisasi keterhubungan dan diameter, dan rumus kedua indeks untuk semua $n$ yang memenuhi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-37380-P04",
+          "title": "Spektrum graf total sebagai graf Cayley penjumlahan",
+          "proposal": "Graf total $\\mathbb{Z}_n$ menghubungkan $x$ dan $y$ jika $x + y$ termasuk himpunan $Z(\\mathbb{Z}_n)$, sehingga merupakan graf Cayley penjumlahan. Nilai eigen graf seperti ini dapat dinyatakan melalui jumlah karakter $\\sum_{s \\in Z} e^{2\\pi i ks/n}$. Pada $\\mathbb{Z}_{2p}$, setiap $2x$ termasuk $Z(\\mathbb{Z}_{2p})$, sehingga penghapusan loop hanya menggeser semua nilai eigen sebesar satu. Turunkan spektrum graf total $\\mathbb{Z}_{2p}$ dengan cara ini, lalu hitung energi graf dan bandingkan dengan indeks berbasis jarak.",
+          "importance": "Pandangan graf Cayley penjumlahan menghubungkan graf total dengan analisis Fourier pada grup siklik. Spektrum memberi informasi yang tidak ditangkap oleh indeks jarak, terutama pada graf reguler yang indeks jaraknya trivial.",
+          "minimum_output": "Uraian teori nilai eigen graf Cayley penjumlahan, spektrum dan energi graf total $\\mathbb{Z}_{2p}$ beserta bukti, dan verifikasi numerik.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-36987",
@@ -2790,7 +2826,7 @@
           "id": "RB-38676-P01",
           "title": "Indeks eksentrisitas Zagreb pada graf total $\\mathbb{Z}_{pq}$",
           "proposal": "Tentukan eksentrisitas setiap titik graf total $\\mathbb{Z}_{pq}$ (dua prima berbeda) dengan memeriksa jaraknya ke semua titik lain, lalu turunkan indeks dan koindeks eksentrisitas Zagreb. Cocokkan dengan perhitungan komputasi.",
-          "importance": "Pada $\\mathbb{Z}_{2p}$ hampir semua titik memiliki eksentrisitas yang sama. Pada $\\mathbb{Z}_{pq}$ polanya bisa lebih beragam, sehingga indeks berbasis eksentrisitas lebih informatif.",
+          "importance": "Pada $\\mathbb{Z}_{2p}$ hampir semua titik memiliki eksentrisitas yang sama. Pada $\\mathbb{Z}_{pq}$ polanya dapat lebih beragam, sehingga indeks berbasis eksentrisitas lebih informatif.",
           "minimum_output": "Tabel eksentrisitas, rumus indeks dan koindeks beserta bukti, dan verifikasi komputasi untuk beberapa pasangan prima.",
           "origin": "agent",
           "status": "open",
@@ -2862,15 +2898,15 @@
       "extensions": [
         {
           "id": "RB-34794-P01",
-          "title": "Graf koprima grup matriks unitriangular berukuran lebih besar",
-          "proposal": "Lanjutkan ke grup matriks upper unitriangular $3 \\times 3$ modulo $p$ yang tidak abelian. Tentukan orde unsur-unsurnya dengan bantuan komputasi, bentuk graf koprimanya untuk $p$ kecil, lalu cari pola strukturnya sebelum menghitung indeks.",
-          "importance": "Grup $2 \\times 2$ masih abelian dan strukturnya sederhana. Versi $3 \\times 3$ adalah grup Heisenberg yang tidak abelian, sehingga graf koprimanya bisa lebih menarik.",
-          "minimum_output": "Deskripsi graf koprima untuk $p$ kecil, dugaan pola struktur, dan rumus satu indeks untuk keluarga tersebut.",
+          "title": "Graf koprima grup Heisenberg atas $\\mathbb{Z}_n$ dengan $n$ komposit",
+          "proposal": "Grup matriks unitriangular atas berukuran $3 \\times 3$ (grup Heisenberg) dengan entri di $\\mathbb{Z}_n$ berorde $n^3$ dan tidak abelian. Untuk $n$ komposit, teorema sisa Cina menguraikannya menjadi hasil kali grup Heisenberg atas $\\mathbb{Z}_{p^a}$, sehingga unsurnya memiliki orde campuran. Tentukan sebaran orde unsur dengan bantuan komputasi untuk $n$ kecil, bentuk graf koprimanya, lalu cari pola strukturnya sebelum menghitung indeks.",
+          "importance": "Atas $\\mathbb{Z}_p$, grup Heisenberg adalah $p$-grup, sehingga graf koprimanya tetap berupa bintang seperti pada kasus $2 \\times 2$ (lihat arah P02). Perluasan ke ukuran matriks yang lebih besar baru menghasilkan graf baru jika modulusnya komposit. Dengan modulus komposit, grup yang tidak abelian dan berorde campuran memberi graf koprima yang benar-benar kaya struktur.",
+          "minimum_output": "Sebaran orde unsur untuk beberapa $n$ komposit kecil, deskripsi graf koprima dan dugaan pola strukturnya, serta rumus satu indeks untuk keluarga $n$ yang dapat ditangani.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-22"
         },
         {
           "id": "RB-34794-P02",
@@ -3167,9 +3203,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-43046-P02",
+          "title": "Ketransitifan titik digraf Cayley menyederhanakan perhitungan",
+          "proposal": "Setiap digraf Cayley bersifat transitif titik: perkalian kiri dengan unsur grup adalah automorfisme. Akibatnya, semua titik memiliki eksentrisitas dan jumlah jarak yang sama, sehingga indeks jumlah jarak eksentrik sama dengan $|G| \\cdot e(1) \\cdot D(1)$. Buktikan hal ini, hitung sebaran panjang kata setiap unsur $D_{2n}$ terhadap himpunan pembangkit yang dipakai, lalu turunkan ulang rumus penelitian asal dari sebaran tersebut.",
+          "importance": "Perhitungan untuk semua titik direduksi menjadi perhitungan dari identitas saja. Pendekatan ini dapat langsung dipakai untuk semua indeks jarak pada semua digraf Cayley, sehingga hasilnya jauh lebih umum daripada rumus untuk satu keluarga.",
+          "minimum_output": "Bukti ketransitifan titik dan akibatnya pada indeks, sebaran panjang kata unsur $D_{2n}$, dan penurunan ulang rumus penelitian asal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-43046-P03",
+          "title": "Jarak tidak simetris pada digraf Cayley",
+          "proposal": "Pada digraf Cayley dengan himpunan pembangkit yang tidak tertutup terhadap invers, jarak dari $x$ ke $y$ dapat berbeda dari jarak $y$ ke $x$. Ukur ketaksimetrisan jarak pada $\\operatorname{Cay}(D_{2n})$, bandingkan indeks-indeks jarak digraf dengan graf Cayley tak berarah dari pembangkit yang ditutup terhadap invers, dan jelaskan selisihnya melalui struktur grup.",
+          "importance": "Arah sisi adalah ciri utama digraf, tetapi sering diabaikan ketika indeks dihitung. Perbandingan ini menunjukkan seberapa besar pengaruh arah dan memberi contoh konkret graf dengan jarak tidak simetris.",
+          "minimum_output": "Matriks jarak digraf dan graf tak berarah untuk beberapa $n$, ukuran ketaksimetrisan, dan perbandingan indeks jumlah jarak eksentrik keduanya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-43046-P04",
+          "title": "Keluarga grup metasiklik $\\mathbb{Z}_n \\rtimes \\mathbb{Z}_m$",
+          "proposal": "Grup dihedral adalah kasus $m = 2$ dari grup metasiklik $\\mathbb{Z}_n \\rtimes \\mathbb{Z}_m$. Gunakan himpunan pembangkit berupa satu rotasi dan satu unsur dari faktor $\\mathbb{Z}_m$, hitung sebaran panjang kata dari identitas, lalu turunkan indeks jumlah jarak eksentrik sebagai fungsi $n$ dan $m$.",
+          "importance": "Parameter $m$ memperluas hasil penelitian asal ke keluarga grup dua parameter dengan metode yang sama. Pola yang muncul terhadap $m$ dapat menghasilkan dugaan dan teorema baru.",
+          "minimum_output": "Sebaran panjang kata untuk beberapa pasangan $(n, m)$, rumus indeks untuk kasus-kasus yang polanya jelas, dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-36928",
@@ -3200,7 +3272,7 @@
           "id": "RB-36928-P01",
           "title": "Seberapa peka pohon merentang minimum terhadap perubahan bobot sisi?",
           "proposal": "Gunakan graf sintetis dengan bobot yang semuanya berbeda dan yang ada kembarnya. Hapus satu sisi atau ubah bobotnya, lalu ukur perubahan total biaya dan banyak sisi yang berganti. Pastikan setiap hasil yang dibandingkan memang pohon merentang yang sah.",
-          "importance": "Pohon merentang minimum dipakai untuk merencanakan jaringan nyata yang bobotnya bisa berubah. Kepekaan terhadap perubahan bobot menunjukkan seberapa tahan rancangan tersebut.",
+          "importance": "Pohon merentang minimum dipakai untuk merencanakan jaringan nyata yang bobotnya dapat berubah. Kepekaan terhadap perubahan bobot menunjukkan seberapa tahan rancangan tersebut.",
           "minimum_output": "Hasil perubahan biaya dan banyak sisi yang berganti untuk berbagai perubahan bobot, serta interpretasi sisi-sisi yang paling kritis.",
           "origin": "agent",
           "status": "open",
@@ -3353,7 +3425,7 @@
           "id": "RB-37146-P01",
           "title": "Strategi pewarnaan graf mana yang paling cocok untuk jadwal ujian?",
           "proposal": "Bentuk graf konflik sintetis dari susunan dosen penguji rekaan, lalu bandingkan beberapa urutan greedy dan strategi saturasi (DSatur). Cek apakah masih ada bentrok dan berapa slot yang dibutuhkan. Utamakan pengujian tanpa data mahasiswa asli.",
-          "importance": "Greedy dengan urutan sembarang bisa memakai lebih banyak slot daripada perlu. Membandingkan strategi pewarnaan menunjukkan berapa slot yang sebenarnya bisa dihemat.",
+          "importance": "Greedy dengan urutan sembarang dapat memakai lebih banyak slot daripada perlu. Membandingkan strategi pewarnaan menunjukkan berapa slot yang sebenarnya dapat dihemat.",
           "minimum_output": "Perbandingan banyak slot dan pengecekan bentrok untuk beberapa strategi pewarnaan pada graf konflik sintetis.",
           "origin": "agent",
           "status": "open",
@@ -3434,9 +3506,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-33679-P02",
+          "title": "Bilangan dominasi graf pembagi nol untuk semua $n$",
+          "proposal": "Pemeriksaan komputasional untuk $n \\le 60$ menunjukkan bahwa $\\gamma(\\Gamma(\\mathbb{Z}_n))$ sama dengan banyak faktor prima berbeda dari $n$, kecuali bernilai satu ketika $n$ pangkat prima atau $n = 2p$, sebab $\\Gamma(\\mathbb{Z}_{2p})$ berupa bintang. Buktikan pola ini. Batas atas diperoleh dari himpunan $\\{n/q : q \\text{ prima}, q \\mid n\\}$, sedangkan batas bawah memerlukan argumen tentang titik-titik yang tidak dapat didominasi bersama.",
+          "importance": "Rumus untuk semua $n$ menggantikan hasil untuk satu keluarga modulus dan menjelaskan mengapa $\\mathbb{Z}_{4p}$ memberi nilai dua. Pengecualian $n = 2p$ menunjukkan pentingnya memeriksa kasus kecil secara cermat.",
+          "minimum_output": "Bukti rumus bilangan dominasi untuk semua $n$, termasuk kasus pengecualian, dan tabel verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-33679-P03",
+          "title": "Menghitung semua himpunan dominasi minimum",
+          "proposal": "Selain ukurannya, tentukan banyak himpunan dominasi minimum $\\Gamma(\\mathbb{Z}_{4p})$ dan perluas ke $\\Gamma(\\mathbb{Z}_n)$ secara umum. Titik-titik dengan $\\gcd(x, n)$ sama memiliki lingkungan yang sama, sehingga banyak himpunan dapat dihitung dengan memilih wakil dari setiap kelas. Turunkan rumus banyak himpunan dominasi minimum sebagai hasil kali ukuran kelas.",
+          "importance": "Penghitungan seperti ini adalah pertanyaan kombinatorika yang lebih halus daripada menentukan ukuran minimum, dan menunjukkan seberapa banyak pilihan yang tersedia dalam penerapan dominasi.",
+          "minimum_output": "Rumus banyak himpunan dominasi minimum untuk $\\Gamma(\\mathbb{Z}_{4p})$ dan keluarga $n$ yang lebih luas, beserta bukti dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-33679-P04",
+          "title": "Titik kembar dan himpunan dominasi-lokasi",
+          "proposal": "Dua titik dengan lingkungan terbuka yang sama disebut kembar. Pada graf pembagi nol, semua titik dengan $\\gcd(x, n)$ sama adalah kembar, sehingga himpunan dominasi-lokasi harus memuat semua kecuali paling banyak satu titik dari setiap kelas kembar. Gunakan pengamatan ini untuk menurunkan batas bawah bilangan dominasi-lokasi $\\gamma_L(\\Gamma(\\mathbb{Z}_n))$, lalu tentukan nilainya secara tepat untuk $\\mathbb{Z}_{4p}$ dan keluarga lain.",
+          "importance": "Dominasi-lokasi menuntut setiap titik di luar himpunan dikenali dari tetangganya di dalam himpunan, sehingga jauh lebih sulit daripada dominasi biasa. Struktur kembar membuat masalah ini dapat diselesaikan pada graf pembagi nol, dan hasilnya berkaitan dengan aplikasi deteksi lokasi.",
+          "minimum_output": "Lemma titik kembar dan batas bawahnya, nilai $\\gamma_L$ untuk $\\Gamma(\\mathbb{Z}_{4p})$ beserta konstruksi himpunan optimal, dan tabel nilai untuk $n$ kecil.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-32847",
@@ -3472,9 +3580,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-32847-P02",
+          "title": "Graf tidak komutatif $Q_{4n}$ adalah graf multipartit lengkap",
+          "proposal": "Pada grup yang semua sentralisator unsur nonsentralnya abelian (grup AC), graf tidak komutatif adalah graf multipartit lengkap dengan partisi berupa sentralisator dikurangi pusat. Pemeriksaan komputasional mengonfirmasi bahwa $\\Gamma(Q_{4n}) = K_{2n-2,\\,2,\\,\\dots,\\,2}$ dengan $n$ bagian berukuran dua. Buktikan struktur ini, lalu turunkan sekaligus bilangan dominasi total, bilangan kromatik, bilangan independensi, dan sifat Hamilton.",
+          "importance": "Bilangan dominasi total $2$ langsung mengikuti dari struktur multipartit lengkap. Teorema struktur ini memberi banyak hasil sekaligus dan berlaku juga untuk grup dihedral serta grup AC lain.",
+          "minimum_output": "Bukti bahwa $Q_{4n}$ grup AC dan bentuk multipartit lengkap grafnya, beserta rumus beberapa parameter graf yang diturunkan darinya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-32847-P03",
+          "title": "Syarat sentralisator untuk $\\gamma_t = 2$",
+          "proposal": "Himpunan $\\{x, y\\}$ mendominasi total graf tidak komutatif jika dan hanya jika setiap unsur nonsentral tidak komutatif dengan $x$ atau dengan $y$, yaitu $C_G(x) \\cap C_G(y) = Z(G)$. Buktikan karakterisasi ini, lalu periksa grup-grup berorde kecil yang bukan grup AC, misalnya grup simetri $S_4$ dan grup berorde 16, untuk menentukan mana yang memiliki $\\gamma_t = 2$.",
+          "importance": "Karakterisasi melalui sentralisator mengubah pertanyaan graf menjadi pertanyaan teori grup yang tepat, dan menunjukkan kapan hasil penelitian asal berlaku di luar keluarga quaternion.",
+          "minimum_output": "Bukti karakterisasi sentralisator, tabel bilangan dominasi total untuk grup-grup berorde kecil, dan contoh grup dengan $\\gamma_t > 2$ bila ada.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-32847-P04",
+          "title": "Banyak himpunan dominasi total minimum dan polinomial dominasi",
+          "proposal": "Pada graf multipartit lengkap, himpunan dua titik mendominasi total jika dan hanya jika kedua titik berasal dari bagian yang berbeda. Hitung banyak himpunan dominasi total minimum untuk $Q_{4n}$ dan $D_{2n}$, lalu turunkan polinomial dominasi total graf multipartit lengkap sebagai fungsi ukuran bagian-bagiannya.",
+          "importance": "Polinomial dominasi merangkum banyak himpunan dominasi untuk setiap ukuran dan merupakan objek kombinatorika yang kaya. Struktur multipartit lengkap membuat rumus tertutup dapat diperoleh.",
+          "minimum_output": "Rumus banyak himpunan dominasi total minimum untuk kedua keluarga grup, polinomial dominasi total graf multipartit lengkap, dan verifikasi untuk $n$ kecil.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-32660",
@@ -3512,9 +3656,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-32660-P02",
+          "title": "Pewarnaan titik graf dual sebagai pewarnaan muka",
+          "proposal": "Pewarnaan titik graf dual setara dengan pewarnaan muka graf asal, dan muka graf bidang dapat diwarnai dua warna jika dan hanya jika setiap titiknya berderajat genap. Gunakan teori ini untuk menjelaskan mengapa $\\chi(Br_n^{*}) = 3$ untuk hampir semua $n$, serta mengapa $n = 3$ memerlukan empat warna, misalnya karena munculnya roda ganjil atau klik $K_4$ pada graf dual.",
+          "importance": "Penelitian asal menentukan nilai bilangan kromatik melalui pewarnaan langsung. Penjelasan melalui pewarnaan muka dan derajat titik memberi alasan struktural dan menunjukkan pola yang dapat diterapkan pada graf bidang lain.",
+          "minimum_output": "Uraian hubungan pewarnaan titik dual dan pewarnaan muka, bukti penyebab $\\chi = 3$ dan kasus $n = 3$, serta contoh penerapan pada satu keluarga graf bidang lain.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-32660-P03",
+          "title": "Polinomial kromatik graf dual",
+          "proposal": "Tentukan polinomial kromatik $P(Br_n^{*}, k)$, yaitu banyak pewarnaan titik sejati dengan $k$ warna, sebagai fungsi $n$ dan $k$. Gunakan rumus penghapusan-kontraksi atau matriks transfer untuk memperoleh rekurensi terhadap $n$, lalu periksa bahwa akar-akarnya konsisten dengan bilangan kromatik yang telah diketahui.",
+          "importance": "Polinomial kromatik memuat jauh lebih banyak informasi daripada bilangan kromatik, misalnya banyak cara mewarnai dengan tiga warna. Rekurensi terhadap $n$ adalah hasil kombinatorika yang jelas dan dapat diverifikasi.",
+          "minimum_output": "Rekurensi atau rumus tertutup $P(Br_n^{*}, k)$ beserta bukti, nilai untuk beberapa $n$ dan $k$, dan pemeriksaan konsistensi dengan bilangan kromatik.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-32660-P04",
+          "title": "Apakah graf dual bergantung pada cara menggambar",
+          "proposal": "Graf dual ditentukan oleh penyematan bidang, bukan oleh graf saja. Menurut teorema Whitney, graf bidang yang terhubung-3 memiliki penyematan tunggal. Periksa apakah graf berlian terhubung-3. Jika tidak, bangun penyematan lain, tentukan graf dualnya, dan periksa apakah bilangan kromatiknya berubah.",
+          "importance": "Hasil penelitian asal secara diam-diam bergantung pada satu gambar graf. Arah ini memastikan apakah hasil tersebut sifat graf berlian atau hanya sifat gambarnya, sebuah pertanyaan yang sering terlewat dalam kajian graf dual.",
+          "minimum_output": "Pemeriksaan keterhubungan-3 graf berlian, penyematan alternatif bila ada beserta graf dualnya, dan perbandingan bilangan kromatik.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-32489",
@@ -3626,9 +3806,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-28335-P02",
+          "title": "Struktur eksplisit graf Jacobson $\\mathbb{Z}_{2p}$",
+          "proposal": "Unsur ganjil $\\mathbb{Z}_{2p}$ saling bertetangga karena $1 - xy$ genap, sehingga membentuk klik berukuran $p$, seperti yang dikonfirmasi secara komputasional. Sisi lainnya berasal dari pasangan dengan $xy \\equiv 1 \\pmod p$. Uraikan graf menjadi klik ini dan sisi-sisi tambahan yang ditentukan oleh invers modulo $p$, tentukan derajat dan eksentrisitas setiap titik, lalu turunkan ulang indeks Ediz.",
+          "importance": "Deskripsi struktur yang eksplisit membuat semua indeks graf ini dapat diturunkan dengan cepat dan diperiksa secara mandiri. Rumus penelitian asal menjadi akibat dari struktur, bukan hasil perhitungan kasus demi kasus.",
+          "minimum_output": "Teorema struktur graf Jacobson $\\mathbb{Z}_{2p}$, tabel derajat dan eksentrisitas per kelas titik, dan penurunan ulang indeks Ediz.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-28335-P03",
+          "title": "Graf Jacobson ring tak tereduksi sebagai ledakan",
+          "proposal": "Jika $J(R) \\ne 0$, ketetanggaan $x$ dan $y$ pada graf Jacobson hanya bergantung pada kelas $x$ dan $y$ modulo $J(R)$. Akibatnya, graf Jacobson $R$ adalah ledakan (blow-up) graf Jacobson $R/J(R)$: setiap titik diganti $|J(R)|$ titik kembar, yang membentuk klik atau himpunan bebas menurut apakah $1 - \\bar{x}^2$ unit di $R/J(R)$. Buktikan hal ini, turunkan rumus perubahan indeks Ediz di bawah ledakan, lalu terapkan pada $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$.",
+          "importance": "Satu lemma ledakan mengubah hasil untuk ring tereduksi menjadi hasil untuk banyak ring tak tereduksi sekaligus. Teknik ini juga dapat dipakai untuk indeks lain dan graf aljabar lain yang bergantung pada kelas modulo suatu ideal.",
+          "minimum_output": "Bukti lemma ledakan, rumus indeks Ediz untuk graf hasil ledakan, dan penerapannya pada $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$ beserta verifikasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-28335-P04",
+          "title": "Eksentrisitas graf Jacobson untuk $n$ bebas kuadrat",
+          "proposal": "Pemeriksaan komputasional menunjukkan bahwa graf Jacobson $\\mathbb{Z}_n$ untuk beberapa $n$ bebas kuadrat terhubung dengan diameter tiga. Cirikan titik-titik berkesentrisitas dua dan tiga melalui residu modulo setiap faktor prima, lalu turunkan indeks Ediz untuk $n = pq$ dengan $p$ dan $q$ prima ganjil.",
+          "importance": "Diameter tiga membuat indeks berbasis eksentrisitas benar-benar informatif, berbeda dari banyak graf aljabar berdiameter dua. Karakterisasi melalui residu menghubungkan graf dengan teori bilangan dasar.",
+          "minimum_output": "Karakterisasi eksentrisitas titik graf Jacobson $\\mathbb{Z}_n$ untuk $n$ bebas kuadrat, rumus indeks Ediz untuk $n = pq$, dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-28991",
@@ -3657,17 +3873,53 @@
         {
           "id": "RB-28991-P01",
           "title": "Pelabelan pada graf Petersen diperumum dengan parameter genap",
-          "proposal": "Cek dulu definisi dan batasan pasangan parameter di naskah. Lakukan enumerasi untuk $n$ genap yang kecil dengan pencarian terkontrol, lalu cari konstruksi umum atau contoh penyangkal yang bisa dijelaskan.",
-          "importance": "Pelabelan harmonis genap sejati sudah terbukti untuk $n$ ganjil. Kasus $n$ genap belum diketahui dan bisa memberi konstruksi baru atau justru contoh penyangkal.",
+          "proposal": "Cek dulu definisi dan batasan pasangan parameter di naskah. Lakukan enumerasi untuk $n$ genap yang kecil dengan pencarian terkontrol, lalu cari konstruksi umum atau contoh penyangkal yang dapat dijelaskan.",
+          "importance": "Pelabelan harmonis genap sejati sudah terbukti untuk $n$ ganjil. Kasus $n$ genap belum diketahui dan dapat memberi konstruksi baru atau justru contoh penyangkal.",
           "minimum_output": "Hasil enumerasi untuk $n$ genap kecil, lalu konstruksi umum yang terbukti atau contoh penyangkal yang dijelaskan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-28991-P02",
+          "title": "Peta keberadaan pelabelan untuk $GP(n,k)$ kecil",
+          "proposal": "Tulis program pencarian dengan backtracking atau pemecah SAT untuk menentukan apakah graf Petersen diperumum $GP(n,k)$ memiliki pelabelan harmonis genap sejati, untuk semua pasangan $(n, k)$ dengan $n$ kecil. Petakan pasangan yang memiliki pelabelan dan yang tidak, lalu susun dugaan tentang pola keberadaannya.",
+          "importance": "Penelitian asal menangani $k = 1$ dengan $n$ ganjil. Peta komputasional untuk semua $k$ memberi dugaan yang berdasar data dan menunjukkan kasus mana yang paling layak dibuktikan secara umum.",
+          "minimum_output": "Program pencarian yang terdokumentasi, tabel keberadaan pelabelan untuk semua $(n, k)$ yang terjangkau, dan daftar dugaan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-28991-P03",
+          "title": "Syarat perlu dari argumen penjumlahan dan paritas",
+          "proposal": "Pada graf kubik, setiap label titik muncul tiga kali dalam jumlah semua label sisi, sehingga jumlah label sisi kongruen dengan $3 \\sum_v f(v)$ terhadap modulus yang dipakai. Bandingkan dengan jumlah himpunan label sisi yang diharuskan definisi untuk memperoleh syarat perlu pada $n$, lalu buktikan ketakberadaan pelabelan untuk kelas $(n, k)$ yang melanggar syarat tersebut.",
+          "importance": "Hasil ketakberadaan sama pentingnya dengan konstruksi dan sering diperoleh dari argumen penghitungan sederhana, seperti pada teori pelabelan harmonis klasik. Arah ini dapat menjelaskan mengapa kasus $n$ genap sulit.",
+          "minimum_output": "Penurunan syarat perlu dari argumen penjumlahan dan paritas, teorema ketakberadaan untuk kelas yang melanggarnya, dan kecocokan dengan peta komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-28991-P04",
+          "title": "Prisma berlapis $C_n \\square P_m$",
+          "proposal": "Graf $GP(n,1)$ adalah prisma $C_n \\square P_2$. Perluas ke prisma berlapis $C_n \\square P_m$ dengan $m \\ge 3$, yang tidak lagi kubik. Cari pola pelabelan dengan bantuan program untuk $m$ dan $n$ kecil, lalu susun dan buktikan konstruksi umum untuk keluarga yang polanya jelas.",
+          "importance": "Menambah lapisan adalah perluasan alami dari konstruksi penelitian asal. Hasilnya menunjukkan apakah teknik pelabelan untuk dua lapis dapat diperluas secara sistematis.",
+          "minimum_output": "Hasil pencarian untuk $m$ dan $n$ kecil, konstruksi pelabelan umum untuk keluarga yang dapat dibuktikan, dan buktinya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-25236",
@@ -3780,9 +4032,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-22530-P02",
+          "title": "Banyak involusi $U(\\mathbb{Z}_n)$ dan rumus automorfisme untuk semua $n$",
+          "proposal": "Graf identitas sembarang grup adalah identitas yang dihubungkan dengan semua titik, ditambah satu sisi untuk setiap pasangan unsur yang saling invers. Jika terdapat $t$ involusi dan $s$ pasangan invers, banyak automorfismenya $t!\\, s!\\, 2^{s}$, rumus yang telah diverifikasi secara komputasional pada beberapa $U(\\mathbb{Z}_n)$. Banyak penyelesaian $x^2 \\equiv 1 \\pmod n$ diketahui dari teorema sisa Cina, sehingga $|\\operatorname{Aut}|$ dapat dinyatakan untuk semua $n$.",
+          "importance": "Kasus $\\mathbb{Z}_{2p}$ dan $\\mathbb{Z}_{3p}$ menjadi akibat dari satu rumus umum yang hanya memerlukan banyak involusi. Arah ini menghubungkan graf identitas dengan aritmetika modular secara langsung.",
+          "minimum_output": "Bukti struktur graf identitas dan rumus banyak automorfismenya, rumus banyak involusi $U(\\mathbb{Z}_n)$, dan rumus $|\\operatorname{Aut}|$ untuk semua $n$ beserta verifikasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-22530-P03",
+          "title": "Bilangan pembeda graf identitas",
+          "proposal": "Bilangan pembeda adalah banyak warna terkecil untuk mewarnai titik sehingga tidak ada automorfisme selain identitas yang mempertahankan warna. Tentukan bilangan pembeda graf identitas sebagai fungsi $t$ dan $s$, lalu untuk $U(\\mathbb{Z}_n)$. Lakukan hal yang sama untuk bilangan penentu, yaitu ukuran himpunan titik terkecil yang jika ditetapkan menghilangkan semua automorfisme.",
+          "importance": "Grup automorfisme yang besar menimbulkan pertanyaan seberapa sulit memecah simetrinya. Bilangan pembeda dan bilangan penentu adalah parameter yang relatif baru dan dapat dihitung tuntas pada struktur sesederhana graf identitas.",
+          "minimum_output": "Rumus bilangan pembeda dan bilangan penentu graf identitas beserta bukti, dan nilainya untuk $U(\\mathbb{Z}_n)$ pada beberapa keluarga $n$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-22530-P04",
+          "title": "Automorfisme grup di dalam automorfisme graf",
+          "proposal": "Setiap automorfisme grup $U(\\mathbb{Z}_n)$ mempertahankan relasi saling invers, sehingga merupakan automorfisme graf identitas. Bandingkan $|\\operatorname{Aut}(U(\\mathbb{Z}_n))|$ dengan $|\\operatorname{Aut}(\\text{graf})|$, hitung rasionya, dan cirikan automorfisme graf yang berasal dari automorfisme grup.",
+          "importance": "Graf identitas melupakan hampir semua struktur grup. Rasio kedua grup automorfisme mengukur seberapa banyak informasi yang hilang, dan pertanyaan ini menghubungkan teori graf dengan teori grup secara tepat.",
+          "minimum_output": "Rumus atau tabel $|\\operatorname{Aut}(U(\\mathbb{Z}_n))|$ dan $|\\operatorname{Aut}(\\text{graf})|$, rasio keduanya, dan karakterisasi automorfisme graf yang berasal dari grup.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-19445",
@@ -3818,9 +4106,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-19445-P02",
+          "title": "Reduksi ke ring tereduksi $\\mathbb{Z}_{\\operatorname{rad}(n)}$",
+          "proposal": "Nilradikal $\\mathbb{Z}_n$ adalah himpunan kelipatan $\\operatorname{rad}(n)$, yaitu hasil kali faktor prima berbeda dari $n$. Untuk definisi graf yang ketetanggaannya hanya bergantung pada apakah suatu hasil kali termasuk nilradikal, ketetanggaan $x$ dan $y$ hanya bergantung pada kelasnya modulo $\\operatorname{rad}(n)$. Buktikan bahwa graf non-nilradikal $\\mathbb{Z}_n$ adalah ledakan graf $\\mathbb{Z}_{\\operatorname{rad}(n)}$, lalu turunkan perubahan eksentrisitas total dan indeks konektivitas eksentrik di bawah ledakan.",
+          "importance": "Abstrak penelitian asal tidak lengkap, sehingga pondasi yang kuat diperlukan sebelum hasilnya dikembangkan. Reduksi ini membatasi pekerjaan pada ring tereduksi dan memberi hasil untuk semua $n$ sekaligus.",
+          "minimum_output": "Definisi graf yang dipakai dan bukti lemma ledakan, rumus perubahan kedua indeks di bawah ledakan, dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-19445-P03",
+          "title": "Hasil kali lapangan dan kombinatorika himpunan bagian",
+          "proposal": "Untuk $n = p_1 p_2 \\cdots p_k$, setiap unsur $\\mathbb{Z}_n$ ditentukan oleh himpunan indeks $i$ dengan komponen tak nol modulo $p_i$. Nyatakan ketetanggaan graf non-nilradikal dalam bahasa himpunan bagian tersebut, lalu hitung eksentrisitas setiap titik dengan argumen kombinatorika pada himpunan kuasa $\\{1, \\dots, k\\}$.",
+          "importance": "Pendekatan himpunan bagian mengubah pertanyaan tentang ring menjadi pertanyaan kombinatorika yang bersih. Hasilnya berlaku untuk banyak faktor prima, yang tidak mungkin ditangani dengan perhitungan kasus demi kasus.",
+          "minimum_output": "Deskripsi ketetanggaan dalam bahasa himpunan bagian, rumus eksentrisitas setiap kelas titik, dan rumus eksentrisitas total untuk $n$ bebas kuadrat.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-19445-P04",
+          "title": "Hubungan dengan graf nilradikal dan graf pembagi nol",
+          "proposal": "Bandingkan graf non-nilradikal dengan graf nilradikal dan graf pembagi nol pada $\\mathbb{Z}_n$, dari sisi himpunan titik, inklusi himpunan sisi, keterhubungan, dan eksentrisitas. Tentukan untuk $n$ mana salah satu graf merupakan komplemen atau subgraf graf lainnya.",
+          "importance": "Graf non-nilradikal jarang dikaji dibandingkan graf pembagi nol. Menempatkannya di antara graf-graf yang dikenal membantu pembaca memahami ciri khasnya dan memberi cara memeriksa hasil dengan teori yang sudah ada.",
+          "minimum_output": "Tabel perbandingan ketiga graf untuk beberapa keluarga $n$, teorema inklusi atau komplemen yang ditemukan, dan contoh penyangkal untuk dugaan yang gagal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-17522",
@@ -3857,9 +4181,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-17522-P02",
+          "title": "Eksentrisitas total $2|G| - |Z(G)|$ untuk grup sembarang",
+          "proposal": "Graf konjugasi adalah gabungan klik, satu untuk setiap kelas konjugasi, sehingga komplemennya adalah graf multipartit lengkap dengan bagian-bagian berupa kelas konjugasi. Unsur pusat membentuk kelas berukuran satu dan bertetangga dengan semua titik pada komplemen, sedangkan unsur lain berkesentrisitas dua. Akibatnya, eksentrisitas total sama dengan $2|G| - |Z(G)|$ untuk setiap grup tak abelian, yang telah diverifikasi pada $D_{2n}$ untuk beberapa $n$. Buktikan hal ini dan turunkan indeks konektivitas eksentrik dari persamaan kelas.",
+          "importance": "Rumus penelitian asal untuk grup dihedral menjadi kasus khusus dari teorema yang berlaku untuk semua grup. Indeks konektivitas eksentrik juga hanya bergantung pada ukuran kelas konjugasi, sehingga dapat dihitung untuk banyak grup sekaligus.",
+          "minimum_output": "Bukti struktur multipartit lengkap dan rumus eksentrisitas total, rumus indeks konektivitas eksentrik dalam ukuran kelas, dan penerapan pada beberapa keluarga grup.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-17522-P03",
+          "title": "Grup tak isomorfik dengan komplemen graf konjugasi yang sama",
+          "proposal": "Karena komplemen graf konjugasi hanya ditentukan oleh multihimpunan ukuran kelas konjugasi, grup yang berbeda dapat menghasilkan graf yang sama. Contohnya $D_8$ dan $Q_8$, keduanya memiliki ukuran kelas $1, 1, 2, 2, 2$. Cari semua pasangan seperti itu di antara grup berorde kecil dan bahas apakah ada indeks graf yang dapat membedakannya.",
+          "importance": "Hasil ini menunjukkan batas informasi yang dapat diperoleh dari graf konjugasi, sehingga penelitian indeks berikutnya dapat memilih graf yang lebih membedakan grup.",
+          "minimum_output": "Daftar pasangan grup tak isomorfik dengan ukuran kelas sama di antara grup berorde kecil, dan pembahasan akibatnya bagi kajian indeks.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-17522-P04",
+          "title": "Graf konjugasi hanya pada unsur tak sentral",
+          "proposal": "Sebagian literatur mendefinisikan graf konjugasi hanya pada unsur-unsur yang tidak sentral. Tentukan komplemen graf konjugasi dengan definisi ini untuk $D_{2n}$, periksa keterhubungannya, lalu hitung ulang eksentrisitas total dan indeks konektivitas eksentrik. Bandingkan dengan hasil penelitian asal.",
+          "importance": "Pilihan definisi mengubah keberadaan titik universal dan dengan demikian mengubah semua indeks eksentrik. Perbandingan ini membuat hasil penelitian asal dapat dibandingkan dengan literatur yang memakai definisi lain.",
+          "minimum_output": "Struktur graf menurut definisi alternatif, rumus kedua indeks, dan tabel perbandingan dengan hasil penelitian asal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-20941",
@@ -3896,9 +4256,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-20941-P02",
+          "title": "Graf komutatif Euler jika dan hanya jika orde grup ganjil",
+          "proposal": "Jika graf komutatif memuat semua unsur grup, derajat unsur $x$ sama dengan $|C_G(x)| - 1$. Grup berorde genap memiliki involusi $t$, dan $|C_G(t)|$ genap karena memuat subgrup $\\langle t \\rangle$, sehingga derajat $t$ ganjil. Grup berorde ganjil memiliki semua sentralisator berorde ganjil, sehingga semua derajat genap. Buktikan bahwa graf komutatif suatu grup adalah graf Euler jika dan hanya jika ordenya ganjil.",
+          "importance": "Kesimpulan bahwa graf komutatif $Q_{4n}$ bukan graf Euler menjadi akibat dari teorema sederhana yang berlaku untuk semua grup. Teorema ini adalah contoh yang baik tentang sifat graf yang ditentukan sepenuhnya oleh teori grup.",
+          "minimum_output": "Bukti teorema beserta penanganan definisi yang memuat atau tidak memuat pusat grup, dan contoh grup berorde ganjil yang tak abelian dengan graf komutatif Euler.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20941-P03",
+          "title": "Banyak sisi graf komutatif dan peluang komutatif",
+          "proposal": "Jumlah $\\sum_{x} |C_G(x)|$ sama dengan $|G| \\cdot k(G)$, dengan $k(G)$ banyak kelas konjugasi. Akibatnya, banyak sisi graf komutatif sama dengan $\\tfrac12 |G| \\bigl(k(G) - 1\\bigr)$, dan kerapatannya berkaitan langsung dengan peluang dua unsur acak saling komutatif. Buktikan hubungan ini, hitung untuk $Q_{4n}$, $D_{2n}$, dan grup lain, lalu bandingkan dengan batas peluang komutatif $\\tfrac58$ untuk grup tak abelian.",
+          "importance": "Arah ini menghubungkan satu besaran graf, yaitu banyak sisi, dengan besaran probabilistik teori grup yang terkenal. Hasilnya memberi tafsiran konkret bagi kerapatan graf komutatif.",
+          "minimum_output": "Bukti rumus banyak sisi, nilai untuk beberapa keluarga grup, dan pembahasan hubungannya dengan batas $\\tfrac58$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20941-P04",
+          "title": "Spektrum graf komutatif dari partisi ekuitabel",
+          "proposal": "Graf komutatif $Q_{4n}$ terdiri atas dua unsur pusat yang bertetangga dengan semua titik, klik berukuran $2n - 2$ dari unsur $a^i$ nonsentral, dan $n$ pasangan unsur $a^i b$. Gunakan partisi ekuitabel dan matriks hasil bagi untuk menentukan nilai eigen matriks ketetanggaannya, lalu hitung energi graf dan bandingkan dengan graf komutatif $D_{2n}$.",
+          "importance": "Struktur yang teratur membuat spektrum dapat dihitung tepat dengan teknik partisi ekuitabel, teknik yang terjangkau tetapi kuat. Energi graf memberi pembeda antara grup-grup dengan derajat titik yang mirip.",
+          "minimum_output": "Uraian partisi ekuitabel, nilai eigen dan energi graf komutatif $Q_{4n}$ beserta bukti, dan perbandingan dengan $D_{2n}$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-18906",
@@ -4010,9 +4406,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-20254-P02",
+          "title": "Graf unit $\\mathbb{Z}_p$ sebagai join titik dengan graf pesta koktail",
+          "proposal": "Pada graf unit $\\mathbb{Z}_p$, titik $0$ bertetangga dengan semua titik lain, sedangkan setiap $x \\ne 0$ bertetangga dengan semua titik tak nol kecuali $-x$. Jadi grafnya adalah join $K_1$ dengan graf pesta koktail berorde $p - 1$, dengan diameter dua. Buktikan struktur ini, lalu turunkan sekaligus indeks jarak derajat, resiproknya, indeks Gutman, dan indeks Schultz dalam bentuk tertutup.",
+          "importance": "Struktur join ini menjelaskan rumus penelitian asal dan memberi banyak indeks sekaligus dari satu deskripsi. Pembaca juga dapat memeriksa rumus yang hilang dari abstrak secara mandiri.",
+          "minimum_output": "Bukti struktur graf unit $\\mathbb{Z}_p$, rumus tertutup keempat indeks, dan verifikasi komputasional untuk beberapa $p$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20254-P03",
+          "title": "Graf unit lapangan berhingga dan peran karakteristik",
+          "proposal": "Perluas dari $\\mathbb{Z}_p$ ke lapangan berhingga $\\mathbb{F}_q$. Untuk $q$ ganjil strukturnya sama seperti pada $\\mathbb{Z}_p$. Untuk $q = 2^k$, berlaku $x + y = 0$ jika dan hanya jika $x = y$, sehingga graf unitnya graf lengkap. Buktikan kedua kasus, hitung indeks jarak derajat untuk keduanya, lalu bahas mengapa karakteristik dua mengubah struktur.",
+          "importance": "Arah ini menunjukkan bahwa yang menentukan struktur graf unit adalah karakteristik lapangan, bukan ukurannya. Hasilnya memperluas penelitian asal ke semua lapangan berhingga dengan sedikit pekerjaan tambahan.",
+          "minimum_output": "Bukti struktur graf unit $\\mathbb{F}_q$ untuk karakteristik ganjil dan dua, serta rumus indeks jarak derajat untuk kedua kasus.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20254-P04",
+          "title": "Graf unit $\\mathbb{Z}_n$ dengan $n$ genap",
+          "proposal": "Untuk $n$ genap, jumlah dua unsur hanya mungkin unit jika paritasnya berbeda, sehingga graf unit $\\mathbb{Z}_n$ bipartit dan, seperti dikonfirmasi secara komputasional, $\\varphi(n)$-reguler. Tentukan diameter dan sebaran jaraknya, lalu turunkan indeks jarak derajat untuk keluarga $n$ genap, misalnya $n = 2^k$ dan $n = 2p$.",
+          "importance": "Graf bipartit memiliki pasangan titik berjarak tiga atau lebih, sehingga indeks jarak benar-benar bergantung pada struktur jarak dan tidak hanya pada derajat. Kasus ini melengkapi gambaran graf unit $\\mathbb{Z}_n$.",
+          "minimum_output": "Bukti sifat bipartit dan reguler, sebaran jarak untuk keluarga $n$ yang dikaji, dan rumus indeks jarak derajat beserta verifikasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-24604",
@@ -4048,9 +4480,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-24604-P02",
+          "title": "Indeks jumlah jarak eksentrik graf multipartit lengkap",
+          "proposal": "Komplemen graf konjugasi adalah graf multipartit lengkap dengan bagian berukuran $n_1, \\dots, n_k$ menurut kelas konjugasi. Pada graf ini, titik di bagian berukuran $n_i$ memiliki jumlah jarak $N + n_i - 2$, serta eksentrisitas satu jika $n_i = 1$ dan dua jika tidak. Turunkan rumus tertutup indeks jumlah jarak eksentrik untuk graf multipartit lengkap, lalu nyatakan indeks untuk grup sembarang melalui ukuran kelas konjugasinya.",
+          "importance": "Rumus untuk grup dihedral menjadi kasus khusus dari teorema untuk semua grup, yang hanya memerlukan persamaan kelas. Rumus yang tidak tercantum di abstrak penelitian asal juga dapat diperiksa dengan cara ini.",
+          "minimum_output": "Rumus indeks jumlah jarak eksentrik graf multipartit lengkap beserta bukti, bentuknya untuk grup sembarang, dan penerapan pada $D_{2n}$ dan $Q_{4n}$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-24604-P03",
+          "title": "Grup berorde sama dengan indeks ekstrem",
+          "proposal": "Rumus indeks melalui ukuran kelas konjugasi bergantung pada jumlah kuadrat ukuran kelas. Untuk setiap orde kecil, hitung indeks untuk semua grup berorde tersebut, tentukan grup yang memberi nilai terbesar dan terkecil, dan kaitkan dengan besaran teori grup seperti banyak kelas konjugasi dan ukuran pusat.",
+          "importance": "Pertanyaan ekstrem memberi arti bagi nilai indeks: indeks besar menandakan grup yang dekat atau jauh dari abelian. Eksplorasi ini menghasilkan dugaan yang dapat dibuktikan dengan teori grup dasar.",
+          "minimum_output": "Tabel indeks untuk semua grup dengan orde kecil yang dikaji, grup-grup ekstremnya, dan dugaan atau bukti tentang ciri grup ekstrem.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-24604-P04",
+          "title": "Satu teorema untuk keluarga dihedral, quaternion, dan semidihedral",
+          "proposal": "Grup dihedral, quaternion diperumum, dan semidihedral memiliki struktur kelas konjugasi yang mirip tetapi tidak identik. Tentukan ukuran kelas konjugasi ketiga keluarga, lalu turunkan indeks jumlah jarak eksentrik komplemen graf konjugasinya dalam satu teorema yang membedakan kasus menurut paritas dan keluarga grup.",
+          "importance": "Menangani beberapa keluarga sekaligus menunjukkan bagian rumus yang berasal dari struktur umum dan bagian yang khas bagi setiap keluarga. Hasilnya lebih ringkas dan lebih bermakna daripada tiga penelitian terpisah.",
+          "minimum_output": "Ukuran kelas konjugasi ketiga keluarga grup, teorema indeks gabungan beserta bukti, dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-24811",
@@ -4086,9 +4554,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-24811-P02",
+          "title": "$AG(\\mathbb{Z}_{2p})$ adalah bintang dan kapan graf annihilator berupa pohon",
+          "proposal": "Pembagi nol $\\mathbb{Z}_{2p}$ adalah unsur $p$ dan $p - 1$ unsur genap tak nol, dan semua hasil kali unsur genap dengan $p$ bernilai nol. Pemeriksaan komputasional mengonfirmasi bahwa $AG(\\mathbb{Z}_{2p}) = K_{1,p-1}$. Pada bintang tersebut, indeks Schultz sama dengan $(p-1)(3p-4)$ dan indeks Gutman sama dengan $(p-1)(2p-3)$, tepat rumus penelitian asal. Buktikan hal ini dan tentukan semua $n$ dengan $AG(\\mathbb{Z}_n)$ berupa pohon.",
+          "importance": "Arah ini menunjukkan bahwa objek penelitian asal adalah bintang, sehingga semua indeks jaraknya dapat ditulis langsung. Karakterisasi $n$ yang menghasilkan pohon menandai batas antara kasus sederhana dan kasus yang benar-benar menarik.",
+          "minimum_output": "Bukti bentuk bintang dan penurunan ulang kedua rumus, serta karakterisasi $n$ dengan $AG(\\mathbb{Z}_n)$ berupa pohon beserta verifikasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-24811-P03",
+          "title": "Kasus pertama yang bukan bintang: $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$",
+          "proposal": "Tentukan kelas titik $AG(\\mathbb{Z}_{4p})$ dan $AG(\\mathbb{Z}_{2p^2})$ menurut $\\gcd(x, n)$, ketetanggaan antarkelas, derajat, dan jarak. Turunkan indeks Schultz dan Gutman untuk kedua keluarga, lalu perluas ke $\\mathbb{Z}_{2^k p}$ bila polanya jelas.",
+          "importance": "Kedua keluarga ini adalah perluasan terkecil dari $\\mathbb{Z}_{2p}$ yang menghasilkan graf yang bukan pohon, sehingga indeks jarak mulai mencerminkan struktur yang tidak trivial.",
+          "minimum_output": "Struktur kelas titik kedua graf, rumus indeks Schultz dan Gutman beserta bukti, dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-24811-P04",
+          "title": "Satu kerangka untuk indeks jarak berbobot derajat",
+          "proposal": "Indeks Schultz, Gutman, jarak derajat, dan resiproknya semuanya berbentuk $\\sum_{\\{u,v\\}} F(d_u, d_v)\\, g\\bigl(d(u,v)\\bigr)$. Pada graf berdiameter paling banyak dua, jumlah ini terurai menjadi jumlah atas sisi dan jumlah atas bukan-sisi. Turunkan rumus umum dengan fungsi $F$ dan $g$ sebagai parameter, lalu terapkan pada graf annihilator yang berdiameter dua.",
+          "importance": "Kerangka dengan parameter menggantikan serangkaian penelitian indeks yang serupa dan menunjukkan bahwa semua indeks tersebut ditentukan oleh data yang sama. Hasil-hasil lama dapat diperiksa sebagai kasus khusus.",
+          "minimum_output": "Teorema penguraian untuk graf berdiameter paling banyak dua, tabel kasus khusus untuk indeks-indeks yang dikenal, dan penerapannya pada beberapa graf annihilator.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-20752",
@@ -4124,9 +4628,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-20752-P02",
+          "title": "Hubungan $WW = 2W - \\binom{N}{2}$ pada graf berdiameter dua",
+          "proposal": "Pada graf berdiameter paling banyak dua dengan $N$ titik dan $m$ sisi, berlaku $W = 2\\binom{N}{2} - m$ dan $WW = 3\\binom{N}{2} - 2m$, sehingga $WW = 2W - \\binom{N}{2}$. Buktikan identitas ini, tentukan apakah graf total pembagi nol $\\mathbb{Z}_{4p}$ berdiameter dua, lalu periksa rumus penelitian asal terhadap identitas tersebut dan terhadap banyak titik graf.",
+          "importance": "Identitas ini memeriksa konsistensi kedua rumus penelitian asal dan menunjukkan bahwa indeks Wiener dan hiper-Wiener ditentukan oleh banyak titik dan sisi saja. Perhitungan jarak antarsemua pasangan menjadi tidak diperlukan.",
+          "minimum_output": "Bukti identitas, pemeriksaan diameter graf yang dikaji, dan pemeriksaan konsistensi rumus penelitian asal beserta koreksinya bila diperlukan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20752-P03",
+          "title": "Kapan graf total pembagi nol $\\mathbb{Z}_n$ terhubung",
+          "proposal": "Abstrak penelitian asal hanya menangani kasus terhubung. Tentukan semua $n$ yang membuat graf total pembagi nol $\\mathbb{Z}_n$ terhubung, dengan bukti untuk keluarga umum dan pemeriksaan komputasional untuk $n$ kecil. Untuk kasus tidak terhubung, uraikan komponennya dan definisikan indeks Wiener per komponen.",
+          "importance": "Karakterisasi keterhubungan adalah hasil struktural dasar yang diperlukan sebelum indeks jarak didefinisikan. Penanganan kasus tidak terhubung melengkapi penelitian asal dengan jujur.",
+          "minimum_output": "Karakterisasi $n$ yang membuat graf terhubung beserta bukti, struktur komponen untuk kasus tidak terhubung, dan definisi serta nilai indeks per komponen.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20752-P04",
+          "title": "Banyak sisi untuk semua $n$ melalui kelas pembagi",
+          "proposal": "Jika graf berdiameter paling banyak dua, indeks Wiener hanya bergantung pada banyak titik dan banyak sisi. Kelompokkan titik graf total pembagi nol $\\mathbb{Z}_n$ menurut $\\gcd(x, n)$, tentukan banyak pasangan yang bertetangga antarkelas, lalu turunkan rumus banyak sisi, dan dengan demikian indeks Wiener dan hiper-Wiener, untuk semua $n$ yang grafnya berdiameter dua.",
+          "importance": "Pekerjaan yang tersisa setelah identitas diameter dua hanyalah menghitung sisi, sebuah pertanyaan teori bilangan yang terjangkau. Hasilnya adalah rumus untuk seluruh keluarga $n$, bukan satu keluarga modulus.",
+          "minimum_output": "Rumus banyak sisi untuk semua $n$ yang dikaji, rumus indeks Wiener dan hiper-Wiener yang dihasilkan, dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-22595",
@@ -4162,9 +4702,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-22595-P02",
+          "title": "Titik daun pada graf annihilator dan makna indeks Wiener terminal",
+          "proposal": "Indeks Wiener terminal hanya menjumlahkan jarak antartitik berderajat satu. Jika graf tidak memiliki titik daun, indeks ini bernilai nol. Tentukan semua $n$ yang membuat $AG(\\mathbb{Z}_n)$ memiliki titik daun, misalnya $n = 2p$ yang grafnya bintang, lalu hitung indeks Wiener terminal untuk keluarga-keluarga tersebut.",
+          "importance": "Arah ini menguji apakah indeks Wiener terminal bermakna pada graf annihilator. Jika hampir semua $n$ tidak menghasilkan titik daun, hal itu merupakan temuan penting agar penelitian lanjutan tidak menghitung indeks yang selalu nol.",
+          "minimum_output": "Karakterisasi $n$ yang menghasilkan titik daun, rumus indeks Wiener terminal untuk keluarga tersebut, dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-22595-P03",
+          "title": "Selisih indeks Wiener graf annihilator dan graf pembagi nol",
+          "proposal": "Graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ termuat dalam $AG(\\mathbb{Z}_n)$ dengan himpunan titik yang sama, sehingga $W(AG) \\le W(\\Gamma)$. Jika keduanya berdiameter paling banyak dua, selisihnya tepat sama dengan banyak sisi tambahan. Buktikan hal ini, cirikan sisi tambahan melalui annihilator, lalu hitung selisih indeks Wiener untuk beberapa keluarga $n$.",
+          "importance": "Perbandingan ini menunjukkan bagaimana definisi annihilator memperpendek jarak dan memberi cara cepat untuk memperoleh indeks Wiener graf annihilator dari hasil yang sudah diketahui untuk graf pembagi nol.",
+          "minimum_output": "Bukti hubungan selisih dan banyak sisi tambahan, karakterisasi sisi tambahan, dan tabel selisih indeks Wiener untuk beberapa keluarga $n$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-22595-P04",
+          "title": "Rata-rata jarak graf annihilator ketika $n$ membesar",
+          "proposal": "Hitung rata-rata jarak $AG(\\mathbb{Z}_n)$ dan $\\Gamma(\\mathbb{Z}_n)$, yaitu indeks Wiener dibagi banyak pasangan titik, untuk $n \\le 2000$. Amati bagaimana nilai ini bergantung pada banyak faktor prima dan bentuk faktorisasi $n$, lalu buktikan limitnya untuk keluarga sederhana seperti $n = pq$ dan $n = p^k$.",
+          "importance": "Rata-rata jarak menormalkan indeks Wiener sehingga graf berbagai ukuran dapat dibandingkan. Eksplorasi ini menghasilkan pola yang menghubungkan struktur graf dengan aritmetika $n$.",
+          "minimum_output": "Grafik rata-rata jarak terhadap $n$ untuk kedua graf, bukti limit untuk keluarga sederhana, dan dugaan untuk kasus umum.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-24606",
@@ -4193,7 +4769,7 @@
         {
           "id": "RB-24606-P01",
           "title": "Jumlah jarak eksentrik graf lily $Ly(m,2)$",
-          "proposal": "Gunakan definisi graf lily yang sama dengan naskah. Mulai dari $n = 2$: hitung jarak dan eksentrisitas secara komputasi untuk $m$ kecil, lalu kelompokkan titik-titiknya supaya polanya bisa dibuktikan.",
+          "proposal": "Gunakan definisi graf lily yang sama dengan naskah. Mulai dari $n = 2$: hitung jarak dan eksentrisitas secara komputasi untuk $m$ kecil, lalu kelompokkan titik-titiknya supaya polanya dapat dibuktikan.",
           "importance": "Penulis asal secara eksplisit menyarankan kajian untuk $n \\ne 1$. $Ly(m,2)$ adalah langkah terdekat untuk melihat bagaimana rumus berubah ketika $n$ bertambah.",
           "minimum_output": "Tabel jarak dan eksentrisitas untuk $m$ kecil, dugaan rumus untuk $Ly(m,2)$, dan buktinya.",
           "origin": "abstrak",
@@ -4201,9 +4777,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-24606-P02",
+          "title": "Rumus untuk semua $Ly(m,n)$ melalui titik potong",
+          "proposal": "Jika graf memiliki titik potong, jarak antara dua titik di sisi yang berbeda sama dengan jumlah jarak masing-masing ke titik potong. Gunakan sifat ini untuk menguraikan jumlah jarak dan eksentrisitas setiap titik $Ly(m,n)$ menurut bagian-bagiannya, lalu turunkan indeks jumlah jarak eksentrik untuk semua $n$, bukan hanya $n = 1$.",
+          "importance": "Penelitian asal menyarankan $Ly(m,n)$ dengan $n \\ne 1$, tetapi pengerjaan satu per satu untuk setiap $n$ tidak efisien. Teknik penguraian melalui titik potong memberi rumus umum dan dapat dipakai pada graf lain yang tersusun dari beberapa bagian.",
+          "minimum_output": "Lemma penguraian jarak melalui titik potong, rumus jumlah jarak dan eksentrisitas setiap jenis titik, dan rumus indeks umum beserta verifikasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-24606-P03",
+          "title": "Mengapa rumus berubah pada $m = 2$, $m = 3$, dan $m \\ge 4$",
+          "proposal": "Rumus penelitian asal berbeda untuk $m = 2$, $m = 3$, dan $m \\ge 4$. Hitung indeks untuk kisi $(m, n)$, misalnya $2 \\le m \\le 30$ dan $1 \\le n \\le 10$. Tentukan di mana bentuk rumus berganti, lalu jelaskan pergantian itu dengan perubahan titik yang mencapai eksentrisitas maksimum.",
+          "importance": "Rumus yang berbeda untuk nilai kecil biasanya menandakan perubahan struktur, bukan kebetulan. Peta kisi parameter membuat perubahan itu terlihat dan memberi bukti yang lebih meyakinkan daripada pola dari beberapa kasus.",
+          "minimum_output": "Tabel indeks pada kisi $(m, n)$, batas-batas pergantian bentuk rumus, dan penjelasan struktural setiap pergantian beserta buktinya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-24606-P04",
+          "title": "Kedudukan graf lily di antara graf berukuran sama",
+          "proposal": "Bandingkan indeks jumlah jarak eksentrik graf lily dengan graf lain yang memiliki banyak titik dan sisi sama, misalnya pohon dan graf unisiklik yang nilai ekstremnya telah diketahui di literatur. Tentukan apakah graf lily mendekati nilai minimum atau maksimum pada kelasnya, dan unsur struktur mana yang menyebabkannya.",
+          "importance": "Nilai indeks baru bermakna jika dibandingkan dengan graf lain. Arah ini menempatkan hasil penelitian asal dalam teori graf ekstrem dan dapat menghasilkan dugaan tentang graf ekstrem pada kelas yang memuat graf lily.",
+          "minimum_output": "Tabel perbandingan dengan graf berukuran sama, ringkasan hasil ekstrem dari literatur yang relevan, dan pembahasan kedudukan graf lily.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-20942",
@@ -4245,7 +4857,7 @@
           "id": "RB-20942-P02",
           "title": "Produksi optimal ketika harga jual turun bila produksi bertambah",
           "proposal": "Ganti harga jual tetap dengan harga yang turun seiring banyaknya produk di pasar, misalnya $p_i(x_i) = a_i - b_i x_i$ untuk bentuk kerupuk ke-$i$, sehingga keuntungan menjadi fungsi kuadrat cekung. Tentukan solusi optimal dengan syarat Kuhn-Tucker, lalu bandingkan dengan model harga tetap: berapa yang diproduksi, berapa keuntungannya, dan kendala mana yang masih aktif. Perkirakan $a_i$ dan $b_i$ dari data penjualan sederhana atau dari skenario yang wajar.",
-          "importance": "Pada model harga tetap, solusi cenderung memaksimalkan produksi sampai batas kendala. Kenyataannya pasar kerupuk terbatas: memproduksi lebih banyak bisa memaksa harga turun. Perubahan ini menjadikan model benar-benar nonlinier sehingga syarat Kuhn-Tucker diperlukan, bukan sekadar pengganti metode linier, dan sering menghasilkan rekomendasi produksi yang lebih kecil tetapi lebih menguntungkan.",
+          "importance": "Pada model harga tetap, solusi cenderung memaksimalkan produksi sampai batas kendala. Kenyataannya pasar kerupuk terbatas: memproduksi lebih banyak dapat memaksa harga turun. Perubahan ini menjadikan model benar-benar nonlinier sehingga syarat Kuhn-Tucker diperlukan, bukan sekadar pengganti metode linier, dan sering menghasilkan rekomendasi produksi yang lebih kecil tetapi lebih menguntungkan.",
           "minimum_output": "Model keuntungan kuadrat dengan asumsi harga yang jelas, solusi optimal yang memenuhi syarat Kuhn-Tucker beserta pemeriksaan kecekungan, dan perbandingan rekomendasi dengan model harga tetap.",
           "origin": "agent",
           "status": "open",
@@ -4314,9 +4926,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-24734-P02",
+          "title": "Indeks Randić umum $R_\\alpha$ graf unit $\\mathbb{Z}_p$",
+          "proposal": "Graf unit $\\mathbb{Z}_p$ memiliki satu titik berderajat $p - 1$ dan $p - 1$ titik berderajat $p - 2$, sehingga $R_\\alpha = \\sum_{uv \\in E} (d_u d_v)^{\\alpha}$ memiliki bentuk tertutup untuk semua $\\alpha$. Turunkan bentuk tersebut. Indeks Randić ($\\alpha = -\\tfrac12$), reciprocal Randić ($\\alpha = \\tfrac12$), dan Zagreb kedua ($\\alpha = 1$) menjadi kasus khusus. Kaji juga kemonotonan dan tingkah laku $R_\\alpha$ terhadap $\\alpha$.",
+          "importance": "Satu rumus dengan parameter $\\alpha$ menggabungkan beberapa indeks dan memungkinkan pemeriksaan rumus yang tidak terbaca pada abstrak penelitian asal.",
+          "minimum_output": "Rumus $R_\\alpha$ untuk semua $\\alpha$ beserta bukti, kasus-kasus khusus, dan pembahasan tingkah lakunya terhadap $\\alpha$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-24734-P03",
+          "title": "Spektrum matriks Randić dan energi Randić",
+          "proposal": "Matriks Randić memiliki entri $1/\\sqrt{d_u d_v}$ untuk setiap sisi. Gunakan struktur graf unit $\\mathbb{Z}_p$ sebagai join satu titik dengan graf pesta koktail untuk menentukan nilai eigen matriks Randić melalui partisi ekuitabel, lalu hitung energi Randić-nya.",
+          "importance": "Indeks Randić adalah setengah jumlah entri matriks Randić. Spektrumnya memberi informasi yang jauh lebih kaya, terkait dengan Laplacian ternormalisasi dan perilaku jalan acak pada graf.",
+          "minimum_output": "Nilai eigen matriks Randić graf unit $\\mathbb{Z}_p$ beserta bukti, rumus energi Randić, dan verifikasi numerik.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-24734-P04",
+          "title": "Indeks Randić graf unit $\\mathbb{Z}_n$ untuk semua $n$",
+          "proposal": "Graf unit $\\mathbb{Z}_n$ bersifat $\\varphi(n)$-reguler untuk $n$ genap, sedangkan untuk $n$ ganjil derajatnya $\\varphi(n) - 1$ atau $\\varphi(n)$. Tentukan banyak sisi antara kedua kelompok derajat untuk $n$ ganjil, lalu turunkan indeks Randić dan reciprocal Randić untuk semua $n$, termasuk ring dengan pembagi nol.",
+          "importance": "Rumus untuk semua $n$ mencakup kasus prima pada penelitian asal maupun arah pengembangan ke ring dengan pembagi nol, sehingga jauh lebih lengkap dan dapat diverifikasi.",
+          "minimum_output": "Bukti sebaran derajat dan banyak sisi antarkelompok derajat, rumus kedua indeks untuk semua $n$, dan verifikasi komputasional.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     }
   ]
 }
