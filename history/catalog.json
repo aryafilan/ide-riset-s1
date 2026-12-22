@@ -883,9 +883,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-76006-P02",
+          "title": "Potensial layak dan sistem kendala selisih",
+          "proposal": "Pembobotan ulang Johnson memakai fungsi potensial $h$ dengan bobot baru $w'(u,v) = w(u,v) + h(u) - h(v)$. Buktikan bahwa panjang setiap lintasan dari $s$ ke $t$ bergeser sebesar $h(s) - h(t)$, sehingga lintasan terpendek tidak berubah. Tunjukkan bahwa setiap $h$ yang memenuhi $h(v) \\le h(u) + w(u,v)$ untuk semua sisi dapat dipakai, bukan hanya jarak hasil Bellman-Ford. Himpunan semua potensial layak itu adalah himpunan penyelesaian sistem kendala selisih, yang tidak memiliki penyelesaian tepat ketika graf memuat siklus negatif.",
+          "importance": "Penelitian asal memakai pembobotan ulang sebagai prosedur. Arah ini menjelaskan mengapa prosedur itu benar dan menghubungkannya dengan sistem pertidaksamaan linear, yang juga dipakai dalam penjadwalan dengan batasan waktu. Hasilnya adalah kajian teoretis yang utuh dan tetap terjangkau.",
+          "minimum_output": "Bukti invariansi lintasan terpendek, karakterisasi potensial layak sebagai penyelesaian sistem kendala selisih, bukti kaitannya dengan siklus negatif, dan contoh numerik pada graf penelitian asal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76006-P03",
+          "title": "Transisi fase munculnya siklus negatif pada graf acak",
+          "proposal": "Pada graf berarah acak Erdős–Rényi dengan peluang sisi $p$ dan proporsi bobot negatif $q$, siklus negatif dapat muncul sehingga lintasan terpendek tidak terdefinisi. Bangkitkan banyak graf untuk berbagai pasangan $(p, q)$, catat proporsi graf yang memuat siklus negatif, lalu petakan daerah $(p, q)$ tempat proporsi itu berubah tajam dari hampir nol ke hampir satu. Jelaskan pola tersebut dengan perhitungan peluang untuk siklus pendek.",
+          "importance": "Arah ini mengeksplorasi parameter secara sistematis dan menghasilkan pertanyaan matematis yang jelas: kapan algoritma Johnson masih dapat dipakai pada graf acak. Peta transisi fase juga memberi pedoman pembangkitan data uji yang bermakna.",
+          "minimum_output": "Peta proporsi graf bersiklus negatif pada bidang $(p, q)$, perkiraan letak transisi untuk beberapa ukuran graf, dan perhitungan peluang siklus panjang dua dan tiga sebagai penjelas.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76006-P04",
+          "title": "Bobot negatif yang bermakna: arbitrase dan energi kendaraan listrik",
+          "proposal": "Bobot negatif muncul secara alami dalam dua contoh. Pada nilai tukar mata uang, bobot $-\\ln r_{ij}$ membuat siklus negatif sama dengan peluang arbitrase. Pada kendaraan listrik, ruas turunan mengisi ulang baterai sehingga konsumsi energinya negatif. Pilih salah satu, susun graf dari data nyata atau realistis, deteksi siklus negatif dengan Bellman-Ford, dan cari lintasan berenergi minimum dengan Johnson.",
+          "importance": "Graf acak pada penelitian asal tidak menunjukkan untuk apa bobot negatif diperlukan. Contoh nyata memberi makna pada setiap langkah algoritma, misalnya potensial $h$ sebagai ketinggian dan siklus negatif sebagai keuntungan tanpa risiko.",
+          "minimum_output": "Model graf dari salah satu konteks, hasil deteksi siklus negatif, lintasan optimum dengan tafsirannya, dan pembahasan syarat agar model bebas siklus negatif.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-76847",
@@ -1270,9 +1306,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-70235-P02",
+          "title": "Lokasi pos pemadam tambahan dari matriks jarak",
+          "proposal": "Matriks jarak Floyd-Warshall dapat dipakai untuk masalah lokasi. Tentukan lokasi satu atau dua pos tambahan yang meminimalkan jarak terjauh dari pos terdekat ke titik rawan kebakaran (masalah $p$-center), lalu bandingkan dengan lokasi yang meminimalkan jarak rata-rata (masalah $p$-median). Selesaikan secara eksak dengan enumerasi kandidat lokasi.",
+          "importance": "Rute terpendek hanya mengoptimalkan perjalanan dari pos yang sudah ada. Keputusan lokasi pos menentukan waktu tanggap jangka panjang, dan perbedaan solusi $p$-center dan $p$-median menunjukkan tarik-ulur antara keadilan dan efisiensi.",
+          "minimum_output": "Matriks jarak titik rawan ke kandidat lokasi, solusi $p$-center dan $p$-median untuk $p = 1, 2$, serta perbandingan jarak terjauh dan rata-rata.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-70235-P03",
+          "title": "Ruas jalan paling vital bagi mobil pemadam",
+          "proposal": "Untuk setiap ruas jalan, hapus ruas tersebut, hitung ulang jarak dari pos ke semua titik rawan, lalu catat pertambahan jarak terjauh dan banyak titik yang terputus. Urutkan ruas menurut kedua ukuran dan bandingkan peringkatnya. Arah ini sejalan dengan usulan topik S1-0001 tentang dampak penghapusan satu sisi.",
+          "importance": "Penutupan jalan karena banjir atau perbaikan dapat memperlambat pemadam secara drastis. Daftar ruas vital menunjukkan jalan mana yang harus dijaga tetap terbuka dan di mana jalur alternatif perlu dibangun.",
+          "minimum_output": "Tabel ruas jalan dengan pertambahan jarak terjauh dan banyak titik terputus, peringkat ruas paling vital, dan peta atau gambar letaknya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-70235-P04",
+          "title": "Memperbarui matriks jarak tanpa menghitung ulang",
+          "proposal": "Ketika satu ruas jalan baru dibuka atau dipercepat dengan bobot baru $w$, matriks jarak dapat diperbarui dengan rumus $d'(i,j) = \\min\\{d(i,j),\\, d(i,u) + w + d(v,j)\\}$ dalam waktu $O(n^2)$, bukan $O(n^3)$. Buktikan kebenaran rumus ini, jelaskan mengapa penutupan ruas jauh lebih sulit diperbarui, lalu ukur penghematan waktu pada data Banyuwangi dan graf yang lebih besar.",
+          "importance": "Sistem tanggap darurat perlu menanggapi perubahan jalan secara cepat. Bukti rumus pembaruan memberi kontribusi algoritmik yang jelas, dan perbedaan antara membuka dan menutup ruas adalah pengamatan matematis yang menarik.",
+          "minimum_output": "Bukti rumus pembaruan untuk penurunan bobot, contoh penutupan ruas yang tidak dapat diperbarui dengan rumus serupa, dan perbandingan waktu komputasi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-65932",
@@ -1895,9 +1967,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-36987-P02",
+          "title": "Kunjungan berprioritas dalam batas jam kerja",
+          "proposal": "Petugas tidak selalu dapat mengunjungi semua menara dalam satu hari. Beri setiap menara skor prioritas, misalnya berdasarkan laporan gangguan, lalu rumuskan masalah orienteering: maksimumkan total skor menara yang dikunjungi dengan total waktu tidak melebihi jam kerja. Selesaikan secara eksak untuk sebelas menara dan bandingkan dengan aturan sederhana, seperti mengunjungi menara berprioritas tertinggi lebih dulu.",
+          "importance": "Masalah ini lebih dekat dengan keputusan harian petugas pemeliharaan daripada rute melewati semua menara. Struktur optimasinya berubah dari meminimalkan jarak menjadi memaksimalkan manfaat dengan anggaran waktu.",
+          "minimum_output": "Formulasi orienteering, solusi eksak untuk beberapa batas jam kerja, dan perbandingan dengan aturan prioritas sederhana.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-36987-P03",
+          "title": "Lokasi basis petugas yang paling efisien",
+          "proposal": "Gunakan matriks jarak untuk menentukan lokasi basis petugas yang meminimalkan total jarak ke semua menara (median graf) dan lokasi yang meminimalkan jarak terjauh (pusat graf). Bandingkan dengan lokasi kantor yang dipakai saat ini dan hitung penghematan jarak tahunan jika setiap menara dikunjungi secara berkala.",
+          "importance": "Jarak perjalanan petugas sangat bergantung pada titik berangkatnya. Pertanyaan lokasi basis memanfaatkan perhitungan yang sudah ada dan memberi rekomendasi bernilai jangka panjang bagi perusahaan.",
+          "minimum_output": "Median dan pusat graf beserta nilai objektifnya, perbandingan dengan lokasi saat ini, dan perkiraan penghematan jarak tahunan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-36987-P04",
+          "title": "Faktor kelokan: jarak jalan dibandingkan jarak garis lurus",
+          "proposal": "Hitung rasio jarak jalan terhadap jarak garis lurus untuk setiap pasangan menara (faktor kelokan). Periksa apakah urutan kunjungan optimal yang dihitung dengan jarak garis lurus dikalikan faktor kelokan rata-rata sama dengan urutan optimal dari jarak jalan. Tentukan seberapa besar variasi faktor kelokan yang membuat kedua urutan berbeda.",
+          "importance": "Data jarak jalan tidak selalu tersedia, sehingga jarak garis lurus sering dipakai sebagai pengganti. Arah ini mengukur kapan penyederhanaan itu aman dan memberi wawasan geometris tentang jaringan jalan di Tangerang.",
+          "minimum_output": "Tabel faktor kelokan semua pasangan menara, perbandingan urutan optimal dari kedua jenis jarak, dan ambang variasi faktor kelokan yang mengubah urutan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-38676",
@@ -2163,9 +2271,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-36928-P02",
+          "title": "Keandalan jaringan pohon dan penambahan kabel cadangan",
+          "proposal": "Pohon merentang minimum tidak memiliki cadangan: putusnya satu kabel memutus sebagian pelanggan. Untuk setiap kabel, hitung banyak pelanggan atau beban yang terputus bila kabel itu rusak. Lalu tentukan himpunan kabel tambahan dengan panjang total minimum agar tidak ada satu kabel pun yang memutus jaringan, dan bandingkan tambahan panjangnya dengan penghematan dari pohon merentang minimum.",
+          "importance": "Penghematan kabel sepanjang $1.416$ meter perlu ditimbang terhadap keandalan. Arah ini sejalan dengan usulan topik S1-0001 dan mengubah pertanyaan dari panjang minimum menjadi keseimbangan antara biaya dan ketahanan jaringan.",
+          "minimum_output": "Tabel beban terputus untuk setiap kabel, solusi penambahan kabel cadangan dengan panjang totalnya, dan perbandingan biaya terhadap jaringan awal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-36928-P03",
+          "title": "Pohon merentang dengan batas kedalaman",
+          "proposal": "Pada jaringan distribusi, pelanggan yang terlalu jauh dari gardu dalam hitungan ruas kabel mengalami penurunan tegangan. Tambahkan kendala bahwa setiap titik berjarak paling banyak $H$ ruas dari sumber, lalu cari pohon merentang dengan panjang minimum di bawah kendala itu menggunakan heuristik atau pemrograman bilangan bulat untuk ukuran kecil. Petakan pertambahan panjang kabel terhadap $H$.",
+          "importance": "Kruskal dan Prim tidak dapat menangani kendala kedalaman, dan masalahnya menjadi jauh lebih sulit. Perubahan asumsi ini membawa model lebih dekat ke batasan teknis jaringan listrik.",
+          "minimum_output": "Formulasi pohon merentang berbatas kedalaman, solusi untuk beberapa nilai $H$, dan grafik panjang kabel terhadap $H$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-36928-P04",
+          "title": "Titik sambung baru: pohon Steiner",
+          "proposal": "Pohon merentang minimum hanya memakai titik yang sudah ada. Jika tiang sambung baru boleh dipasang, panjang kabel dapat berkurang lagi, yaitu masalah pohon Steiner. Hitung pohon Steiner untuk bagian jaringan dengan heuristik sederhana, bandingkan dengan pohon merentang minimum, dan kaitkan dengan hasil teoretis bahwa pada bidang Euclid rasio panjang pohon Steiner terhadap pohon merentang minimum paling kecil $\\sqrt{3}/2$.",
+          "importance": "Arah ini memperkenalkan masalah optimasi klasik yang lebih kaya dan menjawab pertanyaan praktis: berapa penghematan tambahan dari menambah tiang. Hasil rasio $\\sqrt{3}/2$ memberi batas teoretis yang dapat dibandingkan dengan data.",
+          "minimum_output": "Pohon Steiner untuk satu bagian jaringan, perbandingan panjangnya dengan pohon merentang minimum, dan pembahasan rasio terhadap batas $\\sqrt{3}/2$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-40827",
@@ -2203,9 +2347,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-40827-P02",
+          "title": "Menghitung banyak lintasan terpendek dan ruas yang paling sering dilalui",
+          "proposal": "Modifikasi Floyd-Warshall agar juga menghitung banyak lintasan terpendek $\\sigma(i,j)$ untuk setiap pasangan objek wisata. Dari nilai tersebut, hitung betweenness setiap ruas jalan, yaitu proporsi lintasan terpendek yang melalui ruas itu. Buktikan rumus pembaruan $\\sigma$ dan bandingkan ruas dengan betweenness tertinggi dengan titik kemacetan yang dikenal.",
+          "importance": "Matriks jarak saja tidak menunjukkan ruas mana yang menanggung arus wisatawan. Betweenness ruas memberi informasi itu dan merupakan perluasan algoritmik yang alami dari Floyd-Warshall.",
+          "minimum_output": "Algoritma Floyd-Warshall yang dimodifikasi beserta bukti kebenarannya, tabel $\\sigma(i,j)$, dan peringkat ruas menurut betweenness.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-40827-P03",
+          "title": "Rute wisata dengan beberapa moda transportasi",
+          "proposal": "Wisatawan dapat berganti moda, misalnya kendaraan pribadi sampai titik parkir lalu berjalan kaki atau naik angkutan. Bangun graf berlapis dengan satu lapis per moda dan sisi perpindahan antarlapis yang berbobot waktu ganti moda. Cari lintasan tercepat pada graf berlapis dan bandingkan dengan lintasan satu moda.",
+          "importance": "Graf satu moda mengabaikan kenyataan bahwa beberapa objek wisata sulit dijangkau kendaraan atau sulit parkir. Graf berlapis adalah teknik pemodelan yang kuat dan tetap memakai algoritma lintasan terpendek yang sudah dikenal.",
+          "minimum_output": "Konstruksi graf berlapis yang terdokumentasi, lintasan tercepat untuk beberapa pasangan asal dan tujuan, dan perbandingan dengan model satu moda.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-40827-P04",
+          "title": "Mengelompokkan objek wisata menjadi paket beberapa hari",
+          "proposal": "Gunakan matriks jarak untuk mengelompokkan objek wisata menjadi $k$ kelompok perjalanan harian dengan algoritma $k$-medoid, yang memakai jarak graf secara langsung. Tentukan $k$ dari batas waktu harian, lalu susun rute dalam setiap kelompok. Bandingkan total waktu perjalanan dengan pengelompokan berdasarkan wilayah administratif.",
+          "importance": "Wisatawan yang tinggal beberapa hari memerlukan pembagian objek wisata per hari, bukan hanya jarak antarpasangan. Pengelompokan dengan jarak graf memberi paket yang dapat ditawarkan dinas pariwisata atau biro perjalanan.",
+          "minimum_output": "Hasil $k$-medoid untuk beberapa nilai $k$, rute per kelompok, dan perbandingan total waktu dengan pengelompokan administratif.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-37146",
@@ -2244,9 +2424,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-37146-P02",
+          "title": "Batas bawah dari beban dosen dan kapan greedy optimal",
+          "proposal": "Semua ujian yang melibatkan dosen yang sama saling bentrok, sehingga membentuk klik. Akibatnya, banyak ujian terbanyak yang diikuti seorang dosen adalah batas bawah banyak slot. Hitung batas bawah itu dari data, hitung bilangan kromatik secara eksak, dan bandingkan dengan hasil greedy. Identifikasi struktur graf bentrok, misalnya graf hasil gabungan klik-klik dosen, dan periksa kapan urutan pewarnaan tertentu menjamin hasil optimal.",
+          "importance": "Penelitian asal menghasilkan jadwal tanpa bentrok, tetapi tidak diketahui apakah banyak slotnya minimum. Batas bawah dari beban dosen mudah dihitung dan dijelaskan kepada pengelola program studi.",
+          "minimum_output": "Graf bentrok dari data nyata, batas bawah beban dosen, bilangan kromatik eksak, dan perbandingan dengan hasil greedy untuk beberapa urutan titik.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-37146-P03",
+          "title": "Batas harian ujian per dosen",
+          "proposal": "Jadwal tanpa bentrok masih dapat memberatkan dosen yang menguji banyak ujian pada hari yang sama. Tambahkan kendala bahwa setiap dosen menguji paling banyak $k$ ujian per hari, lalu modifikasi algoritma greedy atau rumuskan sebagai pemrograman bilangan bulat. Petakan banyak hari yang diperlukan terhadap $k$.",
+          "importance": "Kendala ini mengubah masalah dari pewarnaan biasa menjadi pewarnaan dengan batasan per kelompok warna. Hasilnya lebih manusiawi bagi dosen dan menunjukkan biaya tambahan dari batasan tersebut.",
+          "minimum_output": "Formulasi dengan batas harian, algoritma yang dimodifikasi, dan tabel banyak hari terhadap $k$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-37146-P04",
+          "title": "Menugaskan penguji sekaligus menyusun jadwal",
+          "proposal": "Pada penelitian asal, susunan dewan penguji sudah tetap sebelum penjadwalan. Jika penguji utama dapat dipilih dari beberapa dosen yang sesuai bidangnya, pilihan itu dapat mengurangi bentrok. Rumuskan masalah gabungan penugasan penguji dan pewarnaan, lalu bandingkan banyak slot dengan kasus penguji tetap.",
+          "importance": "Bentrok jadwal sering bersumber dari penugasan penguji yang menumpuk pada beberapa dosen. Menggabungkan kedua keputusan mengubah struktur masalah dan dapat memberi penghematan yang tidak terlihat bila keduanya diputuskan terpisah.",
+          "minimum_output": "Formulasi masalah gabungan, metode penyelesaian heuristik atau eksak, dan perbandingan banyak slot serta sebaran beban penguji.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-33679",
@@ -2400,9 +2616,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-32489-P02",
+          "title": "A-Star berbobot dan jaminan selisih $(1+\\varepsilon)$",
+          "proposal": "Jika heuristik $h$ admissible, A-Star menemukan lintasan optimal. Dengan heuristik yang diperbesar menjadi $(1+\\varepsilon)h$, A-Star berbobot memeriksa lebih sedikit titik dan menjamin lintasan paling panjang $(1+\\varepsilon)$ kali optimum. Buktikan kedua hasil tersebut, lalu ukur banyak titik yang diperiksa dan panjang lintasan untuk berbagai nilai $\\varepsilon$ pada data destinasi wisata Malang.",
+          "importance": "Arah ini menukar parameter dengan jaminan matematis yang jelas dan dapat diuji. Kurva tarik-ulur antara kecepatan dan mutu lintasan memberi pedoman pemilihan $\\varepsilon$ dan menjadi kontribusi yang lebih kuat daripada perbandingan dengan Google Maps.",
+          "minimum_output": "Bukti optimalitas A-Star dengan heuristik admissible dan bukti jaminan $(1+\\varepsilon)$, serta grafik banyak titik yang diperiksa dan panjang lintasan terhadap $\\varepsilon$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-32489-P03",
+          "title": "Memisahkan lintasan antartitik dari urutan kunjungan",
+          "proposal": "Metode penelitian asal memilih destinasi berikutnya secara bertahap, yang pada dasarnya aturan nearest neighbor. Pisahkan dua lapis masalah: A-Star untuk lintasan antarpasangan destinasi, lalu urutan kunjungan optimal yang diselesaikan sebagai TSP secara eksak untuk banyak destinasi yang kecil. Ukur kerugian akibat urutan bertahap dibandingkan urutan optimal.",
+          "importance": "A* menyelesaikan lintasan dari satu titik ke satu titik, bukan urutan kunjungan banyak titik. Pemisahan ini meluruskan kerangka masalah dan menunjukkan dari mana sebenarnya keunggulan atau kelemahan rute penelitian asal berasal.",
+          "minimum_output": "Kerangka dua lapis yang terdokumentasi, urutan optimal untuk beberapa kombinasi destinasi, dan tabel kerugian urutan bertahap terhadap urutan optimal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-32489-P04",
+          "title": "Heuristik landmark dari ketaksamaan segitiga",
+          "proposal": "Pilih beberapa titik landmark dan hitung jarak semua titik ke landmark tersebut. Dari ketaksamaan segitiga, $h(v) = \\max_L |d(L,t) - d(L,v)|$ adalah batas bawah jarak $v$ ke $t$ dan tetap admissible. Buktikan sifat itu, bandingkan banyak titik yang diperiksa A-Star dengan heuristik landmark dan heuristik jarak garis lurus, lalu teliti pengaruh banyak dan letak landmark.",
+          "importance": "Heuristik jarak garis lurus sering lemah pada jaringan jalan yang berkelok. Heuristik landmark adalah gagasan matematis sederhana yang dipakai pada sistem navigasi, dan pengaruh pilihan landmark memberi ruang eksplorasi yang kaya.",
+          "minimum_output": "Bukti admissibility heuristik landmark, implementasinya, dan tabel banyak titik yang diperiksa untuk berbagai banyak dan strategi pemilihan landmark.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-28335",
@@ -2748,9 +3000,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-18906-P02",
+          "title": "Waktu tempuh yang bergantung jam keberangkatan",
+          "proposal": "Pada akhir pekan, waktu tempuh di Kota Batu berubah drastis menurut jam. Modelkan bobot setiap ruas sebagai fungsi jam keberangkatan dan buktikan bahwa jika fungsi itu memenuhi sifat FIFO, yaitu berangkat lebih awal tidak pernah tiba lebih lambat, maka algoritma Dijkstra yang dimodifikasi tetap menemukan lintasan tercepat. Bandingkan rute tercepat untuk beberapa jam keberangkatan.",
+          "importance": "Rute terpendek menurut jarak belum tentu tercepat pada jam padat. Sifat FIFO adalah syarat matematis yang menentukan apakah masalah tetap mudah diselesaikan, sehingga arah ini menggabungkan pemodelan dan pembuktian.",
+          "minimum_output": "Model waktu tempuh per jam untuk ruas utama, bukti bahwa Dijkstra benar di bawah sifat FIFO, dan perbandingan rute tercepat untuk beberapa jam keberangkatan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-18906-P03",
+          "title": "Biaya naik dan turun: graf berarah di wilayah perbukitan",
+          "proposal": "Wilayah Batu berbukit sehingga waktu dan bahan bakar untuk menanjak berbeda dari menurun. Gunakan data ketinggian untuk memberi bobot berbeda pada kedua arah setiap ruas, lalu hitung lintasan terpendek pada graf berarah. Bandingkan dengan model simetris dan identifikasi pasangan objek wisata yang rute pergi dan pulangnya berbeda.",
+          "importance": "Asumsi jarak simetris menyembunyikan perbedaan nyata yang dirasakan pengendara. Perubahan ke graf berarah membuat matriks jarak tidak lagi simetris dan menimbulkan pertanyaan baru tentang rute pergi dan pulang.",
+          "minimum_output": "Bobot berarah dari data ketinggian, matriks jarak berarah, dan daftar pasangan objek wisata dengan rute pergi dan pulang yang berbeda beserta selisihnya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-18906-P04",
+          "title": "Rute alternatif: $k$ lintasan terpendek",
+          "proposal": "Ketika ruas utama macet, wisatawan memerlukan rute cadangan. Terapkan algoritma Yen untuk mencari $k$ lintasan terpendek antara pasangan objek wisata, lalu ukur seberapa berbeda lintasan-lintasan tersebut dengan proporsi ruas yang sama. Tentukan pasangan yang tidak memiliki alternatif yang benar-benar berbeda.",
+          "importance": "Satu lintasan terpendek tidak cukup untuk perencanaan lalu lintas wisata. Pasangan objek tanpa alternatif yang berbeda adalah titik rawan, dan menemukannya memberi informasi yang tidak dapat diperoleh dari Floyd-Warshall saja.",
+          "minimum_output": "Implementasi algoritma Yen, tabel $k$ lintasan terpendek untuk pasangan utama, ukuran tumpang-tindih antarlintasan, dan daftar pasangan rawan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-20254",
