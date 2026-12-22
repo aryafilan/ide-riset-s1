@@ -96,16 +96,16 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Apakah urutan titik memengaruhi banyak warna pada pewarnaan greedy? Bandingkan urutan acak, derajat menaik, dan derajat menurun pada beberapa kelas graf.",
-      "object": "Graf sederhana tak berarah, yaitu pohon, siklus, graf bipartit, dan graf acak dengan ukuran yang dikendalikan.",
-      "importance": "Algoritma greedy mudah dijalankan, tetapi hasilnya bisa berbeda hanya karena urutan titiknya berbeda. Jadi, pilihan urutan ikut menentukan bagus tidaknya pewarnaan.",
-      "potential": "Akan terlihat selisih banyak warna dan perbedaan kinerja di tiap keluarga graf. Bisa jadi tidak ada satu urutan yang selalu paling baik.",
+      "summary": "Graf yang sama dapat memerlukan dua atau tiga warna dalam pewarnaan greedy hanya karena urutan titik berubah. Kapan pilihan urutan mendekati jumlah warna minimum?",
+      "object": "Graf sederhana tak berarah dari keluarga lintasan, pohon, siklus, bipartit, dan graf acak; urutan titik serta aturan ikatan divariasikan.",
+      "importance": "Urutan titik dapat mengubah mutu hasil tanpa mengubah graf. Kondisi yang menyebabkan selisih perlu dijelaskan sebelum aturan urutan dipakai.",
+      "potential": "Pola keluarga graf dan urutan yang menghasilkan pewarnaan tepat atau berlebih, beserta batas atau contoh penyangkal yang dapat diperiksa.",
       "applications": [
         "Penjadwalan ujian",
-        "Pembagian frekuensi pemancar",
+        "Frekuensi pemancar",
         "Alokasi ruang",
-        "Fase lampu lalu lintas",
-        "Alokasi register kompiler"
+        "Lampu lalu lintas",
+        "Register komputer"
       ],
       "difficulty": "dasar",
       "status": "ready",
@@ -117,7 +117,17 @@
         "eksperimen"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "contribution": "Peta kondisi pada keluarga graf berparameter yang menghubungkan aturan urutan dengan jumlah warna, disertai pembanding minimum dan contoh penyangkal.",
+      "exploration": [
+        "Kelas graf dan ukuran",
+        "Urutan titik serta aturan ikatan",
+        "Selisih terhadap jumlah warna minimum",
+        "Urutan adaptif dan data konflik nyata"
+      ],
+      "related": [
+        "S1-0010"
+      ]
     },
     {
       "id": "S1-0004",
@@ -129,16 +139,16 @@
         "graf",
         "optimasi"
       ],
-      "summary": "Seberapa besar bobot satu sisi harus berubah sampai jarak terpendek atau lintasan terpendeknya ikut berubah?",
-      "object": "Graf sederhana terhubung berbobot positif, satu pasangan titik asal dan tujuan, serta satu sisi yang bobotnya diubah-ubah.",
-      "importance": "Dalam praktik, bobot sisi sering tidak pasti. Lintasan terbaik bisa berganti walaupun bentuk grafnya sama. Penelitian ini membantu memahami seberapa stabil pilihan rute.",
-      "potential": "Rentang perubahan bobot yang membuat suatu lintasan tetap optimal, dan kondisi saat lintasan lain mengambil alih.",
+      "summary": "Perubahan bobot satu sisi dapat mempertahankan rute terpendek, menimbulkan ikatan, atau mengganti rute. Berapa ambang perubahannya?",
+      "object": "Graf sederhana terhubung berbobot positif, pasangan titik asal dan tujuan, satu sisi yang bobotnya diubah, dan rute alternatif.",
+      "importance": "Pilihan rute perlu diketahui ketahanannya ketika satu biaya atau waktu tempuh berubah.",
+      "potential": "Ambang perubahan bobot yang mempertahankan, mengikat, atau mengganti rute, termasuk perbedaan sisi pada dan di luar rute.",
       "applications": [
-        "Navigasi dan ojek daring",
-        "Rute evakuasi",
-        "Biaya logistik",
-        "Perutean internet",
-        "Prioritas pemeliharaan jalan"
+        "Navigasi",
+        "Evakuasi",
+        "Logistik",
+        "Jaringan komputer",
+        "Pemeliharaan jaringan"
       ],
       "difficulty": "menengah",
       "status": "ready",
@@ -150,7 +160,18 @@
         "bobot"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "contribution": "Rumus ambang pada kelas graf terpilih dan prosedur pengujian yang membedakan perubahan jarak dari pergantian lintasan.",
+      "exploration": [
+        "Posisi sisi yang berubah",
+        "Panjang lintasan alternatif",
+        "Ikatan lintasan terpendek",
+        "Perubahan dua bobot"
+      ],
+      "related": [
+        "S1-0001",
+        "S1-0006"
+      ]
     },
     {
       "id": "S1-0005",
@@ -203,16 +224,16 @@
         "graf",
         "fuzzy"
       ],
-      "summary": "Apa yang terjadi pada komponen terhubung graf fuzzy kalau ambang keanggotaan sisi terus dinaikkan? Amati perubahannya pada beberapa bentuk graf.",
-      "object": "Graf fuzzy dengan derajat keanggotaan titik 1 dan derajat keanggotaan sisi antara 0 dan 1.",
-      "importance": "Ambang yang berbeda bisa memberi gambaran jaringan yang berbeda pula. Penelitian ini memperlihatkan informasi keterhubungan apa yang hilang ketika sisi-sisi lemah diabaikan.",
-      "potential": "Nilai ambang saat banyak komponen berubah, ambang terakhir saat graf masih terhubung, dan pola kepekaan pada bentuk graf yang berbeda.",
+      "summary": "Ketika ambang kekuatan hubungan dinaikkan, sisi lemah tersisih dan jaringan dapat pecah pada nilai tertentu. Bagaimana urutan perubahan komponennya?",
+      "object": "Graf fuzzy berbobot sisi dalam $[0,1]$ dengan keanggotaan titik satu; graf potong pada ambang inklusif dianalisis.",
+      "importance": "Satu nilai ambang dapat menyembunyikan perubahan struktur pada nilai lain. Profil komponen menunjukkan kapan keterhubungan bertahan.",
+      "potential": "Daftar ambang pemecahan, profil jumlah dan ukuran komponen, serta kaitannya dengan bobot pada pohon perentang maksimum.",
       "applications": [
-        "Ruang gema dan disinformasi",
-        "Deteksi komunitas",
-        "Kelayakan jalan musim hujan",
+        "Interaksi daring",
         "Pengelompokan data",
-        "Kerja sama antardaerah"
+        "Jalan saat musim hujan",
+        "Kerja sama antardaerah",
+        "Jaringan sensor"
       ],
       "difficulty": "menengah",
       "status": "ready",
@@ -224,7 +245,17 @@
         "konektivitas"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "contribution": "Profil komponen sepanjang perubahan ambang untuk keluarga graf fuzzy terkontrol, dengan penjelasan titik pecah dan pembanding pohon perentang maksimum.",
+      "exploration": [
+        "Letak sisi lemah",
+        "Nilai keanggotaan yang sama",
+        "Ukuran komponen",
+        "Pohon perentang maksimum"
+      ],
+      "related": [
+        "S1-0004"
+      ]
     },
     {
       "id": "S1-0007",
@@ -236,16 +267,16 @@
         "fuzzy",
         "optimasi"
       ],
-      "summary": "Kalau metode defuzzifikasi diganti, apakah peringkat alternatif ikut berubah? Fokusnya pada kasus ketika nilai antaralternatif saling berdekatan.",
-      "object": "Matriks keputusan berisi bilangan fuzzy segitiga, bobot kriteria, dan satu prosedur ELECTRE yang sudah ditetapkan.",
-      "importance": "Metode defuzzifikasi biasanya dipilih begitu saja saat merancang metode. Padahal penting untuk tahu kapan pilihan itu membuat keputusan tetap sama dan kapan membuatnya berbeda.",
-      "potential": "Kondisi penilaian yang berdekatan atau tidak simetris yang memicu perubahan peringkat, serta skenario yang peringkatnya tetap.",
+      "summary": "Aturan defuzzifikasi yang berbeda dapat membalik urutan nilai pada satu kriteria. Kapan perbedaan itu benar-benar mengubah relasi ELECTRE atau alternatif teratas?",
+      "object": "Matriks keputusan bilangan fuzzy segitiga, bobot kriteria, satu varian ELECTRE, aturan ikatan, dan beberapa defuzzifikasi.",
+      "importance": "Pilihan defuzzifikasi dapat memengaruhi keputusan ketika alternatif berdekatan; kestabilan hasil perlu dilaporkan.",
+      "potential": "Peta skenario stabil dan berubah menurut lebar, asimetri, serta kedekatan penilaian; perubahan nilai dibedakan dari perubahan relasi akhir.",
       "applications": [
-        "Seleksi beasiswa",
         "Pemilihan pemasok",
         "Lokasi fasilitas",
-        "Rekrutmen pegawai",
-        "Prioritas program desa"
+        "Program desa",
+        "Seleksi beasiswa",
+        "Rekrutmen"
       ],
       "difficulty": "menengah",
       "status": "draft",
@@ -258,7 +289,17 @@
         "perangkingan"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "contribution": "Perbandingan terkendali defuzzifikasi pada prosedur ELECTRE tetap, termasuk contoh perubahan relasi dan kasus yang tetap stabil.",
+      "exploration": [
+        "Lebar dan asimetri penilaian",
+        "Kedekatan alternatif",
+        "Ambang konkordansi dan diskordansi",
+        "Aturan penanganan ikatan dan ketakterbandingan"
+      ],
+      "related": [
+        "S1-0008"
+      ]
     },
     {
       "id": "S1-0008",
@@ -269,16 +310,16 @@
       "fields": [
         "fuzzy"
       ],
-      "summary": "Sistem inferensi Mamdani yang sama dijalankan dengan fungsi keanggotaan segitiga lalu trapesium. Seberapa berbeda keluarannya?",
-      "object": "Sistem Mamdani sederhana dengan dua input, satu output, aturan yang sama, dan dua rancangan fungsi keanggotaan.",
-      "importance": "Bentuk fungsi keanggotaan adalah pilihan pemodel. Pilihan ini bisa mengubah keluaran, terutama di daerah peralihan antarkategori.",
-      "potential": "Daerah input yang menghasilkan perbedaan keluaran besar, dan daerah yang hasilnya hampir sama untuk kedua rancangan.",
+      "summary": "Bentuk fungsi keanggotaan masukan dapat mengubah kekuatan aktivasi aturan Mamdani. Pada daerah input mana perubahan itu memengaruhi keluaran akhir?",
+      "object": "Sistem Mamdani dengan dua masukan dan satu keluaran; basis aturan tetap, fungsi segitiga dan trapesium dibandingkan.",
+      "importance": "Perbedaan bentuk kategori fuzzy dapat mengubah respons sistem, terutama di daerah peralihan.",
+      "potential": "Peta daerah input yang keluaran akhirnya stabil atau peka, serta hubungan perubahan aktivasi dengan hasil defuzzifikasi.",
       "applications": [
-        "Pengendali kipas atau AC",
-        "Irigasi pertanian",
-        "Perencanaan produksi",
-        "Lampu lalu lintas adaptif",
-        "Penilaian kinerja"
+        "Kipas otomatis",
+        "Irigasi",
+        "Produksi",
+        "Lampu lalu lintas",
+        "Penilaian berbasis aturan"
       ],
       "difficulty": "menengah",
       "status": "ready",
@@ -290,7 +331,17 @@
         "inferensi fuzzy"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "contribution": "Pemetaan sensitivitas keluaran Mamdani pada domain input terkontrol dengan pemisahan aktivasi aturan dan keluaran akhir.",
+      "exploration": [
+        "Lebar daerah datar",
+        "Tumpang tindih kategori",
+        "Daerah peralihan input",
+        "Cara defuzzifikasi"
+      ],
+      "related": [
+        "S1-0007"
+      ]
     },
     {
       "id": "S1-0010",
@@ -302,15 +353,15 @@
         "optimasi",
         "kombinatorika"
       ],
-      "summary": "Kapan algoritma greedy berdasarkan rasio nilai terhadap bobot memberi hasil yang optimal pada knapsack 0–1, dan kapan hasilnya jauh dari optimal?",
-      "object": "Masalah knapsack 0–1 dengan bobot dan nilai barang positif serta kapasitas berupa bilangan bulat.",
-      "importance": "Greedy cepat dan sederhana, tetapi untuk knapsack 0–1 hasilnya perlu dibandingkan dengan solusi eksak agar kualitasnya bisa dinilai.",
-      "potential": "Pola sebaran bobot, nilai, dan kapasitas yang membuat selisih dengan solusi optimal menjadi besar atau kecil.",
+      "summary": "Barang kecil berasio tinggi dapat menghalangi barang besar bernilai jauh lebih tinggi. Kapan greedy knapsack 0–1 tetap baik, dan seberapa besar kerugiannya?",
+      "object": "Knapsack 0–1 dengan bobot dan nilai positif, kapasitas bulat, greedy menurut rasio nilai per bobot, serta solusi eksak.",
+      "importance": "Greedy cepat dan selalu menghasilkan solusi layak, tetapi nilai hasilnya dapat jauh dari optimum.",
+      "potential": "Rumus atau batas rasio kualitas pada keluarga data berparameter dan peta kondisi hasil greedy tepat, dekat, atau jauh dari optimum.",
       "applications": [
-        "Pemilihan program dana desa",
-        "Pemuatan truk atau kontainer",
+        "Program dengan dana terbatas",
+        "Muatan kendaraan",
         "Paket bantuan",
-        "Pemilihan soal ujian",
+        "Soal ujian",
         "Cadangan berkas"
       ],
       "difficulty": "menengah",
@@ -323,7 +374,17 @@
         "rasio solusi"
       ],
       "created": "2026-12-20",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "contribution": "Kondisi dan batas kualitas greedy rasio pada keluarga data berparameter, dilengkapi contoh penyangkal dan perbandingan eksak.",
+      "exploration": [
+        "Pola nilai dan bobot",
+        "Proporsi kapasitas",
+        "Aturan pemecahan ikatan",
+        "Perbaikan greedy dengan satu barang terbaik"
+      ],
+      "related": [
+        "S1-0003"
+      ]
     },
     {
       "id": "S1-0011",

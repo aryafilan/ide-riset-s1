@@ -11,80 +11,115 @@
 | Dibuat | 2026-12-20 |
 | Diperbarui | 2026-12-22 |
 
-## Inti Ide
+## Sekilas
 
-Bagaimana jika metode defuzzifikasi pada Fuzzy ELECTRE diubah-ubah dan diuji memakai data dalam jumlah besar? Dugaan awal adalah bahwa pemilihan defuzzifikasi dapat berpengaruh terhadap perangkingan. Penelitian menguji dugaan tersebut tanpa mengasumsikan bahwa pengaruh pasti besar.
+- **Masalah:** Penilaian fuzzy yang sama dapat menghasilkan urutan nilai berbeda ketika aturan defuzzifikasinya diganti.
+- **Penerapan:** Pemilihan pemasok, lokasi fasilitas, program desa, beasiswa, dan rekrutmen.
+- **Ruang eksplorasi:** Lebar penilaian fuzzy, bentuk yang tidak simetris, kedekatan alternatif, dan aturan pembentukan peringkat.
 
-## Objek Penelitian
+## Masalah Penelitian
 
-- **Objek matematika:** matriks keputusan fuzzy segitiga $(l,m,u)$ dengan $l\le m\le u$, bobot kriteria yang tetap, dan satu prosedur perbandingan ELECTRE.
-- **Input/kondisi:** alternatif, kriteria manfaat, bobot, serta matriks fuzzy sintetis yang sama untuk setiap metode.
-- **Fokus analisis:** dampak aturan defuzzifikasi pada relasi outranking dan peringkat hasil.
-- **Keluaran:** skor atau relasi outranking, peringkat dengan aturan penanganan seri, serta ukuran perubahan peringkat.
+Penilaian fuzzy menyatakan suatu nilai sebagai rentang, bukan satu angka pasti. Sebelum prosedur keputusan tertentu dijalankan, rentang itu dapat diubah menjadi satu angka dengan aturan defuzzifikasi. Aturan yang berbeda tidak selalu mempertahankan urutan nilai.
 
-Tetapkan tiga aturan yang dibandingkan, misalnya $(l+m+u)/3$, $(l+4m+u)/6$, dan nilai modal $m$. Gunakan ruangan nilai terstandar yang sama. Penelitian memakai proses defuzzifikasi terlebih dahulu, lalu menerapkan satu varian ELECTRE yang ditetapkan; jika varian tersebut menghasilkan relasi dan bukan peringkat total, dokumentasikan aturan konversi ke peringkat secara eksplisit (misalnya selisih banyak relasi keluar dan masuk, dengan ikatan dipertahankan). Aturan konversi adalah bagian dari desain yang dikontrol, bukan metode perangkingan kanonik yang diasumsikan.
+Sebagai contoh, satu penilaian dapat mempunyai nilai tengah lebih tinggi, tetapi bagian rentangnya lebih berat ke nilai rendah. Aturan yang menekankan nilai tengah akan mengunggulkannya. Aturan yang merata-ratakan rentang dapat memberi urutan sebaliknya. Perubahan urutan pada satu kriteria belum tentu mengubah keputusan akhir, sebab ELECTRE juga memakai kriteria lain dan relasi antaralternatif.
+
+Masalahnya adalah menentukan kondisi ketika pilihan defuzzifikasi benar-benar mengubah relasi outranking atau peringkat akhir pada satu varian ELECTRE yang ditetapkan.
 
 ## Mengapa Masalah Ini Penting?
 
-Pemilihan defuzzifikasi sering merupakan bagian dari desain metode. Penting mengetahui kapan pilihan tersebut menghasilkan keputusan yang stabil atau berbeda.
+Pilihan rumus yang tampak teknis dapat mengubah keputusan ketika alternatif berdekatan. Laporan hasil perlu menunjukkan keputusan mana yang tetap dan mana yang bergantung pada pilihan tersebut.
 
 ## Contoh Penerapan
 
-Fuzzy ELECTRE dipakai ketika penilaian berupa ungkapan seperti "baik" atau "cukup". Bila peringkat berubah hanya karena pilihan defuzzifikasi, keputusan tidak kokoh dan perlu dilaporkan dengan hati-hati.
+Alternatif dinilai pada beberapa kriteria dengan bilangan fuzzy. Setiap contoh memerlukan aturan bobot dan penanganan ikatan yang jelas.
 
-- **Seleksi penerima beasiswa** — Juri memberi penilaian linguistik. Jika urutan penerima berubah karena pilihan rumus defuzzifikasi, panitia perlu tahu agar seleksi tetap adil dan dapat dipertanggungjawabkan.
-- **Pemilihan pemasok** — Perusahaan menilai pemasok dari harga, mutu, dan ketepatan waktu. Peringkat yang stabil memberi keyakinan bahwa pemasok terpilih memang unggul, bukan hasil pilihan teknis.
-- **Penentuan lokasi fasilitas** — Pemilihan lokasi gudang, puskesmas pembantu, atau tempat pembuangan sementara melibatkan kriteria kualitatif; sensitivitas peringkat menunjukkan lokasi mana yang unggul secara meyakinkan.
-- **Rekrutmen pegawai** — Pewawancara menilai kandidat dengan istilah linguistik. Kandidat yang posisinya bertukar antarmetode dapat ditandai untuk ditinjau ulang.
-- **Prioritas program desa** — Musyawarah menentukan prioritas program dari banyak kriteria. Mengetahui program yang peringkatnya stabil membantu pengambilan keputusan yang lebih transparan.
+- **Pemilihan pemasok:** Harga, mutu, dan ketepatan waktu dibandingkan; perubahan alternatif teratas perlu terlihat sebelum kontrak dipilih.
+- **Lokasi fasilitas:** Lokasi dibandingkan dari biaya dan akses; perubahan peringkat menunjukkan keputusan yang peka terhadap cara penilaian.
+- **Program desa:** Usulan kegiatan dinilai pada beberapa kriteria; hasil yang tidak stabil dapat ditinjau dalam musyawarah.
+- **Seleksi beasiswa:** Penilaian linguistik dapat diuji kepekaannya; keputusan nyata tetap memerlukan prosedur dan pertanggungjawaban tersendiri.
+- **Rekrutmen:** Penilaian kandidat dapat dibandingkan antaraturan; hasilnya menjadi bahan pemeriksaan, bukan keputusan otomatis.
 
-Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+Penerapan tersebut merupakan motivasi. Penelitian utama memakai data terkontrol dan tidak menilai orang sungguhan.
+
+## Kontribusi yang Diharapkan
+
+- Protokol perbandingan beberapa defuzzifikasi pada matriks, bobot, normalisasi, ambang, dan aturan pemeringkatan yang sama.
+- Peta kondisi ketika relasi outranking atau alternatif teratas berubah, termasuk contoh kecil yang dapat diperiksa manual.
+- Penjelasan kasus stabil dan kasus berubah menurut lebar serta ketidaksimetrian bilangan fuzzy.
+
+Perubahan urutan nilai pada satu kriteria hanyalah gejala awal. Hasil penelitian harus diperiksa sampai tahap relasi dan peringkat akhir.
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
+Satu skripsi cukup memilih satu pertanyaan utama.
 
-1. Seberapa sering peringkat alternatif Fuzzy ELECTRE berubah bila aturan defuzzifikasi diganti?
-2. Karakteristik data apa (lebar bilangan fuzzy, ketidaksimetrian, kedekatan nilai antaralternatif) yang membuat peringkat paling peka?
-3. Pada data seleksi beasiswa atau pemilihan pemasok yang nyata, apakah pemenang tetap sama untuk semua aturan defuzzifikasi?
-4. Apakah perubahan peringkat lebih sering terjadi pada posisi teratas atau posisi tengah?
-5. Bagaimana menyajikan hasil keputusan yang jujur bila peringkat bergantung pada pilihan defuzzifikasi?
-6. Apakah urutan pengaruh aturan defuzzifikasi sama pada metode keputusan fuzzy lain, misalnya fuzzy TOPSIS?
+1. Pada varian ELECTRE yang dipilih, kapan tiga aturan defuzzifikasi memberi alternatif teratas yang berbeda?
+2. Bagaimana lebar dan ketidaksimetrian bilangan fuzzy memengaruhi frekuensi perubahan relasi outranking?
+3. Apakah kedekatan nilai alternatif lebih menentukan perubahan peringkat daripada lebar penilaian fuzzy?
+4. Bagaimana ikatan atau ketakterbandingan antaralternatif dilaporkan tanpa memaksakan peringkat total?
+5. Pada data keputusan terbuka yang relevan, apakah alternatif teratas tetap sama setelah aturan defuzzifikasi diganti?
+6. Apakah pola kepekaan yang ditemukan tetap muncul jika bobot kriteria diubah dalam rentang kecil?
+
+## Arah Eksplorasi
+
+- **Bentuk penilaian:** Kapan asimetri lebih penting daripada lebar? Yang divariasikan: bentuk bilangan fuzzy.
+- **Ambang ELECTRE:** Apakah perubahan relasi bertahan jika ambang digeser? Yang divariasikan: ambang konkordansi dan diskordansi.
+- **Aturan peringkat:** Apakah kesimpulan berbeda jika relasi tidak diubah menjadi urutan total? Yang divariasikan: cara menyajikan hasil.
+- **Metode pembanding:** Apakah pola serupa muncul pada metode keputusan lain? Yang divariasikan: metode, setelah kajian inti selesai.
+
+## Objek Penelitian
+
+- **Input:** matriks keputusan dengan bilangan fuzzy segitiga, bobot kriteria, dan alternatif yang sama.
+- **Proses tetap:** satu varian ELECTRE, normalisasi, ambang, dan aturan penanganan ikatan.
+- **Faktor yang diubah:** aturan defuzzifikasi.
+- **Keluaran:** nilai hasil defuzzifikasi, relasi outranking, alternatif teratas, dan ukuran perubahan peringkat jika peringkat total dibentuk.
+
+## Bekal Teori
+
+Bilangan fuzzy segitiga ditulis $(l,m,u)$ dengan $l\le m\le u$. Tiga contoh aturan defuzzifikasi adalah $(l+m+u)/3$, $(l+4m+u)/6$, dan nilai modal $m$.
+
+Sebagai pemeriksaan, penilaian $A=(0,0.6,0.6)$ dan $B=(0.4,0.5,0.7)$ memberi $m_A>m_B$, tetapi rata-rata tiga komponennya memenuhi $(l_A+m_A+u_A)/3<(l_B+m_B+u_B)/3$. Contoh ini hanya membalik urutan dua nilai crisp pada satu kriteria; perubahan keputusan ELECTRE masih harus dihitung.
+
+ELECTRE dapat menghasilkan relasi outranking yang tidak merupakan urutan total. Jika peringkat total diperlukan, aturan konversinya ditetapkan sebelum eksperimen dan ikatan dipertahankan.
 
 ## Ruang Lingkup
 
-- Mulai dari tiga sampai sepuluh alternatif dan beberapa kriteria manfaat; perluas jumlah skenario, bukan kompleksitas metode.
-- Tahan bobot, normalisasi, ambang konkordansi/diskordansi, dan aturan perangkingan tetap sama untuk semua defuzzifikasi.
-- Simulasi data fuzzy segitiga dengan variasi lebar, ketidaksimetrian, dan kedekatan nilai antaralternatif; tidak perlu data pribadi atau penilaian pakar.
+- Tiga sampai sepuluh alternatif dan beberapa kriteria manfaat pada kajian awal.
+- Matriks, bobot, normalisasi, ambang, dan prosedur ELECTRE tetap untuk setiap aturan defuzzifikasi.
+- Varian ELECTRE dan aturan peringkat akhir belum dipilih; karena itu status ide tetap draft.
 
 ## Arah Metode
 
-1. Pilih dan dokumentasikan varian ELECTRE serta aturan perangkingan. Hitung satu contoh kecil secara manual untuk masing-masing defuzzifikasi.
-2. Buat generator bilangan fuzzy segitiga valid dengan konfigurasi lebar, bentuk, dan kedekatan alternatif yang berbeda; rekam seed. Gunakan matriks input yang identik untuk ketiga aturan.
-3. Hitung frekuensi perubahan himpunan peringkat pertama, korelasi Kendall tau-b saat terdefinisi, jumlah ikatan, dan perubahan relasi outranking. Untuk peringkat seluruhnya seri, laporkan kasus secara terpisah.
-4. Analisis per kelompok skenario, bukan hanya rata-rata keseluruhan; simpan contoh perubahan yaitu matriks, tiga hasil crisp, relasi, dan peringkat. Jika tidak ada perbedaan, periksa apakah desain sudah mencakup bentuk fuzzy asimetris.
+1. Tetapkan varian ELECTRE dan cara menampilkan relasi serta ikatan; hitung satu contoh kecil secara manual.
+2. Bentuk matriks fuzzy segitiga valid dengan seed yang dicatat. Variasikan lebar, asimetri, dan kedekatan alternatif.
+3. Jalankan setiap aturan pada matriks yang sama. Bandingkan relasi, himpunan alternatif teratas, ikatan, dan peringkat jika terdefinisi.
+4. Simpan contoh kasus berubah dan stabil. Jelaskan faktor yang berubah tanpa menyimpulkan sebab dari korelasi simulasi semata.
 
 ## Data dan Perangkat
 
-- **Jenis dan sumber data:** matriks sintetis yang dibentuk dengan generator terkontrol dan seed tercatat.
-- **Perangkat:** Python, NumPy opsional, serta fungsi korelasi peringkat yang menangani ikatan.
-- **Kendala:** pastikan aturan normalisasi/ambang tidak berubah antar metode; simulasi bukan bukti performa pada semua masalah nyata.
+- **Data utama:** matriks sintetis dari generator terkontrol dengan parameter dan seed tercatat.
+- **Kasus penerapan:** data keputusan terbuka dengan kriteria yang sesuai, bila tersedia; jangan memakai data pribadi kandidat atau penerima beasiswa.
+- **Perangkat:** Python dan perhitungan manual pada contoh kecil.
+- **Kendala:** korelasi peringkat hanya dihitung jika kedua hasil memiliki bentuk peringkat yang sebanding.
 
 ## Potensi Temuan
 
-- Perubahan peringkat mungkin lebih sering pada input yang berdekatan dan penilaian fuzzy asimetris.
-- Jika perbedaan kecil atau tidak muncul pada kelompok tertentu, hasil tersebut mengidentifikasi kondisi stabil dalam skenario yang diuji.
-- Opsional: uji apakah pola bertahan pada satu dataset keputusan terbuka yang relevan setelah penelitian simulasi selesai.
+Penilaian yang sempit mungkin stabil terhadap semua aturan yang diuji. Penilaian yang lebar dan tidak simetris mungkin lebih peka, tetapi perubahan nilai crisp tidak harus mengubah relasi outranking. Hasil nol tetap bermakna bila ruang skenario sudah memuat kasus yang berpeluang berubah.
 
-Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
+Pernyataan tersebut adalah dugaan untuk diuji, bukan hasil yang telah dibuktikan.
+
+## Ide Terkait
+
+- [S1-0008: Sensitivitas Keluaran Inferensi Mamdani terhadap Bentuk Fungsi Keanggotaan](S1-0008-fungsi-keanggotaan-mamdani.md): menguji pilihan desain lain dalam sistem fuzzy.
 
 ## Pertanyaan Terbuka
 
-Tentukan varian ELECTRE dan aturan konversi relasi ke peringkat bersama pembimbing sebelum implementasi; dokumentasikan ambang dan penanganan ikatan.
+Varian ELECTRE, posisi defuzzifikasi dalam alur perhitungan, dan aturan untuk hasil yang seri perlu ditetapkan sebelum ide berstatus ready.
 
 ## Riwayat Revisi
 
-- 2026-12-20 — Rancangan penelitian awal disusun; pemilihan varian ELECTRE masih perlu dikonfirmasi.
-- 2026-12-20 — Judul dipertegas: kata "Analisis" dihapus agar judul langsung menyebut objek dan sifat yang dikaji.
-- 2026-12-20 — Ditambahkan Contoh Penerapan.
-- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.
+- 2026-12-20: Rancangan penelitian awal disusun; varian ELECTRE belum ditetapkan.
+- 2026-12-20: Judul dipertegas agar langsung menyebut objek dan sifat yang dikaji.
+- 2026-12-20: Ditambahkan Contoh Penerapan.
+- 2026-12-22: Usulan rumusan masalah diperluas dan bagian yang tidak lagi dipakai dihapus.
+- 2026-12-22: Struktur lengkap ditambahkan dengan contoh perubahan urutan nilai dan batas penafsirannya; status draft dipertahankan.

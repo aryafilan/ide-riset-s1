@@ -11,79 +11,114 @@
 | Dibuat | 2026-12-20 |
 | Diperbarui | 2026-12-22 |
 
-## Inti Ide
+## Sekilas
 
-Dua sistem fuzzy dapat menggunakan aturan linguistik yang sama tetapi bentuk keanggotaan berbeda. Fokus penelitian adalah mengukur pengaruh perubahan tersebut pada keluaran, bukan menentukan bentuk yang selalu terbaik.
+- **Masalah:** Aturan fuzzy yang sama dapat memberi keluaran berbeda ketika bentuk fungsi keanggotaan masukan diubah.
+- **Penerapan:** Pengendalian kipas, irigasi, produksi, lalu lintas, dan penilaian berbasis aturan.
+- **Ruang eksplorasi:** Lebar daerah datar, tumpang tindih kategori, daerah peralihan, dan cara defuzzifikasi.
 
-## Objek Penelitian
+## Masalah Penelitian
 
-- **Objek matematika:** sistem inferensi Mamdani dengan dua input ternormalisasi, tiga kategori linguistik per input, satu output, dan basis aturan tetap.
-- **Input/kondisi:** grid input yang sama, operator min–max, keluaran dan defuzzifikasi centroid yang tetap.
-- **Fokus analisis:** perubahan bentuk keanggotaan input dari segitiga ke trapesium dengan titik pusat dan daerah cakupan yang dirancang sebanding.
-- **Keluaran:** nilai crisp, selisih absolut, dan pola respons pada daerah transisi.
+Dalam sistem Mamdani, nilai masukan dapat termasuk dalam beberapa kategori sekaligus. Fungsi keanggotaan menentukan kuatnya setiap aturan yang aktif. Bentuk segitiga memiliki satu puncak, sedangkan bentuk trapesium dapat mempunyai daerah datar.
 
-Fungsi keanggotaan segitiga dan trapesium ditentukan oleh parameter batas yang eksplisit. Rancang fungsi tepi agar domain input tertutup dengan baik dan sedikitnya satu aturan aktif pada setiap titik uji; bila tidak, tandai hasil tak terdefinisi dan jelaskan penyebabnya.
+Kedua bentuk dapat mempunyai pusat dan daerah cakupan yang sama. Namun, di dekat pusat, fungsi trapesium mungkin memberi keanggotaan penuh saat fungsi segitiga belum mencapainya. Kekuatan aturan berubah, tetapi keluaran akhir belum tentu berubah jika aturan lain menutupi pengaruh tersebut.
+
+Masalahnya adalah menentukan daerah masukan dan syarat pada basis aturan yang membuat perubahan bentuk fungsi keanggotaan benar-benar mengubah keluaran sistem.
 
 ## Mengapa Masalah Ini Penting?
 
-Bentuk fungsi keanggotaan adalah keputusan pemodelan. Perubahannya dapat memengaruhi keluaran, khususnya di daerah peralihan kategori.
+Bentuk fungsi keanggotaan dipilih saat model dibuat. Jika keluaran sangat peka terhadap pilihan tersebut, keputusan yang berbeda dapat muncul tanpa perubahan data atau aturan.
 
 ## Contoh Penerapan
 
-Sistem Mamdani dipakai untuk kendali dan keputusan berbasis aturan seperti "jika suhu tinggi maka kipas cepat". Bentuk fungsi keanggotaan adalah pilihan perancang, sehingga pengaruhnya pada keluaran menentukan seberapa hati-hati pilihan itu harus dibuat.
+Masukan dan keluaran perlu diberi satuan serta arti yang jelas. Perbandingan bentuk fungsi dilakukan dengan aturan yang sama.
 
-- **Pengendali kipas atau AC otomatis** — Suhu dan kelembapan menentukan kecepatan kipas. Perbedaan keluaran di daerah peralihan, misalnya antara "hangat" dan "panas", terasa langsung sebagai perubahan kenyamanan dan konsumsi listrik.
-- **Irigasi pertanian** — Kelembapan tanah dan suhu menentukan lama penyiraman. Selisih keluaran antara bentuk segitiga dan trapesium berarti selisih pemakaian air.
-- **Perencanaan jumlah produksi** — Permintaan dan persediaan menentukan jumlah produksi UMKM. Mengetahui seberapa besar pengaruh bentuk fungsi keanggotaan mencegah produksi berlebih atau kurang.
-- **Lampu lalu lintas adaptif** — Panjang antrean dan arus kendaraan menentukan lama lampu hijau; keluaran yang terlalu peka terhadap bentuk fungsi membuat pengaturan tidak konsisten.
-- **Penilaian kinerja atau nilai akhir** — Nilai tugas dan ujian diubah menjadi predikat. Mahasiswa atau pegawai di daerah batas antarpredikat paling terdampak oleh pilihan bentuk fungsi.
+- **Kipas otomatis:** Suhu dan kelembapan menentukan kecepatan kipas; selisih keluaran menunjukkan daerah suhu yang paling peka terhadap rancangan kategori.
+- **Irigasi:** Kelembapan tanah dan suhu menentukan lama penyiraman; hasil membantu memeriksa apakah perubahan rancangan kategori mengubah pemakaian air.
+- **Produksi:** Permintaan dan persediaan menjadi masukan untuk jumlah produksi; perubahan keluaran perlu diketahui sebelum model dipakai.
+- **Lampu lalu lintas:** Panjang antrean dan arus kendaraan dapat menentukan lama hijau; kestabilan keluaran penting di batas kategori.
+- **Penilaian berbasis aturan:** Nilai tugas dan ujian dapat diubah menjadi predikat; kasus di dekat batas kategori perlu diperiksa secara khusus.
 
-Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+Penerapan tersebut hanya motivasi. Penelitian utama memakai aturan dan masukan terkontrol; validasi aplikasi memerlukan data nyata.
+
+## Kontribusi yang Diharapkan
+
+- Peta selisih keluaran ketika lebar daerah datar fungsi trapesium divariasikan dengan pusat dan cakupan tetap.
+- Penjelasan kasus ketika derajat keanggotaan berubah tetapi keluaran akhir tetap sama.
+- Batas atau pola selisih pada sistem kecil yang aturan, operator, dan defuzzifikasinya ditetapkan.
+
+Perbedaan bentuk kurva saja sudah jelas. Kontribusi yang dicari adalah akibatnya pada keluaran setelah seluruh proses inferensi.
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
+Satu skripsi cukup memilih satu pertanyaan utama.
 
-1. Pada daerah input mana perubahan fungsi keanggotaan dari segitiga ke trapesium paling mengubah keluaran sistem Mamdani?
-2. Seberapa besar selisih keluaran maksimum dan rata-rata kedua bentuk, dan bagaimana selisih itu dijelaskan dari aktivasi aturan?
-3. Pada pengendali kipas, irigasi, atau perencanaan produksi dengan data nyata, bentuk mana yang memberi keluaran lebih dekat dengan keputusan operator?
-4. Bagaimana pengaruh lebar daerah tumpang tindih antarhimpunan fuzzy terhadap kehalusan keluaran?
-5. Apakah metode defuzzifikasi lain (misalnya mean of maximum) memperbesar atau memperkecil pengaruh bentuk fungsi keanggotaan?
-6. Bagaimana memilih bentuk fungsi keanggotaan secara sistematis bila tersedia data masukan dan keluaran yang diharapkan?
+1. Pada daerah input mana perubahan segitiga menjadi trapesium paling besar mengubah keluaran Mamdani?
+2. Bagaimana lebar daerah datar memengaruhi selisih keluaran maksimum dan rata-rata pada basis aturan yang tetap?
+3. Kapan perubahan derajat aktivasi satu aturan tidak mengubah keluaran crisp karena tertutup oleh aturan lain?
+4. Apakah lebar tumpang tindih antarkategori memperbesar atau memperkecil kepekaan keluaran?
+5. Pada data pengendali kipas atau irigasi yang terbuka, apakah keluaran salah satu bentuk lebih dekat dengan keputusan acuan?
+6. Bagaimana hasil berubah jika defuzzifikasi centroid diganti dengan aturan lain setelah kajian inti selesai?
+
+## Arah Eksplorasi
+
+- **Lebar daerah datar:** Adakah batas lebar yang membuat keluaran berubah tajam? Yang divariasikan: panjang plateau.
+- **Tumpang tindih:** Bagaimana peralihan antarkategori mengubah peta selisih? Yang divariasikan: jarak antarpusat kategori.
+- **Aturan tidak aktif:** Kapan perubahan bentuk tidak berpengaruh sama sekali? Yang divariasikan: cakupan aturan.
+- **Defuzzifikasi:** Apakah daerah paling peka tetap sama jika cara memperoleh nilai crisp diganti? Yang divariasikan: metode defuzzifikasi.
+
+## Objek Penelitian
+
+- **Sistem:** Mamdani dengan dua input, satu output, dan basis aturan yang tetap.
+- **Faktor yang diubah:** bentuk fungsi keanggotaan input, dari segitiga ke trapesium.
+- **Kondisi tetap:** domain, fungsi output, operator minimum dan maksimum, serta centroid.
+- **Keluaran:** nilai crisp, selisih kedua desain, dan letak daerah yang peka.
+
+## Bekal Teori
+
+Fungsi segitiga naik ke satu puncak lalu turun. Fungsi trapesium mempunyai dua batas atas yang membentuk daerah datar. Agar perbandingan adil, pusat kategori dan batas cakupannya ditetapkan sama; lebar daerah datar menjadi parameter yang berubah.
+
+Pada contoh sederhana, kedua bentuk mempunyai cakupan $[0.4,0.6]$ dan pusat $0.5$. Pada input $0.45$, segitiga dengan puncak $0.5$ memberi keanggotaan $0.5$, sedangkan trapesium yang daerah datarnya mulai $0.45$ memberi keanggotaan $1$. Selisih aktivasi aturan ini belum membuktikan selisih keluaran akhir.
+
+Dalam inferensi Mamdani, derajat aktivasi membatasi himpunan keluaran aturan. Hasil aturan digabungkan, lalu diubah menjadi nilai crisp dengan centroid. Jika tidak ada aturan aktif, keluaran harus ditandai tak terdefinisi, bukan diberi angka sembarang.
 
 ## Ruang Lingkup
 
-- Dua input, satu output, basis aturan sederhana yang sama pada kedua sistem.
-- Hanya fungsi keanggotaan input diubah; fungsi keluaran, operator, basis aturan, domain, dan metode defuzzifikasi tetap.
-- Tidak mengklaim akurasi prediksi tanpa data kebenaran dasar.
+- Hanya bentuk fungsi input yang berubah; fungsi output, aturan, operator, dan defuzzifikasi tetap.
+- Parameter dipilih agar setiap titik uji mempunyai sedikitnya satu aturan aktif.
+- Klaim akurasi terhadap keputusan nyata hanya dibuat jika data acuan tersedia.
 
 ## Arah Metode
 
-1. Bangun basis aturan sederhana dengan alasan tiap aturan; pilih parameter fungsi dan cek cakupan domain.
-2. Hitung contoh manual sehingga proses fuzzifikasi, aktivasi aturan, agregasi, dan centroid dapat diperiksa.
-3. Evaluasi kedua sistem pada grid input yang sama. Hitung selisih absolut, rata-rata, maksimum, dan peta panas; periksa pengaruh ketelitian diskretisasi centroid.
-4. Interpretasikan perbedaan berdasarkan derajat aktivasi aturan. Jika tidak ada perbedaan berarti, jelaskan daerah input dan parameter yang menyebabkan kestabilan.
+1. Tetapkan fungsi dan aturan kecil yang dapat dihitung manual. Periksa cakupan seluruh domain.
+2. Hitung contoh aktivasi, agregasi, dan centroid untuk kedua bentuk.
+3. Variasikan lebar daerah datar pada grid input yang sama. Catat selisih keluaran, termasuk kasus tanpa perubahan.
+4. Periksa ketelitian perhitungan centroid dan jelaskan perbedaan dari aturan yang aktif, bukan hanya dari grafik selisih.
 
 ## Data dan Perangkat
 
-- **Jenis dan sumber data:** grid input sintetis pada domain terstandar.
-- **Perangkat:** Python atau spreadsheet untuk contoh kecil dan visualisasi.
-- **Kendala:** tidak membutuhkan data nyata; pilihan basis aturan merepresentasikan desain eksperimen, bukan validasi aplikasi tertentu.
+- **Data utama:** grid masukan sintetis pada domain terstandar dengan parameter fungsi tercatat.
+- **Kasus penerapan:** data pengendali terbuka jika masukan dan keluaran acuan tersedia; bila tidak, kajian sensitivitas tetap dapat dilakukan.
+- **Perangkat:** Python atau spreadsheet untuk contoh kecil, perhitungan numerik, dan visualisasi.
+- **Kendala:** bentuk fungsi harus tetap sebanding; perubahan beberapa komponen sekaligus akan mengaburkan sebab selisih.
 
 ## Potensi Temuan
 
-- Perbedaan mungkin lebih terlihat pada daerah peralihan antarkategori daripada pusat kategori.
-- Apabila kedua bentuk memberi keluaran hampir sama, hasil menunjukkan ketahanan desain yang diuji.
-- Opsional: variasikan lebar plateau secara bertahap setelah eksperimen utama.
+Selisih mungkin paling besar di daerah peralihan. Pada sistem tertentu, perubahan aktivasi dapat tertutup oleh agregasi sehingga keluaran tetap sama. Hasil tanpa selisih juga bernilai jika syaratnya dapat dijelaskan.
 
-Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah diverifikasi.
+Pernyataan tersebut adalah kemungkinan hasil, bukan temuan yang telah diverifikasi.
+
+## Ide Terkait
+
+- [S1-0007: Sensitivitas Perangkingan Fuzzy ELECTRE terhadap Metode Defuzzifikasi](S1-0007-defuzzifikasi-fuzzy-electre.md): menguji pilihan lain dalam alur sistem fuzzy.
 
 ## Pertanyaan Terbuka
 
-Tentukan basis aturan dan parameter pembanding yang adil, terutama kesetaraan batas domain dan titik peralihan.
+Bagaimana pasangan fungsi segitiga dan trapesium dibuat sebanding tanpa memaksa keduanya identik? Pilihan parameter itu menentukan adil tidaknya perbandingan.
 
 ## Riwayat Revisi
 
-- 2026-12-20 — Rancangan penelitian awal disusun untuk diskusi akademik.
-- 2026-12-20 — Ditambahkan Contoh Penerapan.
-- 2026-12-22 — Rumusan masalah tunggal diganti dengan usulan rumusan masalah yang lebih beragam; bagian prasyarat, luaran minimum, kelayakan, dan bacaan awal dihapus.
+- 2026-12-20: Rancangan penelitian awal disusun untuk diskusi akademik.
+- 2026-12-20: Ditambahkan Contoh Penerapan.
+- 2026-12-22: Usulan rumusan masalah diperluas dan bagian yang tidak lagi dipakai dihapus.
+- 2026-12-22: Struktur lengkap ditambahkan dengan contoh aktivasi dan pemisahan aktivasi aturan dari keluaran akhir.
