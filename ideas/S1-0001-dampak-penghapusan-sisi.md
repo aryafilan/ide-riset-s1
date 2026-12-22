@@ -13,36 +13,33 @@
 
 ## Sekilas
 
-- **Masalah:** Menghapus satu sisi graf menimbulkan dua jenis kerugian: pasangan titik yang terputus, dan tambahan jarak pada pasangan yang masih terhubung. Keduanya berbeda sifat dan perlu diukur terpisah.
-- **Kontribusi:** Rumus dan pola kedua kerugian pada beberapa keluarga graf, serta penjelasan kapan sisi yang paling merugikan menurut keduanya berbeda.
+- **Masalah:** Penghapusan satu sisi graf menimbulkan dua jenis kerugian, yaitu pasangan titik yang terputus dan tambahan jarak pada pasangan yang tetap terhubung. Kedua kerugian tersebut berbeda sifat sehingga perlu diukur secara terpisah.
 - **Penerapan:** Penangkalan disinformasi, jalur evakuasi dan banjir, jaringan komputer, pengendalian penyebaran penyakit, dan rantai pasok.
 - **Ruang eksplorasi:** Penghapusan dua sisi, sisi cadangan, graf berbobot, dan jaringan berarah.
 
 ## Masalah Penelitian
 
-Bayangkan sebuah jembatan ditutup untuk perbaikan.
+Penutupan satu ruas jalan, misalnya jembatan yang sedang diperbaiki, berdampak berbeda bagi warga. Sebagian warga kehilangan akses ke pusat kota. Warga lain masih dapat mencapainya, tetapi melalui rute yang lebih panjang. Satu penutupan menimbulkan dua jenis kerugian.
 
-Sebagian warga kini tidak punya jalan ke pusat kota. Warga lain masih bisa sampai, tetapi harus memutar lebih jauh. Penutupan yang sama menimbulkan dua kerugian yang berbeda jenis.
+Dalam model graf, penutupan ruas jalan berarti penghapusan satu sisi. Kerugian pertama disebut **pasangan terputus**, yaitu banyak pasangan titik yang semula terhubung dan menjadi tidak terhubung. Kerugian kedua disebut **tambahan jarak**, yaitu total pertambahan jarak pada pasangan yang tetap terhubung.
 
-Dalam bahasa graf, menutup jembatan berarti menghapus satu sisi. Kerugian pertama kita sebut **pasangan terputus**: banyak pasangan titik yang tadinya terhubung, lalu tidak lagi. Kerugian kedua kita sebut **tambahan jarak**: total jarak yang bertambah pada pasangan yang masih terhubung.
+Perbedaan keduanya tampak pada dua graf dengan enam titik. Pada lintasan, penghapusan sisi tengah memutus 9 pasangan tanpa menambah jarak pasangan lain. Pada siklus, penghapusan sisi mana pun tidak memutus pasangan, tetapi total jarak bertambah 8.
 
-Dua graf kecil memperlihatkan bedanya. Ambil enam titik yang tersusun berderet. Menghapus sisi di tengah memutus 9 pasangan, tetapi tidak menambah jarak siapa pun. Sekarang sambungkan kedua ujungnya sehingga menjadi lingkaran. Menghapus sisi mana pun tidak memutus siapa pun, tetapi total jaraknya bertambah 8.
+Dengan demikian, sisi yang paling merugikan bergantung pada jenis kerugian yang ditinjau. Penjumlahan keduanya menjadi satu skor menghilangkan informasi tentang jenis kerugian tersebut.
 
-Jadi sisi yang paling merugikan bergantung pada jenis kerugian yang dilihat. Bila keduanya dijumlahkan menjadi satu skor, jenis kerugiannya tidak terlihat lagi.
-
-Masalahnya adalah memahami bagaimana bentuk graf menentukan kedua kerugian itu, dan kapan sisi yang paling merugikan menurut yang satu berbeda dari yang lain.
+Masalah penelitian ini adalah menjelaskan bagaimana struktur graf menentukan kedua kerugian tersebut, serta kapan sisi yang paling merugikan menurut kerugian pertama berbeda dari sisi yang paling merugikan menurut kerugian kedua.
 
 ## Mengapa Masalah Ini Penting?
 
-Sisi yang memutus pasangan perlu diberi cadangan. Sisi yang hanya menambah jarak cukup dipantau. Satu skor gabungan tidak bisa membedakan keduanya, sehingga keputusan perbaikan bisa salah sasaran.
+Sisi yang memutus pasangan memerlukan jalur cadangan, sedangkan sisi yang hanya menambah jarak cukup dipantau. Satu skor gabungan tidak dapat membedakan keduanya, sehingga keputusan perbaikan dapat keliru sasaran.
 
 ## Contoh Penerapan
 
-Dalam setiap contoh, sisi adalah jalur penghubung yang bisa putus, ditutup, atau diawasi.
+Dalam setiap contoh, sisi menyatakan jalur penghubung yang dapat putus, ditutup, atau diawasi.
 
 - **Penangkalan disinformasi** — Akun media sosial adalah titik, dan jalur penerusan pesan adalah sisi. Sisi yang memutus banyak pasangan adalah satu-satunya penghubung antarkelompok. Bila jalur itu diawasi atau diberi klarifikasi fakta lebih dulu, hoaks tidak menyeberang ke kelompok lain.
-- **Jalur evakuasi dan jalan rawan banjir** — Ruas yang tergenang sama dengan sisi yang dihapus. Ruas yang memutus desa didahulukan untuk diperbaiki. Ruas yang hanya membuat orang memutar bisa menyusul.
-- **Jaringan komputer** — Kabel yang memisahkan gedung bila putus perlu jalur cadangan. Kabel yang hanya menambah lompatan cukup dipantau kinerjanya.
+- **Jalur evakuasi dan jalan rawan banjir** — Ruas yang tergenang setara dengan sisi yang dihapus. Ruas yang memutus desa diprioritaskan untuk diperbaiki, sedangkan ruas yang hanya memperpanjang rute dapat ditangani kemudian.
+- **Jaringan komputer** — Kabel yang memisahkan gedung bila putus memerlukan jalur cadangan, sedangkan kabel yang hanya menambah lompatan cukup dipantau kinerjanya.
 - **Pengendalian penyebaran penyakit** — Rute perjalanan antarwilayah adalah sisi. Memperketat rute yang menambah jarak besar memperlambat penyebaran tanpa harus mengisolasi seluruh wilayah.
 - **Rantai pasok** — Ruas yang memutus gudang dari toko membutuhkan pemasok alternatif. Ruas yang hanya memperpanjang rute berpengaruh pada biaya kirim.
 
@@ -54,7 +51,7 @@ Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model m
 - Penjelasan kapan sisi dengan pasangan terputus terbesar berbeda dari sisi dengan tambahan jarak terbesar.
 - Pengujian pola tersebut pada satu jaringan nyata yang terbuka.
 
-Fakta bahwa hanya jembatan yang bisa memutus pasangan sudah dikenal. Fakta ini dipakai untuk memeriksa program, bukan sebagai temuan.
+Fakta bahwa hanya jembatan yang dapat memutus pasangan sudah dikenal. Fakta ini dipakai untuk memeriksa program, bukan sebagai temuan.
 
 ## Usulan Rumusan Masalah
 
@@ -110,10 +107,10 @@ Contoh pada bagian Masalah Penelitian dapat diperiksa langsung:
 
 ## Arah Metode
 
-1. Hitung kedua besaran secara manual pada graf kecil.
-2. Hitung dengan program (pencarian melebar) untuk ukuran yang lebih besar, lalu cari polanya.
-3. Rumuskan dugaan dan buktikan untuk keluarga yang paling sederhana dahulu.
-4. Uji pola pada jaringan nyata.
+1. Menghitung kedua besaran secara manual pada graf kecil.
+2. Menghitung kedua besaran dengan program (pencarian melebar) untuk ukuran yang lebih besar dan mengamati polanya.
+3. Merumuskan dugaan dan membuktikannya, dimulai dari keluarga graf yang paling sederhana.
+4. Menguji pola tersebut pada jaringan nyata.
 
 ## Data dan Perangkat
 
@@ -136,7 +133,7 @@ Potensi di atas merupakan dugaan atau kemungkinan hasil, bukan temuan yang telah
 
 ## Pertanyaan Terbuka
 
-Apakah tambahan jarak perlu dibagi dengan banyak pasangan agar graf berukuran berbeda bisa dibandingkan? Tetapkan sebelum membandingkan.
+Apakah tambahan jarak perlu dibagi dengan banyak pasangan agar graf berukuran berbeda dapat dibandingkan? Hal ini perlu ditetapkan sebelum perbandingan dilakukan.
 
 ## Riwayat Revisi
 

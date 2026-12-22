@@ -14,7 +14,6 @@
 ## Sekilas
 
 - **Masalah:** Satu matriks FAM max-min dapat menampung berapa pun pasangan pola, tetapi penambahan pola menimbulkan interferensi, sehingga perlu dibedakan antara pola yang sekadar dimasukkan dan pola yang masih dapat dipanggil dengan galat kecil.
-- **Kontribusi:** Definisi kapasitas efektif yang terukur menurut ambang galat, kurva galat terhadap jumlah pola, dan penjelasan interferensi melalui struktur matriks.
 - **Penerapan:** Perangkat bermemori terbatas, basis pengetahuan sistem pakar, pengenalan rambu, sistem absensi, dan analogi interferensi memori.
 - **Ruang eksplorasi:** Kepadatan pola, dimensi input, urutan penambahan, operator lain, dan pola lama yang paling terdampak.
 

@@ -14,13 +14,12 @@
 ## Sekilas
 
 - **Masalah:** Menambah sisi pada graf tidak pernah menambah banyak titik yang dibutuhkan untuk mendominasi seluruh graf, tetapi besar penghematannya tidak sebanding dengan banyak sisi yang ditambahkan dan belum jelas pola penambahan mana yang paling efisien.
-- **Kontribusi:** Bilangan dominasi eksak untuk ukuran kecil, konstruksi dan batas terbukti untuk beberapa pola sisi pintasan, serta ukuran efisiensi berupa titik yang dihemat per sisi tambahan.
 - **Penerapan:** Pos pemadam kebakaran atau ambulans, kamera dan penjaga gudang, pemancar Wi-Fi, moderator komunitas daring, dan sensor jaringan pipa atau jalan.
 - **Ruang eksplorasi:** Graf dasar lain yang berpola berulang, pola pintasan acak dibandingkan teratur, pintasan berjarak jauh, varian dominasi lain, dan penempatan pintasan dengan anggaran terbatas.
 
 ## Masalah Penelitian
 
-Bayangkan sejumlah pos pengawas harus ditempatkan di persimpangan jaringan jalan sehingga setiap persimpangan memiliki pos atau bersebelahan dengan pos. Banyak pos minimum itulah bilangan dominasi. Jika pengelola membangun beberapa jalan pintas baru, jumlah pos yang dibutuhkan tidak mungkin bertambah, sebab penempatan lama tetap sah. Namun, berapa pos yang benar-benar dapat dihemat, dan apakah membangun dua kali lebih banyak jalan pintas menghemat dua kali lebih banyak pos?
+Misalkan sejumlah pos pengawas harus ditempatkan di persimpangan jaringan jalan sehingga setiap persimpangan memiliki pos atau bersebelahan dengan pos. Banyak pos minimum itulah bilangan dominasi. Jika pengelola membangun beberapa jalan pintas baru, jumlah pos yang dibutuhkan tidak mungkin bertambah, sebab penempatan lama tetap sah. Namun, berapa pos yang benar-benar dapat dihemat, dan apakah membangun dua kali lebih banyak jalan pintas menghemat dua kali lebih banyak pos?
 
 Enumerasi kecil pada jaringan dua jalur sejajar yang dihubungkan di setiap kolom (graf tangga) memperlihatkan bahwa jawabannya tidak sederhana. Untuk 10 kolom dibutuhkan 6 pos. Menambahkan pintasan diagonal di setiap petak (9 sisi) menurunkannya menjadi 4, sedangkan menambahkan pintasan hanya di petak ganjil (5 sisi) menurunkannya menjadi 5. Penghematan per sisi berbeda, dan pada beberapa ukuran penambahan pintasan tidak menghemat apa pun. Masalahnya adalah menjelaskan bagaimana pola penempatan sisi pintasan menentukan besar penghematan bilangan dominasi, dan kapan penambahan sisi menjadi sia-sia.
 

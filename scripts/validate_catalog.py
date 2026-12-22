@@ -36,7 +36,7 @@ HEADINGS_V2 = (
 META_PHRASES = re.compile(r"gagasan usulan|usulan awal|bank ide|ide pemilik|berasal dari ide|rancangan ini", re.IGNORECASE)
 # Narasi yang menyuruh atau menggambarkan apa yang dilakukan mahasiswa ("mahasiswa dapat ...").
 STUDENT_NARRATION = re.compile(r"\bmahasiswa\s+(?:dapat|diharapkan|memilih|cukup|perlu|harus|akan|tidak hanya|bisa|boleh|sebaiknya|wajib|mampu|diminta|mempelajari|mencari|membandingkan|menghitung|menyusun|mengerjakan)\b|\bdiharapkan\s+mahasiswa\b", re.IGNORECASE)
-GLANCE_LABELS = ("**Masalah:**", "**Kontribusi:**", "**Penerapan:**", "**Ruang eksplorasi:**")
+GLANCE_LABELS = ("**Masalah:**", "**Penerapan:**", "**Ruang eksplorasi:**")
 # Potongan teks template yang menandakan bagian belum diisi.
 PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1", "[Judul menyebut objek", "[Bidang penerapan]")
 errors = []

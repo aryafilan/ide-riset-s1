@@ -14,13 +14,12 @@
 ## Sekilas
 
 - **Masalah:** Galat recall FAM max-min pada input terganggu bercampur antara kesalahan bawaan memori dan efek gangguan itu sendiri, sehingga belum jelas seberapa besar gangguan yang masih dapat ditoleransi dan komponen mana yang paling menentukan.
-- **Kontribusi:** Prosedur yang memisahkan galat bawaan dari galat akibat gangguan, kurva toleransi empiris terhadap besar dan arah gangguan, serta katalog kasus gagal yang dijelaskan melalui komponen penentu maksimum.
 - **Penerapan:** Deteksi kerusakan mesin, pengenalan huruf hasil pindai, sortasi mutu panen, sistem rekomendasi, dan pembelajaran konsep AI.
 - **Ruang eksplorasi:** Arah gangguan, gangguan terarah pada komponen dominan, tingkat tumpang tindih pola, operator max-product, dan perbandingan dengan batas analitis.
 
 ## Masalah Penelitian
 
-Bayangkan sistem harus mengingat pasangan pola yang tersimpan, misalnya ciri suatu bentuk dan kode pengenalnya. Jika beberapa ciri berubah karena pembacaan kurang teliti, apakah keluaran masih mendekati kode yang benar? Pertanyaan ini tampak sederhana, tetapi galat yang teramati tidak murni berasal dari gangguan. Pada contoh di bagian Bekal Teori, input yang sama sekali tidak terganggu pun sudah menghasilkan galat 0.15 karena pola-pola yang disimpan saling tumpang tindih; gangguan kecil kemudian menaikkannya menjadi 0.30. Bila kedua sumber ini dicampur, memori yang sejak awal tidak sempurna dapat keliru dinilai "tidak tahan gangguan".
+Tinjau suatu sistem yang menyimpan pasangan pola, misalnya ciri suatu bentuk dan kode pengenalnya. Jika beberapa ciri berubah karena pembacaan kurang teliti, apakah keluaran masih mendekati kode yang benar? Pertanyaan ini tampak sederhana, tetapi galat yang teramati tidak murni berasal dari gangguan. Pada contoh di bagian Bekal Teori, input yang sama sekali tidak terganggu pun sudah menghasilkan galat 0.15 karena pola-pola yang disimpan saling tumpang tindih; gangguan kecil kemudian menaikkannya menjadi 0.30. Bila kedua sumber ini dicampur, memori yang sejak awal tidak sempurna dapat keliru dinilai "tidak tahan gangguan".
 
 Masalahnya adalah bagaimana mengukur ketahanan satu memori yang sudah dibentuk secara adil, yaitu dengan memisahkan galat bawaan dari galat tambahan, serta menjelaskan mengapa sebagian pola tetap stabil sementara pola lain cepat menyimpang. Fokusnya ketahanan memori tetap, bukan membandingkan algoritma pelatihan.
 

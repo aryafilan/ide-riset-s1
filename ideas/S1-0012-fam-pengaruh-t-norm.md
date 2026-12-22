@@ -14,7 +14,6 @@
 ## Sekilas
 
 - **Masalah:** Pilihan t-norm (minimum atau perkalian) mengubah matriks dan keluaran FAM, tetapi keluaran yang lebih kecil belum tentu lebih salah, sehingga belum jelas pada konfigurasi pola apa pilihan operator benar-benar mengubah galat.
-- **Kontribusi:** Pembandingan berpasangan yang adil antara FAM max-min dan max-product, pemetaan kelompok pola tempat keduanya berbeda atau identik, dan penjelasan perbedaan melalui contoh kecil.
 - **Penerapan:** Sistem pakar kendaraan, klasifikasi mutu produk, perangkat tertanam, pencocokan pola citra, dan pengajaran logika fuzzy.
 - **Ruang eksplorasi:** T-norm Łukasiewicz, pemisahan efek encoding dan recall, pengaruh gangguan, syarat keluaran identik, dan kapasitas per operator.
 

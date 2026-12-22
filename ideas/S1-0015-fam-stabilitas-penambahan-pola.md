@@ -14,7 +14,6 @@
 ## Sekilas
 
 - **Masalah:** Menambahkan satu asosiasi baru ke FAM max-min dapat diam-diam merusak recall pola lama, sehingga perlu diketahui kapan pembaruan aman dan elemen matriks mana yang menjadi penyebabnya.
-- **Kontribusi:** Syarat stabilitas yang dapat dihitung dari identitas pembaruan, ukuran dampak bagi setiap pola lama, dan diagnosis kasus stabil maupun tidak stabil.
 - **Penerapan:** Sistem rekomendasi, penambahan aturan sistem pakar, penyaring spam, uji regresi perangkat lunak, dan pengenalan pengguna baru.
 - **Ruang eksplorasi:** Penambahan beruntun, kestabilan dengan toleransi, penyaringan kandidat, operator lain, dan ketahanan setelah pembaruan.
 

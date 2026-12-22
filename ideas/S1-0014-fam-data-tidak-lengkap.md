@@ -14,7 +14,6 @@
 ## Sekilas
 
 - **Masalah:** Komponen input yang tidak terbaca sering diisi nol atau nilai tengah, padahal nilainya tidak diketahui, sehingga belum jelas seberapa besar ketidakpastian keluaran FAM akibat data hilang dan kapan pengisian sederhana menyesatkan.
-- **Kontribusi:** Batas bawah dan atas keluaran yang dapat dibuktikan, ukuran lebar ketidakpastian, dan perbandingan adil dengan imputasi sederhana pada data hilang yang sama.
 - **Penerapan:** Sensor pemantauan yang mati, survei dengan jawaban kosong, diagnosis kerusakan mesin, citra tertutup sebagian, dan seleksi berkas tidak lengkap.
 - **Ruang eksplorasi:** Data hilang terarah dibandingkan acak, imputasi dari data latih, syarat keluaran tetap pasti, gabungan dengan gangguan, dan operator lain.
 

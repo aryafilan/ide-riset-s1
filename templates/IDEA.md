@@ -16,7 +16,6 @@
 ## Sekilas
 
 - **Masalah:** [Satu kalimat: apa yang belum jelas, belum diketahui, atau sering keliru dipahami pada objek ini.]
-- **Kontribusi:** [Satu kalimat: apa yang akan dihasilkan mahasiswa secara konkret (prosedur, kurva, karakterisasi, bukti terbatas, katalog kasus), tanpa klaim kebaruan.]
 - **Penerapan:** [Satu kalimat yang menyebut bidang-bidang penerapan dari bagian Contoh Penerapan.]
 - **Ruang eksplorasi:** [Satu kalimat berisi 3–5 cabang yang dapat dipilih setelah pertanyaan pilihan terjawab.]
 

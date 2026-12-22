@@ -14,7 +14,6 @@
 ## Sekilas
 
 - **Masalah:** Rata-rata jarak (indeks Wiener) sering dipakai untuk meringkas seberapa "rapat" suatu jaringan pohon, padahal dua pohon dengan banyak titik dan rata-rata jarak yang persis sama dapat memiliki sebaran jarak yang berbeda; belum jelas bagaimana letak percabangan menentukan sebaran itu.
-- **Kontribusi:** Rumus atau prosedur pencacahan banyak pasangan titik pada setiap jarak, dinyatakan dari letak dan banyak cabang, beserta contoh pohon yang rata-ratanya sama tetapi sebarannya berbeda.
 - **Penerapan:** Struktur organisasi, deskriptor molekul, distribusi air dan listrik, jaringan sensor nirkabel, dan penyebaran informasi berantai.
 - **Ruang eksplorasi:** Cabang bertingkat, pencarian pohon berbeda dengan sebaran sama, susunan ekstrem untuk jarak terjauh, dan perbandingan dengan ukuran jarak lain.
 
@@ -22,7 +21,7 @@
 
 Dalam jaringan berbentuk pohon, misalnya jaringan pipa, struktur organisasi, atau kerangka molekul, jarak antartitik menentukan berapa langkah yang ditempuh suatu pesan. Ringkasan yang paling sering dipakai adalah jumlah atau rata-rata seluruh jarak (indeks Wiener). Namun, ringkasan tunggal dapat menyembunyikan perbedaan penting.
 
-Ambil dua pohon dengan 8 titik yang masing-masing tersusun dari batang tiga titik. Pada pohon pertama, ujung kiri batang mendapat 1 cabang dan ujung kanan 4 cabang; pada pohon kedua, ujung kiri mendapat 1 cabang, sedangkan titik tengah dan ujung kanan masing-masing 2 cabang. Keduanya memiliki jumlah jarak yang sama, yaitu 62. Akan tetapi, banyak pasangan berjarak 1, 2, 3, dan 4 adalah $(7,12,5,4)$ pada pohon pertama dan $(7,10,9,2)$ pada pohon kedua: pohon pertama memiliki dua kali lebih banyak pasangan yang berjauhan. Masalahnya adalah menjelaskan bagaimana letak dan banyak percabangan menentukan seluruh sebaran jarak, bukan hanya rata-ratanya.
+Sebagai contoh, tinjau dua pohon dengan 8 titik yang masing-masing tersusun dari batang tiga titik. Pada pohon pertama, ujung kiri batang mendapat 1 cabang dan ujung kanan 4 cabang; pada pohon kedua, ujung kiri mendapat 1 cabang, sedangkan titik tengah dan ujung kanan masing-masing 2 cabang. Keduanya memiliki jumlah jarak yang sama, yaitu 62. Akan tetapi, banyak pasangan berjarak 1, 2, 3, dan 4 adalah $(7,12,5,4)$ pada pohon pertama dan $(7,10,9,2)$ pada pohon kedua: pohon pertama memiliki dua kali lebih banyak pasangan yang berjauhan. Masalahnya adalah menjelaskan bagaimana letak dan banyak percabangan menentukan seluruh sebaran jarak, bukan hanya rata-ratanya.
 
 ## Mengapa Masalah Ini Penting?
 

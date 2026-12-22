@@ -29,7 +29,7 @@ Satu ide adalah wilayah masalah, bukan satu rumusan skripsi. Karena itu berkas i
 
 ### Masalah, Kontribusi, dan Ruang Eksplorasi
 
-Mahasiswa memilih topik dari tiga hal: masalah apa yang belum jelas, apa yang akan ia hasilkan, dan ke mana ia dapat melangkah setelah itu. Ketiganya harus tampak di awal berkas melalui kotak **Sekilas**, sebelum pengantar teori.
+Kotak **Sekilas** berfungsi sebagai pengantar: masalah, bidang penerapan, dan ruang eksplorasi, masing-masing satu kalimat, sebelum pengantar teori. Kontribusi tidak dimasukkan ke Sekilas; kontribusi diuraikan di bagian Kontribusi yang Diharapkan.
 
 - **Masalah penelitian** ditulis sebagai gejala konkret, bukan sekadar topik: hasil contoh kecil yang mengejutkan, dua sumber galat yang bercampur, atau sifat yang berlaku pada satu kasus tetapi gagal pada kasus lain. Tutup dengan kalimat "Masalahnya adalah ...".
 - **Kontribusi yang diharapkan** menyebut keluaran konkret (prosedur, kurva, karakterisasi, bukti terbatas, katalog kasus gagal) dan membedakannya dari fakta yang sudah diketahui dan hanya dipakai sebagai pemeriksaan. Ini bukan klaim kebaruan.
