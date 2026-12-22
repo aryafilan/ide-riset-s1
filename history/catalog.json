@@ -2900,7 +2900,7 @@
           "id": "RB-34794-P01",
           "title": "Graf koprima grup Heisenberg atas $\\mathbb{Z}_n$ dengan $n$ komposit",
           "proposal": "Grup matriks unitriangular atas berukuran $3 \\times 3$ (grup Heisenberg) dengan entri di $\\mathbb{Z}_n$ berorde $n^3$ dan tidak abelian. Untuk $n$ komposit, teorema sisa Cina menguraikannya menjadi hasil kali grup Heisenberg atas $\\mathbb{Z}_{p^a}$, sehingga unsurnya memiliki orde campuran. Tentukan sebaran orde unsur dengan bantuan komputasi untuk $n$ kecil, bentuk graf koprimanya, lalu cari pola strukturnya sebelum menghitung indeks.",
-          "importance": "Atas $\\mathbb{Z}_p$, grup Heisenberg adalah $p$-grup, sehingga graf koprimanya tetap berupa bintang seperti pada kasus $2 \\times 2$ (lihat arah P02). Perluasan ke ukuran matriks yang lebih besar baru menghasilkan graf baru jika modulusnya komposit. Dengan modulus komposit, grup yang tidak abelian dan berorde campuran memberi graf koprima yang benar-benar kaya struktur.",
+          "importance": "Atas $\\mathbb{Z}_p$, grup Heisenberg adalah $p$-grup, sehingga graf koprimanya tetap berupa bintang seperti pada kasus $2 \\times 2$ (lihat Arah 2). Perluasan ke ukuran matriks yang lebih besar baru menghasilkan graf baru jika modulusnya komposit. Dengan modulus komposit, grup yang tidak abelian dan berorde campuran memberi graf koprima yang benar-benar kaya struktur.",
           "minimum_output": "Sebaran orde unsur untuk beberapa $n$ komposit kecil, deskripsi graf koprima dan dugaan pola strukturnya, serta rumus satu indeks untuk keluarga $n$ yang dapat ditangani.",
           "origin": "agent",
           "status": "open",
