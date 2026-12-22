@@ -33,10 +33,10 @@
 
 [Satu atau dua kalimat yang menerjemahkan objek matematika ke dunia nyata: titik, sisi, bobot, atau keluaran itu mewakili apa.]
 
-- **[Bidang penerapan]** — [Narasi singkat: apa yang dimodelkan, keputusan apa yang dibantu oleh hasil penelitian, dan mengapa itu berguna. Contoh: mengetahui jalur penghubung terpenting membantu mengawasi dan menyisipkan klarifikasi fakta sebelum disinformasi menyeberang ke kelompok lain.]
-- **[Bidang penerapan]** — [Narasi.]
-- **[Bidang penerapan]** — [Narasi.]
-- **[Bidang penerapan]** — [Narasi. Minimal empat penerapan dari bidang berbeda; lima lebih baik.]
+- **[Bidang penerapan]:** [Narasi singkat: apa yang dimodelkan, keputusan apa yang dibantu oleh hasil penelitian, dan mengapa itu berguna. Contoh: mengetahui jalur penghubung terpenting membantu mengawasi dan menyisipkan klarifikasi fakta sebelum disinformasi menyeberang ke kelompok lain.]
+- **[Bidang penerapan]:** [Narasi.]
+- **[Bidang penerapan]:** [Narasi.]
+- **[Bidang penerapan]:** [Narasi. Minimal empat penerapan dari bidang berbeda; lima lebih baik.]
 
 Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
 
@@ -63,9 +63,9 @@ Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi da
 
 [Satu kalimat pengantar, misalnya: cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.]
 
-- **[Nama cabang]** — [pertanyaan yang ingin dijawab]. Yang divariasikan: [parameter/kondisi].
-- **[Nama cabang]** — [pertanyaan]. Yang divariasikan: [parameter/kondisi].
-- **[Nama cabang]** — [pertanyaan]; kaitkan dengan ide lain bila ada, misalnya [S1-xxxx](S1-xxxx-slug.md).
+- **[Nama cabang]:** [pertanyaan yang ingin dijawab]. Yang divariasikan: [parameter/kondisi].
+- **[Nama cabang]:** [pertanyaan]. Yang divariasikan: [parameter/kondisi].
+- **[Nama cabang]:** [pertanyaan]; kaitkan dengan ide lain bila ada, misalnya [S1-xxxx](S1-xxxx-slug.md).
 
 ## Objek Penelitian
 
@@ -109,7 +109,7 @@ Semua potensi di atas adalah hipotesis/kemungkinan, bukan temuan yang telah dive
 
 ## Ide Terkait
 
-[Opsional. Daftar ide dalam katalog yang berbagi objek atau metode, dengan satu frasa hubungan, misalnya: [S1-xxxx — judul singkat](S1-xxxx-slug.md): memakai model yang sama dengan variabel berbeda. Hapus bagian ini bila tidak ada.]
+[Opsional. Daftar ide dalam katalog yang berbagi objek atau metode, dengan satu frasa hubungan, misalnya: [S1-xxxx: judul singkat](S1-xxxx-slug.md): memakai model yang sama dengan variabel berbeda. Hapus bagian ini bila tidak ada.]
 
 ## Pertanyaan Terbuka
 
@@ -117,4 +117,4 @@ Semua potensi di atas adalah hipotesis/kemungkinan, bukan temuan yang telah dive
 
 ## Riwayat Revisi
 
-- YYYY-MM-DD — Ide awal dicatat. [Catat perubahan substantif secara netral, tanpa atribusi kepada agent/AI atau informasi privat; bagian ini untuk audit internal, tidak ditampilkan di situs.]
+- YYYY-MM-DD: Ide awal dicatat. [Catat perubahan substantif secara netral, tanpa atribusi kepada agent/AI atau informasi privat; bagian ini untuk audit internal, tidak ditampilkan di situs.]

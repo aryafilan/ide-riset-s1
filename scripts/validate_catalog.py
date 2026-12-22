@@ -140,7 +140,7 @@ def main():
         for heading in (HEADINGS_V2 if v2 else HEADINGS):
             check(f"## {heading}" in lines, f"{prefix}: missing heading: {heading}")
         apps = text.split("## Contoh Penerapan", 1)[-1].split("\n## ", 1)[0] if "## Contoh Penerapan" in lines else ""
-        check(len(re.findall(r"(?m)^- (?:\*\*)?[^*\n]+(?:\*\*)? — ", apps)) >= 4, f"{prefix}: Contoh Penerapan needs at least 4 bulleted applications")
+        check(len(re.findall(r"(?m)^- (?:\*\*[^*\n]+:\*\*|\*\*[^*\n]+\*\* —|[^*\n:]+:) ", apps)) >= 4, f"{prefix}: Contoh Penerapan needs at least 4 bulleted applications")
         usulan = text.split("## Usulan Rumusan Masalah", 1)[-1].split("\n## ", 1)[0] if "## Usulan Rumusan Masalah" in lines else ""
         check(len(re.findall(r"(?m)^\d+\. ", usulan)) >= 5, f"{prefix}: Usulan Rumusan Masalah needs at least 5 numbered questions")
         removed = [h for h in ("Rumusan Masalah", "Prasyarat", "Luaran Minimum", "Kelayakan untuk S1", "Bacaan Awal") if f"## {h}" in lines]
