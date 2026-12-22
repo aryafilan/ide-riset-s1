@@ -13,9 +13,9 @@
 
 ## Sekilas
 
-- **Masalah:** Penghapusan satu sisi dapat memutus hubungan antartitik atau memperpanjang lintasan terpendek. Bagaimana struktur graf menentukan besar kedua akibat itu?
-- **Penerapan:** Menilai risiko gangguan pada jalan, jaringan komputer, angkutan umum, dan distribusi barang.
-- **Ruang eksplorasi:** Letak cabang pada siklus, sisi cadangan, panjang sisi, dan dua sisi yang gagal.
+- Masalah: Penghapusan satu sisi dapat memutus hubungan antartitik atau memperpanjang lintasan terpendek. Bagaimana struktur graf menentukan besar kedua akibat itu?
+- Penerapan: Menilai risiko gangguan pada jalan, jaringan komputer, angkutan umum, dan distribusi barang.
+- Ruang eksplorasi: Letak cabang pada siklus, sisi cadangan, panjang sisi, dan dua sisi yang gagal.
 
 ## Masalah Penelitian
 
@@ -25,7 +25,7 @@ Perbedaan tersebut terlihat pada graf kecil. Tinjau sebuah siklus dengan empat t
 
 Kedua akibat itu mempunyai batas yang jelas. Penghapusan jembatan memutus pasangan tanpa mengubah jarak pasangan yang tersisa. Penghapusan sisi bukan jembatan tidak memutus pasangan, tetapi memperpanjang sedikitnya satu lintasan terpendek.
 
-Masalahnya adalah menentukan bagaimana **ukuran siklus**, **ukuran cabang**, dan **letak sisi** menentukan banyak pasangan terputus atau total tambahan jarak.
+Masalahnya adalah menentukan bagaimana ukuran siklus, ukuran cabang, dan letak sisi menentukan banyak pasangan terputus atau total tambahan jarak.
 
 ## Mengapa Masalah Ini Penting?
 
@@ -35,10 +35,10 @@ Graf dapat tetap terhubung setelah satu sisi dihapus, tetapi lintasan penggantin
 
 Titik mewakili lokasi atau perangkat. Sisi mewakili hubungan langsung.
 
-- **Jalan** — Persimpangan dihubungkan oleh ruas. Hasilnya membantu memilih ruas yang perlu jalur pengganti.
-- **Jaringan komputer** — Perangkat dihubungkan oleh sambungan. Hasilnya menunjukkan sambungan yang perlu cadangan.
-- **Angkutan umum** — Halte dihubungkan oleh layanan langsung. Hasilnya menunjukkan gangguan akses dan tambahan perpindahan.
-- **Distribusi barang** — Gudang dan tujuan dihubungkan oleh rute. Hasilnya membantu menilai putusnya layanan atau panjang rute alternatif.
+- Jalan — Persimpangan dihubungkan oleh ruas. Hasilnya membantu memilih ruas yang perlu jalur pengganti.
+- Jaringan komputer — Perangkat dihubungkan oleh sambungan. Hasilnya menunjukkan sambungan yang perlu cadangan.
+- Angkutan umum — Halte dihubungkan oleh layanan langsung. Hasilnya menunjukkan gangguan akses dan tambahan perpindahan.
+- Distribusi barang — Gudang dan tujuan dihubungkan oleh rute. Hasilnya membantu menilai putusnya layanan atau panjang rute alternatif.
 
 Penerapan tersebut memerlukan penyesuaian model dan pemeriksaan data nyata. Panjang perjalanan, misalnya, tidak selalu sama dengan banyak ruas.
 
@@ -63,23 +63,23 @@ Satu skripsi cukup memilih satu pertanyaan utama.
 
 ## Arah Eksplorasi
 
-- **Bentuk cabang** — Ganti lintasan dengan pohon; variasikan ukuran dan tempat menempelnya.
-- **Sisi berbobot** — Ganti banyak ruas dengan panjang perjalanan.
-- **Dua sisi gagal** — Periksa akibat gabungan menurut letak kedua sisi.
-- **Sisi cadangan** — Cari tambahan satu sisi yang mengurangi kerugian terburuk.
+- Bentuk cabang — Ganti lintasan dengan pohon; variasikan ukuran dan tempat menempelnya.
+- Sisi berbobot — Ganti banyak ruas dengan panjang perjalanan.
+- Dua sisi gagal — Periksa akibat gabungan menurut letak kedua sisi.
+- Sisi cadangan — Cari tambahan satu sisi yang mengurangi kerugian terburuk.
 
 ## Objek Penelitian
 
-- **Graf:** sederhana, tak berarah, dan mula-mula terhubung.
-- **Kasus utama:** satu siklus dengan satu atau dua cabang berupa lintasan.
-- **Input:** ukuran siklus, ukuran dan letak cabang, serta sisi yang dihapus.
-- **Keluaran:** banyak pasangan terputus atau total tambahan jarak.
+- Graf: sederhana, tak berarah, dan mula-mula terhubung.
+- Kasus utama: satu siklus dengan satu atau dua cabang berupa lintasan.
+- Input: ukuran siklus, ukuran dan letak cabang, serta sisi yang dihapus.
+- Keluaran: banyak pasangan terputus atau total tambahan jarak.
 
 ## Bekal Teori
 
 Jarak $d_G(u,v)$ ialah banyak sisi pada lintasan terpendek antara $u$ dan $v$ dalam graf $G$.
 
-Untuk sisi $e$, **pasangan terputus** $A(e)$ menghitung pasangan titik yang menjadi tidak terhubung setelah $e$ dihapus. **Tambahan jarak** $B(e)$ menjumlahkan kenaikan jarak hanya untuk pasangan yang tetap terhubung:
+Untuk sisi $e$, pasangan terputus $A(e)$ menghitung pasangan titik yang menjadi tidak terhubung setelah $e$ dihapus. Tambahan jarak $B(e)$ menjumlahkan kenaikan jarak hanya untuk pasangan yang tetap terhubung:
 $$
 B(e)=\sum_{\substack{\{u,v\}\subseteq V(G)\\u,v\ \text{terhubung dalam }G-e}}
 \bigl(d_{G-e}(u,v)-d_G(u,v)\bigr).
@@ -103,10 +103,10 @@ Contoh pada bagian Masalah Penelitian dapat diperiksa dengan menghitung jarak se
 
 ## Data dan Perangkat
 
-- **Graf uji:** dibentuk dari definisi; tidak memerlukan data luar.
-- **Data nyata:** ruas dan persimpangan OpenStreetMap pada wilayah kecil.
-- **Perangkat:** perhitungan manual, Python, dan NetworkX; OSMnx dapat mengambil data jalan.
-- **Penyiapan:** pilih komponen terhubung dan catat cara mengubah ruas paralel menjadi satu sisi.
+- Graf uji: dibentuk dari definisi; tidak memerlukan data luar.
+- Data nyata: ruas dan persimpangan OpenStreetMap pada wilayah kecil.
+- Perangkat: perhitungan manual, Python, dan NetworkX; OSMnx dapat mengambil data jalan.
+- Penyiapan: pilih komponen terhubung dan catat cara mengubah ruas paralel menjadi satu sisi.
 
 ## Potensi Temuan
 
@@ -133,3 +133,4 @@ Pada data jalan, apakah jarak diukur dengan banyak ruas atau panjang ruas? Pilih
 - 2026-12-22 — Fokus diarahkan pada ukuran dan letak cabang; akibat penghapusan jembatan dan sisi lain dipisahkan secara tegas.
 - 2026-12-22 — Sekilas dipadatkan dengan contoh penutupan ruas dan pertanyaan tentang dua akibatnya.
 - 2026-12-22 — Sekilas, uraian masalah, dan alasan pentingnya penelitian diperjelas melalui dua akibat penghapusan sisi; pengulangan contoh numerik dipangkas.
+- 2026-12-22 — Penekanan tebal pada isi dinormalkan; hierarki informasi tetap menggunakan heading.

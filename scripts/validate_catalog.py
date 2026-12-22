@@ -36,7 +36,7 @@ HEADINGS_V2 = (
 META_PHRASES = re.compile(r"gagasan usulan|usulan awal|bank ide|ide pemilik|berasal dari ide|rancangan ini", re.IGNORECASE)
 # Narasi yang menyuruh atau menggambarkan apa yang dilakukan mahasiswa ("mahasiswa dapat ...").
 STUDENT_NARRATION = re.compile(r"\bmahasiswa\s+(?:dapat|diharapkan|memilih|cukup|perlu|harus|akan|tidak hanya|bisa|boleh|sebaiknya|wajib|mampu|diminta|mempelajari|mencari|membandingkan|menghitung|menyusun|mengerjakan)\b|\bdiharapkan\s+mahasiswa\b", re.IGNORECASE)
-GLANCE_LABELS = ("**Masalah:**", "**Penerapan:**", "**Ruang eksplorasi:**")
+GLANCE_LABELS = ("Masalah:", "Penerapan:", "Ruang eksplorasi:")
 # Potongan teks template yang menandakan bagian belum diisi.
 PLACEHOLDERS = ("YYYY-MM-DD", "S1-0000", "[Judul Sementara", "[Catat ide pemilik", "[satu pertanyaan yang dapat dijawab", "[Dugaan hasil", "[Satu kalimat", "[Nama cabang]", "[Kontribusi 1", "[Judul menyebut objek", "[Bidang penerapan]")
 errors = []
@@ -140,7 +140,7 @@ def main():
         for heading in (HEADINGS_V2 if v2 else HEADINGS):
             check(f"## {heading}" in lines, f"{prefix}: missing heading: {heading}")
         apps = text.split("## Contoh Penerapan", 1)[-1].split("\n## ", 1)[0] if "## Contoh Penerapan" in lines else ""
-        check(len(re.findall(r"(?m)^- \*\*", apps)) >= 4, f"{prefix}: Contoh Penerapan needs at least 4 bulleted applications")
+        check(len(re.findall(r"(?m)^- (?:\*\*)?[^*\n]+(?:\*\*)? — ", apps)) >= 4, f"{prefix}: Contoh Penerapan needs at least 4 bulleted applications")
         usulan = text.split("## Usulan Rumusan Masalah", 1)[-1].split("\n## ", 1)[0] if "## Usulan Rumusan Masalah" in lines else ""
         check(len(re.findall(r"(?m)^\d+\. ", usulan)) >= 5, f"{prefix}: Usulan Rumusan Masalah needs at least 5 numbered questions")
         removed = [h for h in ("Rumusan Masalah", "Prasyarat", "Luaran Minimum", "Kelayakan untuk S1", "Bacaan Awal") if f"## {h}" in lines]
