@@ -4316,6 +4316,18 @@
           "idea_id": null,
           "created": "2026-12-22",
           "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-20941-P05",
+          "title": "Graf komutatif grup AC sebagai join pusat dengan gabungan klik",
+          "proposal": "Grup $G$ disebut grup AC jika sentralisator $C_G(x)$ abelian untuk setiap $x \\notin Z(G)$. Pada grup AC, relasi komutatif bersifat transitif pada $G \\setminus Z(G)$. Jika $x$ dan $z$ komutatif dengan $y$, maka $x, z \\in C_G(y)$, sehingga $x$ dan $z$ komutatif. Buktikan bahwa graf komutatif $G$ tanpa unsur pusat merupakan gabungan saling lepas graf lengkap jika dan hanya jika $G$ grup AC. Akibatnya, graf komutatif grup AC berbentuk $K_{|Z(G)|} \\vee (K_{m_1} \\cup \\cdots \\cup K_{m_t})$. Di sini $t$ adalah banyak sentralisator berbeda dari unsur tak sentral dan $m_i = |C_G(x_i)| - |Z(G)|$. Untuk $Q_{4n}$ diperoleh $|Z(G)| = 2$, $t = n + 1$, satu klik berukuran $2n - 2$, dan $n$ klik berukuran $2$, sesuai dengan derajat titik yang dilaporkan. Turunkan dari bentuk ini banyak sisi, bilangan kromatik, dan kriteria Hamilton. Untuk $t \\ge 2$, graf komutatif grup AC adalah graf Hamilton jika dan hanya jika $t \\le |Z(G)|$. Uji kriteria ini pada $Q_{4n}$, $D_{2n}$, $A_4$, dan hasil kali langsung seperti $Q_8 \\times \\mathbb{Z}_2$.",
+          "importance": "Teorema ini memindahkan kajian dari satu keluarga grup ke sifat grup yang menentukan bentuk graf secara utuh. Semua besaran graf komutatif grup AC menjadi fungsi dari $|Z(G)|$, $t$, dan orde sentralisator. Bilangan kromatiknya sama dengan orde sentralisator terbesar, yaitu $2n$ untuk $Q_{4n}$. Pertanyaan Hamilton pada Arah 1 terjawab sebagai kasus khusus: $t = n + 1 > 2$, sehingga graf komutatif $Q_{4n}$ tidak Hamilton. Kriteria ini juga menunjukkan bahwa sifat Hamilton bergantung pada perbandingan besar pusat dan banyak subgrup abelian maksimal. Contohnya, graf komutatif $Q_8$ tidak Hamilton, sedangkan graf komutatif $Q_8 \\times \\mathbb{Z}_2$ Hamilton.",
+          "minimum_output": "Bukti karakterisasi dalam dua arah, rumus banyak sisi dan bilangan kromatik graf komutatif grup AC, dan bukti kriteria Hamilton. Bukti arah perlu kriteria Hamilton memakai fakta bahwa penghapusan $|Z(G)|$ titik pusat menyisakan $t$ komponen. Luaran juga memuat tabel verifikasi komputasi untuk grup berorde kecil, termasuk grup bukan AC seperti $S_4$ yang grafnya tidak berbentuk gabungan klik.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
       "updated": "2026-12-22"
