@@ -3707,15 +3707,15 @@
         },
         {
           "id": "RB-32660-P02",
-          "title": "Pewarnaan titik graf dual sebagai pewarnaan muka",
-          "proposal": "Pewarnaan titik graf dual setara dengan pewarnaan muka graf asal, dan muka graf bidang dapat diwarnai dua warna jika dan hanya jika setiap titiknya berderajat genap. Gunakan teori ini untuk menjelaskan mengapa $\\chi(Br_n^{*}) = 3$ untuk hampir semua $n$, serta mengapa $n = 3$ memerlukan empat warna, misalnya karena munculnya roda ganjil atau klik $K_4$ pada graf dual.",
-          "importance": "Penelitian asal menentukan nilai bilangan kromatik melalui pewarnaan langsung. Penjelasan melalui pewarnaan muka dan derajat titik memberi alasan struktural dan menunjukkan pola yang dapat diterapkan pada graf bidang lain.",
-          "minimum_output": "Uraian hubungan pewarnaan titik dual dan pewarnaan muka, bukti penyebab $\\chi = 3$ dan kasus $n = 3$, serta contoh penerapan pada satu keluarga graf bidang lain.",
+          "title": "Pewarnaan muka graf berlian dan penyebab kebutuhan empat warna",
+          "proposal": "Pewarnaan titik $Br_n^{*}$ sama dengan pewarnaan muka $Br_n$. Dua fakta baku menjadi bekal. Muka graf bidang terhubung dapat diwarnai dengan dua warna jika dan hanya jika setiap titiknya berderajat genap. Roda ganjil $W_{2k+1}$ memerlukan empat warna. Pada $Br_n$ dengan $n \\ge 3$, setiap titik dalam $v_i$ dengan $2 \\le i \\le n-1$ berderajat 5. Lima muka di sekitar titik itu membentuk siklus $C_5$ pada graf dual, sehingga $\\chi(Br_n^{*}) \\ge 3$. Untuk $n = 3$, muka luar bertetangga dengan kelima muka di sekitar $v_2$. Akibatnya $Br_3^{*}$ isomorfik dengan roda $W_5$ dan $\\chi(Br_3^{*}) = 4$. Untuk $n \\ge 4$, muka luar tidak lagi mengelilingi satu titik dalam. Langkah berikutnya adalah memperluas $Br_n$ menjadi keluarga berparameter. Titik puncak $v$ dihubungkan ke semua titik lintasan atas $a_1, \\dots, a_p$. Daerah antara lintasan atas dan lintasan bawah $b_1, \\dots, b_q$ dipecah menjadi segitiga menurut sebuah kata atas huruf $T$ dan $B$. Huruf $T$ menambah segitiga dengan dua titik atas, sedangkan huruf $B$ menambah segitiga dengan dua titik bawah. Kata itu memuat sedikitnya satu huruf $T$ agar tidak ada sisi jembatan, dan $Br_n$ adalah kata $TBTB\\cdots BT$ dengan $n-1$ huruf $T$. Dugaan yang dibuktikan: $\\chi(G^{*}) = 4$ jika dan hanya jika tetangga muka luar pada graf dual memuat siklus ganjil. Hal itu terjadi tepat untuk kata $TB^{2k+1}T$. Nilai $\\chi(G^{*}) = 2$ terjadi tepat untuk kata $BT^{2k+1}B$, yaitu ketika semua titik berderajat genap. Untuk kata lainnya, $\\chi(G^{*}) = 3$. Langkah pertama adalah membuktikan $\\chi(G^{*}) \\le 3$ dengan induksi pada panjang kata, dengan menambah satu segitiga pada setiap langkah.",
+          "importance": "Penelitian asal menentukan bilangan kromatik melalui pewarnaan langsung, tetapi tidak menjelaskan mengapa hanya $n = 3$ memerlukan empat warna. Arah ini memberi penyebab struktural, yaitu roda ganjil dengan muka luar sebagai pusat. Hasilnya berupa karakterisasi lengkap untuk satu keluarga graf bidang yang memuat graf berlian, bukan hanya satu nilai. Dugaan di atas telah diperiksa secara komputasi untuk semua kata dengan panjang 2 sampai 14. Syarat roda ganjil tidak berlaku untuk semua graf bidang bermuka dalam segitiga. Sebagai contoh penyangkal, triangulasi Delaunay dari enam titik dapat menghasilkan graf dual berupa spindel Moser, yang memerlukan empat warna tanpa memuat roda ganjil. Batas ini membuat ruang lingkup teorema menjadi jelas.",
+          "minimum_output": "Bukti $\\chi(Br_n^{*}) \\ge 3$ melalui siklus $C_5$ dan bukti $Br_3^{*} \\cong W_5$. Bukti karakterisasi $\\chi(G^{*})$ untuk keluarga kata $T$ dan $B$, sedikitnya arah $\\chi(G^{*}) \\le 3$ bila tetangga muka luar bipartit. Tabel verifikasi komputasi untuk kata pendek, serta contoh penyangkal spindel Moser di luar keluarga.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-32660-P03",
@@ -3742,7 +3742,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-32489",
