@@ -37,9 +37,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-86496-P02",
+          "title": "Anggaran evaluasi: kapan solusi awal yang baik masih berarti",
+          "proposal": "Penelitian asal menemukan bahwa solusi awal SPT mempercepat konvergensi tetapi tidak mengubah kualitas akhir. Temuan itu menunjukkan bahwa nilai solusi awal bergantung pada anggaran komputasi. Jalankan SA dengan solusi awal acak dan SPT, lalu catat makespan terbaik sebagai fungsi banyak evaluasi (kurva kinerja sewaktu-waktu). Tentukan anggaran $B^{*}$ tempat selisih kedua kurva tidak lagi signifikan, dan periksa bagaimana $B^{*}$ berubah terhadap laju pendinginan.",
+          "importance": "Dalam praktik penjadwalan, waktu komputasi sering dibatasi, misalnya jadwal harus tersedia dalam beberapa detik. Pertanyaan yang relevan bukan lagi apakah solusi awal memengaruhi hasil akhir, tetapi sampai anggaran berapa solusi awal masih memberi keuntungan. Data penelitian asal dapat ditafsirkan ulang dengan cara ini tanpa mengubah algoritmanya.",
+          "minimum_output": "Kurva makespan terhadap banyak evaluasi untuk kedua jenis solusi awal, nilai $B^{*}$ beserta uji statistiknya, dan tabel $B^{*}$ untuk beberapa laju pendinginan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-86496-P03",
+          "title": "Lingkungan berbasis lintasan kritis dan buktinya",
+          "proposal": "Makespan ditentukan oleh lintasan kritis pada graf disjungtif jadwal. Buktikan lemma klasik bahwa menukar dua operasi bertetangga yang tidak berada pada blok kritis tidak dapat menurunkan makespan. Gunakan lemma itu untuk membatasi gerakan SA hanya pada pertukaran di ujung blok kritis, lalu bandingkan dengan gerakan pertukaran acak dari sisi makespan, banyak gerakan sia-sia, dan pengaruh solusi awal.",
+          "importance": "Arah ini memberi kontribusi matematis yang jelas: sebuah sifat struktural masalah dibuktikan, lalu dipakai untuk merancang algoritma. Pengaruh solusi awal juga dapat berubah ketika lingkungan pencarian menjadi lebih tajam, sehingga kesimpulan penelitian asal diuji ulang dari sudut yang berbeda.",
+          "minimum_output": "Bukti lemma blok kritis dengan contoh pada FT06, implementasi SA dengan dua jenis lingkungan, dan tabel perbandingan makespan serta proporsi gerakan yang memperbaiki solusi.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-86496-P04",
+          "title": "Seberapa jauh dari optimum: batas bawah dan solusi eksak",
+          "proposal": "Optimum FT06 sudah diketahui, yaitu makespan $55$. Hitung batas bawah sederhana, yaitu beban mesin terbesar $\\max_m \\sum_j p_{jm}$ dan panjang pekerjaan terpanjang $\\max_j \\sum_m p_{jm}$. Selesaikan FT06 dan beberapa instans kecil lain secara eksak dengan model pemrograman bilangan bulat disjungtif atau solver pemrograman kendala. Nyatakan setiap hasil SA sebagai selisih persentase terhadap optimum, bukan hanya perbandingan antara dua varian SA.",
+          "importance": "Perbandingan dua varian heuristik tidak menunjukkan seberapa baik keduanya. Dengan optimum dan batas bawah, kesimpulan dapat dinyatakan secara mutlak, misalnya varian SPT mencapai optimum pada sekian persen percobaan. Model disjungtif juga merupakan materi pemodelan yang baik dan terjangkau untuk instans kecil.",
+          "minimum_output": "Model disjungtif yang terdokumentasi, nilai optimum dan batas bawah setiap instans, serta tabel selisih hasil SA terhadap optimum untuk kedua jenis solusi awal.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-87100",
@@ -78,9 +114,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-87100-P02",
+          "title": "Hasil GA dibandingkan dengan optimum dan pencarian lokal",
+          "proposal": "Optimum pr1002 yang dilaporkan TSPLIB adalah $259.045$, sedangkan rute terbaik penelitian asal $1.480.099$, sekitar $5{,}7$ kali optimum. Nyatakan semua hasil sebagai selisih persentase terhadap optimum dan terhadap pembanding sederhana seperti nearest neighbor dan 2-opt. Tambahkan pencarian lokal 2-opt pada setiap anak (algoritma memetika), lalu uji apakah keunggulan MPNNX atas NNX tetap ada.",
+          "importance": "Selisih sebesar itu menunjukkan bahwa populasi masih jauh dari konvergen, sehingga perbedaan antaroperator mungkin hanya mencerminkan kecepatan awal. Pertanyaan apakah operator crossover masih berpengaruh setelah pencarian lokal kuat ditambahkan jauh lebih bermakna dan menjadi pertanyaan baku dalam kajian algoritma genetika untuk TSP.",
+          "minimum_output": "Tabel panjang rute dan selisih terhadap optimum untuk NNX, MPNNX, nearest neighbor, dan 2-opt, serta perbandingan NNX dan MPNNX dengan dan tanpa 2-opt beserta uji statistiknya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-87100-P03",
+          "title": "Pewarisan sisi pada crossover multi-induk",
+          "proposal": "Ukur berapa proporsi sisi anak yang berasal dari salah satu induk, berapa yang merupakan sisi baru, dan berapa yang termasuk sisi rute optimum. Pada gabungan sisi $k$ induk, setiap kota memiliki paling banyak $2k$ calon tetangga. Turunkan bagaimana peluang buntu, yaitu semua calon tetangga sudah dikunjungi, berubah terhadap $k$, lalu cocokkan dengan pengamatan untuk $k = 2$ dan $k = 3$.",
+          "importance": "Penelitian asal hanya melaporkan panjang rute. Pengukuran pewarisan sisi menjelaskan mengapa MPNNX lebih baik tetapi kurang konsisten: lebih banyak induk memberi lebih banyak pilihan sisi pendek, tetapi juga mengubah keseimbangan antara pewarisan dan sisi baru. Kontribusinya berupa penjelasan mekanisme, bukan sekadar peringkat operator.",
+          "minimum_output": "Definisi ukuran pewarisan sisi, tabel ukuran tersebut per generasi untuk NNX dan MPNNX, serta argumen atau perhitungan peluang buntu sebagai fungsi $k$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-87100-P04",
+          "title": "Keragaman populasi dan konvergensi prematur",
+          "proposal": "Definisikan keragaman populasi sebagai rata-rata jarak sisi antarpasangan rute, yaitu banyak sisi yang tidak dimiliki bersama. Lacak keragaman itu dari generasi ke generasi untuk NNX dan MPNNX. Uji dugaan bahwa tiga induk menurunkan keragaman lebih cepat, sehingga hasil lebih baik pada awal pencarian tetapi lebih bervariasi antarpercobaan.",
+          "importance": "Ketidakkonsistenan MPNNX yang dicatat penelitian asal belum dijelaskan. Keragaman populasi adalah besaran yang dapat diukur dan dihubungkan langsung dengan konvergensi prematur, sehingga temuan statistik dapat diterjemahkan menjadi pemahaman tentang perilaku algoritma.",
+          "minimum_output": "Grafik keragaman terhadap generasi untuk kedua operator, korelasi antara keragaman akhir dan panjang rute akhir, serta kesimpulan tentang hubungan banyak induk dengan konvergensi prematur.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-85511",
@@ -119,9 +191,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-85511-P02",
+          "title": "Tekanan seleksi onlooker bee sebagai penjelas rasio terbaik",
+          "proposal": "Onlooker bee memilih sumber makanan dengan peluang sebanding dengan nilai kebugarannya. Turunkan banyak kunjungan harapan ke setiap sumber sebagai fungsi rasio employed terhadap onlooker dan sebaran kebugaran populasi. Hitung ukuran tekanan seleksi, misalnya proporsi kunjungan yang jatuh pada sumber terbaik, untuk kelima rasio. Hubungkan ukuran itu dengan panjang rute yang diperoleh.",
+          "importance": "Penelitian asal menyimpulkan bahwa rasio $1:9$ terbaik karena eksploitasi lebih kuat, tetapi belum mengukur eksploitasi itu. Penurunan peluang kunjungan memberi penjelasan kuantitatif dan dapat memprediksi kapan rasio tersebut berhenti menguntungkan, misalnya ketika kebugaran semua sumber hampir sama.",
+          "minimum_output": "Rumus banyak kunjungan harapan, nilai tekanan seleksi untuk setiap rasio dan ukuran graf, serta grafik hubungannya dengan panjang rute akhir.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-85511-P03",
+          "title": "Rasio yang berubah selama pencarian",
+          "proposal": "Penelitian asal memakai rasio tetap sepanjang pencarian. Rancang rasio adaptif yang dimulai dengan lebih banyak employed bee untuk eksplorasi dan bergeser ke lebih banyak onlooker bee untuk eksploitasi, misalnya secara linear terhadap iterasi atau berdasarkan stagnasi solusi terbaik. Bandingkan dengan rasio tetap terbaik pada anggaran evaluasi yang sama.",
+          "importance": "Kebutuhan eksplorasi dan eksploitasi berbeda di awal dan akhir pencarian. Jika rasio adaptif mengungguli rasio tetap terbaik, pertanyaan tentang rasio optimal berubah menjadi pertanyaan tentang jadwal rasio, yang lebih umum dan dapat diterapkan pada metaheuristik berbasis populasi lain.",
+          "minimum_output": "Definisi dua atau tiga skema rasio adaptif, tabel panjang rute dibandingkan dengan rasio tetap pada ketiga ukuran graf, dan uji statistik yang sesuai.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-85511-P04",
+          "title": "Signifikan secara statistik, tetapi seberapa besar dalam praktik",
+          "proposal": "ANOVA pada penelitian asal menunjukkan perbedaan signifikan, tetapi tidak menunjukkan besarnya. Hitung ukuran efek seperti $\\eta^2$ dan selisih rata-rata panjang rute antarrasio dalam persen. Untuk graf berukuran kecil, hitung optimum dengan pemrograman dinamis Held-Karp, dan untuk graf yang lebih besar gunakan batas bawah 1-tree. Nyatakan seberapa jauh setiap rasio dari optimum atau batas bawah.",
+          "importance": "Dengan 20 percobaan per rasio, selisih kecil sudah dapat signifikan. Pembuat keputusan perlu tahu apakah memilih rasio yang tepat menghemat $0{,}5\\%$ atau $20\\%$ panjang rute. Arah ini menghubungkan statistik inferensial dengan ukuran mutu optimasi yang mutlak.",
+          "minimum_output": "Tabel ukuran efek, optimum atau batas bawah untuk setiap graf, dan selisih persentase setiap rasio terhadap nilai acuan tersebut.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-86976",
@@ -160,9 +268,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-86976-P02",
+          "title": "Optimum eksak rute Kantor Pos sebagai tolok ukur",
+          "proposal": "Dengan banyak titik yang kecil, Asymmetric TSP Kantor Pos dapat diselesaikan secara eksak dengan pemrograman dinamis Held-Karp atau model pemrograman bilangan bulat dengan kendala Miller-Tucker-Zemlin. Hitung rute optimum, lalu nyatakan rute yang dipakai saat itu ($184{,}5$ km), Nearest Neighbor ($192{,}1$ km), dan Multi-Start Nearest Neighbor ($182{,}2$ km) sebagai selisih terhadap optimum.",
+          "importance": "Tanpa optimum, tidak diketahui apakah $182{,}2$ km sudah hampir terbaik atau masih jauh. Jika selisihnya besar, rekomendasi kepada Kantor Pos berubah. Arah ini juga mengenalkan dua formulasi eksak yang penting dan masih terjangkau untuk ukuran masalah ini.",
+          "minimum_output": "Formulasi eksak yang terdokumentasi, rute optimum dan panjangnya, serta tabel selisih ketiga rute terhadap optimum.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-86976-P03",
+          "title": "Seberapa besar kesalahan jika asimetri diabaikan",
+          "proposal": "Definisikan indeks asimetri matriks jarak, misalnya $\\sum_{i<j} |d_{ij} - d_{ji}| / \\sum_{i<j} (d_{ij} + d_{ji})$. Untuk suatu rute $T$, selisih panjang $T$ dan kebalikannya sama dengan jumlah $d_{ij} - d_{ji}$ di sepanjang rute. Buktikan batas atas selisih itu dalam indeks asimetri, lalu bandingkan rute yang diperoleh jika matriks disimetrikan (dirata-rata) dengan rute dari model asimetris.",
+          "importance": "Banyak penelitian rute memakai jarak simetris meskipun jalan satu arah membuat jarak pergi dan pulang berbeda. Hasil ini menjawab kapan penyederhanaan itu aman, dengan dasar teorema sederhana dan pengujian pada data nyata.",
+          "minimum_output": "Indeks asimetri data Kantor Pos, bukti batas selisih rute dan kebalikannya, serta perbandingan panjang rute dari model simetris dan asimetris.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-86976-P04",
+          "title": "Perbaikan lokal yang tidak membalik arah rute",
+          "proposal": "Gerakan 2-opt membalik satu ruas rute, sehingga pada ATSP biaya ruas yang dibalik ikut berubah dan perhitungan selisihnya tidak lagi sederhana. Turunkan rumus perubahan biaya 2-opt pada kasus asimetris, lalu bandingkan dengan gerakan yang mempertahankan arah, seperti or-opt dan 3-opt tanpa pembalikan. Terapkan sebagai perbaikan setelah Multi-Start Nearest Neighbor.",
+          "importance": "Multi-Start Nearest Neighbor hanya membangun rute tanpa memperbaikinya. Menambahkan perbaikan lokal yang sesuai dengan sifat asimetris merupakan langkah alami, dan penurunan rumus biaya gerakan memberi isi matematis yang jelas.",
+          "minimum_output": "Rumus perubahan biaya untuk setiap jenis gerakan, implementasinya, dan tabel panjang rute sebelum dan sesudah perbaikan untuk setiap jenis gerakan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-85388",
@@ -200,9 +344,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-85388-P02",
+          "title": "Seberapa jauh greedy dari susunan rekomendasi terbaik",
+          "proposal": "Rumuskan pemilihan $K$ film sebagai masalah optimasi: maksimumkan jumlah skor relevansi dikurangi $\\lambda$ kali jumlah kemiripan antarpasangan film terpilih. Untuk $K$ kecil, hitung optimum dengan enumerasi atau pemrograman bilangan bulat, lalu ukur selisih greedy terhadap optimum untuk berbagai $\\lambda$. Kaitkan dengan teori diversifikasi max-sum, yang untuk bentuk tertentu memberi jaminan bahwa greedy paling buruk setengah dari optimum.",
+          "importance": "Greedy dipakai karena cepat, tetapi kualitasnya belum pernah diukur. Arah ini memberi dasar teoretis (submodularitas dan jaminan pendekatan) sekaligus bukti empiris kapan greedy hampir optimal dan kapan tidak.",
+          "minimum_output": "Formulasi masalah yang tepat, nilai optimum untuk sejumlah pengguna dan nilai $K$ kecil, tabel rasio greedy terhadap optimum menurut $\\lambda$, dan ringkasan teori jaminan pendekatan yang relevan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-85388-P03",
+          "title": "Nilai $\\lambda$ yang menyesuaikan selera setiap pengguna",
+          "proposal": "Penelitian asal memakai satu nilai $\\lambda$ untuk semua pengguna. Ukur keragaman riwayat tontonan setiap pengguna, misalnya dengan entropi sebaran genre, lalu tetapkan $\\lambda$ yang lebih besar untuk pengguna yang seleranya beragam. Bandingkan Precision@K dan ILD antara $\\lambda$ seragam dan $\\lambda$ personal.",
+          "importance": "Pengguna yang hanya menonton satu genre tidak memerlukan rekomendasi yang beragam, sedangkan pengguna lain justru mencari variasi. Asumsi satu $\\lambda$ untuk semua orang diganti dengan aturan yang bergantung pada data, sehingga tarik-ulur akurasi dan keragaman dapat diperbaiki tanpa algoritma baru.",
+          "minimum_output": "Definisi aturan $\\lambda$ personal, perbandingan Precision@K dan ILD dengan pendekatan seragam, dan analisis kelompok pengguna yang paling diuntungkan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-85388-P04",
+          "title": "Bias popularitas dan cakupan katalog",
+          "proposal": "Bobot popularitas $0{,}50$ yang memberi Precision@K tertinggi berpotensi selalu merekomendasikan film yang sama. Ukur cakupan katalog (proporsi film yang pernah direkomendasikan), indeks Gini frekuensi rekomendasi per film, dan kebaruan bagi pengguna. Petakan ketiga ukuran itu terhadap bobot popularitas dan $\\lambda$.",
+          "importance": "Akurasi tinggi yang dicapai dengan merekomendasikan film populer kepada semua orang tidak banyak membantu pengguna maupun penyedia layanan. Sudut pandang sistem ini melengkapi evaluasi per pengguna pada penelitian asal.",
+          "minimum_output": "Tabel atau peta cakupan katalog, indeks Gini, dan kebaruan menurut bobot popularitas dan $\\lambda$, serta rekomendasi pengaturan yang seimbang.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-82412",
@@ -279,9 +459,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-75675-P02",
+          "title": "Tidak signifikan karena terlalu mudah: efek langit-langit",
+          "proposal": "Graf yang kecil memungkinkan hampir semua kombinasi parameter menemukan rute optimum, sehingga perbedaan tidak terlihat. Hitung optimum setiap graf, lalu ukur proporsi percobaan yang mencapai optimum untuk setiap kombinasi parameter. Perbesar graf secara bertahap dan tentukan ukuran saat parameter mulai berpengaruh signifikan.",
+          "importance": "Kesimpulan bahwa ACO tahan terhadap perubahan parameter dapat keliru jika masalahnya terlalu mudah. Arah ini menguji penafsiran itu secara langsung dan menghasilkan temuan yang lebih kuat: batas ukuran masalah tempat parameter mulai penting.",
+          "minimum_output": "Optimum setiap graf, tabel proporsi pencapaian optimum per kombinasi parameter, dan grafik signifikansi pengaruh parameter terhadap ukuran graf.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-75675-P03",
+          "title": "Rasio $\\beta/\\alpha$ sebagai parameter yang sebenarnya",
+          "proposal": "Peluang memilih sisi sebanding dengan $\\tau^{\\alpha}\\eta^{\\beta} = \\left(\\tau\\,\\eta^{\\beta/\\alpha}\\right)^{\\alpha}$. Bentuk ini menunjukkan bahwa $\\alpha$ berperan sebagai penajam pilihan, sedangkan $\\beta/\\alpha$ menentukan bobot relatif visibilitas terhadap feromon. Ulangi eksperimen dengan parameterisasi $(\\alpha, \\beta/\\alpha)$ dan uji dengan ANOVA dua arah yang memuat interaksi.",
+          "importance": "Memvariasikan $\\alpha$ dan $\\beta$ secara terpisah dapat menyembunyikan pengaruh yang sebenarnya, karena dua kombinasi dengan rasio sama memberi perilaku yang mirip. Parameterisasi ulang ini adalah kontribusi matematis kecil yang mengubah rancangan eksperimen dan cara membaca hasilnya.",
+          "minimum_output": "Penurunan parameterisasi ulang, eksperimen faktorial dalam $(\\alpha, \\beta/\\alpha)$, dan tabel ANOVA dua arah dengan interaksi beserta tafsirannya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-75675-P04",
+          "title": "Stagnasi feromon dan batasnya",
+          "proposal": "Pada pembaruan feromon dengan penguapan $\\rho$, nilai feromon pada sisi yang terus diperkuat mendekati batas $\\tau_{\\max} = 1/(\\rho L^{*})$, dengan $L^{*}$ panjang rute terbaik. Buktikan kekonvergenan ini, lalu lacak stagnasi selama pencarian dengan faktor percabangan-$\\lambda$, yaitu rata-rata banyak sisi per titik yang feromonnya masih besar. Bandingkan laju stagnasi pada ketiga graf.",
+          "importance": "Stagnasi menjelaskan mengapa hasil akhir tampak tidak bergantung pada parameter: setelah feromon terkonsentrasi, semua semut membangun rute yang sama. Bukti batas feromon dan ukuran stagnasi memberi penjelasan matematis atas temuan penelitian asal.",
+          "minimum_output": "Bukti kekonvergenan feromon ke $\\tau_{\\max}$, grafik faktor percabangan-$\\lambda$ terhadap iterasi untuk beberapa kombinasi parameter, dan kaitannya dengan panjang rute akhir.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-76304",
@@ -320,9 +536,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-76304-P02",
+          "title": "Waktu paruh feromon menjelaskan korelasi yang lemah",
+          "proposal": "Tanpa penguatan, feromon awal tersisa $(1-\\rho)^k$ setelah $k$ iterasi, sehingga waktu paruhnya $k_{1/2} = \\ln 2 / \\bigl(-\\ln(1-\\rho)\\bigr)$. Untuk $\\rho = 0{,}1$, sekitar $25\\%$ feromon awal masih tersisa setelah 13 iterasi. Hitung waktu paruh untuk setiap $\\rho$ yang diuji, lalu ulangi eksperimen dengan banyak iterasi yang setara dengan beberapa kali waktu paruh.",
+          "importance": "Korelasi yang lemah antara $\\rho$ dan panjang rute mungkin terjadi karena 13 iterasi terlalu sedikit bagi nilai $\\rho$ kecil untuk berpengaruh. Penurunan sederhana ini mengubah rancangan eksperimen dan dapat membalik kesimpulan penelitian asal.",
+          "minimum_output": "Tabel waktu paruh untuk setiap $\\rho$, hasil eksperimen ulang dengan banyak iterasi yang disesuaikan, dan perbandingan korelasi Spearman sebelum dan sesudah penyesuaian.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76304-P03",
+          "title": "Kapasitas kendaraan dan beberapa rute: dari TSP ke CVRP",
+          "proposal": "Distribusi susu ke 13 toko pada kenyataannya dibatasi kapasitas kendaraan dan permintaan setiap toko. Rumuskan sebagai Capacitated Vehicle Routing Problem, sesuaikan ACO agar semut kembali ke gudang ketika muatan habis, lalu bandingkan total jarak dan banyak rute dengan solusi TSP yang mengabaikan kapasitas.",
+          "importance": "Model TSP mengasumsikan satu kendaraan membawa semua pesanan. Mengganti asumsi itu mengubah struktur masalah dan menghasilkan rekomendasi yang dapat langsung dipakai, misalnya berapa kendaraan yang diperlukan.",
+          "minimum_output": "Model CVRP dengan data permintaan dan kapasitas yang jelas, implementasi ACO untuk CVRP, dan perbandingan dengan solusi TSP.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76304-P04",
+          "title": "Optimum eksak 13 toko dan frekuensi pencapaiannya",
+          "proposal": "Dengan 13 toko, rute optimum dapat dihitung tepat dengan pemrograman dinamis Held-Karp dalam waktu singkat. Hitung optimum itu, lalu untuk setiap $\\rho$ catat berapa persen percobaan ACO yang mencapainya dan berapa selisih rata-ratanya.",
+          "importance": "Pada ukuran ini, pertanyaannya bergeser dari mencari rute terbaik menjadi menilai keandalan ACO. Frekuensi pencapaian optimum adalah ukuran yang lebih jelas daripada korelasi dengan panjang rute.",
+          "minimum_output": "Implementasi Held-Karp, rute optimum, dan tabel frekuensi pencapaian optimum serta selisih rata-rata untuk setiap $\\rho$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-76803",
@@ -361,9 +613,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-76803-P02",
+          "title": "Seluruh ruang solusi sepuluh lokasi dapat dihitung",
+          "proposal": "Dengan sepuluh lokasi pada jarak simetris, terdapat $9!/2 = 181.440$ rute berbeda, sehingga semuanya dapat dienumerasi. Hitung sebaran panjang seluruh rute, tentukan optimum, lalu letakkan rute $177{,}70$ km, $180$ km, dan $183$ km pada sebaran tersebut sebagai persentil.",
+          "importance": "Dengan sebaran lengkap, perbedaan antara $\\rho = 0{,}3$, $0{,}5$, dan $0{,}7$ dapat dibaca secara mutlak, misalnya semuanya termasuk $0{,}1\\%$ rute terbaik. Analisis lanskap seperti ini jarang dilakukan karena biasanya tidak mungkin, padahal pada ukuran ini justru terjangkau.",
+          "minimum_output": "Histogram panjang seluruh rute, nilai optimum, dan persentil rute yang diperoleh untuk setiap nilai $\\rho$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76803-P03",
+          "title": "Berapa banyak percobaan yang diperlukan: kuasa uji",
+          "proposal": "ANOVA penelitian asal tidak signifikan, tetapi tidak diketahui apakah itu karena memang tidak ada perbedaan atau karena percobaan terlalu sedikit. Perkirakan variansi panjang rute dari data, lalu hitung kuasa uji untuk mendeteksi selisih $3$ km dan banyak ulangan yang diperlukan agar kuasanya $0{,}8$. Ulangi eksperimen dengan banyak ulangan tersebut.",
+          "importance": "Hasil yang tidak signifikan sering dibaca sebagai bukti tidak ada pengaruh. Analisis kuasa uji menunjukkan apakah kesimpulan itu sah dan memberi pedoman perancangan eksperimen untuk penelitian ACO berikutnya.",
+          "minimum_output": "Perhitungan kuasa uji dan ukuran sampel, hasil eksperimen ulang dengan ukuran sampel tersebut, dan kesimpulan yang diperbarui.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76803-P04",
+          "title": "Jalan satu arah: ACO pada jarak asimetris",
+          "proposal": "Jarak antarkantor pos di jalan perkotaan dapat berbeda untuk arah pergi dan pulang karena jalan satu arah. Susun matriks jarak asimetris dari peta, jalankan ACO pada versi asimetris dan versi simetris, lalu bandingkan rute dan panjangnya ketika dievaluasi dengan jarak asimetris yang sebenarnya.",
+          "importance": "ACO dapat menangani jarak asimetris secara alami, sedangkan banyak metode lain tidak. Pengujian ini menunjukkan seberapa besar kesalahan akibat menganggap jarak simetris dan menguatkan alasan memakai ACO.",
+          "minimum_output": "Matriks jarak asimetris, rute dari kedua versi model, dan tabel panjang rute yang dievaluasi dengan jarak sebenarnya.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-82297",
@@ -519,9 +807,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-74995-P02",
+          "title": "Jaminan faktor dua cheapest insertion dan pengujiannya",
+          "proposal": "Untuk TSP metrik, cheapest insertion terbukti menghasilkan rute paling panjang dua kali optimum. Uraikan bukti jaminan tersebut, lalu ukur rasio rute CIH terhadap optimum atau batas bawahnya pada data retribusi parkir dan pada instans acak metrik. Periksa apakah besar perbaikan Tabu Search berkaitan dengan seberapa jauh CIH dari optimum.",
+          "importance": "Arah ini menambahkan isi teoretis yang kuat pada penelitian yang semula empiris. Jaminan faktor dua juga menjelaskan mengapa CIH layak dijadikan solusi awal, dan pengukuran rasio menunjukkan seberapa jauh jaminan terburuk itu dari perilaku nyata.",
+          "minimum_output": "Uraian bukti jaminan faktor dua, tabel rasio CIH dan CIH dengan Tabu Search terhadap optimum atau batas bawah, serta grafik hubungan rasio awal dan besar perbaikan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-74995-P03",
+          "title": "Beberapa petugas: membagi titik dengan beban seimbang",
+          "proposal": "Pengambilan retribusi biasanya dilakukan lebih dari satu petugas. Rumuskan sebagai masalah $m$-TSP dengan tujuan meminimalkan rute terpanjang di antara $m$ petugas. Bangun solusi awal dengan CIH per kelompok titik, perbaiki dengan Tabu Search yang juga dapat memindahkan titik antarpetugas, lalu bandingkan total jarak dan rute terpanjang untuk beberapa nilai $m$.",
+          "importance": "Tujuan meminimalkan rute terpanjang menghasilkan pembagian kerja yang adil dan waktu selesai yang lebih singkat. Struktur masalahnya berubah dari satu rute menjadi pembagian dan perutean, sehingga lebih realistis bagi Dinas Perhubungan.",
+          "minimum_output": "Formulasi min-max $m$-TSP, adaptasi CIH dan Tabu Search, serta tabel total jarak dan rute terpanjang untuk beberapa nilai $m$.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-74995-P04",
+          "title": "Batas bawah 1-tree untuk menilai mutu tanpa optimum",
+          "proposal": "Jika optimum sulit dihitung, kualitas rute dapat dinilai dari batas bawah. Hitung batas bawah 1-tree, yaitu pohon merentang minimum pada semua titik kecuali satu ditambah dua sisi terpendek ke titik tersebut. Perkuat batas itu dengan penalti Lagrange ala Held-Karp, lalu nyatakan hasil CIH dan CIH dengan Tabu Search sebagai selisih terhadap batas bawah.",
+          "importance": "Uji Wilcoxon hanya menunjukkan bahwa Tabu Search memperbaiki CIH, bukan seberapa dekat hasilnya dengan yang terbaik. Batas bawah 1-tree adalah alat matematis yang klasik dan terjangkau untuk menjawab pertanyaan tersebut.",
+          "minimum_output": "Penjelasan dan bukti bahwa 1-tree adalah batas bawah, nilai batas bawah sebelum dan sesudah penalti Lagrange, dan selisih kedua rute terhadap batas tersebut.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-76006",
@@ -600,9 +924,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-76847-P02",
+          "title": "Rute terbaik dan rata-rata: membaca ulang pengaruh elitism",
+          "proposal": "Elitism memperbaiki rute terbaik dari $80{,}32$ km menjadi $65{,}12$ km, tetapi rata-ratanya hanya berubah dari $73{,}505$ km menjadi $72{,}445$ km. Hitung optimum 15 destinasi secara eksak dengan pemrograman dinamis Held-Karp. Bandingkan sebaran lengkap hasil 100 percobaan dengan dan tanpa elitism, termasuk proporsi percobaan yang mencapai optimum.",
+          "importance": "Selisih besar pada nilai terbaik dan selisih kecil pada rata-rata menunjukkan bahwa elitism lebih memengaruhi peluang mendapat hasil sangat baik daripada hasil umumnya. Penafsiran berbasis sebaran dan optimum memberi kesimpulan yang lebih tepat daripada membandingkan satu angka.",
+          "minimum_output": "Optimum 15 destinasi, histogram atau diagram kotak hasil kedua varian, dan proporsi pencapaian optimum beserta uji statistik yang sesuai.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76847-P03",
+          "title": "Teorema konvergensi GA elitis pada kasus kecil",
+          "proposal": "Algoritma genetika tanpa elitism tidak menjamin konvergensi ke optimum, sedangkan versi elitis menjamin kekonvergenan dalam peluang. Uraikan hasil tersebut dengan model rantai Markov, lalu verifikasi pada instans sangat kecil, misalnya lima kota dengan populasi kecil, dengan menghitung matriks transisi dan peluang bahwa populasi memuat optimum setelah $t$ generasi.",
+          "importance": "Teorema ini menjadi dasar teoretis mengapa elitism penting, dan versi kecilnya dapat dihitung tuntas. Penelitian asal memperoleh isi matematis yang menghubungkan eksperimen dengan teori peluang.",
+          "minimum_output": "Uraian teorema konvergensi dan modelnya, perhitungan matriks transisi pada instans kecil, dan grafik peluang memuat optimum terhadap generasi untuk kedua varian.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-76847-P04",
+          "title": "Jam buka dan lama kunjungan: rencana wisata satu hari",
+          "proposal": "Destinasi wisata memiliki jam buka dan waktu kunjungan yang berbeda. Rumuskan masalah sebagai TSP dengan jendela waktu, atau sebagai masalah orienteering jika tidak semua destinasi dapat dikunjungi dalam satu hari. Sesuaikan representasi dan fungsi kebugaran GA dengan penalti pelanggaran waktu, lalu bandingkan rencana yang dihasilkan dengan rute terpendek tanpa jendela waktu.",
+          "importance": "Rute terpendek belum tentu dapat dijalankan jika destinasi tutup saat didatangi. Penambahan jendela waktu mengubah masalah secara mendasar dan menguji kembali peran elitism pada ruang solusi yang lebih terbatas.",
+          "minimum_output": "Formulasi dengan jendela waktu atau orienteering, fungsi kebugaran dengan penalti, dan perbandingan rencana kunjungan dengan rute tanpa jendela waktu.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-65184",
@@ -641,9 +1001,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-65184-P02",
+          "title": "Titik awal dari selubung cembung dan teorema urutannya",
+          "proposal": "Untuk TSP Euclid, rute optimum mengunjungi titik-titik pada selubung cembung dengan urutan yang sama seperti urutan pada selubung tersebut. Bandingkan CIH yang dimulai dari selubung cembung, dari pasangan titik terjauh, dan dari pasangan berdasarkan centrality. Uraikan bukti teorema urutan selubung dan periksa seberapa baik teorema itu berlaku pada jarak jalan yang tidak sepenuhnya Euclid.",
+          "importance": "Pemilihan titik awal berdasarkan centrality bersifat empiris, sedangkan aturan selubung cembung memiliki dasar teorema. Perbandingan keduanya memberi kontribusi matematis sekaligus aturan praktis pemilihan titik awal.",
+          "minimum_output": "Uraian bukti teorema urutan selubung cembung, implementasi tiga aturan titik awal, dan tabel panjang rute untuk setiap aturan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-65184-P03",
+          "title": "Rute terbuka: bus tidak kembali ke titik awal",
+          "proposal": "Bus sekolah biasanya berangkat dari pool, menjemput atau mengantar, lalu berakhir di sekolah tujuan tanpa kembali. Rumuskan masalah sebagai lintasan Hamilton terpendek dengan titik awal dan akhir tertentu, sesuaikan CIH untuk lintasan terbuka, lalu bandingkan dengan rute tertutup yang dipotong satu sisinya.",
+          "importance": "Model rute tertutup dapat menghasilkan urutan kunjungan yang tidak optimal untuk rute terbuka. Perubahan asumsi ini kecil tetapi mengubah masalah optimasinya dan lebih sesuai dengan operasi bus sekolah.",
+          "minimum_output": "Formulasi lintasan terbuka, adaptasi CIH, dan perbandingan panjang rute serta urutan kunjungan dengan pendekatan rute tertutup.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-65184-P04",
+          "title": "Rute yang tetap baik saat lalu lintas berubah",
+          "proposal": "Waktu tempuh antarsekolah berbeda menurut jam berangkat. Bangun beberapa skenario matriks waktu tempuh, misalnya pagi padat, normal, dan lengang. Evaluasi rute-rute kandidat dari CIH pada semua skenario, lalu pilih rute yang meminimalkan waktu tempuh rata-rata atau waktu tempuh terburuk.",
+          "importance": "Rute terpendek menurut jarak dapat menjadi lambat saat jam sibuk, padahal bus sekolah berangkat pada jam sibuk. Sudut pandang ketahanan ini menambahkan ketidakpastian ke dalam model tanpa memerlukan algoritma baru.",
+          "minimum_output": "Skenario waktu tempuh yang terdokumentasi, tabel kinerja rute-rute kandidat pada setiap skenario, dan rute terpilih menurut kriteria rata-rata dan terburuk.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-70673",
@@ -720,9 +1116,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-71263-P02",
+          "title": "Muatan truk dan banyak rute: model CVRP dengan algoritma sapuan",
+          "proposal": "Distribusi barang dibatasi kapasitas truk dan permintaan setiap titik. Rumuskan sebagai Capacitated Vehicle Routing Problem. Bandingkan ACO untuk CVRP dengan pendekatan kelompokkan dahulu lalu rutekan (algoritma sapuan berdasarkan sudut dari gudang, lalu TSP per kelompok), dari sisi total jarak dan banyak truk.",
+          "importance": "Rute tunggal pada penelitian asal mengasumsikan satu truk membawa semua barang. Model CVRP mencerminkan operasi distribusi yang sebenarnya, dan algoritma sapuan memberi pembanding sederhana yang mudah dijelaskan.",
+          "minimum_output": "Formulasi CVRP dengan data permintaan dan kapasitas, implementasi ACO dan algoritma sapuan, serta tabel total jarak dan banyak truk.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-71263-P03",
+          "title": "Jendela waktu pelayanan toko",
+          "proposal": "Banyak toko hanya menerima barang pada jam tertentu. Tambahkan jendela waktu pada setiap titik, sesuaikan aturan pemilihan titik berikutnya pada ACO agar mempertimbangkan waktu tunggu dan keterlambatan, lalu bandingkan rute dengan dan tanpa jendela waktu.",
+          "importance": "Jendela waktu dapat mengubah urutan kunjungan secara drastis karena titik yang dekat belum tentu dapat dilayani lebih dulu. Model ini lebih realistis dan menunjukkan biaya tambahan akibat kendala waktu.",
+          "minimum_output": "Model dengan jendela waktu, modifikasi aturan transisi ACO, dan perbandingan panjang rute serta banyak pelanggaran waktu.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-71263-P04",
+          "title": "Kepekaan rute terhadap galat jarak",
+          "proposal": "Jarak dari peta daring mengandung galat dan berubah karena perbaikan jalan. Tentukan seberapa besar perubahan jarak yang dapat ditoleransi sebelum rute terbaik berubah, yaitu radius kestabilan rute. Lakukan dengan memberi gangguan acak berukuran $\\varepsilon$ pada matriks jarak, menyelesaikan ulang, dan mencatat peluang rute berubah sebagai fungsi $\\varepsilon$.",
+          "importance": "Rekomendasi rute hanya bermanfaat jika tidak berubah oleh galat kecil pada data. Arah ini menghubungkan optimasi rute dengan analisis kestabilan dan memberi ukuran kepercayaan terhadap hasil.",
+          "minimum_output": "Definisi radius kestabilan yang dipakai, grafik peluang perubahan rute terhadap $\\varepsilon$, dan daftar sisi yang paling menentukan perubahan rute.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-71220",
@@ -2085,9 +2517,45 @@
           "idea_id": null,
           "created": "2026-12-20",
           "updated": "2026-12-20"
+        },
+        {
+          "id": "RB-25236-P02",
+          "title": "Batas bawah banyak slot dari klik graf bentrok",
+          "proposal": "Jadwal kuliah dapat dipandang sebagai pewarnaan graf bentrok: titik adalah kelas, dan dua titik bertetangga jika memakai dosen, ruang, atau kelompok mahasiswa yang sama. Ukuran klik terbesar adalah batas bawah banyak slot. Hitung klik terbesar dan bilangan kromatik secara eksak untuk data satu semester, lalu bandingkan dengan banyak slot yang tersedia dan dengan hasil GA.",
+          "importance": "Sebelum menjalankan GA, perlu diketahui apakah jadwal tanpa bentrok memang mungkin. Batas bawah klik memberi jawaban cepat dan dapat menunjukkan sumber kepadatan, misalnya dosen dengan beban mengajar terbanyak.",
+          "minimum_output": "Graf bentrok dari data nyata, klik terbesar dan bilangan kromatiknya, serta perbandingan dengan slot tersedia dan hasil GA.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-25236-P03",
+          "title": "Model pemrograman bilangan bulat sebagai pembanding eksak",
+          "proposal": "Rumuskan model Yazdani atau versi sederhananya sebagai pemrograman bilangan bulat, dengan kendala keras berupa larangan bentrok dan kendala lunak berupa preferensi waktu dosen. Selesaikan dengan solver untuk data satu semester, lalu bandingkan nilai penalti dan waktu komputasi dengan GA.",
+          "importance": "Tanpa pembanding eksak, kualitas jadwal dari GA tidak dapat dinilai. Untuk ukuran program studi, model pemrograman bilangan bulat sering masih dapat diselesaikan, sehingga perbandingan ini terjangkau dan informatif.",
+          "minimum_output": "Formulasi pemrograman bilangan bulat yang terdokumentasi, solusi solver, dan tabel perbandingan penalti dan waktu komputasi dengan GA.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-25236-P04",
+          "title": "Penjadwalan ulang dengan perubahan sesedikit mungkin",
+          "proposal": "Setelah jadwal terbit, perubahan sering terjadi, misalnya seorang dosen berhalangan pada hari tertentu. Rumuskan penjadwalan ulang dengan tujuan meminimalkan banyak kelas yang berpindah slot, lalu sesuaikan fungsi kebugaran GA dengan menambahkan suku jarak terhadap jadwal lama.",
+          "importance": "Jadwal yang optimal tetapi berubah total setiap kali ada gangguan tidak dapat dipakai. Sudut pandang stabilitas ini mengubah tujuan optimasi dan sangat relevan bagi pengelola program studi.",
+          "minimum_output": "Formulasi penjadwalan ulang, fungsi kebugaran yang dimodifikasi, dan perbandingan banyak perubahan serta penalti untuk beberapa skenario gangguan.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-22"
     },
     {
       "id": "RB-22530",
