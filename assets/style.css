@@ -109,7 +109,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .reader::backdrop { background: #0b0d12cc; backdrop-filter: blur(3px); }
 .reader-shell { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); }
 .reader-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 12px; background: #193657; color: #fff; flex-wrap: wrap; }
-.reader-close { background: transparent; color: #d5e7ff; border: 0; font-weight: 750; padding: 4px 2px; }
+.reader-close { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: #d5e7ff; border: 0; padding: 5px 4px; border-radius: 5px; }
+.reader-close:hover { background: #ffffff1c; }
+.reader-nav-icon { display: block; width: 15px; height: 15px; flex: none; }
 .reader-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 .reader-btn { background: #ffffff14; color: #fff; border: 1px solid #ffffff33; border-radius: 5px; padding: 4px 7px; font-size: .82rem; font-weight: 650; text-decoration: none; }
 .reader-btn:hover { background: #ffffff26; }
