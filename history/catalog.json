@@ -3468,6 +3468,18 @@
           "idea_id": null,
           "created": "2026-12-22",
           "updated": "2026-12-22"
+        },
+        {
+          "id": "RB-37146-P05",
+          "title": "Batas atas banyak slot dari beban dosen dan konfigurasi yang mencapainya",
+          "proposal": "Setiap ujian melibatkan empat dosen yang berbeda. Misalkan $\\Delta$ adalah banyak ujian terbanyak yang diikuti seorang dosen. Setiap ujian bentrok dengan paling banyak $4(\\Delta - 1)$ ujian lain, sehingga algoritma greedy dengan urutan apa pun memakai paling banyak $4\\Delta - 3$ slot. Pertanyaannya adalah kapan batas ini tercapai. Untuk $\\Delta \\ge 2$, teorema Brooks menunjukkan bahwa banyak slot minimum sama dengan $4\\Delta - 3$ hanya jika suatu komponen graf bentrok merupakan graf lengkap dengan $4\\Delta - 3$ titik. Syarat itu memaksa setiap dua ujian berbagi tepat satu dosen dan setiap dosen menguji tepat $\\Delta$ ujian. Dengan demikian, ujian dan dosen membentuk sistem Steiner $S(2, \\Delta, 4\\Delta - 3)$, dan ketaksamaan Fisher memberi $\\Delta \\le 4$. Konfigurasi yang mungkin hanya tiga: ujian sebagai titik dan dosen sebagai sisi graf lengkap $K_5$ ($\\Delta = 2$), bidang afin orde 3 ($\\Delta = 3$), dan bidang proyektif orde 3 ($\\Delta = 4$). Ketiganya memerlukan 5, 9, dan 13 slot. Buktikan karakterisasi ini secara lengkap, lalu perumum ke dewan berisi $k$ dosen dengan batas $k(\\Delta - 1) + 1$.",
+          "importance": "Arah 2 memberi batas bawah $\\Delta$. Arah ini melengkapinya dengan batas atas yang berlaku untuk data apa pun dan menentukan secara tepat kapan kasus terburuk terjadi. Hasilnya berupa teorema ekstremal yang memadukan pewarnaan graf, teorema Brooks, dan desain kombinatorik. Bagi penyusun jadwal, teorema ini menjamin bahwa di luar ketiga konfigurasi tersebut banyak slot minimum paling banyak $4\\Delta - 4$.",
+          "minimum_output": "Bukti batas $4\\Delta - 3$ untuk greedy, bukti karakterisasi kesamaan melalui teorema Brooks dan ketaksamaan Fisher, konstruksi ketiga konfigurasi beserta verifikasi komputasi graf bentroknya, serta perbandingan banyak slot greedy dengan batas $\\Delta$ dan $4\\Delta - 3$ pada data sintetis.",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-22"
         }
       ],
       "updated": "2026-12-22"
@@ -4036,7 +4048,7 @@
         {
           "id": "RB-22530-P02",
           "title": "Banyak involusi $U(\\mathbb{Z}_n)$ dan rumus automorfisme untuk semua $n$",
-          "proposal": "Graf identitas sembarang grup adalah identitas yang dihubungkan dengan semua titik, ditambah satu sisi untuk setiap pasangan unsur yang saling invers. Jika terdapat $t$ involusi dan $s$ pasangan invers, banyak automorfismenya $t!\\, s!\\, 2^{s}$, rumus yang telah diverifikasi secara komputasional pada beberapa $U(\\mathbb{Z}_n)$. Banyak penyelesaian $x^2 \\equiv 1 \\pmod n$ diketahui dari teorema sisa Cina, sehingga $|\\operatorname{Aut}|$ dapat dinyatakan untuk semua $n$.",
+          "proposal": "Graf identitas sembarang grup adalah identitas yang dihubungkan dengan semua titik, ditambah satu sisi untuk setiap pasangan unsur yang saling invers. Jika terdapat $t$ involusi dan $s$ pasangan invers, banyak automorfismenya $t!\\, s!\\, 2^{s}$, rumus yang telah diverifikasi secara komputasional pada $U(\\mathbb{Z}_n)$ untuk $n \\le 30$. Pengecualiannya adalah $n = 3, 4, 6$: grafnya $K_2$ dengan dua automorfisme, sedangkan rumus memberi 1. Banyak penyelesaian $x^2 \\equiv 1 \\pmod n$ diketahui dari teorema sisa Cina, sehingga $|\\operatorname{Aut}|$ dapat dinyatakan untuk semua $n$.",
           "importance": "Kasus $\\mathbb{Z}_{2p}$ dan $\\mathbb{Z}_{3p}$ menjadi akibat dari satu rumus umum yang hanya memerlukan banyak involusi. Arah ini menghubungkan graf identitas dengan aritmetika modular secara langsung.",
           "minimum_output": "Bukti struktur graf identitas dan rumus banyak automorfismenya, rumus banyak involusi $U(\\mathbb{Z}_n)$, dan rumus $|\\operatorname{Aut}|$ untuk semua $n$ beserta verifikasi.",
           "origin": "agent",
