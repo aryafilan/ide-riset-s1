@@ -106,7 +106,7 @@ h1 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -.025em; font-weight: 
 /* ---------- Pembaca ide ---------- */
 body:has(dialog[open]) { overflow: hidden; }
 .reader { width: min(1080px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 9px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px #101e3466; }
-.reader::backdrop { background: #12243acc; backdrop-filter: blur(3px); }
+.reader::backdrop { background: #0b0d12cc; backdrop-filter: blur(3px); }
 .reader-shell { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); }
 .reader-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 12px; background: #193657; color: #fff; flex-wrap: wrap; }
 .reader-close { background: transparent; color: #d5e7ff; border: 0; font-weight: 750; padding: 4px 2px; }
@@ -254,7 +254,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .pin-filter { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 45px; padding-inline: 8px; }
 .reader-btn.pin-button, .reader-btn.icon-button { display: inline-grid; place-items: center; width: 31px; height: 30px; padding: 0; }
 .reader-btn.pin-button[aria-pressed="true"], .reader-btn.icon-button[aria-pressed="true"] { background: #ffffff24; color: #ffffff; border-color: #ffffff55; }
-:root[data-theme="dark"] .reader::backdrop { background: #000b; }
+:root[data-theme="dark"] .reader::backdrop { background: #000d; }
 :root[data-theme="dark"] .reader-close { color: #e4e4e7; }
 :root[data-theme="dark"] .prose pre { color: #e4e4e7; background: #202023; }
 @media (max-width: 620px) {
