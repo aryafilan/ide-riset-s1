@@ -2120,27 +2120,33 @@
       "extensions": [
         {
           "id": "RB-58048-P01",
-          "title": "Indeks berbasis derajat pada graf Jacobson untuk $\\mathbb{Z}_{pq}$",
-          "proposal": "Gunakan klasifikasi derajat yang sama untuk ring $\\mathbb{Z}_{pq}$ dengan dua prima berbeda. Tentukan dulu kelas-kelas derajat titik secara umum, lalu turunkan beberapa indeks berbasis derajat sekaligus (F-index, Zagreb pertama, dan Zagreb kedua) dari klasifikasi itu.",
-          "importance": "Setelah pola derajat diketahui, banyak indeks dapat dihitung dari satu klasifikasi yang sama. Pendekatan ini lebih efisien dan menunjukkan bahwa yang penting adalah memahami struktur derajatnya.",
-          "minimum_output": "Klasifikasi derajat yang terbukti, rumus beberapa indeks untuk $\\mathbb{Z}_{pq}$, dan verifikasi komputasi untuk beberapa pasangan prima kecil.",
+          "title": "Struktur ring berorde sama dan kepadatan graf Jacobson",
+          "proposal": "Graf Jacobson suatu ring hingga hanya ditentukan oleh ring faktor $R/J(R)$ dan ukuran radikal $|J(R)|$. Fakta ini adalah teorema isomorfisma yang sudah dikenal dan dipakai sebagai bekal. Akibatnya, $\\mathbb{Z}_{p^2}$ dan $\\mathbb{Z}_p[x]/(x^2)$ memiliki graf Jacobson yang isomorfik. Pertanyaannya adalah struktur ring mana yang memberi F-index dan banyak sisi terbesar serta terkecil di antara semua ring komutatif berorde sama. Untuk orde $p^2$ hanya ada tiga graf, yaitu dari lapangan $\\mathbb{F}_{p^2}$, dari $\\mathbb{Z}_p \\times \\mathbb{Z}_p$, dan dari ring lokal dengan lapangan residu $\\mathbb{Z}_p$. Ketiganya memiliki rumus tertutup, misalnya F-index graf dari $\\mathbb{F}_{p^2}$ adalah $p^2 - 3$ untuk $p$ ganjil. Komputasi untuk $p = 3, 5, 7$ memberi urutan $\\mathbb{Z}_p \\times \\mathbb{Z}_p$, lalu ring lokal, lalu $\\mathbb{F}_{p^2}$; untuk $p = 5$ nilainya 9816, 1890, dan 22. Untuk orde $p^3$ terdapat lima kemungkinan pasangan $(R/J(R), |J(R)|)$. Komputasi untuk $p = 2, 3, 5$ memberi urutan yang sama untuk F-index dan banyak sisi: $\\mathbb{Z}_p^3$, lalu $\\mathbb{Z}_{p^2} \\times \\mathbb{Z}_p$, lalu $\\mathbb{F}_{p^2} \\times \\mathbb{Z}_p$, lalu ring lokal dengan lapangan residu $\\mathbb{Z}_p$, dan terakhir $\\mathbb{F}_{p^3}$. Buktikan urutan untuk orde $p^2$, lalu uji dan sedapat mungkin buktikan urutan untuk orde $p^3$.",
+          "importance": "Penelitian asal menghitung satu indeks untuk satu ring. Arah ini mengubah pertanyaan menjadi masalah ekstremal: bagaimana banyaknya faktor lapangan dan ukuran radikal menentukan kepadatan graf. Penjelasan awalnya sederhana: unit $x$ pada $\\mathbb{F}_{q_1} \\times \\cdots \\times \\mathbb{F}_{q_k}$ bertetangga dengan kira-kira proporsi $1 - \\prod_i (1 - 1/q_i)$ dari semua unsur, sehingga pemecahan menjadi banyak faktor kecil membuat graf lebih padat. Data mengarah pada dugaan bahwa $\\mathbb{Z}_p^k$ memaksimumkan dan $\\mathbb{F}_{p^k}$ meminimumkan F-index di antara ring komutatif berorde $p^k$.",
+          "minimum_output": "Rumus F-index dan banyak sisi untuk ketiga graf berorde $p^2$ beserta bukti urutannya untuk $p \\ge 3$ (untuk $p = 2$ ring lokal dan lapangan memberi nilai sama), tabel komputasi untuk kelima struktur berorde $p^3$, dan dugaan urutan umum yang didukung data.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "A. Azimi, A. Erfanian, M. Farrokhi D. G. (2014). Isomorphisms between Jacobson graphs. Rendiconti del Circolo Matematico di Palermo 63(2), 277–286.",
+              "url": "https://arxiv.org/abs/1401.6579"
+            }
+          ]
         },
         {
           "id": "RB-58048-P02",
           "title": "Derajat graf Jacobson $\\mathbb{Z}_n$ dari teorema sisa Cina",
-          "proposal": "Untuk $n$ bebas kuadrat, radikal Jacobson $\\mathbb{Z}_n$ adalah nol, dan $1 - xy$ bukan unit jika dan hanya jika $xy \\equiv 1 \\pmod q$ untuk suatu prima $q$ yang membagi $n$. Gunakan teorema sisa Cina dan prinsip inklusi-eksklusi untuk menurunkan derajat setiap titik sebagai fungsi residu $x$ modulo setiap prima, lalu hitung F-index untuk semua $n$ bebas kuadrat.",
+          "proposal": "Untuk $n$ bebas kuadrat, radikal Jacobson $\\mathbb{Z}_n$ adalah nol, dan $1 - xy$ bukan unit jika dan hanya jika $xy \\equiv 1 \\pmod q$ untuk suatu prima $q$ yang membagi $n$. Dengan teorema sisa Cina, banyak unsur yang tidak bertetangga dengan $x$ dapat dihitung per faktor prima. Hasilnya adalah rumus $d(x) = n - \\prod_{q \\mid n} (q - \\varepsilon_q(x)) - \\delta(x)$. Di sini $\\varepsilon_q(x) = 1$ bila $q \\nmid x$ dan $\\varepsilon_q(x) = 0$ bila $q \\mid x$. Bilangan $\\delta(x)$ bernilai 1 bila $x^2 \\equiv 1 \\pmod q$ untuk suatu $q \\mid n$, dan 0 jika tidak. Rumus ini cocok dengan derajat hasil komputasi untuk dua belas nilai $n$ bebas kuadrat hingga 210. Buktikan rumus tersebut, kelompokkan titik menurut himpunan prima yang membagi $x$ dan menurut syarat $x^2 \\equiv 1$, lalu hitung F-index untuk semua $n$ bebas kuadrat. Kasus $n = 3p$ dari penelitian asal dan kasus $n = pq$ menjadi pemeriksaan pertama.",
           "importance": "Penelitian asal menangani $\\mathbb{Z}_{3p}$ secara khusus. Pendekatan teorema sisa Cina menjelaskan dari mana pola derajatnya berasal dan memberi rumus untuk semua $n$ bebas kuadrat, termasuk $n$ dengan tiga faktor prima atau lebih.",
-          "minimum_output": "Rumus derajat titik graf Jacobson $\\mathbb{Z}_n$ untuk $n$ bebas kuadrat beserta bukti, rumus F-index umum, dan verifikasi komputasional.",
+          "minimum_output": "Bukti rumus derajat di atas, sebaran derajat dan rumus F-index untuk $n$ bebas kuadrat (sekurang-kurangnya untuk dua dan tiga faktor prima), serta verifikasi komputasi yang memuat kembali hasil $\\mathbb{Z}_{3p}$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-58048-P03",
@@ -2167,7 +2173,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-56152",
@@ -3960,29 +3966,35 @@
         {
           "id": "RB-28335-P03",
           "title": "Graf Jacobson ring tak tereduksi sebagai ledakan",
-          "proposal": "Jika $J(R) \\ne 0$, ketetanggaan $x$ dan $y$ pada graf Jacobson hanya bergantung pada kelas $x$ dan $y$ modulo $J(R)$. Akibatnya, graf Jacobson $R$ adalah ledakan (blow-up) graf Jacobson $R/J(R)$: setiap titik diganti $|J(R)|$ titik kembar, yang membentuk klik atau himpunan bebas menurut apakah $1 - \\bar{x}^2$ unit di $R/J(R)$. Buktikan hal ini, turunkan rumus perubahan indeks Ediz di bawah ledakan, lalu terapkan pada $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$.",
+          "proposal": "Jika $J(R) \\ne 0$, ketetanggaan $x$ dan $y$ pada graf Jacobson hanya bergantung pada kelas $x$ dan $y$ modulo $J(R)$. Akibatnya, graf Jacobson $R$ adalah ledakan (blow-up) graf Jacobson $R/J(R)$: setiap titik $\\bar{x}$ diganti $|J(R)|$ titik kembar. Titik-titik kembar itu membentuk klik bila $1 - \\bar{x}^2$ bukan unit di $R/J(R)$ dan membentuk himpunan bebas bila $1 - \\bar{x}^2$ unit. Komputasi untuk $\\mathbb{Z}_{4p}$ terhadap $\\mathbb{Z}_{2p}$ dengan $p = 3, 5, 7$ sesuai dengan deskripsi ini. Lemma ini sejalan dengan teorema isomorfisma yang sudah dikenal: graf Jacobson ring hingga ditentukan oleh $R/J(R)$ dan $|J(R)|$. Buktikan lemma ledakan, turunkan rumus perubahan indeks Ediz di bawah ledakan, lalu terapkan pada $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$.",
           "importance": "Satu lemma ledakan mengubah hasil untuk ring tereduksi menjadi hasil untuk banyak ring tak tereduksi sekaligus. Teknik ini juga dapat dipakai untuk indeks lain dan graf aljabar lain yang bergantung pada kelas modulo suatu ideal.",
           "minimum_output": "Bukti lemma ledakan, rumus indeks Ediz untuk graf hasil ledakan, dan penerapannya pada $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$ beserta verifikasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "A. Azimi, A. Erfanian, M. Farrokhi D. G. (2014). Isomorphisms between Jacobson graphs. Rendiconti del Circolo Matematico di Palermo 63(2), 277–286.",
+              "url": "https://arxiv.org/abs/1401.6579"
+            }
+          ]
         },
         {
           "id": "RB-28335-P04",
           "title": "Eksentrisitas graf Jacobson untuk $n$ bebas kuadrat",
-          "proposal": "Pemeriksaan komputasional menunjukkan bahwa graf Jacobson $\\mathbb{Z}_n$ untuk beberapa $n$ bebas kuadrat terhubung dengan diameter tiga. Cirikan titik-titik berkesentrisitas dua dan tiga melalui residu modulo setiap faktor prima, lalu turunkan indeks Ediz untuk $n = pq$ dengan $p$ dan $q$ prima ganjil.",
+          "proposal": "Pemeriksaan komputasional untuk $n$ bebas kuadrat hingga 1155 menunjukkan bahwa graf Jacobson $\\mathbb{Z}_n$ terhubung dengan diameter tiga. Untuk $n$ ganjil, titik berkesentrisitas tiga tepat unsur yang residunya tak nol pada tepat satu faktor prima. Banyaknya $\\sum_{q \\mid n} (q - 1)$. Untuk $n$ genap, pola yang sama berlaku kecuali titik $x = n/2$, yang berkesentrisitas dua. Buktikan karakterisasi ini melalui residu modulo setiap faktor prima. Gabungkan dengan derajat titik, yang juga dapat dihitung per faktor prima, untuk menurunkan indeks Ediz bagi $n = pq$ dan, bila memungkinkan, bagi semua $n$ bebas kuadrat. Hasil penelitian asal untuk $\\mathbb{Z}_{2p}$ menjadi pemeriksaan pertama.",
           "importance": "Diameter tiga membuat indeks berbasis eksentrisitas benar-benar informatif, berbeda dari banyak graf aljabar berdiameter dua. Karakterisasi melalui residu menghubungkan graf dengan teori bilangan dasar.",
-          "minimum_output": "Karakterisasi eksentrisitas titik graf Jacobson $\\mathbb{Z}_n$ untuk $n$ bebas kuadrat, rumus indeks Ediz untuk $n = pq$, dan verifikasi komputasional.",
+          "minimum_output": "Bukti karakterisasi titik berkesentrisitas tiga untuk $n$ bebas kuadrat, rumus indeks Ediz untuk $n = pq$ dengan $p$ dan $q$ prima berbeda, dan verifikasi komputasi yang memuat kembali hasil $\\mathbb{Z}_{2p}$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-28991",
