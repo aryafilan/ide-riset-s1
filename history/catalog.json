@@ -4723,27 +4723,37 @@
       "extensions": [
         {
           "id": "RB-24811-P01",
-          "title": "Satu klasifikasi pasangan titik untuk banyak indeks graf annihilator",
-          "proposal": "Susun satu klasifikasi pasangan titik menurut derajat dan jarak untuk $\\mathbb{Z}_{2p}$, lalu pakai klasifikasi itu untuk menghitung dan memeriksa indeks lain yang belum dibahas. Cek riwayat bimbingan dan literatur supaya topiknya tidak berulang.",
-          "importance": "Penulis asal menyarankan kajian indeks lain. Satu klasifikasi pasangan titik yang rapi memungkinkan banyak indeks dihitung dengan konsisten.",
-          "minimum_output": "Klasifikasi pasangan titik yang terbukti untuk $AG(\\mathbb{Z}_{2p})$ dan rumus sedikitnya dua indeks tambahan beserta bukti.",
+          "title": "Indeks Randić dan Zagreb graf annihilator untuk semua $n$ dan perbandingannya dengan graf pembagi nol",
+          "proposal": "Karena $AG(\\mathbb{Z}_{2p}) = K_{1,p-1}$ (Arah 2), indeks yang disarankan penulis asal langsung diperoleh: indeks Randić bernilai $\\sqrt{p-1}$, Zagreb pertama $M_1 = p(p-1)$, dan Zagreb kedua $M_2 = (p-1)^2$. Pertanyaan yang lebih bermakna menyangkut semua $n$. Bekalnya adalah definisi Badawi: $x$ dan $y$ bertetangga tepat bila $\\mathrm{ann}(xy) \\ne \\mathrm{ann}(x) \\cup \\mathrm{ann}(y)$. Gabungan dua ideal merupakan ideal hanya bila salah satunya memuat yang lain. Akibatnya, untuk $a = \\gcd(x, n)$ dan $b = \\gcd(y, n)$, titik $x$ dan $y$ bertetangga tepat bila $\\gcd(ab, n) \\notin \\{a, b\\}$. Titik dikelompokkan menurut pembagi sejati $d$ dari $n$, dan kelas $d$ berukuran $\\varphi(n/d)$. Dua kelas berbeda saling terhubung penuh atau sama sekali tidak terhubung. Satu kelas membentuk graf lengkap bila $\\gcd(d, n/d) > 1$ dan tidak memuat sisi bila $\\gcd(d, n/d) = 1$. Dengan struktur ini, derajat, $M_1$, $M_2$, dan indeks Randić menjadi jumlah berhingga atas pasangan pembagi. Sebagai contoh, $AG(\\mathbb{Z}_{4p})$ memiliki $p - 1$ titik berderajat $p + 1$, $p - 1$ titik berderajat 3, dan tiga titik berderajat $2(p-1)$, sehingga $M_1 = (p-1)(p^2 + 14p - 2)$. Setiap sisi graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ juga merupakan sisi $AG(\\mathbb{Z}_n)$, dan komputasi untuk $n \\le 120$ menunjukkan bahwa kedua graf sama tepat bila $n = pq$ atau $n = p^2$. Komputasi untuk $4 \\le n \\le 300$ memberi pola berikut: indeks Randić $AG(\\mathbb{Z}_n)$ tidak pernah lebih kecil daripada indeks Randić $\\Gamma(\\mathbb{Z}_n)$, dan kesamaan hanya terjadi ketika kedua graf sama. Pola ini tidak otomatis, sebab menambah sisi dapat menurunkan indeks Randić. Untuk $n = p^k$ dengan $k \\ge 3$, pola ini mengikuti dari ketaksamaan $R(G) \\le m/2$ yang berlaku untuk graf tanpa titik terasing dengan $m$ titik, dengan kesamaan pada graf terhubung tepat bila graf itu reguler. Graf $AG(\\mathbb{Z}_{p^k})$ lengkap sehingga mencapai batas itu, sedangkan $\\Gamma(\\mathbb{Z}_{p^k})$ terhubung tetapi tidak reguler. Buktikan kriteria ketetanggaan dan rumus derajat, turunkan rumus tertutup untuk beberapa keluarga, lalu buktikan pola perbandingan untuk keluarga tersebut.",
+          "importance": "Penelitian asal dan saran penulisnya berhenti pada satu keluarga yang ternyata berupa bintang. Arah ini mengubah pertanyaan menjadi struktur graf annihilator untuk semua $n$. Satu kriteria faktor persekutuan menentukan seluruh ketetanggaan, sehingga indeks berbasis derajat dapat dihitung tanpa membangun graf. Perbandingan dengan graf pembagi nol, objek banyak penelitian lain dalam riwayat bimbingan, memberi pertanyaan ekstremal yang nyata. Sisi tambahan pada graf annihilator membuat derajat lebih merata, dan dugaan $R(AG(\\mathbb{Z}_n)) \\ge R(\\Gamma(\\mathbb{Z}_n))$ mengukur efek itu. Arah 4 membahas indeks berbasis jarak, sedangkan arah ini membahas indeks berbasis derajat dan perbandingan dua graf.",
+          "minimum_output": "Bukti kriteria ketetanggaan dan rumus derajat untuk semua $n$; rumus tertutup $M_1$, $M_2$, dan indeks Randić untuk $n = p^k$, $n = pq$, dan $n = 4p$; bukti $R(AG(\\mathbb{Z}_n)) \\ge R(\\Gamma(\\mathbb{Z}_n))$ untuk $n = p^k$ dan $n = 4p$; serta tabel komputasi yang menguji dugaan umum.",
+          "references": [
+            {
+              "title": "A. Badawi (2014). On the annihilator graph of a commutative ring. Communications in Algebra 42(1): 108–121",
+              "url": "https://doi.org/10.1080/00927872.2012.707262"
+            },
+            {
+              "title": "M. J. Nikmehr, R. Nikandish, M. Bakhtyiari (2017). More on the annihilator graph of a commutative ring. Hokkaido Mathematical Journal 46(1): 107–118",
+              "url": "https://www.math.sci.hokudai.ac.jp/hmj/page/46-1/pdf/HMJ46_107-118.pdf"
+            }
+          ],
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-24811-P02",
           "title": "$AG(\\mathbb{Z}_{2p})$ adalah bintang dan kapan graf annihilator berupa pohon",
-          "proposal": "Pembagi nol $\\mathbb{Z}_{2p}$ adalah unsur $p$ dan $p - 1$ unsur genap tak nol, dan semua hasil kali unsur genap dengan $p$ bernilai nol. Pemeriksaan komputasional mengonfirmasi bahwa $AG(\\mathbb{Z}_{2p}) = K_{1,p-1}$. Pada bintang tersebut, indeks Schultz sama dengan $(p-1)(3p-4)$ dan indeks Gutman sama dengan $(p-1)(2p-3)$, tepat rumus penelitian asal. Buktikan hal ini dan tentukan semua $n$ dengan $AG(\\mathbb{Z}_n)$ berupa pohon.",
+          "proposal": "Pembagi nol $\\mathbb{Z}_{2p}$ adalah unsur $p$ dan $p - 1$ unsur genap tak nol, dan semua hasil kali unsur genap dengan $p$ bernilai nol. Pemeriksaan komputasional mengonfirmasi bahwa $AG(\\mathbb{Z}_{2p}) = K_{1,p-1}$. Pada bintang tersebut, indeks Schultz sama dengan $(p-1)(3p-4)$ dan indeks Gutman sama dengan $(p-1)(2p-3)$, tepat rumus penelitian asal. Buktikan hal ini dan tentukan semua $n$ dengan $AG(\\mathbb{Z}_n)$ berupa pohon. Graf annihilator selalu terhubung dengan diameter paling banyak dua, sehingga cukup dibandingkan banyak sisi dengan banyak titik. Komputasi untuk $n \\le 1000$ hanya memberi $n = 2p$ dan $n = 9$ (graf $K_2$), selain $n = 4$ yang hanya memiliki satu titik.",
           "importance": "Arah ini menunjukkan bahwa objek penelitian asal adalah bintang, sehingga semua indeks jaraknya dapat ditulis langsung. Karakterisasi $n$ yang menghasilkan pohon menandai batas antara kasus sederhana dan kasus yang benar-benar menarik.",
           "minimum_output": "Bukti bentuk bintang dan penurunan ulang kedua rumus, serta karakterisasi $n$ dengan $AG(\\mathbb{Z}_n)$ berupa pohon beserta verifikasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-24811-P03",
@@ -4770,7 +4780,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-20752",
