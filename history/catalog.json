@@ -5027,54 +5027,70 @@
       "extensions": [
         {
           "id": "RB-22595-P01",
-          "title": "Memverifikasi dan melengkapi indeks Wiener graf annihilator",
-          "proposal": "Ambil rumus dari naskah lengkap, lalu verifikasi secara komputasi untuk beberapa modulus kecil. Setelah itu lengkapi untuk keluarga modulus yang belum dibahas, dengan memperhatikan titik-titik berderajat satu yang menentukan indeks terminal Wiener.",
-          "importance": "Karena abstraknya tidak lengkap, verifikasi diperlukan sebelum memperluas. Indeks terminal Wiener juga menarik karena hanya memperhitungkan titik daun.",
-          "minimum_output": "Verifikasi rumus lama, rumus untuk satu keluarga modulus tambahan beserta bukti, dan tabel komputasi.",
+          "title": "Indeks Wiener graf annihilator $AG(\\mathbb{Z}_n)$ untuk semua $n$ melalui kriteria pembagi",
+          "proposal": "Graf annihilator berdiameter paling banyak dua. Akibatnya, setiap pasangan titik berjarak 1 atau 2, sehingga $W(AG(\\mathbb{Z}_n)) = N(N-1) - |E|$ dengan $N = n - \\varphi(n) - 1$ dan $|E|$ banyak sisi. Persoalannya berubah menjadi menghitung sisi. Untuk pembagi $d$ dari $n = \\prod p^{e_p}$, misalkan $S(d)$ himpunan prima pembagi $d$ dan $F(d)$ himpunan prima $p$ dengan $p^{e_p} \\mid d$. Tulis $d_x = \\gcd(x,n)$. Buktikan kriteria berikut: $x$ dan $y$ tidak bertetangga tepat ketika $S(d_y) \\subseteq F(d_x)$ atau $S(d_x) \\subseteq F(d_y)$. Kuncinya adalah bahwa $\\mathrm{ann}(x)$ merupakan ideal, sehingga gabungan dua annihilator hanya dapat sama dengan $\\mathrm{ann}(xy)$ bila salah satunya sudah sama dengan $\\mathrm{ann}(xy)$. Kelas titik dengan $d_x = d$ berukuran $\\varphi(n/d)$, sehingga $|E|$ menjadi jumlah atas pasangan pembagi. Turunkan bentuk tertutup untuk $n = p^k$ (graf lengkap), $n$ bebas kuadrat $p_1 p_2 \\cdots p_k$ (bertetangga tepat ketika himpunan prima keduanya tidak saling memuat), dan $n = p^a q^b$. Bandingkan dengan rumus pada naskah lengkap dan dengan hasil yang sudah terbit untuk $n = p^m$ dan $n = p^m q$.",
+          "importance": "Abstrak skripsi asal kehilangan rumus dan modulusnya, dan penelitian sejenis biasanya menangani satu bentuk $n$ per karya. Kriteria pembagi di atas memberi satu rumus untuk semua $n$ sekaligus. Bentuk khusus yang sudah dikenal menjadi akibat, bukan pekerjaan terpisah. Kriteria yang sama juga dapat dipakai ulang untuk indeks lain yang hanya bergantung pada sisi dan derajat.",
+          "minimum_output": "Bukti kriteria ketetanggaan dan rumus umum $|E|$ serta $W$, bentuk tertutup untuk keluarga bebas kuadrat dan satu keluarga $p^a q^b$, serta verifikasi komputasi untuk $n \\le 300$ (contoh pemeriksa: $W(AG(\\mathbb{Z}_{12})) = 29$ dan $W(AG(\\mathbb{Z}_{30})) = 326$).",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Nikmehr, M. J., Nikandish, R., & Bakhtyiari, M. (2017). More on the annihilator graph of a commutative ring. Hokkaido Mathematical Journal, 46(1), 107–118.",
+              "url": "https://doi.org/10.14492/hokmj/1498788098"
+            },
+            {
+              "title": "Ahmed, M., Mohammed, A., & Arif, N. (2020). Hosoya Polynomial, Wiener Index, Coloring and Planar of Annihilator Graph of Zn. Al-Rafidain Journal of Computer Sciences and Mathematics, 14(2), 41–52.",
+              "url": "https://doi.org/10.33899/csmj.2020.167337"
+            }
+          ]
         },
         {
           "id": "RB-22595-P02",
-          "title": "Titik daun pada graf annihilator dan makna indeks Wiener terminal",
-          "proposal": "Indeks Wiener terminal hanya menjumlahkan jarak antartitik berderajat satu. Jika graf tidak memiliki titik daun, indeks ini bernilai nol. Tentukan semua $n$ yang membuat $AG(\\mathbb{Z}_n)$ memiliki titik daun, misalnya $n = 2p$ yang grafnya bintang, lalu hitung indeks Wiener terminal untuk keluarga-keluarga tersebut.",
-          "importance": "Arah ini menguji apakah indeks Wiener terminal bermakna pada graf annihilator. Jika hampir semua $n$ tidak menghasilkan titik daun, hal itu merupakan temuan penting agar penelitian lanjutan tidak menghitung indeks yang selalu nol.",
-          "minimum_output": "Karakterisasi $n$ yang menghasilkan titik daun, rumus indeks Wiener terminal untuk keluarga tersebut, dan verifikasi komputasional.",
+          "title": "Titik daun yang lenyap: indeks Wiener terminal graf annihilator dan graf pembagi nol",
+          "proposal": "Indeks Wiener terminal hanya menjumlahkan jarak antartitik berderajat satu (titik daun). Komputasi untuk $n \\le 1500$ menunjukkan bahwa $AG(\\mathbb{Z}_n)$ memiliki titik daun hanya untuk $n = 2p$ (graf bintang $K_{1,p-1}$) dan $n = 9$ (graf $K_2$). Sebaliknya, untuk $n$ genap dengan $n \\ge 6$, graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ memiliki tepat $\\varphi(n/2)$ titik daun, yaitu titik dengan $\\gcd(x,n) = 2$, dan semuanya bertetangga dengan $n/2$. Buktikan kedua karakterisasi ini, lalu turunkan $TW(\\Gamma(\\mathbb{Z}_n)) = \\varphi(n/2)\\left(\\varphi(n/2) - 1\\right)$ untuk $n$ genap $n \\ge 6$ dan $TW(AG(\\mathbb{Z}_{2p})) = (p-1)(p-2)$. Jelaskan sisi tambahan annihilator mana yang menghapus titik daun $\\Gamma(\\mathbb{Z}_n)$. Sebagai lanjutan, susun rumus derajat setiap titik $AG(\\mathbb{Z}_n)$ dari kriteria pembagi pada Arah 1, lalu tentukan kelas titik yang mencapai derajat minimum.",
+          "importance": "Hasil ini menunjukkan bahwa indeks Wiener terminal hampir selalu bernilai nol pada graf annihilator, padahal tidak demikian pada graf pembagi nol. Temuan negatif yang terbukti seperti ini mencegah penelitian lanjutan menghitung indeks yang tidak informatif. Rumus derajat menggantikan peran titik daun sebagai titik pinggiran dan menjadi bekal untuk indeks berbasis derajat.",
+          "minimum_output": "Bukti karakterisasi titik daun pada kedua graf, kedua rumus indeks Wiener terminal, rumus derajat per kelas pembagi, dan tabel derajat minimum untuk $n \\le 300$ beserta dugaan polanya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-22595-P03",
-          "title": "Selisih indeks Wiener graf annihilator dan graf pembagi nol",
-          "proposal": "Graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ termuat dalam $AG(\\mathbb{Z}_n)$ dengan himpunan titik yang sama, sehingga $W(AG) \\le W(\\Gamma)$. Jika keduanya berdiameter paling banyak dua, selisihnya tepat sama dengan banyak sisi tambahan. Buktikan hal ini, cirikan sisi tambahan melalui annihilator, lalu hitung selisih indeks Wiener untuk beberapa keluarga $n$.",
-          "importance": "Perbandingan ini menunjukkan bagaimana definisi annihilator memperpendek jarak dan memberi cara cepat untuk memperoleh indeks Wiener graf annihilator dari hasil yang sudah diketahui untuk graf pembagi nol.",
-          "minimum_output": "Bukti hubungan selisih dan banyak sisi tambahan, karakterisasi sisi tambahan, dan tabel selisih indeks Wiener untuk beberapa keluarga $n$.",
+          "title": "Selisih indeks Wiener graf pembagi nol dan graf annihilator",
+          "proposal": "Graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ termuat dalam $AG(\\mathbb{Z}_n)$ dengan himpunan titik yang sama, sehingga $W(AG) \\le W(\\Gamma)$. Karena jarak di $AG$ paling banyak 2 dan jarak di $\\Gamma$ paling banyak 3, berlaku identitas $W(\\Gamma) - W(AG) = \\left(|E(AG)| - |E(\\Gamma)|\\right) + t_3$, dengan $t_3$ banyak pasangan berjarak 3 di $\\Gamma$. Buktikan identitas ini dengan memeriksa setiap kemungkinan pasangan jarak. Buktikan pula bahwa $\\Gamma(\\mathbb{Z}_n)$ berdiameter 3 tepat ketika $n$ bukan $p^k$ dan bukan $pq$, sehingga $t_3 = 0$ hanya pada dua keluarga itu. Hitung $|E(\\Gamma)|$ dari kriteria $x y \\equiv 0$ yang setara dengan $v_p(d_x) + v_p(d_y) \\ge e_p$ untuk setiap $p$, hitung $t_3$ untuk $n = p^2 q$ dan $n = pqr$, lalu susun tabel selisih.",
+          "importance": "Identitas ini memisahkan dua sumber pemendekan jarak: sisi baru dari definisi annihilator dan hilangnya pasangan berjarak 3. Dengan demikian, indeks Wiener graf annihilator dapat diperoleh dari hasil yang sudah dikenal untuk graf pembagi nol, dan sebaliknya.",
+          "minimum_output": "Bukti identitas selisih dan karakterisasi diameter $\\Gamma(\\mathbb{Z}_n)$, rumus $t_3$ untuk dua keluarga $n$, dan tabel selisih yang diverifikasi komputasi untuk $n \\le 300$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Nikmehr, M. J., Nikandish, R., & Bakhtyiari, M. (2017). More on the annihilator graph of a commutative ring. Hokkaido Mathematical Journal, 46(1), 107–118.",
+              "url": "https://doi.org/10.14492/hokmj/1498788098"
+            }
+          ]
         },
         {
           "id": "RB-22595-P04",
-          "title": "Rata-rata jarak graf annihilator ketika $n$ membesar",
-          "proposal": "Hitung rata-rata jarak $AG(\\mathbb{Z}_n)$ dan $\\Gamma(\\mathbb{Z}_n)$, yaitu indeks Wiener dibagi banyak pasangan titik, untuk $n \\le 2000$. Amati bagaimana nilai ini bergantung pada banyak faktor prima dan bentuk faktorisasi $n$, lalu buktikan limitnya untuk keluarga sederhana seperti $n = pq$ dan $n = p^k$.",
-          "importance": "Rata-rata jarak menormalkan indeks Wiener sehingga graf berbagai ukuran dapat dibandingkan. Eksplorasi ini menghasilkan pola yang menghubungkan struktur graf dengan aritmetika $n$.",
-          "minimum_output": "Grafik rata-rata jarak terhadap $n$ untuk kedua graf, bukti limit untuk keluarga sederhana, dan dugaan untuk kasus umum.",
+          "title": "Nilai limit rata-rata jarak graf annihilator ketika $n$ membesar",
+          "proposal": "Rata-rata jarak adalah indeks Wiener dibagi $\\binom{N}{2}$. Karena diameter paling banyak dua, rata-rata jarak $AG(\\mathbb{Z}_n)$ sama dengan $2 - \\rho$, dengan $\\rho$ kerapatan sisi. Tentukan limitnya untuk keluarga $n$ dengan prima yang membesar. Untuk $n = p^k$ graf lengkap, sehingga nilainya 1. Untuk $n = pq$ dengan $p/q \\to r$, nilainya menuju $2 - 2r/(1+r)^2$, sehingga setiap bilangan di $[1.5, 2]$ menjadi titik limit. Komputasi dengan kriteria pembagi pada Arah 1 memberi dugaan berikut: untuk $n$ bebas kuadrat dengan $k$ prima besar yang setara nilainya menuju $1 + 1/k$, untuk $n = p^2 q$ menuju $1.25$, dan untuk $n = 4p$ menuju $1.75$. Buktikan limit untuk keluarga-keluarga ini dengan menghitung kelas pembagi yang dominan, lalu susun dugaan tentang himpunan semua titik limit.",
+          "importance": "Rata-rata jarak menormalkan indeks Wiener sehingga graf berukuran sangat berbeda dapat dibandingkan. Pertanyaan tentang titik limit mengaitkan bentuk faktorisasi $n$ dengan seberapa padat graf annihilator. Jawaban untuk keluarga sederhana cukup memakai pencacahan kelas dan limit fungsi rasional.",
+          "minimum_output": "Bukti limit untuk $n = p^k$, $n = pq$, dan $n$ bebas kuadrat dengan $k$ prima, grafik rata-rata jarak untuk $n \\le 2000$, serta dugaan himpunan titik limit yang didukung data.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-24606",
