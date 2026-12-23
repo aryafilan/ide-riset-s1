@@ -4529,15 +4529,25 @@
       "extensions": [
         {
           "id": "RB-18906-P01",
-          "title": "Floyd–Warshall atau Dijkstra untuk mencari rute?",
-          "proposal": "Gunakan graf berbobot nonnegatif yang sama, dan bedakan kebutuhan dari satu titik asal dengan kebutuhan semua pasangan titik. Pastikan jarak kedua algoritma sama, lalu bandingkan waktu dan memorinya pada beberapa ukuran dan kepadatan graf.",
-          "importance": "Penulis asal sendiri menyarankan perbandingan dengan algoritma lain. Pilihan algoritma yang tepat bergantung pada kebutuhan: satu titik asal atau semua pasangan titik.",
-          "minimum_output": "Perbandingan jarak, waktu, dan memori kedua algoritma pada beberapa ukuran dan kepadatan graf, serta rekomendasi penggunaan.",
+          "title": "Floyd-Warshall dengan operasi lain: rute berkapasitas terbesar dan rute paling andal",
+          "proposal": "Floyd-Warshall hanya memakai dua operasi: menjumlahkan bobot di sepanjang lintasan dan memilih nilai terkecil di antara lintasan. Arah ini mengganti kedua operasi itu, lalu menentukan kapan algoritma tetap benar. Rumus pembaruannya menjadi $d(i,j) \\leftarrow d(i,j) \\oplus \\big(d(i,k) \\otimes d(k,j)\\big)$, dengan diagonal diisi unsur identitas $\\otimes$. Tinjau tiga pasangan operasi. Pasangan kapasitas $(\\max, \\min)$ memakai bobot berupa kapasitas ruas, misalnya lebar jalan atau batas tonase, sehingga hasilnya adalah rute yang dapat dilalui kendaraan terbesar. Pasangan keandalan $(\\max, \\times)$ memakai bobot berupa peluang ruas tidak macet, dengan anggapan kemacetan antarruas saling bebas. Pasangan ketiga adalah $(\\max, T)$ untuk t-norm $T$ sembarang pada bobot di $[0,1]$. Buktikan bahwa algoritma memberi nilai terbaik atas semua lintasan bila $\\oplus$ selalu memilih salah satu dari dua nilai, $\\otimes$ asosiatif dan monoton, serta setiap siklus tidak memperbaiki nilai, yaitu $1 \\oplus c = 1$ untuk setiap bobot siklus $c$. Tunjukkan contoh penyangkal ketika syarat terakhir gagal. Pada lintasan $a, b, c$ dengan dua sisi berbobot 1, pasangan $(\\max, +)$ untuk lintasan terpanjang menghasilkan 14 dengan urutan pemrosesan $a, b, c$, padahal lintasan sederhana terpanjang dari $a$ ke $c$ hanya 2, karena algoritma ikut menjumlahkan jalan yang berulang. Untuk kapasitas, buktikan dua sifat matriks hasil $c$. Pertama, $c(i,j) \\ge \\min\\{c(i,k), c(k,j)\\}$ untuk semua $i, j, k$. Kedua, $c(i,j)$ sama dengan bobot sisi terlemah pada lintasan dari $i$ ke $j$ di pohon merentang maksimum, sehingga matriks itu memuat paling banyak $n-1$ nilai berbeda. Terakhir, bandingkan Floyd-Warshall termodifikasi dengan dua cara lain untuk kapasitas, yaitu Dijkstra yang selalu memilih kapasitas terbesar dan pembacaan langsung dari pohon merentang maksimum. Pemeriksaan komputasi pada 318 graf acak terhubung dengan 3 sampai 8 titik mencocokkan hasil ketiga pasangan dengan enumerasi semua lintasan sederhana, dan tidak menemukan contoh penyangkal bagi kedua sifat kapasitas.",
+          "importance": "Penulis asal menyarankan perbandingan dengan algoritma lain. Perbandingan waktu antara Floyd-Warshall dan Dijkstra hanya menghasilkan rekomendasi teknis yang sudah dikenal. Arah ini mengubah pertanyaannya menjadi: apa yang sebenarnya membuat Floyd-Warshall benar, dan masalah apa lagi yang dapat diselesaikannya. Jawabannya memberi dua pertanyaan baru yang bermakna bagi wisata Kota Batu: rute mana yang dapat dilalui bus pariwisata besar, dan rute mana yang peluang macetnya paling kecil. Kontribusi matematisnya berupa bukti kebenaran dengan syarat yang jelas, contoh penyangkal, dan karakterisasi matriks kapasitas melalui pohon merentang maksimum. Bila bobot berada di $[0,1]$, matriks kapasitas sama dengan kekuatan keterhubungan pada graf fuzzy, sehingga arah ini sejalan dengan usulan topik S1-0006. Arah ini berbeda dari Arah 2 sampai Arah 4, yang tetap mencari lintasan terpendek menurut jarak atau waktu.",
+          "minimum_output": "Bukti kebenaran Floyd-Warshall termodifikasi di bawah syarat yang dinyatakan, contoh penyangkal pasangan $(\\max, +)$, bukti kedua sifat matriks kapasitas, matriks kapasitas dan keandalan untuk graf wisata Kota Batu dengan sumber bobot yang terdokumentasi, serta perbandingan hasil dan waktu dengan Dijkstra kapasitas terbesar dan pohon merentang maksimum.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "Hu, T. C. (1961). Letter to the Editor: The Maximum Capacity Route Problem. Operations Research, 9(6), 898-900.",
+              "url": "https://doi.org/10.1287/opre.9.6.898"
+            },
+            {
+              "title": "Mohri, M. (2002). Semiring Frameworks and Algorithms for Shortest-Distance Problems. Journal of Automata, Languages and Combinatorics, 7(3), 321-350.",
+              "url": "https://doi.org/10.25596/jalc-2002-321"
+            }
+          ]
         },
         {
           "id": "RB-18906-P02",
@@ -4576,7 +4586,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-20254",
