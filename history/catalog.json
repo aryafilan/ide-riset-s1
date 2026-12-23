@@ -2758,54 +2758,80 @@
       "extensions": [
         {
           "id": "RB-37380-P01",
-          "title": "Indeks jarak-derajat pada graf total $\\mathbb{Z}_{3p}$",
-          "proposal": "Gunakan langkah yang sama, yaitu klasifikasi pasangan titik menurut derajat dan jarak, untuk ring $\\mathbb{Z}_{3p}$. Periksa apakah diameter dan pola derajat masih sesederhana pada $\\mathbb{Z}_{2p}$, lalu turunkan kedua indeks dan cek dengan komputasi.",
-          "importance": "Pada $\\mathbb{Z}_{2p}$, struktur graf totalnya sangat teratur. $\\mathbb{Z}_{3p}$ memiliki lebih banyak kelas unsur, sehingga terlihat apakah metodenya masih bekerja ketika strukturnya lebih kaya.",
-          "minimum_output": "Klasifikasi pasangan titik untuk $\\mathbb{Z}_{3p}$, rumus DD dan Gutman beserta bukti, dan verifikasi komputasi.",
+          "title": "Pola spektrum graf total $\\mathbb{Z}_{3p}$ yang tidak reguler",
+          "proposal": "Untuk $n$ ganjil, graf total $T(\\Gamma(\\mathbb{Z}_n))$ tidak reguler. Titik pembagi nol berderajat $|Z(\\mathbb{Z}_n)| - 1$, sedangkan titik unit berderajat $|Z(\\mathbb{Z}_n)|$. Akibatnya jembatan ke graf Cayley unit pada Arah 4 tidak berlaku. Perhitungan polinomial karakteristik untuk $n = 3p$ menghasilkan faktorisasi yang sama pada setiap $p$ yang diuji: $$(x-1)^{(p-3)/2}(x+1)^{(p-1)/2}(x^2-3)^{(p-3)/2}(x^2+2x-1)^{(p-1)/2}(x^2+(p-1)x-1)\\,q_p(x),$$ dengan $q_p(x) = x^4-(2p-1)x^3+(p^2-2p-4)x^2+(p^2+3p-1)x-(2p^2+p-9)$. Rumus ini ditebak dari $p \\le 13$, lalu cocok tepat untuk $p = 17$ dan $p = 19$. Polinomial $q_p$ tak tereduksi atas bilangan rasional untuk $5 \\le p \\le 17$. Tugas utamanya adalah membuktikan faktorisasi ini. Langkah pertama: tulis unsur $\\mathbb{Z}_{3p}$ sebagai pasangan $(a,b) \\in \\mathbb{Z}_3 \\times \\mathbb{Z}_p$ melalui teorema sisa Cina. Dua titik $(a,b)$ dan $(a',b')$ bertetangga jika $a + a' = 0$ atau $b + b' = 0$. Pemetaan negasi $x \\mapsto -x$ adalah automorfisme graf, sehingga ruang vektor terpisah menjadi bagian simetris dan antisimetris. Setelah itu, cari vektor eigen untuk setiap faktor berkelipatan, misalnya fungsi yang hanya bergantung pada $b$ dan bernilai berlawanan pada $b$ dan $-b$. Akhirnya turunkan energi graf: $$E = \\frac{p-3}{2} + \\frac{p-1}{2} + (p-3)\\sqrt{3} + (p-1)\\sqrt{2} + \\sqrt{(p-1)^2+4} + (2p-1) - 2\\lambda_p,$$ dengan $\\lambda_p$ satu-satunya akar negatif $q_p$. Akar ini terletak pada selang $(-2,-1)$ karena $q_p(-2) = p+3 > 0$ dan $q_p(-1) = -2p^2-4p+6 < 0$.",
+          "importance": "Kasus $n$ genap tertutup oleh isomorfisme pada Arah 4, sedangkan kasus ganjil belum memiliki jembatan seperti itu. Spektrumnya tidak bulat, tetapi faktor-faktornya muncul dengan kelipatan yang teratur dalam $p$. Keteraturan ini menandakan struktur yang dapat dibuktikan dengan aljabar linear dan teorema sisa Cina. Arah ini juga mempertahankan gagasan awal tentang $\\mathbb{Z}_{3p}$, tetapi dengan pertanyaan spektral yang tidak tercakup oleh rumus indeks jarak pada Arah 3.",
+          "minimum_output": "Bukti faktor-faktor berkelipatan melalui vektor eigen eksplisit, bukti bahwa empat nilai eigen sisanya adalah akar $q_p$ (atau sekurang-kurangnya verifikasi komputasi hingga $p \\le 31$), dan rumus energi graf total $\\mathbb{Z}_{3p}$ beserta batas akar negatif $q_p$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-37380-P02",
           "title": "Pada graf reguler, kedua indeks ditentukan oleh indeks Wiener",
-          "proposal": "Graf total $\\mathbb{Z}_{2p}$ adalah graf $p$-reguler berdiameter dua dengan $2p$ titik. Pada graf $r$-reguler, $DD = 2rW$ dan $\\operatorname{Gut} = r^2 W$. Pada diameter dua, $W = N(N-1) - m$. Dengan $N = 2p$, $r = p$, dan $m = p^2$, diperoleh $W = 3p^2 - 2p$, sehingga $DD = 6p^3 - 4p^2$ dan $\\operatorname{Gut} = 3p^4 - 2p^3$, tepat hasil penelitian asal. Buktikan semua langkah ini dan perluas ke graf reguler berdiameter dua lainnya.",
-          "importance": "Kedua rumus penelitian asal ternyata akibat langsung dari keteraturan dan diameter graf. Pengamatan ini menghemat banyak perhitungan dan menunjukkan bahwa kedua indeks tidak membawa informasi baru pada graf reguler.",
-          "minimum_output": "Bukti keteraturan dan diameter graf total $\\mathbb{Z}_{2p}$, lemma indeks pada graf reguler, dan penurunan ulang kedua rumus.",
+          "proposal": "Graf total $\\mathbb{Z}_{2p}$ tersusun dari dua klik $K_p$, yaitu unsur genap dan unsur ganjil. Kedua klik dihubungkan oleh pasangan sempurna $x \\leftrightarrow p - x$. Jadi $T(\\Gamma(\\mathbb{Z}_{2p})) \\cong K_p \\square K_2$, graf $p$-reguler berdiameter dua dengan $2p$ titik. Pada graf $r$-reguler, $DD = 2rW$ dan $\\operatorname{Gut} = r^2 W$. Pada diameter dua, $W = N(N-1) - m$. Dengan $N = 2p$, $r = p$, dan $m = p^2$, diperoleh $W = 3p^2 - 2p$. Akibatnya $DD = 6p^3 - 4p^2$ dan $\\operatorname{Gut} = 3p^4 - 2p^3$, tepat hasil penelitian asal. Lemma yang sama berlaku untuk setiap $n$ genap yang bukan pangkat dua. Untuk $n$ genap, $2x$ selalu pembagi nol, sehingga setiap titik berderajat $r = n - \\varphi(n) - 1$. Graf itu terhubung dan berdiameter dua karena $\\mathbb{Z}_n$ bukan ring lokal. Dengan demikian $W = n(n-1) - nr/2$, $DD = 2rW$, dan $\\operatorname{Gut} = r^2 W$. Sebagai contoh, $n = 12$ memberi $r = 7$, $W = 90$, $DD = 1260$, dan $\\operatorname{Gut} = 4410$. Rumus ini cocok dengan perhitungan langsung untuk semua $n$ genap bukan pangkat dua hingga 150. Untuk $n = 2^k$, graf totalnya tidak terhubung, sehingga kedua indeks tidak didefinisikan dengan cara biasa.",
+          "importance": "Kedua rumus penelitian asal ternyata akibat langsung dari keteraturan dan diameter graf. Pengamatan ini menghemat banyak perhitungan, memperluas hasil ke seluruh $n$ genap dalam satu teorema, dan menunjukkan bahwa kedua indeks tidak membawa informasi baru pada graf reguler. Kontras dengan Arah 3 memperlihatkan kapan indeks berbasis derajat memang berguna.",
+          "minimum_output": "Bukti struktur $K_p \\square K_2$, lemma indeks pada graf reguler berdiameter dua, rumus $W$, $DD$, dan $\\operatorname{Gut}$ untuk semua $n$ genap bukan pangkat dua, serta verifikasi komputasi.",
+          "references": [
+            {
+              "title": "M. H. Shekarriz, M. H. Shirdareh Haghighi, H. Sharif (2019). On the Total Graph of a Finite Commutative Ring. arXiv:1911.00144.",
+              "url": "https://arxiv.org/abs/1911.00144"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-37380-P03",
-          "title": "Graf total $\\mathbb{Z}_n$ hampir reguler untuk semua $n$",
-          "proposal": "Pemeriksaan komputasional menunjukkan bahwa derajat titik graf total $\\mathbb{Z}_n$ hanya bernilai $|Z(\\mathbb{Z}_n)| - 1$ atau $|Z(\\mathbb{Z}_n)|$, menurut apakah $2x$ termasuk $Z(\\mathbb{Z}_n)$. Buktikan sebaran derajat ini, tentukan $n$ yang membuat grafnya terhubung dan berdiameter dua, lalu turunkan indeks jarak derajat dan indeks Gutman untuk semua $n$ tersebut.",
-          "importance": "Kasus $\\mathbb{Z}_{2p}$ dan $\\mathbb{Z}_{3p}$ menjadi akibat dari satu teorema. Hasil ini sekaligus menggantikan arah pengembangan untuk $\\mathbb{Z}_{3p}$ dengan rumus yang berlaku untuk seluruh keluarga.",
-          "minimum_output": "Bukti sebaran derajat graf total $\\mathbb{Z}_n$, karakterisasi keterhubungan dan diameter, dan rumus kedua indeks untuk semua $n$ yang memenuhi.",
+          "title": "Indeks jarak-derajat graf total $\\mathbb{Z}_n$ berorde ganjil dengan dua kelas derajat",
+          "proposal": "Derajat titik $x$ pada graf total $\\mathbb{Z}_n$ adalah $|Z(\\mathbb{Z}_n)| - 1$ bila $2x \\in Z(\\mathbb{Z}_n)$ dan $|Z(\\mathbb{Z}_n)|$ bila tidak. Untuk $n$ genap semua titik masuk kelas pertama, dan kasus itu dibahas pada Arah 2. Untuk $n$ ganjil, $2$ adalah unit. Akibatnya pembagi nol berderajat $z - 1$ dan unit berderajat $z$, dengan $z = n - \\varphi(n)$. Graf terhubung dan berdiameter dua tepat ketika $n$ bukan pangkat prima. Pada diameter dua berlaku $DD = 4m(n-1) - M_1$ dan $\\operatorname{Gut} = 4m^2 - M_1 - M_2$, dengan $m$ banyak sisi serta $M_1$ dan $M_2$ indeks Zagreb pertama dan kedua. Jadi yang perlu dihitung hanyalah banyak sisi di antara kedua kelas derajat. Banyak sisi antara pembagi nol dan unit adalah $\\varphi(n)\\,t(n)$, dengan $t(n)$ banyak $x$ sehingga $x$ dan $x+1$ keduanya pembagi nol. Inklusi-eksklusi dan teorema sisa Cina memberi $t(n) = n - 2\\varphi(n) + n\\prod_{p \\mid n}(1 - 2/p)$. Buktikan langkah-langkah ini, lalu tulis $W$, $DD$, dan $\\operatorname{Gut}$ dalam $n$, $\\varphi(n)$, dan $t(n)$. Sebagai contoh, $n = 15$ memberi $z = 7$, $t(15) = 2$, $m = 49$, $W = 161$, $DD = 2100$, dan $\\operatorname{Gut} = 6840$. Rumus ini cocok dengan perhitungan langsung untuk semua $n$ ganjil bukan pangkat prima hingga 150.",
+          "importance": "Kasus $\\mathbb{Z}_{3p}$ dan seluruh $n$ ganjil bukan pangkat prima menjadi akibat satu teorema. Berbeda dengan Arah 2, graf di sini tidak reguler, sehingga indeks jarak-derajat dan indeks Gutman membawa informasi yang tidak termuat dalam indeks Wiener. Teknik reduksi ke indeks Zagreb dapat dipakai ulang untuk indeks lain pada graf berdiameter dua.",
+          "minimum_output": "Bukti sebaran derajat dan rumus $t(n)$, banyak sisi pada setiap pasangan kelas derajat, rumus tertutup $W$, $DD$, dan $\\operatorname{Gut}$ untuk semua $n$ ganjil bukan pangkat prima, serta verifikasi komputasi.",
+          "references": [
+            {
+              "title": "M. H. Shekarriz, M. H. Shirdareh Haghighi, H. Sharif (2019). On the Total Graph of a Finite Commutative Ring. arXiv:1911.00144.",
+              "url": "https://arxiv.org/abs/1911.00144"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-37380-P04",
-          "title": "Spektrum graf total sebagai graf Cayley penjumlahan",
-          "proposal": "Graf total $\\mathbb{Z}_n$ menghubungkan $x$ dan $y$ jika $x + y$ termasuk himpunan $Z(\\mathbb{Z}_n)$, sehingga merupakan graf Cayley penjumlahan. Nilai eigen graf seperti ini dapat dinyatakan melalui jumlah karakter $\\sum_{s \\in Z} e^{2\\pi i ks/n}$. Pada $\\mathbb{Z}_{2p}$, setiap $2x$ termasuk $Z(\\mathbb{Z}_{2p})$, sehingga penghapusan loop hanya menggeser semua nilai eigen sebesar satu. Turunkan spektrum graf total $\\mathbb{Z}_{2p}$ dengan cara ini, lalu hitung energi graf dan bandingkan dengan indeks berbasis jarak.",
-          "importance": "Pandangan graf Cayley penjumlahan menghubungkan graf total dengan analisis Fourier pada grup siklik. Spektrum memberi informasi yang tidak ditangkap oleh indeks jarak, terutama pada graf reguler yang indeks jaraknya trivial.",
-          "minimum_output": "Uraian teori nilai eigen graf Cayley penjumlahan, spektrum dan energi graf total $\\mathbb{Z}_{2p}$ beserta bukti, dan verifikasi numerik.",
+          "title": "Graf total $\\mathbb{Z}_n$ berorde genap sebagai komplemen graf Cayley unit",
+          "proposal": "Graf Cayley unit $X_n$ menghubungkan $x$ dan $y$ bila $x - y$ unit. Komplemennya menghubungkan $x$ dan $y$ bila $x - y$ pembagi nol. Untuk $n$ genap, definisikan $f(x) = x$ untuk $x$ genap dan $f(x) = -x$ untuk $x$ ganjil. Pemetaan ini memenuhi $x + y \\in Z(\\mathbb{Z}_n)$ jika dan hanya jika $f(x) - f(y) \\in Z(\\mathbb{Z}_n)$. Alasannya, dua unsur berparitas sama selalu memiliki jumlah dan selisih genap. Untuk paritas berbeda, $f(x) - f(y) = \\pm(x + y)$. Jadi graf total $\\mathbb{Z}_n$ isomorfik dengan komplemen $X_n$. Hasil ini kasus khusus teorema Shekarriz dkk. tentang isomorfisme graf total dengan komplemen graf Cayley unit pada ring hingga, sehingga dipakai sebagai bekal. Isi utama arah ini adalah memindahkan sifat $X_n$ yang sudah dikenal. Karena $X_n$ graf sirkulan, nilai eigennya adalah jumlah Ramanujan $c_n(k) = \\mu(n/g)\\varphi(n)/\\varphi(n/g)$ dengan $g = \\gcd(k,n)$. Akibatnya spektrum graf total $\\mathbb{Z}_n$ untuk $n$ genap adalah $n - 1 - \\varphi(n)$ dan $-1 - c_n(k)$ untuk $1 \\le k \\le n-1$. Untuk $n = 2p$ diperoleh nilai eigen $p$, $p - 2$, $0$ sebanyak $p-1$ kali, dan $-2$ sebanyak $p-1$ kali, sehingga energinya $4p - 4$. Turunkan rumus energi untuk keluarga $n = 2p^k$ dan $n = 2pq$. Pindahkan pula bilangan klik, bilangan kebebasan, dan bilangan kromatik dari $X_n$, lalu cocokkan dengan hasil umum Aalipour dan Akbari.",
+          "importance": "Satu isomorfisme sederhana membuat pengetahuan tentang graf Cayley unit, yaitu graf sirkulan yang sudah banyak dikaji, tersedia untuk graf total. Spektrum yang tadinya harus dihitung kasus demi kasus menjadi rumus tertutup untuk semua $n$ genap. Arah ini juga menjelaskan mengapa kasus ganjil pada Arah 1 berbeda: untuk $n$ ganjil graf total tidak reguler, sehingga tidak mungkin isomorfik dengan komplemen $X_n$ yang reguler.",
+          "minimum_output": "Bukti isomorfisme melalui $f$, uraian nilai eigen graf sirkulan dan jumlah Ramanujan, spektrum graf total $\\mathbb{Z}_n$ untuk semua $n$ genap, rumus energi untuk $n = 2p$, $2p^k$, dan $2pq$, serta verifikasi numerik.",
+          "references": [
+            {
+              "title": "M. H. Shekarriz, M. H. Shirdareh Haghighi, H. Sharif (2019). On the Total Graph of a Finite Commutative Ring. arXiv:1911.00144.",
+              "url": "https://arxiv.org/abs/1911.00144"
+            },
+            {
+              "title": "W. Klotz, T. Sander (2007). Some Properties of Unitary Cayley Graphs. The Electronic Journal of Combinatorics 14, R45.",
+              "url": "https://doi.org/10.37236/963"
+            },
+            {
+              "title": "G. Aalipour, S. Akbari (2013). Application of some combinatorial arrays in coloring of total graph of a commutative ring. arXiv:1305.4315.",
+              "url": "https://arxiv.org/abs/1305.4315"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-36987",
