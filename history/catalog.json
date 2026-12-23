@@ -3334,39 +3334,51 @@
       "extensions": [
         {
           "id": "RB-43046-P01",
-          "title": "Bagaimana himpunan pembangkit memengaruhi jarak pada digraf Cayley?",
-          "proposal": "Pilih satu grup dihedral berukuran kecil sampai menengah, lalu bandingkan beberapa himpunan pembangkit yang menghasilkan digraf terhubung kuat. Ukur sebaran jarak dan eksentrisitasnya. Pastikan konvensi jarak berarah sudah jelas sebelum menghitung indeks.",
-          "importance": "Rumus jumlah jarak eksentrik bergantung pada himpunan pembangkit yang dipilih. Membandingkan beberapa pilihan menunjukkan seberapa besar struktur digraf ditentukan oleh pembangkitnya.",
-          "minimum_output": "Tabel jarak dan eksentrisitas untuk beberapa himpunan pembangkit, serta perbandingan indeksnya.",
+          "title": "Klasifikasi himpunan pembangkit dua unsur dan pembangkit yang meminimumkan indeks",
+          "proposal": "Setiap automorfisme $\\varphi$ dari grup $G$ memetakan $\\operatorname{Cay}(G,S)$ secara isomorf ke $\\operatorname{Cay}(G,\\varphi(S))$. Automorfisme $D_{2n}$ berbentuk $r \\mapsto r^u$, $s \\mapsto sr^v$ dengan $\\gcd(u,n) = 1$. Buktikan bahwa untuk $n \\ge 3$ setiap himpunan pembangkit dua unsur berbentuk $\\{r^a, sr^b\\}$ dengan $\\gcd(a,n) = 1$ atau $\\{sr^a, sr^b\\}$ dengan $\\gcd(a-b,n) = 1$. Akibatnya hanya ada dua digraf Cayley dua pembangkit sampai isomorfisme: $\\operatorname{Cay}(D_{2n},\\{r,s\\})$ dari penelitian asal dan siklus $C_{2n}$ dari dua refleksi. Siklus $C_{2n}$ memiliki $e = n$ dan $D = n^2$ di setiap titik, sehingga indeksnya $2n^4$, sedangkan rumus asal bernilai sekitar $n^4/2$. Lanjutkan ke himpunan pembangkit tiga unsur: enumerasi kelas automorfismenya untuk $n$ kecil, tentukan pembangkit yang meminimumkan $e(1)\\,D(1)$, lalu rumuskan dugaan untuk subkeluarga $\\{s, r, r^a\\}$. Komputasi awal untuk $3 \\le n \\le 12$ menunjukkan tepat dua kelas dua unsur dengan $\\{r,s\\}$ sebagai peminimum. Banyak kelas tiga unsur berturut-turut 3, 6, 5, 14, 8, 15, 12, 21, 12, 31, dan peminimumnya berganti menurut $n$.",
+          "importance": "Rumus penelitian asal hanya berlaku untuk satu pilihan pembangkit. Klasifikasi ini menjawab apakah pilihan itu kebetulan atau optimal: di antara pembangkit dua unsur, $\\{r,s\\}$ memberi indeks terkecil. Siklus $C_{2n}$ memberi diameter $n$, yang menurut András dkk. sama dengan diameter Cayley berarah terbesar $D_{2n}$ setidaknya untuk $3 \\le n \\le 21$. Pertanyaan pembangkit tiga unsur mengubah soal dari perhitungan satu graf menjadi optimasi atas satu keluarga digraf.",
+          "minimum_output": "Bukti klasifikasi dua kelas beserta indeks kedua digrafnya, tabel kelas automorfisme pembangkit tiga unsur dan nilai minimum $e(1)\\,D(1)$ untuk $3 \\le n \\le 12$, serta satu dugaan yang didukung data.",
+          "references": [
+            {
+              "title": "R. András, K. Cziszter, M. Domokos, dan I. Szőllősi (2024), The directed Cayley diameter and the Davenport constant, arXiv:2401.04607",
+              "url": "https://arxiv.org/abs/2401.04607"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-43046-P02",
           "title": "Ketransitifan titik digraf Cayley menyederhanakan perhitungan",
-          "proposal": "Setiap digraf Cayley bersifat transitif titik: perkalian kiri dengan unsur grup adalah automorfisme. Akibatnya, semua titik memiliki eksentrisitas dan jumlah jarak yang sama, sehingga indeks jumlah jarak eksentrik sama dengan $|G| \\cdot e(1) \\cdot D(1)$. Buktikan hal ini, hitung sebaran panjang kata setiap unsur $D_{2n}$ terhadap himpunan pembangkit yang dipakai, lalu turunkan ulang rumus penelitian asal dari sebaran tersebut.",
-          "importance": "Perhitungan untuk semua titik direduksi menjadi perhitungan dari identitas saja. Pendekatan ini dapat langsung dipakai untuk semua indeks jarak pada semua digraf Cayley, sehingga hasilnya jauh lebih umum daripada rumus untuk satu keluarga.",
-          "minimum_output": "Bukti ketransitifan titik dan akibatnya pada indeks, sebaran panjang kata unsur $D_{2n}$, dan penurunan ulang rumus penelitian asal.",
+          "proposal": "Setiap digraf Cayley bersifat transitif titik karena perkalian kiri dengan unsur grup adalah automorfisme. Akibatnya semua titik memiliki eksentrisitas dan jumlah jarak yang sama, sehingga indeks jumlah jarak eksentrik sama dengan $|G| \\cdot e(1) \\cdot D(1)$. Untuk $S = \\{r, s\\}$, buktikan $d(1, r^k) = \\min(k,\\, n+2-k)$ untuk $1 \\le k \\le n-1$ dan $d(1, r^k s) = \\min(k,\\, n-k) + 1$ untuk $0 \\le k \\le n-1$. Jalan yang lebih pendek ke $r^k$ memakai identitas $s r^j s = r^{-j}$. Bagian yang perlu dibuktikan dengan cermat adalah batas bawahnya: tidak ada kata yang lebih pendek. Akibatnya $e(1) = \\lfloor n/2 \\rfloor + 1$, sedangkan $D(1) = (n+5)(n-1)/2$ untuk $n$ ganjil dan $D(1) = (n^2+4n-4)/2$ untuk $n$ genap. Hasil kali $2n\\,e(1)\\,D(1)$ tepat memberi kedua rumus penelitian asal. Rumus jarak dan kedua rumus indeks sudah dicocokkan dengan perhitungan langsung untuk $3 \\le n \\le 15$.",
+          "importance": "Perhitungan untuk semua titik direduksi menjadi perhitungan dari identitas saja, dan rumus asal yang terbagi menurut paritas $n$ diturunkan ulang dari dua rumus jarak yang sederhana. Pendekatan ini berlaku untuk semua indeks jarak pada semua digraf Cayley, sehingga menjadi bekal bagi Arah 1, Arah 3, dan Arah 4.",
+          "minimum_output": "Bukti ketransitifan titik dan akibatnya pada indeks, bukti kedua rumus jarak dari identitas termasuk batas bawahnya, rumus $e(1)$ dan $D(1)$, serta penurunan ulang rumus penelitian asal.",
+          "references": [
+            {
+              "title": "Y. Alizadeh dan S. Klavžar (2020), On the difference between the eccentric connectivity index and eccentric distance sum of graphs, arXiv:2005.02635",
+              "url": "https://arxiv.org/abs/2005.02635"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-43046-P03",
-          "title": "Jarak tidak simetris pada digraf Cayley",
-          "proposal": "Pada digraf Cayley dengan himpunan pembangkit yang tidak tertutup terhadap invers, jarak dari $x$ ke $y$ dapat berbeda dari jarak $y$ ke $x$. Ukur ketaksimetrisan jarak pada $\\operatorname{Cay}(D_{2n})$, bandingkan indeks-indeks jarak digraf dengan graf Cayley tak berarah dari pembangkit yang ditutup terhadap invers, dan jelaskan selisihnya melalui struktur grup.",
-          "importance": "Arah sisi adalah ciri utama digraf, tetapi sering diabaikan ketika indeks dihitung. Perbandingan ini menunjukkan seberapa besar pengaruh arah dan memberi contoh konkret graf dengan jarak tidak simetris.",
-          "minimum_output": "Matriks jarak digraf dan graf tak berarah untuk beberapa $n$, ukuran ketaksimetrisan, dan perbandingan indeks jumlah jarak eksentrik keduanya.",
+          "title": "Jarak tidak simetris pada digraf Cayley dan perbandingannya dengan graf prisma",
+          "proposal": "Pada digraf Cayley berlaku $d(x,y) = d(1, x^{-1}y)$, sehingga jarak tidak simetris tepat ketika $d(1,g) \\ne d(1,g^{-1})$ dengan $g = x^{-1}y$. Refleksi adalah involusi, sehingga ketaksimetrisan hanya dapat muncul pada rotasi. Dengan rumus jarak pada Arah 2, buktikan bahwa $d(x,y) \\ne d(y,x)$ tepat ketika $x^{-1}y$ adalah rotasi selain $1$ dan $r^{n/2}$, sehingga banyak pasangan terurut yang tidak simetris adalah $4n\\lfloor (n-1)/2 \\rfloor$. Bandingkan dengan graf Cayley tak berarah $\\operatorname{Cay}(D_{2n},\\{r, r^{-1}, s\\})$, yaitu graf prisma $C_n \\square K_2$. Eksentrisitas keduanya sama, yaitu $\\lfloor n/2 \\rfloor + 1$. Jumlah jarak graf prisma adalah $2\\lfloor n^2/4 \\rfloor + n$, tepat $n-2$ lebih kecil daripada digrafnya. Akibatnya selisih indeks jumlah jarak eksentrik keduanya adalah $2n(\\lfloor n/2 \\rfloor + 1)(n-2)$. Semua klaim ini sudah dicocokkan secara komputasional untuk $3 \\le n \\le 15$.",
+          "importance": "Arah sisi adalah ciri utama digraf, tetapi sering diabaikan ketika indeks dihitung. Hasil ini memisahkan sumbangan arah sisi dari sumbangan struktur grup: seluruh selisih indeks berasal dari $n-2$ satuan jarak pada rotasi. Hasilnya juga memberi contoh lengkap digraf dengan jarak tidak simetris yang dapat dihitung tangan, dan tekniknya berlaku untuk digraf Cayley lain dengan pembangkit yang tidak tertutup terhadap invers.",
+          "minimum_output": "Bukti karakterisasi pasangan tidak simetris beserta banyaknya, rumus jumlah jarak dan indeks graf prisma $C_n \\square K_2$, rumus selisih indeks, dan verifikasi komputasional.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-43046-P04",
@@ -3381,7 +3393,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-36928",
