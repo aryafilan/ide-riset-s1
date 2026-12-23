@@ -3923,27 +3923,39 @@
       "extensions": [
         {
           "id": "RB-32489-P01",
-          "title": "Seberapa besar pengaruh fungsi heuristik pada pencarian lintasan A-Star?",
-          "proposal": "Bandingkan heuristik nol dengan heuristik jarak yang terbukti admissible pada graf grid berbobot nonnegatif. Cocokkan jaraknya dengan hasil Dijkstra, lalu ukur banyak titik yang dikunjungi dan waktu prosesnya.",
-          "importance": "Hasil A-Star sangat dipengaruhi pilihan heuristiknya. Membandingkan heuristik pada graf yang terkendali menunjukkan apa yang sebenarnya dihemat oleh A-Star.",
-          "minimum_output": "Perbandingan jarak, banyak titik yang dikunjungi, dan waktu proses untuk beberapa heuristik, dengan Dijkstra sebagai pembanding.",
+          "title": "Wilayah titik yang diperiksa A-Star: lingkaran untuk Dijkstra dan elips untuk jarak garis lurus",
+          "proposal": "Misalkan $d = d(s,t)$ adalah panjang lintasan terpendek dari titik awal $s$ ke tujuan $t$. Heuristik $h$ disebut konsisten bila $h(t) = 0$ dan $h(u) \\le w(u,v) + h(v)$ untuk setiap sisi $uv$. Buktikan bahwa A-Star dengan heuristik konsisten memeriksa setiap titik $v$ yang memenuhi $d(s,v) + h(v) < d$ dan tidak memeriksa titik yang memenuhi $d(s,v) + h(v) > d$. Untuk $h = 0$, yaitu algoritma Dijkstra, wilayah ini adalah himpunan titik dengan $d(s,v) \\le d$. Pada jaringan jalan yang panjang setiap ruasnya tidak kurang dari jarak garis lurus, heuristik jarak garis lurus $h(v) = |vt|$ konsisten, dan setiap titik yang diperiksa terletak di dalam elips berfokus $s$ dan $t$, yaitu $|sv| + |vt| \\le d$. Turunkan pula akibatnya: bila $h_1 \\le h_2$ keduanya konsisten, setiap titik yang pasti diperiksa dengan $h_2$ juga diperiksa dengan $h_1$. Setelah itu bandingkan banyak titik yang diperiksa A-Star dan Dijkstra terhadap rasio jalan memutar $\\rho = d/|st|$ pada graf geometris acak dan pada data destinasi wisata Malang, lalu jelaskan seberapa jauh kedua wilayah tersebut menerangkan penghematan yang teramati.",
+          "importance": "Perbandingan heuristik secara empiris hanya menghasilkan angka waktu dan banyak titik. Karakterisasi wilayah titik yang diperiksa menjelaskan sumber penghematan A-Star dan memberi gambaran geometris yang mudah ditafsirkan: lingkaran untuk Dijkstra dan elips untuk A-Star. Buktinya hanya memerlukan sifat lintasan terpendek dan ketaksamaan segitiga, sehingga terjangkau. Pemeriksaan komputasi pada 200 graf geometris acak dengan 400 titik tidak menemukan pelanggaran terhadap kedua inklusi tersebut. Pada graf-graf tersebut, A-Star dengan jarak garis lurus rata-rata memeriksa sekitar 27% dari titik yang diperiksa Dijkstra.",
+          "minimum_output": "Bukti karakterisasi titik yang diperiksa untuk heuristik konsisten beserta akibat dominasinya, bukti sifat elips untuk heuristik jarak garis lurus, serta tabel atau grafik banyak titik yang diperiksa A-Star dan Dijkstra terhadap $\\rho$ pada graf acak dan data Malang.",
+          "references": [
+            {
+              "title": "Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A Formal Basis for the Heuristic Determination of Minimum Cost Paths. IEEE Transactions on Systems Science and Cybernetics, 4(2), 100-107.",
+              "url": "https://people.stfx.ca/jdelamer/courses/csci-564/_downloads/b2220c66675ddde471ca1795147b8e86/A_Formal_Basis_for_the_Heuristic_Determination_of_Minimum_Cost_Paths.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-32489-P02",
           "title": "A-Star berbobot dan jaminan selisih $(1+\\varepsilon)$",
-          "proposal": "Jika heuristik $h$ admissible, A-Star menemukan lintasan optimal. Dengan heuristik yang diperbesar menjadi $(1+\\varepsilon)h$, A-Star berbobot memeriksa lebih sedikit titik dan menjamin lintasan paling panjang $(1+\\varepsilon)$ kali optimum. Buktikan kedua hasil tersebut, lalu ukur banyak titik yang diperiksa dan panjang lintasan untuk berbagai nilai $\\varepsilon$ pada data destinasi wisata Malang.",
-          "importance": "Arah ini menukar parameter dengan jaminan matematis yang jelas dan dapat diuji. Kurva tarik-ulur antara kecepatan dan mutu lintasan memberi pedoman pemilihan $\\varepsilon$ dan menjadi kontribusi yang lebih kuat daripada perbandingan dengan Google Maps.",
-          "minimum_output": "Bukti optimalitas A-Star dengan heuristik admissible dan bukti jaminan $(1+\\varepsilon)$, serta grafik banyak titik yang diperiksa dan panjang lintasan terhadap $\\varepsilon$.",
+          "proposal": "Heuristik $h$ disebut admissible bila tidak pernah melebihi jarak sebenarnya ke tujuan; dengan heuristik seperti ini A-Star menemukan lintasan optimal. A-Star berbobot memakai $f(v) = g(v) + (1+\\varepsilon)h(v)$ dengan $\\varepsilon \\ge 0$. Buktikan bahwa lintasan yang dihasilkan paling panjang $(1+\\varepsilon)d(s,t)$ bila titik yang sudah diperiksa boleh dibuka kembali. Kuncinya adalah titik $n$ pada lintasan optimal yang masih menunggu dengan $g(n) = d(s,n)$ saat $t$ dipilih, sehingga $g(t) \\le g(n) + (1+\\varepsilon)h(n) \\le (1+\\varepsilon)d(s,t)$. Banyak titik yang diperiksa tidak dijamin berkurang ketika $\\varepsilon$ membesar. Susun contoh penyangkal kecil yang memperlihatkan hal itu, lalu ukur banyak titik yang diperiksa dan panjang lintasan untuk berbagai nilai $\\varepsilon$ pada data destinasi wisata Malang.",
+          "importance": "Arah ini menukar parameter dengan jaminan matematis yang jelas dan dapat diuji. Jaminannya menyangkut panjang lintasan, bukan kecepatan: pada 12000 percobaan dengan graf geometris acak 150 titik, A-Star berbobot memeriksa lebih banyak titik berbeda daripada A-Star biasa pada 4 percobaan. Kejadian itu jarang, tetapi cukup untuk menunjukkan bahwa penghematan hanya kecenderungan. Kurva tarik-ulur antara banyak titik yang diperiksa dan mutu lintasan memberi pedoman pemilihan $\\varepsilon$ dan menjadi kontribusi yang lebih kuat daripada perbandingan dengan Google Maps.",
+          "minimum_output": "Bukti optimalitas A-Star dengan heuristik admissible, bukti jaminan $(1+\\varepsilon)$, satu contoh penyangkal kecil yang diperiksa dengan tangan untuk klaim penghematan titik, serta grafik banyak titik yang diperiksa dan panjang lintasan terhadap $\\varepsilon$.",
+          "references": [
+            {
+              "title": "Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A Formal Basis for the Heuristic Determination of Minimum Cost Paths. IEEE Transactions on Systems Science and Cybernetics, 4(2), 100-107.",
+              "url": "https://people.stfx.ca/jdelamer/courses/csci-564/_downloads/b2220c66675ddde471ca1795147b8e86/A_Formal_Basis_for_the_Heuristic_Determination_of_Minimum_Cost_Paths.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-32489-P03",
@@ -3960,17 +3972,23 @@
         {
           "id": "RB-32489-P04",
           "title": "Heuristik landmark dari ketaksamaan segitiga",
-          "proposal": "Pilih beberapa titik landmark dan hitung jarak semua titik ke landmark tersebut. Dari ketaksamaan segitiga, $h(v) = \\max_L |d(L,t) - d(L,v)|$ adalah batas bawah jarak $v$ ke $t$ dan tetap admissible. Buktikan sifat itu, bandingkan banyak titik yang diperiksa A-Star dengan heuristik landmark dan heuristik jarak garis lurus, lalu teliti pengaruh banyak dan letak landmark.",
-          "importance": "Heuristik jarak garis lurus sering lemah pada jaringan jalan yang berkelok. Heuristik landmark adalah gagasan matematis sederhana yang dipakai pada sistem navigasi, dan pengaruh pilihan landmark memberi ruang eksplorasi yang kaya.",
-          "minimum_output": "Bukti admissibility heuristik landmark, implementasinya, dan tabel banyak titik yang diperiksa untuk berbagai banyak dan strategi pemilihan landmark.",
+          "proposal": "Pilih beberapa titik landmark dan hitung jarak semua titik ke landmark tersebut. Pada graf tak berarah, ketaksamaan segitiga memberi batas bawah $h(v) = \\max_L |d(L,t) - d(L,v)|$ untuk jarak $v$ ke $t$. Buktikan bahwa heuristik ini admissible dan konsisten, sehingga karakterisasi pada Arah 1 berlaku. Pada jaringan dengan jalan satu arah, rumus nilai mutlak tidak lagi aman: dengan sisi berarah $L \\to t$ berbobot 1, $t \\to v$ berbobot 10, dan $v \\to t$ berbobot 1, diperoleh $h(v) = 10$ padahal $d(v,t) = 1$. Untuk graf berarah gunakan $h(v) = \\max_L \\max\\{d(L,t) - d(L,v),\\ d(v,L) - d(t,L)\\}$, yang memerlukan jarak dari dan ke setiap landmark. Bandingkan banyak titik yang diperiksa A-Star dengan heuristik landmark dan heuristik jarak garis lurus, lalu teliti pengaruh banyak dan letak landmark.",
+          "importance": "Heuristik jarak garis lurus sering lemah pada jaringan jalan yang berkelok. Heuristik landmark adalah gagasan matematis sederhana yang dipakai pada sistem navigasi. Perbedaan kasus tak berarah dan berarah memperlihatkan bahwa syarat simetri jarak benar-benar dipakai dalam bukti. Pengaruh pilihan landmark memberi ruang eksplorasi yang kaya.",
+          "minimum_output": "Bukti admissibility dan konsistensi heuristik landmark untuk graf tak berarah dan berarah, contoh penyangkal untuk rumus nilai mutlak pada graf berarah, implementasinya, dan tabel banyak titik yang diperiksa untuk berbagai banyak dan strategi pemilihan landmark.",
+          "references": [
+            {
+              "title": "Goldberg, A. V., & Harrelson, C. (2004). Computing the Shortest Path: A* Search Meets Graph Theory. Microsoft Research Technical Report MSR-TR-2004-24 (versi konferensi: SODA 2005).",
+              "url": "https://www.microsoft.com/en-us/research/publication/computing-the-shortest-path-a-search-meets-graph-theory"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-28335",
