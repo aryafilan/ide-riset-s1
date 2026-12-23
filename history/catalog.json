@@ -1623,7 +1623,7 @@
       "summary": "Bagaimana bentuk pelabelan $L(2,1)$ pada graf koprima dari grup bilangan bulat modulo $m$, dan berapa label terbesar yang paling kecil yang mungkin?",
       "object": "Graf koprima dari grup $\\mathbb{Z}_m$; penelitian ini bersifat teoretis tanpa data empiris.",
       "method": "Menentukan bentuk graf koprima $\\mathbb{Z}_m$, lalu memberi label pada titik-titiknya mengikuti aturan $L(2,1)$: titik bertetangga berbeda label sedikitnya 2, dan titik berjarak dua berbeda sedikitnya 1.",
-      "result": "Diperoleh rumus nilai $\\lambda_{2,1}$ untuk keluarga graf yang dikaji. Penulisan modulus pada abstrak berbeda antara versi bahasa Indonesia dan Inggris, jadi rumus persisnya perlu dicek di naskah lengkap.",
+      "result": "Diperoleh $\\lambda_{2,1} = 2p^2$ untuk graf koprima $\\mathbb{Z}_{2p^2}$ dengan $p$ prima. Artikel hasil penelitian ini memastikan bahwa keluarga yang dikaji adalah $m = 2p^2$. Identitas diberi label 0, dan batas bawah diperoleh dari graf bintang $K_{1,2p^2-1}$ yang termuat di dalamnya.",
       "tags": [
         "pelabelan L(2,1)",
         "graf koprima",
@@ -1636,54 +1636,88 @@
       "extensions": [
         {
           "id": "RB-65932-P01",
-          "title": "Pelabelan $L(2,1)$ graf koprima untuk bentuk modulus yang lebih umum",
-          "proposal": "Tetapkan dulu keluarga modulus yang benar-benar dikaji di naskah. Lalu pilih bentuk lain, misalnya $m = pq$ atau $m = p^k$, hitung $\\lambda_{2,1}$ untuk nilai kecil dengan pencarian komputasi, dan cari pola yang dapat dibuktikan dengan batas bawah dan konstruksi pelabelan.",
-          "importance": "Graf koprima strukturnya ditentukan oleh faktor prima $m$. Melihat bagaimana $\\lambda_{2,1}$ berubah ketika faktorisasi $m$ berubah memberi pemahaman yang lebih utuh daripada satu keluarga saja.",
-          "minimum_output": "Nilai $\\lambda_{2,1}$ untuk beberapa $m$ kecil, dugaan pola, dan bukti (batas bawah dan konstruksi) untuk satu keluarga modulus.",
+          "title": "Pelabelan $L(2,1)$ graf koprima grup tak siklik dan peran graf prima grup",
+          "proposal": "Untuk grup siklik, persoalannya tuntas: $\\lambda_{2,1}$ graf koprima $\\mathbb{Z}_m$ sama dengan $m$ untuk setiap $m \\ge 2$ (lihat Arah 2). Pada grup tak siklik, nilai ini dapat lebih besar daripada banyaknya titik. Sebagai contoh, graf koprima grup simetri $S_3$ memiliki 6 titik, tetapi $\\lambda_{2,1} = 7$. Penyebabnya, $S_3$ tidak memuat unsur berorde 6 yang menjembatani unsur berorde 2 dan unsur berorde 3. Untuk grup $G$ berorde $N$, misalkan $t(G)$ adalah banyaknya komponen graf prima grup (graf Gruenberg-Kegel), yaitu graf pada pembagi prima $N$ dengan $p$ dan $q$ bertetangga bila $G$ memuat unsur berorde $pq$. Buktikan batas bawah $\\lambda_{2,1} \\ge N + t(G) - 1$, lalu uji kapan kesamaan berlaku pada grup dihedral $D_n$, grup quaternion diperumum, serta $A_4$, $S_4$, dan $A_5$.",
+          "importance": "Arah ini mengubah pertanyaan dari menghitung satu keluarga graf menjadi mengaitkan bilangan pelabelan dengan struktur grup. Batas bawahnya mengikuti dari teorema Georges-Mauro-Whittlesey dan teorema Cauchy: komponen komplemen graf koprima tanpa identitas berpadanan dengan komponen graf prima grup. Kesamaan berlaku bila setiap komponen itu memiliki lintasan Hamilton, sehingga pertanyaan terbukanya adalah grup mana yang memenuhi syarat ini. Hasil awal menunjukkan pola yang jelas: $\\lambda_{2,1} = 2n$ untuk $D_n$ dengan $n$ genap dan $2n+1$ untuk $n$ ganjil.",
+          "minimum_output": "Bukti batas bawah $N + t(G) - 1$, rumus $\\lambda_{2,1}$ graf koprima $D_n$ beserta bukti untuk $n$ genap dan ganjil, nilai untuk beberapa grup kecil lain, dan tabel komputasi yang menguji dugaan kesamaan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "Georges, J. P., Mauro, D. W., & Whittlesey, M. A. (1994). Relating path coverings to vertex labellings with a condition at distance two. Discrete Mathematics, 135",
+              "url": "https://doi.org/10.1016/0012-365X(93)E0098-O"
+            },
+            {
+              "title": "Ma, X. L., Wei, H. Q., & Yang, L. Y. (2014). The coprime graph of a group. International Journal of Group Theory, 3(3), 13–23",
+              "url": "https://doaj.org/article/620006d1b8974aa99926f2c3f1bba78b"
+            },
+            {
+              "title": "Lu, C., & Zhou, Q. (2012). Path covering number and $L(2,1)$-labeling number of graphs. arXiv:1204.2306",
+              "url": "https://arxiv.org/abs/1204.2306"
+            }
+          ]
         },
         {
           "id": "RB-65932-P02",
-          "title": "Bilangan $\\lambda_{2,1}$ melalui bilangan penutup lintasan komplemen",
-          "proposal": "Untuk sembarang graf $G$ dengan $N$ titik, berlaku $\\lambda_{2,1}(G) \\le N - 1$ jika dan hanya jika komplemen $\\overline{G}$ memiliki lintasan Hamilton. Jika $\\overline{G}$ memerlukan $c \\ge 2$ lintasan untuk menutup semua titiknya, berlaku $\\lambda_{2,1}(G) = N + c - 2$. Gunakan teorema ini pada graf koprima $\\mathbb{Z}_m$: tentukan struktur komplemennya menurut orde unsur dan hitung bilangan penutup lintasannya.",
-          "importance": "Teorema tersebut mengubah masalah pelabelan yang sulit menjadi masalah penutupan lintasan pada komplemen, yang strukturnya jelas untuk graf koprima. Hasilnya dapat berupa rumus untuk semua $m$, bukan hanya keluarga modulus tertentu.",
-          "minimum_output": "Uraian teorema dan buktinya, struktur komplemen graf koprima $\\mathbb{Z}_m$, rumus bilangan penutup lintasan, dan rumus $\\lambda_{2,1}$ yang dihasilkan.",
+          "title": "Rumus $\\lambda_{2,1} = m$ untuk semua modulus dan banyaknya pelabelan optimal",
+          "proposal": "Pada graf koprima, identitas bertetangga dengan semua titik, sehingga $\\lambda_{2,1} \\ge m$ dan identitas menjadi titik terasing pada komplemen. Teorema Georges-Mauro-Whittlesey lalu memberi $\\lambda_{2,1} = m + c - 1$, dengan $c$ bilangan penutup lintasan komplemen setelah identitas dibuang. Pada komplemen, unsur tak nol dikelompokkan menurut ordenya, dan dua unsur bertetangga bila ordenya berbagi faktor prima. Kelas orde diurutkan menurut faktor prima terkecilnya, dan kelompok $p_i$ disambung ke kelompok $p_{i+1}$ melalui kelas orde $p_i p_{i+1}$. Urutan ini memberi lintasan Hamilton, sehingga $c = 1$ dan $\\lambda_{2,1} = m$ untuk setiap $m \\ge 2$. Pertanyaan berikutnya adalah banyaknya pelabelan optimal. Pada setiap pelabelan optimal, identitas berlabel 0 atau $m$, dan urutan label titik lainnya membentuk lintasan Hamilton berarah pada komplemen. Sebagai contoh, untuk $m = p^k$ komplemennya graf lengkap sehingga banyaknya $2(m-1)!$. Tentukan rumus banyaknya untuk $m = pq$, $m = 2p^2$, dan bentuk $m$ lain.",
+          "importance": "Rumus $\\lambda_{2,1} = m$ menjadikan hasil penelitian asal untuk $m = 2p^2$ kasus khusus dari rumus yang berlaku untuk semua $m$. Banyaknya pelabelan optimal mengukur keleluasaan, yaitu banyaknya cara menetapkan frekuensi dengan rentang minimum. Penghitungannya menjadi soal kombinatorika yang konkret: menghitung susunan blok klik dengan larangan bertetangga antarblok tertentu. Hasilnya berupa rumus tertutup yang berparameter.",
+          "minimum_output": "Bukti $\\lambda_{2,1} = m$ untuk semua $m \\ge 2$, bukti bahwa identitas selalu berlabel 0 atau $m$ pada pelabelan optimal, rumus banyaknya pelabelan optimal untuk $m = p^k$ dan satu keluarga lain ($m = pq$ atau $m = 2p^2$), serta pencocokan dengan enumerasi komputer untuk $m$ kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "Georges, J. P., Mauro, D. W., & Whittlesey, M. A. (1994). Relating path coverings to vertex labellings with a condition at distance two. Discrete Mathematics, 135",
+              "url": "https://doi.org/10.1016/0012-365X(93)E0098-O"
+            },
+            {
+              "title": "Lu, C., & Zhou, Q. (2012). Path covering number and $L(2,1)$-labeling number of graphs. arXiv:1204.2306",
+              "url": "https://arxiv.org/abs/1204.2306"
+            },
+            {
+              "title": "Kamila, S. N., & Jauhari, M. N. (2024). Rumus Umum Pelabelan $L(2,1)$ pada Graf Koprima Grup Bilangan Bulat Modulo $m$. Jurnal Riset Mahasiswa Matematika, 3(6), 274–280",
+              "url": "https://doi.org/10.18860/jrmm.v3i6.28426"
+            }
+          ]
         },
         {
           "id": "RB-65932-P03",
-          "title": "Verifikasi dan koreksi rumus dengan pencarian eksak",
-          "proposal": "Penulisan modulus pada abstrak penelitian asal tidak konsisten. Hitung $\\lambda_{2,1}$ graf koprima $\\mathbb{Z}_m$ secara eksak untuk $m \\le 30$ dengan backtracking atau pemrograman bilangan bulat, lalu bandingkan dengan rumus penelitian asal untuk setiap tafsiran modulus yang mungkin.",
-          "importance": "Rumus yang tidak dapat dipastikan tidak dapat dipakai atau dikembangkan. Verifikasi eksak memastikan dasar yang benar dan sering menemukan kasus kecil yang menyimpang dari pola umum.",
-          "minimum_output": "Program penghitung $\\lambda_{2,1}$ eksak, tabel nilai untuk $m \\le 30$, dan kesimpulan tentang tafsiran rumus yang benar.",
+          "title": "Verifikasi rumus dengan pencarian eksak",
+          "proposal": "Artikel penelitian asal menetapkan keluarga yang dikaji, yaitu $m = 2p^2$, dengan hasil $\\lambda_{2,1} = 2p^2$. Hitung $\\lambda_{2,1}$ graf koprima $\\mathbb{Z}_m$ secara eksak untuk $m \\le 30$ dengan backtracking atau pemrograman bilangan bulat. Bandingkan hasilnya dengan rumus penelitian asal dan dengan rumus umum $\\lambda_{2,1} = m$ pada Arah 2.",
+          "importance": "Pencarian eksak memberi pemeriksaan yang tidak bergantung pada bukti. Program yang sama juga menjadi alat uji bagi dugaan pada Arah 1 dan Arah 4.",
+          "minimum_output": "Program penghitung $\\lambda_{2,1}$ eksak, tabel nilai untuk $m \\le 30$, dan pencocokan dengan rumus penelitian asal serta rumus umum.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "Kamila, S. N., & Jauhari, M. N. (2024). Rumus Umum Pelabelan $L(2,1)$ pada Graf Koprima Grup Bilangan Bulat Modulo $m$. Jurnal Riset Mahasiswa Matematika, 3(6), 274–280",
+              "url": "https://doi.org/10.18860/jrmm.v3i6.28426"
+            }
+          ]
         },
         {
           "id": "RB-65932-P04",
           "title": "Pelabelan $L(h,k)$ untuk berbagai pasangan $(h,k)$",
-          "proposal": "Perluas pelabelan $L(2,1)$ menjadi $L(h,k)$, yaitu titik bertetangga berselisih label paling sedikit $h$ dan titik berjarak dua berselisih paling sedikit $k$. Graf koprima memiliki titik universal, yaitu identitas, sehingga diameternya paling besar dua. Tentukan $\\lambda_{h,k}$ untuk beberapa pasangan seperti $(1,1)$, $(3,1)$, dan $(2,2)$, lalu cari pola umumnya sebagai fungsi $h$ dan $k$.",
-          "importance": "Eksplorasi parameter ini memberi keluarga hasil baru dengan alat yang sama. Pasangan $(1,1)$ terkait dengan pewarnaan kuadrat graf, sehingga hasilnya menghubungkan pelabelan dengan pewarnaan.",
-          "minimum_output": "Nilai $\\lambda_{h,k}$ untuk beberapa pasangan $(h,k)$ dan keluarga modulus, beserta bukti batas bawah dan konstruksi pelabelan yang mencapainya.",
+          "proposal": "Perluas pelabelan $L(2,1)$ menjadi $L(h,k)$, yaitu titik bertetangga berselisih label paling sedikit $h$ dan titik berjarak dua berselisih paling sedikit $k$. Untuk $h \\ge k$, argumen pada Arah 2 langsung memberi $\\lambda_{h,k} = h + (m-2)k$ untuk setiap $m \\ge 2$. Kasus yang menarik adalah $k > h$, misalnya $(h,k) = (1,2)$ dan $(1,3)$. Pada kasus ini, titik yang bertetangga justru boleh berlabel berdekatan, sehingga yang menentukan adalah lintasan pada graf koprima itu sendiri, bukan pada komplemennya. Untuk $m \\ge 3$ pangkat prima, graf koprima berupa bintang dan $\\lambda_{1,2} = 2(m-2)$. Untuk $m = 6$ dan $m = 10$, nilainya berturut-turut 6 dan 14, lebih kecil daripada $2(m-2)$, karena unsur berorde $p$ dan unsur berorde $q$ saling bertetangga. Tentukan $\\lambda_{1,2}$ dan $\\lambda_{1,3}$ untuk $m = pq$, lalu cari pola umumnya sebagai fungsi $k$.",
+          "importance": "Kasus $h \\ge k$ ternyata langsung, sedangkan kasus $k > h$ membalik peran graf dan komplemennya. Nilainya bergantung pada cara menyusun unsur berorde koprima secara berselang, sehingga memerlukan argumen baru yang tetap terjangkau.",
+          "minimum_output": "Bukti rumus untuk $h \\ge k$, nilai $\\lambda_{1,2}$ dan $\\lambda_{1,3}$ untuk $m$ pangkat prima dan $m = pq$ beserta bukti batas bawah dan konstruksi pelabelan, serta tabel komputasi untuk $m$ kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-70760",
