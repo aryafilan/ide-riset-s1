@@ -429,54 +429,76 @@
       "extensions": [
         {
           "id": "RB-82412-P01",
-          "title": "Pewarnaan graf pembagi nol modul untuk keluarga modulus lain",
-          "proposal": "Pakai definisi ketetanggaan yang sama dengan naskah aslinya, lalu pilih satu keluarga modulus yang belum dibahas. Enumerasi graf-graf kecilnya, uji batas bawah dari clique, dan susun pewarnaannya. Pastikan dulu bahwa keluarga tersebut memang belum dibahas di naskah.",
-          "importance": "Rumus bilangan kromatik sudah ada untuk tiga keluarga modul. Keluarga lain dapat memperlihatkan apakah pola bipartit dan graf lengkap tetap muncul atau ada bentuk baru.",
-          "minimum_output": "Bentuk graf dan bilangan kromatik untuk satu keluarga modulus baru beserta bukti (batas bawah dari clique dan konstruksi pewarnaan).",
+          "title": "Graf pembagi nol modul pada grup abelian hingga yang tidak siklik",
+          "proposal": "Pada modul siklik $\\mathbb{Z}_n$ atas $\\mathbb{Z}$, syarat $u \\in \\mathrm{ann}(v)M$ setara dengan $uv \\equiv 0 \\pmod{n}$. Akibatnya, graf pada penelitian asal sama dengan graf pembagi nol ring $\\Gamma(\\mathbb{Z}_n)$. Struktur modul baru berperan pada modul yang tidak siklik, yaitu grup abelian hingga $M = \\mathbb{Z}_{n_1} \\oplus \\cdots \\oplus \\mathbb{Z}_{n_k}$. Di sini $\\mathrm{ann}(v) = o(v)\\mathbb{Z}$ dengan $o(v)$ orde aditif $v$, sehingga $u$ dan $v$ bertetangga jika dan hanya jika $u \\in o(v)M$ atau $v \\in o(u)M$. Untuk prima $p$, misalkan $o_p(v)$ eksponen $p$ pada $o(v)$ dan $h_p(u)$ bilangan $k$ terbesar sehingga komponen-$p$ dari $u$ termuat di $p^k M$. Buktikan kriteria berikut: $u$ dan $v$ bertetangga jika dan hanya jika $h_p(u) \\ge o_p(v)$ untuk semua $p$, atau $h_p(v) \\ge o_p(u)$ untuk semua $p$. Gunakan kriteria ini untuk menentukan bentuk graf dan bilangan kromatik keluarga berparameter, mulai dari $\\mathbb{Z}_{p^2}^k$ dan $\\mathbb{Z}_p^k \\oplus \\mathbb{Z}_{p^2}$, lalu $\\mathbb{Z}_{p^a} \\oplus \\mathbb{Z}_{p^b}$. Pertanyaan utamanya: apakah bilangan kromatik selalu sama dengan bilangan klik, seperti pada dugaan Beck untuk ring? Pemeriksaan komputasional menunjukkan bahwa kriteria di atas berlaku untuk semua grup abelian berorde paling banyak 100. Grafnya kosong tepat untuk grup abelian elementer $\\mathbb{Z}_p^k$. Kriteria itu juga memberi $\\Gamma(\\mathbb{Z}_{p^2}^k) \\cong K_{p^k - 1}$, dan $\\Gamma(\\mathbb{Z}_p^k \\oplus \\mathbb{Z}_{p^2})$ berupa graf split lengkap: klik $K_{p-1}$ pada $pM \\setminus \\{0\\}$ yang terhubung penuh ke himpunan bebas berukuran $p^{k+1} - p$. Kesamaan $\\chi = \\omega$ berlaku untuk semua grup abelian tidak siklik berorde paling banyak 128.",
+          "importance": "Hasil penelitian asal sebenarnya hasil tentang ring $\\mathbb{Z}_n$, karena ketiga modulnya siklik. Grup abelian tidak siklik adalah tempat definisi modul menghasilkan objek yang benar-benar baru. Kriteria tinggi dan orde mengubah pertanyaan pewarnaan menjadi soal kombinatorika bilangan bulat yang rapi, dengan keluarga berparameter yang dapat dibuktikan. Naghipour (2017) memperkenalkan graf ini tanpa membahas pewarnaan, sehingga pertanyaan $\\chi = \\omega$ untuk modul tetap terbuka pada tingkat yang terjangkau.",
+          "minimum_output": "Bukti kesetaraan definisi modul dan ring pada $\\mathbb{Z}_n$, bukti kriteria tinggi dan orde, bentuk graf dan bilangan kromatik keluarga $\\mathbb{Z}_{p^2}^k$ dan $\\mathbb{Z}_p^k \\oplus \\mathbb{Z}_{p^2}$ beserta bukti, serta tabel $\\omega$ dan $\\chi$ untuk semua grup abelian tidak siklik berorde paling banyak 64.",
+          "references": [
+            {
+              "title": "Naghipour, A. R. (2017). The zero-divisor graph of a module. Journal of Algebraic Systems, 4(2), 155–171.",
+              "url": "https://doi.org/10.22044/jas.2017.858"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-82412-P02",
-          "title": "Bilangan kromatik sama dengan bilangan klik untuk semua $\\mathbb{Z}_n$",
-          "proposal": "Dugaan Beck menyatakan bahwa bilangan kromatik graf pembagi nol sama dengan bilangan kliknya. Kelompokkan titik graf pembagi nol $\\mathbb{Z}_n$ menurut $\\gcd(x, n)$, tentukan kelas mana yang membentuk klik dan pasangan kelas mana yang saling terhubung penuh, lalu bangun pewarnaan eksplisit dengan banyak warna sama dengan ukuran klik terbesar. Bandingkan hasilnya dengan graf pembagi nol modul pada penelitian asal.",
-          "importance": "Hasil untuk tiga keluarga modulus dapat diganti satu teorema untuk semua $n$, dengan rumus $\\chi = \\omega$ yang dinyatakan melalui faktorisasi prima $n$. Arah ini juga mengenalkan dugaan Beck, salah satu pertanyaan pendiri kajian graf pembagi nol.",
-          "minimum_output": "Deskripsi kelas titik dan ketetanggaannya, rumus $\\omega$ dalam faktorisasi $n$, pewarnaan eksplisit beserta bukti, dan verifikasi komputasional untuk $n \\le 200$.",
+          "title": "Rumus bilangan klik dan pewarnaan eksplisit $\\Gamma(\\mathbb{Z}_n)$ untuk semua $n$",
+          "proposal": "Beck (1988) telah menunjukkan bahwa bilangan kromatik graf pembagi nol $\\mathbb{Z}_n$ sama dengan bilangan kliknya. Hasil ini menjadi bekal, bukan temuan. Arah ini menurunkan rumus eksplisit dan pewarnaan konkret dengan bukti yang lengkap dan elementer. Untuk $n = p_1^{a_1} \\cdots p_k^{a_k}$ komposit, misalkan $t$ banyaknya indeks $i$ dengan $a_i$ ganjil. Pemeriksaan komputasional untuk semua $n$ komposit dengan $6 \\le n \\le 400$ menunjukkan $$\\omega(\\Gamma(\\mathbb{Z}_n)) = \\prod_{i=1}^{k} p_i^{\\lfloor a_i/2 \\rfloor} + t - 1.$$ Klik sebesar itu dibangun sebagai berikut. Misalkan $m = \\prod_i p_i^{\\lceil a_i/2 \\rceil}$. Klik tersebut terdiri atas semua kelipatan tak nol dari $m$ ditambah $y_i = n / p_i^{(a_i+1)/2}$ untuk setiap $i$ dengan $a_i$ ganjil. Bagian yang lebih sulit adalah batas atas: susun pewarnaan dengan banyak warna sama dengan rumus di atas, dengan mengelompokkan titik menurut $\\gcd(x, n)$.",
+          "importance": "Tiga hasil penelitian asal menjadi akibat langsung dari satu rumus. Untuk $\\mathbb{Z}_{pq}$ rumus memberi $1 + 2 - 1 = 2$, untuk $\\mathbb{Z}_{p^2}$ memberi $p - 1$, dan untuk $\\mathbb{Z}_{4p}$ memberi $2 + 1 - 1 = 2$. Bukti yang hanya memakai keterbagian dan faktorisasi prima memperlihatkan mengapa dugaan Beck berlaku pada $\\mathbb{Z}_n$, padahal dugaan itu gagal untuk ring umum.",
+          "minimum_output": "Bukti rumus $\\omega$ melalui konstruksi klik, pewarnaan eksplisit dengan $\\omega$ warna beserta bukti kelayakannya, verifikasi komputasional untuk $n \\le 400$, dan penurunan ketiga hasil penelitian asal sebagai akibat.",
+          "references": [
+            {
+              "title": "Tian, Y. dan Wei, Q. (2015). Remarks on the zero-divisor graph of a commutative ring. arXiv:1501.05704.",
+              "url": "https://arxiv.org/abs/1501.05704"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-82412-P03",
-          "title": "Definisi graf pembagi nol modul yang berbeda pada modul yang sama",
-          "proposal": "Literatur memuat beberapa definisi graf pembagi nol untuk modul atas ring, yang berbeda pada himpunan titik maupun syarat ketetanggaan. Terapkan beberapa definisi pada modul $\\mathbb{Z}_{pq}$, $\\mathbb{Z}_{p^2}$, dan $\\mathbb{Z}_{4p}$ atas $\\mathbb{Z}$. Tentukan kapan grafnya isomorfik, kapan tidak, dan sifat mana (keterhubungan, diameter, bilangan kromatik) yang bergantung pada definisi.",
-          "importance": "Hasil penelitian asal hanya bermakna untuk satu definisi. Perbandingan antardefinisi menunjukkan apakah hasil tersebut mencerminkan struktur modul atau hanya pilihan definisi, dan memperjelas hubungan graf modul dengan graf ring.",
-          "minimum_output": "Ringkasan definisi yang dibandingkan, graf ketiga modul untuk setiap definisi, dan tabel sifat yang sama dan yang berbeda beserta buktinya.",
+          "title": "Dua definisi graf pembagi nol modul: kapan sama dan seberapa berbeda",
+          "proposal": "Naghipour (2017) menghubungkan $u$ dan $v$ bila $u \\in \\mathrm{ann}(v)M$ atau $v \\in \\mathrm{ann}(u)M$. Safaeeyan, Baziar, dan Momtahan (2014) menghubungkan $x$ dan $y$ bila $x(yR : M) = 0$ atau $y(xR : M) = 0$, dengan $(yR : M) = \\{r \\in R : rM \\subseteq Ry\\}$. Pada modul siklik $\\mathbb{Z}_n$ atas $\\mathbb{Z}$, kedua definisi menghasilkan $\\Gamma(\\mathbb{Z}_n)$ (Proposisi 1.2 pada makalah Safaeeyan dkk. dan lemma pada Arah 1). Jadi ketiga hasil penelitian asal tidak bergantung pada pilihan definisi. Pada grup abelian tidak siklik, kedua graf berbeda jauh. Contohnya, $\\mathbb{Z}_p \\oplus \\mathbb{Z}_p$ menghasilkan graf kosong menurut Naghipour, tetapi $K_{p^2 - 1}$ menurut Safaeeyan dkk. Untuk $M = \\mathbb{Z}_{d_1} \\oplus \\cdots \\oplus \\mathbb{Z}_{d_k}$ dengan $d_1 \\mid d_2 \\mid \\cdots \\mid d_k$, kerjakan tiga hal. Pertama, buktikan bahwa graf Naghipour selalu subgraf graf Safaeeyan dkk. Petunjuknya: jika $u = o(v)w$ dan $r \\in (\\mathbb{Z}v : M)$, maka $rw \\in \\mathbb{Z}v$, sehingga $ru = o(v)(rw) = 0$. Kedua, tentukan $(\\mathbb{Z}v : M)$ secara eksplisit. Ketiga, buktikan dugaan bahwa graf Safaeeyan dkk. lengkap jika dan hanya jika $d_{k-1} = d_k$. Pemeriksaan komputasional untuk semua grup abelian tidak siklik berorde paling banyak 81 menunjukkan bahwa inklusinya selalu sejati, himpunan titik graf Safaeeyan dkk. selalu $M \\setminus \\{0\\}$, dugaan kelengkapan di atas benar, dan $\\chi = \\omega$ berlaku untuk kedua graf.",
+          "importance": "Arah ini menjawab apakah hasil pewarnaan mencerminkan struktur modul atau hanya pilihan definisi. Jawabannya bergantung pada siklik tidaknya modul. Pada grup tidak siklik, perbedaannya besar: $\\mathbb{Z}_3 \\oplus \\mathbb{Z}_9$ berbilangan kromatik 3 menurut Naghipour dan 9 menurut Safaeeyan dkk. Lemma inklusi dan kriteria kelengkapan merupakan hasil struktural yang terjangkau dengan teori grup abelian hingga.",
+          "minimum_output": "Bukti kesamaan kedua definisi pada $\\mathbb{Z}_n$, bukti lemma inklusi, rumus $(\\mathbb{Z}v : M)$, bukti kriteria kelengkapan setidaknya untuk $k = 2$, dan tabel perbandingan banyak sisi, $\\omega$, dan $\\chi$ kedua graf untuk grup abelian tidak siklik berorde paling banyak 64.",
+          "references": [
+            {
+              "title": "Naghipour, A. R. (2017). The zero-divisor graph of a module. Journal of Algebraic Systems, 4(2), 155–171.",
+              "url": "https://doi.org/10.22044/jas.2017.858"
+            },
+            {
+              "title": "Safaeeyan, S., Baziar, M., dan Momtahan, E. (2014). A generalization of the zero-divisor graph for modules. Journal of the Korean Mathematical Society, 51(1), 87–98.",
+              "url": "https://doi.org/10.4134/JKMS.2014.51.1.087"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-82412-P04",
-          "title": "Pewarnaan sisi dan kelas Vizing",
-          "proposal": "Teorema Vizing menyatakan bahwa indeks kromatik sisi suatu graf sama dengan $\\Delta$ atau $\\Delta + 1$. Graf bipartit selalu berada di kelas pertama, sedangkan graf lengkap $K_m$ berada di kelas pertama jika dan hanya jika $m$ genap. Tentukan kelas Vizing graf pembagi nol untuk ketiga keluarga modul, lalu untuk keluarga $\\mathbb{Z}_n$ yang lebih luas, dengan konstruksi pewarnaan sisi atau argumen banyak sisi.",
-          "importance": "Penelitian asal hanya menentukan pewarnaan titik. Pewarnaan sisi mengajukan pertanyaan yang secara matematis lebih halus, karena jawabannya bergantung pada paritas dan struktur kelas titik, tetapi tetap dapat dikerjakan dengan alat teori graf dasar.",
-          "minimum_output": "Indeks kromatik sisi untuk ketiga keluarga beserta bukti, dan tabel kelas Vizing untuk graf pembagi nol $\\mathbb{Z}_n$ hingga batas yang dihitung.",
+          "title": "Pewarnaan sisi dan kelas Vizing graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$",
+          "proposal": "Teorema Vizing menyatakan bahwa indeks kromatik sisi suatu graf sama dengan $\\Delta$ atau $\\Delta + 1$. Untuk ketiga keluarga penelitian asal, jawabannya langsung: graf bipartit selalu kelas pertama, dan $K_{p-1}$ dengan $p$ ganjil berorde genap sehingga juga kelas pertama. Pertanyaan yang sebenarnya adalah $\\Gamma(\\mathbb{Z}_n)$ untuk semua $n$. Misalkan $p$ prima terkecil yang membagi $n$. Titik berderajat maksimum adalah $p - 1$ kelipatan tak nol dari $n/p$ (terverifikasi untuk $n \\le 1000$). Titik-titik itu saling bertetangga jika $p^2 \\mid n$ dan tidak bertetangga jika $p^2 \\nmid n$. Teorema Fournier menyatakan bahwa graf yang titik berderajat maksimumnya membangun hutan termasuk kelas pertama. Akibatnya, $\\Gamma(\\mathbb{Z}_n)$ kelas pertama kecuali mungkin bila $n$ ganjil, $p \\ge 5$, dan $p^2 \\mid n$, karena di sana titik berderajat maksimum membentuk $K_{p-1}$. Buktikan bagian yang dapat diturunkan dari teorema Fournier, lalu kerjakan kasus sisanya dengan konstruksi pewarnaan sisi eksplisit, mulai dari $n = p^3$ dan $n = p^2 q$.",
+          "importance": "Arah ini mengajukan pertanyaan pewarnaan yang berbeda jenis dari pewarnaan titik. Jawabannya bergantung pada letak titik berderajat maksimum, yang ditentukan oleh prima terkecil dan pangkatnya. Pemeriksaan dengan SAT solver menunjukkan bahwa semua $n$ komposit hingga 120 yang grafnya memiliki sisi termasuk kelas pertama, demikian pula semua kasus pengecualian hingga 425 ($n = 25, 49, 121, 125, 169, 175, 275, 289, 325, 343, 361, 425$). Jadi ada dugaan yang kuat dan sebagian besar buktinya sudah tersedia dari teorema yang dikenal.",
+          "minimum_output": "Bukti letak titik berderajat maksimum, bukti kelas pertama untuk semua $n$ di luar kasus pengecualian melalui teorema Fournier, pewarnaan sisi eksplisit untuk satu keluarga pengecualian (misalnya $n = p^3$), dan tabel verifikasi komputasional.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-75675",
