@@ -3222,27 +3222,39 @@
       "extensions": [
         {
           "id": "RB-43342-P01",
-          "title": "Graf equal square pada grup dihedral",
-          "proposal": "Terapkan definisi equal square yang sama pada grup dihedral $D_{2n}$. Tentukan kelas unsur yang kuadratnya sama, buktikan bentuk grafnya (gabungan graf lengkap atau bentuk lain), lalu bandingkan struktur dan indeks Zagreb-nya dengan hasil pada $Q_{4n}$.",
-          "importance": "Grup dihedral dan grup quaternion diperumum sama-sama berorde genap dengan subgrup siklik besar, tetapi perilaku kuadrat unsurnya berbeda. Perbandingan ini memperlihatkan bagaimana struktur grup menentukan bentuk graf.",
-          "minimum_output": "Teorema bentuk graf equal square $D_{2n}$, rumus indeks Zagreb, dan perbandingan dengan $Q_{4n}$.",
+          "title": "Grup berorde sama dengan indeks Zagreb graf equal square terkecil dan terbesar",
+          "proposal": "Penelitian asal menghitung indeks Zagreb untuk satu keluarga grup. Arah ini membalik pertanyaannya: di antara semua grup berorde $N$ yang sama, grup mana yang memberi $M_1$ terkecil dan terbesar? Untuk $N$ ganjil, pemetaan $x \\mapsto x^2$ bijektif, sehingga grafnya tanpa sisi dan $M_1 = 0$. Untuk $N$ genap, tulis $N = 2^a m$ dengan $m$ ganjil dan $q = 2^{a-1}$. Dugaan batas bawahnya adalah $M_1 \\ge N$, dengan kesamaan tepat bila $G \\cong \\mathbb{Z}_{2^a} \\times H$ untuk suatu grup $H$ berorde ganjil. Pada grup ini setiap serat berukuran dua. Dugaan batas atasnya adalah $M_1 \\le q(m+1)\\left(q(m+1)-1\\right)^2 + (m-1)q(q-1)^2$. Kesamaan diduga tercapai tepat pada grup dihedral diperumum $\\mathrm{Dih}(B) = B \\rtimes \\mathbb{Z}_2$ dengan $B = \\mathbb{Z}_2^{a-1} \\times A$ dan $A$ abelian berorde $m$, yaitu grup yang unsur di luar $B$ semuanya involusi. Pemeriksaan dengan pustaka SmallGroups pada GAP atas semua grup berorde genap $N \\le 100$ tidak menemukan contoh penyangkal bagi kedua dugaan maupun bagi kasus kesamaannya. Langkah pertama adalah kasus abelian. Di sana pemetaan kuadrat merupakan homomorfisme, serat-seratnya merupakan koset dari $\\{x : x^2 = e\\}$, dan $M_1 = N(2^r - 1)^2$ bila subgrup itu berorde $2^r$. Langkah berikutnya adalah membandingkan $D_{4n}$ dan $Q_{4n}$, yang berorde sama: untuk $n$ ganjil, $D_{4n}$ mencapai batas atas, sedangkan $Q_{4n}$ tidak. Setelah itu dugaan umum dibuktikan atau dibantah.",
+          "importance": "Pertanyaan ekstremal mengubah kumpulan rumus per keluarga menjadi peringkat: struktur grup apa yang membuat banyak unsur berbagi kuadrat yang sama. Jawabannya menghubungkan indeks graf dengan subgrup Sylow-2, banyak involusi, dan grup dihedral diperumum. Kasus abelian dapat dibuktikan dengan teori grup dasar, sedangkan kasus umum memberi dugaan yang sudah teruji pada ratusan grup.",
+          "minimum_output": "Bukti batas bawah beserta kasus kesamaannya untuk grup abelian, nilai $M_1$ grup dihedral diperumum yang mencapai batas atas, perbandingan $M_1$ pada $D_{4n}$ dan $Q_{4n}$, tabel $M_1$ terkecil dan terbesar untuk setiap orde genap kecil, serta bukti atau contoh penyangkal untuk dugaan umum.",
+          "references": [
+            {
+              "title": "Rehman, Farid, Tariq, Bonyah, Ali (2022): Equal-Square Graphs Associated with Finite Groups, Journal of Mathematics",
+              "url": "https://doi.org/10.1155/2022/9244325"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-43342-P02",
           "title": "Graf equal square selalu gabungan klik",
-          "proposal": "Relasi $x^2 = y^2$ adalah relasi ekuivalensi, sehingga graf equal square setiap grup adalah gabungan saling lepas graf lengkap, satu untuk setiap serat pemetaan $x \\mapsto x^2$. Jika serat-seratnya berukuran $s_1, \\dots, s_r$, maka $M_1 = \\sum_i s_i (s_i - 1)^2$ dan $M_2 = \\sum_i \\binom{s_i}{2}(s_i - 1)^2$. Buktikan hal ini, turunkan ulang rumus penelitian asal dari ukuran serat $Q_{4n}$, dan terapkan pada grup dihedral, grup siklik, dan grup simetri kecil.",
+          "proposal": "Relasi $x^2 = y^2$ adalah relasi ekuivalensi, sehingga graf equal square setiap grup adalah gabungan saling lepas graf lengkap, satu untuk setiap serat pemetaan $x \\mapsto x^2$. Ukuran serat di atas $g$ sama dengan banyak akar kuadrat $g$. Jika serat-seratnya berukuran $s_1, \\dots, s_r$, maka $M_1 = \\sum_i s_i (s_i - 1)^2$ dan $M_2 = \\sum_i \\binom{s_i}{2}(s_i - 1)^2$. Pada $Q_{4n}$ dengan $n$ ganjil terdapat satu serat berukuran $2n$ dan $n$ serat berukuran $2$, sehingga $M_1 = 2n(2n-1)^2 + 2n$, sesuai hasil penelitian asal. Pada $Q_{4n}$ dengan $n$ genap terdapat satu serat berukuran $2n+2$ dan $n-1$ serat berukuran $2$. Pada $D_{2n}$ dengan $n$ ganjil terdapat satu serat berukuran $n+1$ dan $n-1$ serat berukuran $1$; dengan $n$ genap terdapat satu serat berukuran $n+2$ dan $n/2 - 1$ serat berukuran $2$. Buktikan struktur gabungan klik dan ukuran serat ini, turunkan ulang rumus penelitian asal, lalu terapkan pada grup siklik, grup abelian, dan grup simetri kecil.",
           "importance": "Teorema ini mengubah perhitungan indeks Zagreb menjadi penghitungan ukuran serat pemetaan kuadrat, yang merupakan pertanyaan teori grup yang jelas. Hasil untuk $Q_{4n}$ menjadi satu kasus dari rumus umum.",
-          "minimum_output": "Bukti struktur gabungan klik dan rumus $M_1$, $M_2$, ukuran serat untuk $Q_{4n}$ dan beberapa keluarga grup lain, serta verifikasi komputasional.",
+          "minimum_output": "Bukti struktur gabungan klik dan rumus $M_1$, $M_2$ dari ukuran serat, ukuran serat untuk $Q_{4n}$, $D_{2n}$, dan beberapa keluarga grup lain, serta verifikasi komputasional.",
+          "references": [
+            {
+              "title": "Rehman, Farid, Tariq, Bonyah, Ali (2022): Equal-Square Graphs Associated with Finite Groups, Journal of Mathematics",
+              "url": "https://doi.org/10.1155/2022/9244325"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-43342-P03",
@@ -3259,17 +3271,23 @@
         {
           "id": "RB-43342-P04",
           "title": "Grup berbeda dengan graf equal square yang sama",
-          "proposal": "Grup dihedral $D_8$ dan grup quaternion $Q_8$ sama-sama memiliki serat kuadrat berukuran $6$ dan $2$, sehingga graf equal square-nya isomorfik. Cari pasangan grup tak isomorfik lain dengan graf equal square yang sama di antara grup berorde kecil, dan tentukan ciri grup yang menentukan multihimpunan ukuran serat.",
+          "proposal": "Graf equal square ditentukan sepenuhnya oleh multihimpunan ukuran serat. Grup dihedral $D_8$ dan grup quaternion $Q_8$ sama-sama memiliki serat berukuran $6$ dan $2$, sehingga graf equal square-nya isomorfik. Contoh ini meluas ke keluarga tak hingga: untuk setiap $n$ genap, $D_{4n}$ dan $Q_{4n}$ sama-sama memiliki satu serat berukuran $2n+2$ dan $n-1$ serat berukuran $2$. Untuk $n$ ganjil kedua grafnya berbeda. Pemeriksaan dengan pustaka SmallGroups menunjukkan bahwa 14 grup berorde 16 hanya menghasilkan 8 graf equal square yang berbeda, dan 51 grup berorde 32 hanya 17. Buktikan keluarga pasangan $D_{4n}$ dan $Q_{4n}$, cari pasangan lain di antara grup berorde kecil, dan tentukan ciri grup yang menentukan multihimpunan ukuran serat.",
           "importance": "Jika dua grup berbeda menghasilkan graf yang sama, semua indeks graf tidak dapat membedakannya. Pertanyaan ini menunjukkan batas informasi yang terkandung dalam graf equal square dan menghubungkannya dengan banyak akar kuadrat unsur grup.",
-          "minimum_output": "Daftar pasangan grup tak isomorfik dengan graf equal square sama di antara grup berorde kecil, dan pembahasan ciri grup yang menentukan ukuran serat.",
+          "minimum_output": "Bukti bahwa graf equal square $D_{4n}$ dan $Q_{4n}$ isomorfik tepat untuk $n$ genap, daftar pasangan grup tak isomorfik dengan graf equal square sama di antara grup berorde kecil, dan pembahasan ciri grup yang menentukan ukuran serat.",
+          "references": [
+            {
+              "title": "Rehman, Farid, Tariq, Bonyah, Ali (2022): Equal-Square Graphs Associated with Finite Groups, Journal of Mathematics",
+              "url": "https://doi.org/10.1155/2022/9244325"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-43046",
