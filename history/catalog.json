@@ -3120,27 +3120,39 @@
       "extensions": [
         {
           "id": "RB-43223-P01",
-          "title": "Graf pangkat grup siklik dengan orde berfaktor lebih banyak",
-          "proposal": "Kaji graf pangkat $\\mathbb{Z}_n$ untuk $n = p^2$, $pq$, atau $2pq$. Tentukan kelas-kelas derajat titik dari struktur subgrup $\\mathbb{Z}_n$, lalu turunkan indeks Narumi–Katayama dan bandingkan dengan pola pada $\\mathbb{Z}_{2p}$.",
-          "importance": "Derajat titik pada graf pangkat ditentukan oleh orde unsur dan subgrup siklik. Mengamati $n$ dengan faktorisasi berbeda menunjukkan bagaimana struktur subgrup tercermin pada indeks.",
-          "minimum_output": "Klasifikasi derajat untuk keluarga $n$ yang dipilih, rumus indeks beserta bukti, dan verifikasi komputasi.",
+          "title": "Graf pangkat grup dihedral dan grup quaternion diperumum melalui subgrup siklik",
+          "proposal": "Pada grup dihedral $D_{2n}$, setiap refleksi $s$ hanya membangkitkan $\\{e, s\\}$. Akibatnya, di graf pangkat refleksi hanya bertetangga dengan identitas, sedangkan rotasi membentuk salinan graf pangkat $\\mathbb{Z}_n$ dengan identitas yang memperoleh $n$ tetangga tambahan. Pada grup quaternion diperumum $Q_{4n} = \\langle a, b \\mid a^{2n} = e,\\ b^2 = a^n,\\ b^{-1}ab = a^{-1} \\rangle$, setiap unsur $x$ di luar $\\langle a \\rangle$ berorde 4 dan membangkitkan $\\{e, x, a^n, x^{-1}\\}$, sehingga berderajat 3. Identitas dan $a^n$ masing-masing memperoleh $2n$ tetangga tambahan, sedangkan rotasi lain mempertahankan derajatnya di graf pangkat $\\mathbb{Z}_{2n}$. Buktikan kedua penguraian ini, lalu nyatakan indeks Narumi-Katayama graf pangkat $D_{2n}$ dan $Q_{4n}$ sebagai hasil kali derajat pada graf pangkat grup siklik, misalnya $NK(\\mathcal{P}(D_{2n})) = (2n-1) \\prod_{x \\in \\langle a \\rangle \\setminus \\{e\\}} \\deg_{\\mathcal{P}(\\mathbb{Z}_n)}(x)$. Turunkan bentuk tertutup untuk $n = p$ dan $n = 2p$. Terakhir, bandingkan nilai $\\ln NK$ untuk tiga grup berorde sama $4n$, yaitu $\\mathbb{Z}_{4n}$, $D_{4n}$, dan $Q_{4n}$.",
+          "importance": "Grup dihedral dan grup quaternion diperumum sering muncul pada riwayat bimbingan ini, tetapi selama ini dikaji melalui graf lain seperti graf komutatif, graf invers, dan graf konjugasi. Penguraian melalui subgrup siklik terbesar mengubah masalah grup tak komutatif menjadi masalah grup siklik, sehingga rumus berbasis pembagi pada Arah 2 dapat dipakai ulang. Perbandingan tiga grup berorde sama memperlihatkan seberapa besar sifat tak komutatif menurunkan indeks.",
+          "minimum_output": "Bukti penguraian derajat untuk $D_{2n}$ dan $Q_{4n}$, rumus indeks untuk $n = p$ dan $n = 2p$, tabel $\\ln NK$ ketiga grup berorde $4n$ untuk $n \\le 50$, dan verifikasi komputasi. Penguraian kedua grup sudah dicocokkan secara komputasi untuk $2 \\le n \\le 12$.",
+          "references": [
+            {
+              "title": "Peter J. Cameron dan Sayyed Heidar Jafari (2020), On the connectivity and independence number of power graphs of groups, Graphs and Combinatorics",
+              "url": "https://arxiv.org/abs/1910.06721"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-43223-P02",
           "title": "Rumus indeks Narumi-Katayama graf pangkat untuk semua $n$",
-          "proposal": "Pada graf pangkat grup siklik $\\mathbb{Z}_n$, unsur berorde $d$ bertetangga dengan unsur yang ordenya membagi $d$ atau dibagi $d$. Akibatnya, derajat unsur berorde $d$ sama dengan $\\sum_{e \\mid d \\text{ atau } d \\mid e} \\varphi(e) - 1$, dan $NK = \\prod_{d \\mid n} \\bigl(\\deg_d\\bigr)^{\\varphi(d)}$. Buktikan rumus derajat ini, yang telah diverifikasi secara komputasional untuk beberapa $n$, lalu turunkan ulang kasus $\\mathbb{Z}_{2p}$ penelitian asal.",
-          "importance": "Satu rumus berbasis pembagi berlaku untuk semua $n$, termasuk $n$ dengan banyak faktor prima, sehingga hasil penelitian asal menjadi kasus khusus. Rumus derajat ini juga dapat dipakai untuk indeks berbasis derajat lain pada graf pangkat.",
-          "minimum_output": "Bukti rumus derajat graf pangkat $\\mathbb{Z}_n$, rumus $NK$ umum, dan verifikasi komputasional untuk $n \\le 500$.",
+          "proposal": "Pada graf pangkat grup siklik $\\mathbb{Z}_n$, unsur berorde $d$ bertetangga dengan unsur yang ordenya membagi $d$ atau dibagi $d$. Akibatnya, derajat unsur berorde $d$ sama dengan $\\deg_d = \\sum_{e \\mid d \\text{ atau } d \\mid e} \\varphi(e) - 1$, dan $NK = \\prod_{d \\mid n} \\bigl(\\deg_d\\bigr)^{\\varphi(d)}$. Rumus derajat ini sudah dicocokkan secara komputasi untuk semua $n \\le 200$. Buktikan rumus tersebut, lalu turunkan ulang kasus $\\mathbb{Z}_{2p}$ penelitian asal. Untuk $p \\ge 3$, unsur berorde 2 berderajat $p$, sehingga rumus umum memberi $NK(\\Gamma(\\mathbb{Z}_{2p})) = p\\,(2p-1)^p\\,(2p-2)^{p-1}$. Untuk $p = 2$, graf pangkat $\\mathbb{Z}_4$ adalah graf lengkap $K_4$ dengan $NK = 3^4 = 81$. Kedua nilai ini berbeda dari rumus yang tercatat pada ringkasan hasil, sehingga perlu dicocokkan dengan naskah asal.",
+          "importance": "Satu rumus berbasis pembagi berlaku untuk semua $n$, termasuk $n$ dengan banyak faktor prima, sehingga hasil penelitian asal menjadi kasus khusus. Penurunan ulang kasus $\\mathbb{Z}_{2p}$ sekaligus menjadi pemeriksaan atas hasil lama. Rumus derajat ini juga dapat dipakai untuk indeks berbasis derajat lain pada graf pangkat.",
+          "minimum_output": "Bukti rumus derajat graf pangkat $\\mathbb{Z}_n$, rumus $NK$ umum, rumus $\\mathbb{Z}_{2p}$ yang sudah dicocokkan dengan naskah asal, dan verifikasi komputasional untuk $n \\le 500$.",
+          "references": [
+            {
+              "title": "Peter J. Cameron dan Sayyed Heidar Jafari (2020), On the connectivity and independence number of power graphs of groups, Graphs and Combinatorics",
+              "url": "https://arxiv.org/abs/1910.06721"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-43223-P03",
@@ -3156,18 +3168,28 @@
         },
         {
           "id": "RB-43223-P04",
-          "title": "Graf pangkat sejati dan graf pangkat diperkuat",
-          "proposal": "Graf pangkat sejati diperoleh dengan menghapus semua titik universal, yaitu identitas dan pembangkit, sedangkan graf pangkat diperkuat menghubungkan dua unsur jika keduanya termuat dalam satu subgrup siklik. Tentukan indeks Narumi-Katayama kedua graf untuk $\\mathbb{Z}_n$, lalu bandingkan ketiga graf dari sisi keterhubungan dan nilai indeksnya.",
-          "importance": "Pada grup siklik, graf pangkat diperkuat menjadi lengkap, sedangkan graf pangkat sejati dapat tidak terhubung. Perbandingan ini menunjukkan bagaimana definisi ketetanggaan memengaruhi indeks dan memperjelas posisi graf pangkat di antara graf-graf grup lainnya.",
-          "minimum_output": "Definisi kedua varian, rumus indeks Narumi-Katayama untuk $\\mathbb{Z}_n$, dan pembahasan keterhubungan graf pangkat sejati.",
+          "title": "Graf pangkat tanpa titik dominan: keterhubungan, diameter, dan indeks Narumi-Katayama",
+          "proposal": "Titik dominan adalah titik yang bertetangga dengan semua titik lain. Untuk $n$ yang bukan pangkat prima, titik dominan graf pangkat $\\mathbb{Z}_n$ tepat identitas dan $\\varphi(n)$ pembangkit. Hapus titik-titik itu, lalu kaji graf sisanya. Sebagian literatur memakai istilah graf pangkat sejati untuk graf yang hanya kehilangan identitas, sehingga kedua definisi perlu dibedakan dengan jelas. Untuk $n = pq$ dengan $p \\ne q$ prima, graf sisa terdiri atas dua graf lengkap $K_{p-1}$ dan $K_{q-1}$. Akibatnya, indeksnya $(p-2)^{p-1}(q-2)^{q-1}$, dan bernilai nol bila $p = 2$ karena ada titik terasing. Komputasi untuk $n \\le 200$ menunjukkan bahwa untuk $n$ lain yang bukan pangkat prima, graf sisa terhubung dengan diameter tepat 3. Buktikan dugaan ini. Jarak 3 muncul misalnya pada $\\mathbb{Z}_{12}$ antara unsur berorde 4 dan unsur berorde 3, melalui unsur berorde 2 dan 6. Setiap derajat turun sebesar $1 + \\varphi(n)$, sehingga indeksnya $\\prod_{d \\mid n,\\ 1 < d < n} \\bigl(\\deg_d - 1 - \\varphi(n)\\bigr)^{\\varphi(d)}$ dengan $\\deg_d$ dari Arah 2. Graf pangkat diperkuat dari grup siklik adalah graf lengkap, sehingga hanya dipakai sebagai pembanding dengan nilai $(n-1)^n$.",
+          "importance": "Titik dominan tidak membawa informasi struktur karena bertetangga dengan semua titik. Setelah titik itu dihapus, graf pangkat memperlihatkan bagaimana subgrup siklik saling terkait, dan pertanyaannya berubah dari menghitung indeks menjadi mengkarakterisasi keterhubungan dan diameter. Bukti diameter memakai faktor persekutuan terbesar dan kelipatan persekutuan terkecil orde unsur, sehingga terjangkau dengan teori bilangan dasar.",
+          "minimum_output": "Bukti bahwa graf sisa takterhubung tepat ketika $n = pq$, bukti diameter 3 untuk $n$ lain yang bukan pangkat prima, rumus indeks graf sisa, dan verifikasi komputasi. Karakterisasi keterhubungan dan diameter sudah dicocokkan secara komputasi untuk $n \\le 200$.",
+          "references": [
+            {
+              "title": "Peter J. Cameron dan Sayyed Heidar Jafari (2020), On the connectivity and independence number of power graphs of groups, Graphs and Combinatorics",
+              "url": "https://arxiv.org/abs/1910.06721"
+            },
+            {
+              "title": "A. Doostabadi dan M. Farrokhi D. G., On the connectivity of proper power graphs of finite groups, arXiv:1401.6760",
+              "url": "https://arxiv.org/abs/1401.6760"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-43342",
