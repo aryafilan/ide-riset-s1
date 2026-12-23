@@ -4621,54 +4621,70 @@
       "extensions": [
         {
           "id": "RB-24604-P01",
-          "title": "Beberapa indeks jarak dari satu perhitungan pada graf konjugasi",
-          "proposal": "Komplemen graf konjugasi grup dihedral juga dikaji di penelitian lain dalam riwayat ini (eksentrisitas total dan indeks Ediz). Satukan perhitungan jarak dan eksentrisitas, lalu turunkan indeks Wiener dan indeks jumlah jarak eksentrik secara konsisten, serta periksa kecocokan semua rumus dengan komputasi.",
-          "importance": "Beberapa skripsi menghitung besaran dasar yang sama secara terpisah. Menyatukannya dapat menemukan inkonsistensi dan memberi gambaran utuh tentang graf ini.",
-          "minimum_output": "Tabel jarak dan eksentrisitas yang terverifikasi, rumus yang konsisten untuk beberapa indeks, dan catatan kecocokan dengan hasil terdahulu.",
+          "title": "Indeks jumlah jarak eksentrik dari dua indeks lain pada graf berdiameter dua",
+          "proposal": "Pada graf terhubung dengan diameter paling besar dua, setiap titik $v$ berjarak satu ke $\\deg(v)$ titik dan berjarak dua ke titik lainnya. Akibatnya, jumlah jarak titik itu adalah $D(v) = 2(N-1) - \\deg(v)$, dengan $N$ banyak titik. Dari sini diperoleh identitas $\\xi^d + \\xi^c = 2(N-1)\\,\\zeta$, dengan $\\xi^d$ indeks jumlah jarak eksentrik, $\\xi^c$ indeks konektivitas eksentrik, dan $\\zeta$ eksentrisitas total. Komplemen graf konjugasi berdiameter paling besar dua, dan penelitian RB-17522 telah menghitung $\\zeta$ dan $\\xi^c$ untuk $D_{2n}$. Buktikan identitas tersebut, turunkan $\\xi^d$ komplemen graf konjugasi $D_{2n}$ dari hasil RB-17522, lalu cocokkan dengan rumus pada naskah lengkap penelitian asal. Komputasi pada $3 \\le n \\le 12$ memberi $\\xi^d = 10n^2 - 6n - 1$ untuk $n$ ganjil dan $9n^2 - 8n - 2$ untuk $n$ genap. Terapkan identitas yang sama pada graf aljabar lain di riwayat ini yang berdiameter dua, misalnya graf non-komuting, dan periksa apakah rumus-rumus yang sudah diterbitkan saling konsisten.",
+          "importance": "Beberapa skripsi menghitung indeks yang berbeda pada graf yang sama secara terpisah. Identitas ini menunjukkan bahwa pada graf berdiameter dua, ketiga indeks eksentrik tidak saling bebas: satu indeks dapat diturunkan dari dua lainnya. Hasilnya berupa alat pemeriksa silang yang sederhana tetapi tegas, dan dapat menemukan kekeliruan pada rumus yang telah dilaporkan.",
+          "minimum_output": "Bukti identitas untuk graf berdiameter paling besar dua beserta contoh penyangkal untuk diameter tiga, rumus $\\xi^d$ komplemen graf konjugasi $D_{2n}$ yang diturunkan dari hasil RB-17522 dan dicocokkan dengan naskah asal, serta tabel pemeriksaan silang untuk sedikitnya satu keluarga graf aljabar lain dalam riwayat ini.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "Alizadeh, Y. dan Klavžar, S. (2020). On the difference between the eccentric connectivity index and eccentric distance sum of graphs. arXiv:2005.02635",
+              "url": "https://arxiv.org/abs/2005.02635"
+            }
+          ]
         },
         {
           "id": "RB-24604-P02",
-          "title": "Indeks jumlah jarak eksentrik graf multipartit lengkap",
-          "proposal": "Komplemen graf konjugasi adalah graf multipartit lengkap dengan bagian berukuran $n_1, \\dots, n_k$ menurut kelas konjugasi. Pada graf ini, titik di bagian berukuran $n_i$ memiliki jumlah jarak $N + n_i - 2$, serta eksentrisitas satu jika $n_i = 1$ dan dua jika tidak. Turunkan rumus tertutup indeks jumlah jarak eksentrik untuk graf multipartit lengkap, lalu nyatakan indeks untuk grup sembarang melalui ukuran kelas konjugasinya.",
-          "importance": "Rumus untuk grup dihedral menjadi kasus khusus dari teorema untuk semua grup, yang hanya memerlukan persamaan kelas. Rumus yang tidak tercantum di abstrak penelitian asal juga dapat diperiksa dengan cara ini.",
-          "minimum_output": "Rumus indeks jumlah jarak eksentrik graf multipartit lengkap beserta bukti, bentuknya untuk grup sembarang, dan penerapan pada $D_{2n}$ dan $Q_{4n}$.",
+          "title": "Indeks jumlah jarak eksentrik komplemen graf konjugasi untuk grup sembarang",
+          "proposal": "Graf konjugasi adalah gabungan klik, satu klik untuk setiap kelas konjugasi. Komplemennya adalah graf multipartit lengkap dengan bagian berukuran $n_1, \\dots, n_k$ sesuai ukuran kelas konjugasi. Titik di bagian berukuran $n_i$ memiliki jumlah jarak $N + n_i - 2$, eksentrisitas satu jika $n_i = 1$, dan eksentrisitas dua jika $n_i \\ge 2$. Turunkan rumus tertutup indeks jumlah jarak eksentrik graf multipartit lengkap, lalu nyatakan hasilnya untuk grup sembarang $G$ berorde $N$ melalui tiga besaran: $N$, $z = |Z(G)|$, dan $S = \\sum_{C} |C|^2 = \\sum_{x \\in G} [G : C_G(x)]$. Bentuk yang diharapkan adalah $\\xi^d = 2N(N-2) + 2S - z(N-1)$, yang telah dicocokkan secara komputasional dengan perhitungan langsung pada graf. Terapkan pada $D_{2n}$ dan $Q_{4n}$, dan tunjukkan bahwa $Q_{4n}$ dan $D_{4n}$ selalu memiliki ukuran kelas yang sama sehingga komplemen graf konjugasinya isomorfik.",
+          "importance": "Rumus penelitian asal untuk grup dihedral menjadi kasus khusus dari satu teorema yang berlaku untuk semua grup. Teorema ini hanya memerlukan persamaan kelas, sehingga indeks dapat dihitung untuk banyak keluarga grup sekaligus. Besaran $S$ juga memberi tafsiran grup bagi indeks graf.",
+          "minimum_output": "Rumus indeks graf multipartit lengkap beserta bukti, bentuknya dalam $N$, $z$, dan $S$ untuk grup sembarang, penerapan pada $D_{2n}$ dan $Q_{4n}$, serta verifikasi komputasional untuk beberapa nilai $n$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-24604-P03",
-          "title": "Grup berorde sama dengan indeks ekstrem",
-          "proposal": "Rumus indeks melalui ukuran kelas konjugasi bergantung pada jumlah kuadrat ukuran kelas. Untuk setiap orde kecil, hitung indeks untuk semua grup berorde tersebut, tentukan grup yang memberi nilai terbesar dan terkecil, dan kaitkan dengan besaran teori grup seperti banyak kelas konjugasi dan ukuran pusat.",
-          "importance": "Pertanyaan ekstrem memberi arti bagi nilai indeks: indeks besar menandakan grup yang dekat atau jauh dari abelian. Eksplorasi ini menghasilkan dugaan yang dapat dibuktikan dengan teori grup dasar.",
-          "minimum_output": "Tabel indeks untuk semua grup dengan orde kecil yang dikaji, grup-grup ekstremnya, dan dugaan atau bukti tentang ciri grup ekstrem.",
+          "title": "Grup berorde sama dengan indeks terbesar dan terkecil",
+          "proposal": "Menurut rumus pada Arah 2, untuk orde $N$ tetap indeks hanya bergantung pada $2S - z(N-1)$. Grup abelian memberi graf lengkap dengan indeks $N(N-1)$, dan setiap grup tak abelian memberi nilai yang lebih besar karena setiap kelas tak sentral berukuran paling kecil dua. Pertanyaan utamanya adalah grup mana yang memberi indeks terbesar. Perhitungan dengan pustaka SmallGroups pada GAP untuk semua orde $N = 2m$ dengan $m$ ganjil dan $N \\le 126$ menunjukkan pola yang konsisten. Nilai terbesar adalah $10m^2 - 6m - 1$, dicapai tepat oleh grup dihedral diperumum $\\mathrm{Dih}(A)$ dengan $A$ grup abelian berorde $m$; banyak grup yang mencapainya sama dengan banyak grup abelian berorde $m$. Buktikan dugaan ini, mulai dari kasus ketika subgrup berindeks dua bersifat abelian. Untuk orde lain, pemaksimumnya berbeda jenis, misalnya $A_4$ pada orde 12, $C_5 \\rtimes C_4$ pada orde 20, dan $S_4$ pada orde 24; susun tabelnya dan cari ciri bersama grup-grup tersebut.",
+          "importance": "Pertanyaan ekstrem memberi arti bagi nilai indeks: indeks besar menandakan kelas konjugasi yang besar dan pusat yang kecil. Dugaan untuk orde $2m$ dengan $m$ ganjil cukup tajam untuk dibuktikan dengan teori grup dasar, yaitu subgrup berindeks dua dan sentralisator, sedangkan orde lain menyediakan pola untuk dieksplorasi.",
+          "minimum_output": "Bukti bahwa grup abelian meminimumkan indeks, bukti dugaan pemaksimum untuk orde $2m$ dengan $m$ ganjil (sedikitnya untuk kasus subgrup berindeks dua yang abelian), dan tabel pemaksimum untuk semua orde kecil yang dikaji beserta ukuran kelas konjugasinya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-24604-P04",
-          "title": "Satu teorema untuk keluarga dihedral, quaternion, dan semidihedral",
-          "proposal": "Grup dihedral, quaternion diperumum, dan semidihedral memiliki struktur kelas konjugasi yang mirip tetapi tidak identik. Tentukan ukuran kelas konjugasi ketiga keluarga, lalu turunkan indeks jumlah jarak eksentrik komplemen graf konjugasinya dalam satu teorema yang membedakan kasus menurut paritas dan keluarga grup.",
-          "importance": "Menangani beberapa keluarga sekaligus menunjukkan bagian rumus yang berasal dari struktur umum dan bagian yang khas bagi setiap keluarga. Hasilnya lebih ringkas dan lebih bermakna daripada tiga penelitian terpisah.",
-          "minimum_output": "Ukuran kelas konjugasi ketiga keluarga grup, teorema indeks gabungan beserta bukti, dan verifikasi komputasional.",
+          "title": "Graf multipartit lengkap yang muncul sebagai komplemen graf konjugasi",
+          "proposal": "Arah 2 menunjukkan bahwa indeks pada keluarga dihedral, quaternion diperumum, dan keluarga sejenis cukup diturunkan dari ukuran kelas konjugasi. Pertanyaan yang lebih dalam adalah kebalikannya: graf multipartit lengkap mana yang merupakan komplemen graf konjugasi suatu grup tak abelian. Beberapa syarat perlu mudah diturunkan. Banyak bagian berukuran satu adalah $z = |Z(G)|$, yang membagi $N$, dan $N/z$ bukan 1 maupun bilangan prima karena $G/Z(G)$ tidak siklik. Setiap bagian lain berukuran $[G : C_G(x)]$ yang membagi $N/z$ dan paling besar $N/(2z)$. Syarat-syarat ini jauh dari cukup: pada $N = 12$ terdapat 7 partisi yang lolos tetapi hanya 2 yang muncul, dan pada $N = 24$ terdapat 84 partisi yang lolos tetapi hanya 6 yang muncul. Gunakan teorema Itô sebagai bekal: bila semua kelas tak sentral berukuran sama $m$, maka $m$ adalah pangkat prima. Cari syarat perlu tambahan, lalu klasifikasikan graf dengan sedikit bagian; data SmallGroups menunjukkan bahwa graf dengan tiga atau empat bagian hanya muncul dari $S_3$, $D_{10}$, dan $A_4$.",
+          "importance": "Penelitian indeks biasanya bergerak dari grup ke graf. Arah ini membalik pertanyaannya menjadi karakterisasi, sehingga diketahui graf mana yang mungkin dan mana yang mustahil. Hasilnya memperlihatkan batas informasi yang dibawa graf konjugasi dan memakai teori grup dasar secara substansial, bukan sekadar sebagai alat hitung.",
+          "minimum_output": "Daftar syarat perlu beserta bukti, tabel partisi yang lolos syarat dan yang benar-benar muncul untuk orde kecil, serta bukti klasifikasi untuk graf dengan tiga dan empat bagian.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "Itô, N. (1953). On finite groups with given conjugate types I. Nagoya Mathematical Journal, 6, 17–28",
+              "url": "https://doi.org/10.1017/S0027763000016937"
+            },
+            {
+              "title": "Naik, T. K., Kitture, R. D., dan Yadav, M. K. (2017). Finite $p$-groups of nilpotency class 3 with two conjugacy class sizes. arXiv:1708.03245",
+              "url": "https://arxiv.org/abs/1708.03245"
+            }
+          ]
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-24811",
