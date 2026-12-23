@@ -28,15 +28,25 @@
       "extensions": [
         {
           "id": "RB-86496-P01",
-          "title": "Apakah keunggulan solusi awal SA bergantung pada ukuran masalah?",
-          "proposal": "Ulangi perbandingan pada beberapa benchmark JSSP kecil dengan jumlah evaluasi yang sama. Bandingkan solusi awal SPT, acak, dan satu aturan tambahan dari sisi makespan, kecepatan konvergensi, dan selisihnya dari solusi acuan.",
-          "importance": "Pada FT06, keunggulan solusi awal SPT hanya terlihat pada kecepatan dan kestabilan, bukan pada kualitas akhir. Perlu diketahui apakah hal itu tetap berlaku ketika masalahnya lebih besar dan ruang pencariannya lebih luas.",
-          "minimum_output": "Tabel makespan, kecepatan konvergensi, dan selisih dari solusi acuan untuk tiap jenis solusi awal pada beberapa benchmark, beserta uji statistik yang sesuai.",
+          "title": "Kapan solusi awal terlupakan: simulated annealing sebagai rantai Markov",
+          "proposal": "Pada suhu tetap $T$, simulated annealing dengan gerakan menukar dua operasi bertetangga pada satu mesin dan kriteria penerimaan Metropolis merupakan rantai Markov dengan matriks transisi $P_T$ pada himpunan jadwal layak. Untuk instans kecil, misalnya tiga pekerjaan dan tiga mesin atau empat pekerjaan dan tiga mesin, semua jadwal layak dapat didaftar dan $P_T$ disusun secara eksplisit. Sebaran keadaan setelah $k$ langkah dihitung tepat dengan perkalian matriks mengikuti jadwal pendinginan penelitian asal, sekali dimulai dari jadwal SPT (sebaran $\\mu_k$) dan sekali dari jadwal layak yang dipilih acak seragam (sebaran $\\nu_k$). Pengaruh solusi awal diukur dengan jarak variasi total $d_k = \\|\\mu_k - \\nu_k\\|_{TV}$. Buktikan dua sifat: $d_k$ tidak naik terhadap $k$, dan selisih harapan makespan kedua rantai paling besar $(C^{+} - C^{*})\\,d_k$, dengan $C^{+}$ dan $C^{*}$ makespan terbesar dan terkecil di antara jadwal layak. Periksa juga ketakteredusian rantai pada setiap instans, karena lingkungan pembalikan busur kritis secara umum tidak tak tereduksi. Setelah itu, petakan $d_k$ akhir dan peluang berakhir di jadwal optimal terhadap suhu awal $T_0$ dan banyak iterasi per suhu. Perhitungan penjajakan pada empat instans acak dengan $T_0 = 100$, laju pendinginan 0.95, dan 10 iterasi per suhu memberi $d_k < 0.02$ sebelum langkah ke-200, jauh sebelum suhu cukup rendah untuk memilih jadwal yang baik. Pada salah satu instans $4 \\times 3$, $d_k$ akhir naik menjadi sekitar 0.07 bila $T_0 = 1$.",
+          "importance": "Penelitian asal menemukan bahwa solusi awal SPT tidak mengubah kualitas akhir secara signifikan, lalu mengaitkannya dengan kemampuan eksplorasi SA. Arah ini mengganti penjelasan kualitatif itu dengan besaran yang dapat dihitung dan dibuktikan. Dengan suhu awal 100, kenaikan makespan sebesar beberapa satuan hampir selalu diterima, sehingga fase panas bekerja seperti pengacakan yang menghapus jejak solusi awal. Dugaan yang hendak diuji adalah bahwa solusi awal hanya berarti bila fase panas lebih pendek daripada waktu pencampuran rantai. Dugaan ini memberi pedoman memilih $T_0$ dan dapat menjelaskan mengapa pada ruang jadwal yang besar seperti FT06 keunggulan SPT masih tampak pada kecepatan konvergensi. Arah ini berbeda dari Arah 2: Arah 2 mengukur anggaran secara empiris pada FT06, sedangkan arah ini menghitung sebaran secara eksak pada instans kecil dan membuktikan sifatnya.",
+          "minimum_output": "Pendaftaran jadwal layak dan matriks $P_T$ untuk beberapa instans kecil, pemeriksaan ketakteredusian, bukti bahwa $d_k$ tidak naik dan bukti batas selisih harapan makespan, grafik $d_k$ terhadap $k$, serta tabel $d_k$ akhir dan peluang mencapai optimum untuk beberapa nilai $T_0$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "Levin, D. A., & Peres, Y. (2017). Markov Chains and Mixing Times, edisi kedua, dengan kontribusi E. L. Wilmer. American Mathematical Society (Proposisi 4.5 dan Latihan 4.2).",
+              "url": "https://darkwing.uoregon.edu/~dlevin/MARKOV/mcmt2e.pdf"
+            },
+            {
+              "title": "van Laarhoven, P. J. M., Aarts, E. H. L., & Lenstra, J. K. (1992). Job Shop Scheduling by Simulated Annealing. Operations Research, 40(1), 113-125.",
+              "url": "https://doi.org/10.1287/opre.40.1.113"
+            }
+          ]
         },
         {
           "id": "RB-86496-P02",
@@ -53,29 +63,39 @@
         {
           "id": "RB-86496-P03",
           "title": "Lingkungan berbasis lintasan kritis dan buktinya",
-          "proposal": "Makespan ditentukan oleh lintasan kritis pada graf disjungtif jadwal. Buktikan lemma klasik bahwa menukar dua operasi bertetangga yang tidak berada pada blok kritis tidak dapat menurunkan makespan. Gunakan lemma itu untuk membatasi gerakan SA hanya pada pertukaran di ujung blok kritis, lalu bandingkan dengan gerakan pertukaran acak dari sisi makespan, banyak gerakan sia-sia, dan pengaruh solusi awal.",
+          "proposal": "Makespan ditentukan oleh lintasan kritis pada graf disjungtif jadwal. Buktikan dua lemma klasik. Pertama, membalik busur mesin yang terletak pada lintasan kritis selalu menghasilkan jadwal layak, sedangkan membalik busur yang tidak terletak pada lintasan kritis mana pun tidak dapat menurunkan makespan, karena lintasan kritis lama tetap utuh. Kedua, bila suatu lintasan kritis dipecah menjadi blok, yaitu runtunan maksimal operasi berurutan pada mesin yang sama, menukar dua operasi di bagian dalam blok tidak dapat menurunkan makespan. Yang berpeluang memperbaiki hanya pertukaran dua operasi pertama atau dua operasi terakhir suatu blok, kecuali dua operasi pertama blok pertama dan dua operasi terakhir blok terakhir. Pemeriksaan komputasi atas sekitar 377 ribu pertukaran pada 30 instans acak berukuran $3 \\times 3$ dan $4 \\times 3$ tidak menemukan contoh penyangkal untuk kedua lemma. Gunakan lemma tersebut untuk membatasi gerakan SA pada pertukaran di ujung blok kritis, lalu bandingkan dengan gerakan pertukaran acak dari sisi makespan, banyak gerakan sia-sia, dan pengaruh solusi awal.",
           "importance": "Arah ini memberi kontribusi matematis yang jelas: sebuah sifat struktural masalah dibuktikan, lalu dipakai untuk merancang algoritma. Pengaruh solusi awal juga dapat berubah ketika lingkungan pencarian menjadi lebih tajam, sehingga kesimpulan penelitian asal diuji ulang dari sudut yang berbeda.",
-          "minimum_output": "Bukti lemma blok kritis dengan contoh pada FT06, implementasi SA dengan dua jenis lingkungan, dan tabel perbandingan makespan serta proporsi gerakan yang memperbaiki solusi.",
+          "minimum_output": "Bukti kedua lemma dengan contoh pada FT06, implementasi SA dengan dua jenis lingkungan, dan tabel perbandingan makespan serta proporsi gerakan yang memperbaiki solusi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "van Laarhoven, P. J. M., Aarts, E. H. L., & Lenstra, J. K. (1992). Job Shop Scheduling by Simulated Annealing. Operations Research, 40(1), 113-125.",
+              "url": "https://doi.org/10.1287/opre.40.1.113"
+            },
+            {
+              "title": "Nowicki, E., & Smutnicki, C. (1996). A Fast Taboo Search Algorithm for the Job Shop Problem. Management Science, 42(6), 797-813.",
+              "url": "https://doi.org/10.1287/mnsc.42.6.797"
+            }
+          ]
         },
         {
           "id": "RB-86496-P04",
           "title": "Seberapa jauh dari optimum: batas bawah dan solusi eksak",
-          "proposal": "Optimum FT06 sudah diketahui, yaitu makespan $55$. Hitung batas bawah sederhana, yaitu beban mesin terbesar $\\max_m \\sum_j p_{jm}$ dan panjang pekerjaan terpanjang $\\max_j \\sum_m p_{jm}$. Selesaikan FT06 dan beberapa instans kecil lain secara eksak dengan model pemrograman bilangan bulat disjungtif atau solver pemrograman kendala. Nyatakan setiap hasil SA sebagai selisih persentase terhadap optimum, bukan hanya perbandingan antara dua varian SA.",
+          "proposal": "Optimum FT06 sudah diketahui, yaitu makespan $55$. Hitung batas bawah sederhana, yaitu beban mesin terbesar $\\max_m \\sum_j p_{jm}$ dan panjang pekerjaan terpanjang $\\max_j \\sum_m p_{jm}$. Untuk FT06 kedua batas itu bernilai $43$ dan $47$, sehingga batas bawah sederhana masih berjarak $8$ dari optimum. Periksa seberapa jauh batas satu mesin yang memperhitungkan waktu paling awal suatu operasi dapat dimulai dan sisa waktu pekerjaan setelahnya menutup jarak itu. Selesaikan FT06 dan beberapa instans kecil lain secara eksak dengan model pemrograman bilangan bulat disjungtif atau solver pemrograman kendala. Nyatakan setiap hasil SA sebagai selisih persentase terhadap optimum, bukan hanya perbandingan antara dua varian SA.",
           "importance": "Perbandingan dua varian heuristik tidak menunjukkan seberapa baik keduanya. Dengan optimum dan batas bawah, kesimpulan dapat dinyatakan secara mutlak, misalnya varian SPT mencapai optimum pada sekian persen percobaan. Model disjungtif juga merupakan materi pemodelan yang baik dan terjangkau untuk instans kecil.",
           "minimum_output": "Model disjungtif yang terdokumentasi, nilai optimum dan batas bawah setiap instans, serta tabel selisih hasil SA terhadap optimum untuk kedua jenis solusi awal.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-87100",
