@@ -4078,54 +4078,82 @@
       "extensions": [
         {
           "id": "RB-28991-P01",
-          "title": "Pelabelan pada graf Petersen diperumum dengan parameter genap",
-          "proposal": "Cek dulu definisi dan batasan pasangan parameter di naskah. Lakukan enumerasi untuk $n$ genap yang kecil dengan pencarian terkontrol, lalu cari konstruksi umum atau contoh penyangkal yang dapat dijelaskan.",
-          "importance": "Pelabelan harmonis genap sejati sudah terbukti untuk $n$ ganjil. Kasus $n$ genap belum diketahui dan dapat memberi konstruksi baru atau justru contoh penyangkal.",
-          "minimum_output": "Hasil enumerasi untuk $n$ genap kecil, lalu konstruksi umum yang terbukti atau contoh penyangkal yang dijelaskan.",
+          "title": "Kesetaraan dengan pelabelan harmonis dan pengecualian kubus $GP(4,1)$",
+          "proposal": "Buktikan lemma kesetaraan berikut. Misalkan $G$ graf terhubung dengan $q$ sisi dan paling banyak $q$ titik. Pada pelabelan harmonis genap sejati, setiap label sisi genap, sehingga kedua ujung setiap sisi berlabel dengan paritas sama. Karena $G$ terhubung, semua label titik memiliki paritas sama. Bila semua label genap, $g = f/2$ merupakan pelabelan harmonis dengan penjumlahan modulo $q$. Bila semua label ganjil, $g = (f-1)/2$ juga merupakan pelabelan harmonis, karena setiap label sisi hanya bergeser satu. Sebaliknya, setiap pelabelan harmonis $g$ menghasilkan pelabelan harmonis genap sejati $f = 2g$. Lemma ini digabung dengan teorema Gallian, Prout, dan Winters bahwa prisma $C_n \\times P_2$ harmonis untuk $n \\ne 4$. Hasilnya adalah karakterisasi: $GP(n,1)$ harmonis genap sejati jika dan hanya jika $n \\ne 4$. Susun konstruksi eksplisit untuk $n$ genap, $n \\ge 6$, dalam notasi titik dan sisi penelitian asal, lalu buktikan. Untuk kubus $GP(4,1)$, buktikan ketakberadaan dengan pencarian lengkap yang terdokumentasi. Pergeseran $g \\mapsto g + c$ mempertahankan sifat harmonis, sehingga satu titik boleh diberi label $0$ untuk memperkecil pencarian.",
+          "importance": "Pertanyaan tentang $n$ genap ternyata sudah terjawab bila pelabelan harmonis genap sejati dihubungkan dengan pelabelan harmonis klasik. Kesetaraan itu dicatat oleh Gallian dan Stewart, sehingga hasil penelitian asal untuk $n$ ganjil merupakan kejadian khusus teorema prisma. Arah ini menempatkan penelitian asal dalam teori yang lebih besar dan melengkapinya menjadi karakterisasi untuk semua $n \\ge 3$. Kontribusinya adalah bukti yang utuh dalam satu notasi dan konstruksi eksplisit untuk $n$ genap, bukan teorema baru. Kubus menarik karena merupakan satu-satunya pengecualian. Pencarian lengkap dengan satu titik berlabel $0$ tidak menemukan pelabelan harmonis pada kubus. Pemecah SAT menemukan pelabelan untuk setiap $n \\ne 4$ dengan $3 \\le n \\le 14$ dan untuk setiap $n$ genap sampai $20$.",
+          "minimum_output": "Bukti lemma kesetaraan, konstruksi eksplisit yang terbukti untuk $n$ genap dengan $n \\ge 6$, program pencarian lengkap untuk kubus beserta hasilnya, dan teorema karakterisasi untuk semua $n \\ge 3$ dengan sumber setiap bagian dinyatakan jelas.",
+          "references": [
+            {
+              "title": "Gallian, J. A. dan Stewart, D. (2015). Properly even harmonious labelings of disconnected graphs. AKCE International Journal of Graphs and Combinatorics, 12(2-3), 193-203.",
+              "url": "https://doi.org/10.1016/j.akcej.2015.11.015"
+            },
+            {
+              "title": "Gallian, J. A. (2022). A Dynamic Survey of Graph Labeling, edisi ke-25. The Electronic Journal of Combinatorics, Dynamic Survey DS6.",
+              "url": "https://www.combinatorics.org/files/Surveys/ds6/ds6v25-2022.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-28991-P02",
-          "title": "Peta keberadaan pelabelan untuk $GP(n,k)$ kecil",
-          "proposal": "Tulis program pencarian dengan backtracking atau pemecah SAT untuk menentukan apakah graf Petersen diperumum $GP(n,k)$ memiliki pelabelan harmonis genap sejati, untuk semua pasangan $(n, k)$ dengan $n$ kecil. Petakan pasangan yang memiliki pelabelan dan yang tidak, lalu susun dugaan tentang pola keberadaannya.",
-          "importance": "Penelitian asal menangani $k = 1$ dengan $n$ ganjil. Peta komputasional untuk semua $k$ memberi dugaan yang berdasar data dan menunjukkan kasus mana yang paling layak dibuktikan secara umum.",
-          "minimum_output": "Program pencarian yang terdokumentasi, tabel keberadaan pelabelan untuk semua $(n, k)$ yang terjangkau, dan daftar dugaan.",
+          "title": "Pelabelan harmonis genap sejati pada $GP(n,k)$ dengan $k \\ge 2$",
+          "proposal": "Menurut lemma pada Arah 1, $GP(n,k)$ harmonis genap sejati jika dan hanya jika $GP(n,k)$ harmonis. Survei Gallian mencatat klaim bahwa $GP(n,k)$ harmonis dalam semua kasus, padahal kubus $GP(4,1)$ tidak harmonis. Klaim itu perlu diperiksa ulang. Tulis program pencarian berbasis pemecah SAT untuk semua $n$ dan $1 \\le k < n/2$ yang terjangkau. Pakai sifat isomorfisme yang sudah dikenal, yaitu $GP(n,k) \\cong GP(n,l)$ bila $kl \\equiv \\pm 1 \\pmod{n}$, untuk mengurangi kasus. Pilih keluarga $k = 2$, lalu susun konstruksi eksplisit untuk semua $n \\ge 5$ beserta buktinya.",
+          "importance": "Penelitian asal hanya menangani $k = 1$. Untuk $k \\ge 2$, titik dalam membentuk segi banyak bintang atau beberapa siklus, sehingga konstruksi prisma tidak dapat dipakai langsung. Pemecah SAT untuk $3 \\le n \\le 14$ dan semua $1 \\le k < n/2$ menemukan pelabelan pada setiap kasus kecuali $GP(4,1)$. Data itu mendukung klaim literatur dengan satu pengecualian. Bukti eksplisit untuk keluarga tak hingga dengan $k \\ge 2$ tetap diperlukan, karena survei hanya merujuk klaim tanpa memuat konstruksinya.",
+          "minimum_output": "Program pencarian yang terdokumentasi, tabel keberadaan untuk semua $(n, k)$ yang terjangkau setelah reduksi isomorfisme, dan konstruksi eksplisit yang terbukti untuk $GP(n,2)$ pada semua $n \\ge 5$ atau pada satu kelas sisa $n$ modulo bilangan kecil.",
+          "references": [
+            {
+              "title": "Gallian, J. A. (2022). A Dynamic Survey of Graph Labeling, edisi ke-25. The Electronic Journal of Combinatorics, Dynamic Survey DS6.",
+              "url": "https://www.combinatorics.org/files/Surveys/ds6/ds6v25-2022.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-28991-P03",
-          "title": "Syarat perlu dari argumen penjumlahan dan paritas",
-          "proposal": "Pada graf kubik, setiap label titik muncul tiga kali dalam jumlah semua label sisi, sehingga jumlah label sisi kongruen dengan $3 \\sum_v f(v)$ terhadap modulus yang dipakai. Bandingkan dengan jumlah himpunan label sisi yang diharuskan definisi untuk memperoleh syarat perlu pada $n$, lalu buktikan ketakberadaan pelabelan untuk kelas $(n, k)$ yang melanggar syarat tersebut.",
-          "importance": "Hasil ketakberadaan sama pentingnya dengan konstruksi dan sering diperoleh dari argumen penghitungan sederhana, seperti pada teori pelabelan harmonis klasik. Arah ini dapat menjelaskan mengapa kasus $n$ genap sulit.",
-          "minimum_output": "Penurunan syarat perlu dari argumen penjumlahan dan paritas, teorema ketakberadaan untuk kelas yang melanggarnya, dan kecocokan dengan peta komputasional.",
+          "title": "Syarat paritas pada graf berderajat genap: torus $C_n \\square C_m$",
+          "proposal": "Argumen penjumlahan tidak memberi hambatan pada graf kubik seperti $GP(n,k)$. Untuk $q = 3n$, kongruensi yang dihasilkannya selalu mempunyai penyelesaian. Argumen itu baru bermakna bila semua derajat genap. Tulis $f = 2g$ atau $f = 2g + 1$ menurut lemma pada Arah 1. Jumlah semua label sisi sama dengan $\\sum_v \\deg(v) f(v)$ dan harus kongruen dengan $0 + 2 + \\cdots + (2q-2)$ modulo $2q$. Bila semua derajat genap dan $q \\equiv 2 \\pmod 4$, diperoleh kongruensi $2X \\equiv q/2 \\pmod{q}$ untuk suatu bilangan bulat $X$, padahal $q/2$ ganjil. Dengan demikian tidak ada pelabelan. Terapkan pada torus $C_n \\square C_m$, yang 4-reguler dengan $q = 2nm$: torus dengan $n$ dan $m$ ganjil tidak memiliki pelabelan. Bandingkan dengan hasil Jungreis dan Reid yang dicatat survei Gallian, yaitu tidak harmonis bila $m \\not\\equiv 0 \\pmod 4$ dan $n$ ganjil. Jelajahi pula kasus yang tidak tercakup ringkasan survei, misalnya $C_3 \\square C_8$ dan $C_6 \\square C_6$.",
+          "importance": "Rumusan lama arah ini mengira argumen paritas menjelaskan kesulitan kasus $n$ genap. Ternyata kasus itu sudah terjawab (Arah 1), dan argumen paritas tidak berlaku pada graf kubik. Arah ini menunjukkan kapan argumen paritas benar-benar menghasilkan teorema ketakberadaan dan mengapa argumen itu tidak menjelaskan kasus kubus. Torus adalah perluasan alami prisma: lintasan $P_2$ diganti siklus $C_m$. Pemecah SAT menemukan pelabelan harmonis untuk $C_3 \\square C_4$, $C_4 \\square C_4$, $C_4 \\square C_5$, $C_4 \\square C_6$, dan $C_3 \\square C_8$. Kasus $C_3 \\square C_8$ tidak tercakup oleh dua hasil Jungreis dan Reid tersebut.",
+          "minimum_output": "Bukti syarat paritas untuk graf terhubung yang semua derajatnya genap, teorema ketakberadaan untuk torus dengan $n$ dan $m$ ganjil, tabel hasil pencarian untuk torus kecil, dan dugaan untuk kasus $m \\equiv 0 \\pmod 4$ yang didukung data.",
+          "references": [
+            {
+              "title": "Gallian, J. A. (2022). A Dynamic Survey of Graph Labeling, edisi ke-25. The Electronic Journal of Combinatorics, Dynamic Survey DS6.",
+              "url": "https://www.combinatorics.org/files/Surveys/ds6/ds6v25-2022.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-28991-P04",
           "title": "Prisma berlapis $C_n \\square P_m$",
-          "proposal": "Graf $GP(n,1)$ adalah prisma $C_n \\square P_2$. Perluas ke prisma berlapis $C_n \\square P_m$ dengan $m \\ge 3$, yang tidak lagi kubik. Cari pola pelabelan dengan bantuan program untuk $m$ dan $n$ kecil, lalu susun dan buktikan konstruksi umum untuk keluarga yang polanya jelas.",
-          "importance": "Menambah lapisan adalah perluasan alami dari konstruksi penelitian asal. Hasilnya menunjukkan apakah teknik pelabelan untuk dua lapis dapat diperluas secara sistematis.",
-          "minimum_output": "Hasil pencarian untuk $m$ dan $n$ kecil, konstruksi pelabelan umum untuk keluarga yang dapat dibuktikan, dan buktinya.",
+          "proposal": "Graf $GP(n,1)$ adalah prisma $C_n \\square P_2$. Perluas ke prisma berlapis $C_n \\square P_m$ dengan $m \\ge 3$, yang tidak lagi kubik. Menurut lemma pada Arah 1, pertanyaannya setara dengan keberadaan pelabelan harmonis. Survei Gallian mencatat tiga hasil: harmonis bila $m$ ganjil (Graham dan Sloane), bila $m = 2$ dan $n \\ne 4$ (Gallian, Prout, dan Winters), serta bila $n = 4$ dan $m \\ge 3$ (Jungreis dan Reid). Kasus yang tersisa dalam ringkasan itu adalah $m$ genap dengan $m \\ge 4$ dan $n \\ne 4$. Fokuskan pada $m = 4$. Cari pola pelabelan dengan bantuan program, lalu susun dan buktikan konstruksi umum untuk semua $n$ atau untuk satu kelas sisa $n$.",
+          "importance": "Arah ini menuju kasus yang tidak tercakup hasil yang dicatat survei, sehingga hasilnya bukan pengulangan teorema baku. Pemecah SAT menemukan pelabelan harmonis untuk $C_n \\square P_4$ dengan $3 \\le n \\le 8$ serta untuk $C_3 \\square P_6$ dan $C_4 \\square P_6$. Data itu membuat dugaan keberadaan untuk semua $m$ genap cukup beralasan. Konstruksi untuk $m = 4$ juga menguji apakah teknik dua lapis pada penelitian asal dapat diperluas secara sistematis.",
+          "minimum_output": "Tabel hasil pencarian untuk $m$ genap dan $n$ kecil, konstruksi eksplisit yang terbukti untuk $C_n \\square P_4$ pada satu kelas tak hingga nilai $n$, dan dugaan untuk $m$ genap yang lebih besar.",
+          "references": [
+            {
+              "title": "Gallian, J. A. (2022). A Dynamic Survey of Graph Labeling, edisi ke-25. The Electronic Journal of Combinatorics, Dynamic Survey DS6.",
+              "url": "https://www.combinatorics.org/files/Surveys/ds6/ds6v25-2022.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-25236",
