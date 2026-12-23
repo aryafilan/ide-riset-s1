@@ -145,6 +145,11 @@ def main():
         check(len(re.findall(r"(?m)^\d+\. ", usulan)) >= 5, f"{prefix}: Usulan Rumusan Masalah needs at least 5 numbered questions")
         removed = [h for h in ("Rumusan Masalah", "Prasyarat", "Luaran Minimum", "Kelayakan untuk S1", "Bacaan Awal") if f"## {h}" in lines]
         check(not removed, f"{prefix}: sections no longer used: {removed}")
+        if "## Referensi" in lines:
+            refsec = text.split("\n## Referensi", 1)[-1].split("\n## ", 1)[0]
+            check(re.search(r"(?m)^- .*\[[^\]]+\]\(https://[^)\s]+\)", refsec) is not None, f"{prefix}: Referensi needs bulleted Markdown links with https URLs")
+            if "## Riwayat Revisi" in lines:
+                check(lines.index("## Referensi") < lines.index("## Riwayat Revisi"), f"{prefix}: Referensi must come before Riwayat Revisi")
         if v2:
             glance = text.split("## Sekilas", 1)[-1].split("\n## ", 1)[0]
             for label in GLANCE_LABELS:

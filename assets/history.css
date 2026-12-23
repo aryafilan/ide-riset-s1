@@ -191,3 +191,7 @@
 @supports (mask: url("angle-right.svg")) or (-webkit-mask: url("angle-right.svg")) {
   .history-references li::before { content: ""; width: .48em; height: .75em; top: .4em; background: var(--green); -webkit-mask: url("angle-right.svg") center / contain no-repeat; mask: url("angle-right.svg") center / contain no-repeat; }
 }
+.history-references-box { margin: 10px 0 2px; }
+.history-references-box > summary, .reference-section > summary { cursor: pointer; color: var(--green); font-weight: 700; }
+.history-references-box > summary { font-size: .74rem; letter-spacing: .02em; text-transform: uppercase; }
+.history-references-box[open] > summary { margin-bottom: 2px; }

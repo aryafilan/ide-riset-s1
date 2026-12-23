@@ -60,7 +60,7 @@ Untuk eksperimen: gunakan input dan kondisi yang adil, seed yang terekam untuk s
 
 ## Kriteria Kelayakan
 
-Kriteria berikut dipakai untuk mengkalibrasi ide secara internal. Hasilnya tidak ditulis sebagai bagian tersendiri di berkas ide (bagian Prasyarat, Luaran Minimum, Kelayakan untuk S1, dan Bacaan Awal sudah dihapus dari template).
+Kriteria berikut dipakai untuk mengkalibrasi ide secara internal. Hasilnya tidak ditulis sebagai bagian tersendiri di berkas ide (bagian Prasyarat, Luaran Minimum, Kelayakan untuk S1, dan Bacaan Awal sudah dihapus dari template). Sumber yang dapat dipertimbangkan dicantumkan di bagian opsional Referensi.
 
 | Pertanyaan | Lulus Jika |
 | --- | --- |

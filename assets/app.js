@@ -125,10 +125,10 @@ function historyDetail(d) {
       prop.append(element("h3",p.title),element("p",p.proposal));
       if(p.importance) prop.append(element("h4","Mengapa Penting"),element("p",p.importance));
       if(p.minimum_output) prop.append(element("h4","Luaran Minimum"),element("p",p.minimum_output));
-      if((p.references||[]).length){
-        const refs=element("ul",null,"history-references");
+      if((p.references||[]).length){                    // Referensi tertutup secara default
+        const box=element("details",null,"history-references-box"),refs=element("ul",null,"history-references");
         p.references.forEach(r=>{const li=element("li");const a=link(r.title+" ↗",r.url);a.target="_blank";a.rel="noopener noreferrer";li.append(a);refs.append(li);});
-        prop.append(element("h4","Rujukan"),refs);
+        box.append(element("summary","Referensi"),refs);prop.append(box);
       }
       prop.append(element("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
       if(p.status==="closed" && p.closed_reason) prop.append(element("p","Alasan: "+p.closed_reason));
@@ -286,7 +286,7 @@ function splitRow(line) {
 function markdownToHtml(src, basePath) {
   const lines = src.replace(/\r\n?/g, "\n").split("\n");
   const out = [], toc = [];
-  let i = 0, para = [], glance = false;
+  let i = 0, para = [], glance = false, refs = false;
   const flush = () => { if (para.length) { out.push("<p>" + inline(para.join(" "), basePath) + "</p>"); para = []; } };
   while (i < lines.length) {
     const line = lines[i];
@@ -310,10 +310,15 @@ function markdownToHtml(src, basePath) {
       }
       if (level === 1) { i++; continue; }            // judul ditampilkan di kepala pembaca
       if (level === 2 && glance) { out.push("</section>"); glance = false; }
+      if (level === 2 && refs) { out.push("</div></details>"); refs = false; }
       const id = slugify(h[2]);
       if (level === 2 && /^Sekilas\s*$/i.test(h[2])) {  // ringkasan masalah–kontribusi–eksplorasi
         toc.push([id, h[2]]); glance = true;
         out.push('<section class="idea-glance" aria-labelledby="' + id + '"><h3 id="' + id + '">Sekilas</h3>'); i++; continue;
+      }
+      if (level === 2 && /^Referensi\s*$/i.test(h[2])) {  // daftar rujukan, tertutup secara default
+        toc.push([id, h[2]]); refs = true;
+        out.push('<details class="reference-section" id="' + id + '"><summary>Referensi</summary><div class="reference-body">'); i++; continue;
       }
       if (level === 2) toc.push([id, h[2]]);
       out.push("<h" + (level + 1) + ' id="' + id + '">' + inline(h[2], basePath) + "</h" + (level + 1) + ">"); i++; continue;
@@ -348,6 +353,7 @@ function markdownToHtml(src, basePath) {
   }
   flush();
   if (glance) out.push("</section>");
+  if (refs) out.push("</div></details>");
   return {html: out.join("\n"), toc};
 }
 function loadKatex() {
@@ -402,6 +408,7 @@ function showReader() {
 // sehingga header terdorong keluar dan muncul ruang kosong di bawah.
 function scrollReaderTo(target) {
   if(!target)return;
+  if(target.tagName==="DETAILS")target.open=true;      // Referensi dibuka saat dituju
   const top=target.getBoundingClientRect().top-readerLayout.getBoundingClientRect().top+readerLayout.scrollTop-8;
   readerLayout.scrollTo({top:Math.max(0,top),behavior:"smooth"});
 }

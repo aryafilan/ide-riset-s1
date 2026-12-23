@@ -337,3 +337,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @supports (overflow: clip) { .reader, .reader-shell { overflow: clip; } }   /* clip juga menolak penggeseran lewat skrip */
 .reader-head h2 { margin: 0; }
 .reader-head .reader-dates { margin-top: 4px; }
+/* Bagian Referensi pada uraian ide: tertutup secara default, dibuka dengan mengeklik judulnya. */
+.reference-section { margin: 22px 0 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.reference-section > summary { cursor: pointer; font-size: 1.1rem; font-weight: 700; color: var(--green); }
+.reference-section[open] > summary { margin-bottom: 8px; }

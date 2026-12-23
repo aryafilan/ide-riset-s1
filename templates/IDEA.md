@@ -115,6 +115,10 @@ Semua potensi di atas adalah hipotesis/kemungkinan, bukan temuan yang telah dive
 
 [Asumsi, definisi, pilihan metode, ketersediaan data, atau hal yang perlu dikonfirmasi bersama pembimbing. Jika tidak ada, tulis tidak ada pada tahap ini.]
 
+## Referensi
+
+[Opsional. Sumber yang dapat dipertimbangkan sebagai bacaan atau pembanding: artikel, buku, atau halaman resmi yang sudah dibuka dan diperiksa. Satu butir per sumber dengan tautan https, sebaiknya DOI atau arXiv, misalnya: - Penulis (tahun). [Judul artikel](https://doi.org/...). Nama terbitan. Situs menampilkan bagian ini tertutup secara default. Hapus bagian ini bila tidak ada sumber.]
+
 ## Riwayat Revisi
 
 - YYYY-MM-DD: Ide awal dicatat. [Catat perubahan substantif secara netral, tanpa atribusi kepada agent/AI atau informasi privat; bagian ini untuk audit internal, tidak ditampilkan di situs.]
