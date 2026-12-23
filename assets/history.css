@@ -185,3 +185,9 @@
 .history-proposal-list:has(> .history-proposal:nth-child(2)) .history-proposal::before {
   content: "Arah " counter(arah); display: block; margin-bottom: 3px; font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
 .history-proposal.closed { background: var(--soft); border-color: var(--proposal-closed-line, #b7c2bc); }
+.history-references { list-style: none; margin: 2px 0 0; padding-left: 1.2em; }
+.history-references li { position: relative; margin: 2px 0; }
+.history-references li::before { content: "›"; position: absolute; left: -1.2em; top: 0; color: var(--green); font-weight: 700; }
+@supports (mask: url("angle-right.svg")) or (-webkit-mask: url("angle-right.svg")) {
+  .history-references li::before { content: ""; width: .48em; height: .75em; top: .4em; background: var(--green); -webkit-mask: url("angle-right.svg") center / contain no-repeat; mask: url("angle-right.svg") center / contain no-repeat; }
+}

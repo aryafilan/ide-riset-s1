@@ -59,6 +59,8 @@ Arah pengembangan yang baik bersifat **mayor tetapi terjangkau**: mengubah perta
 
 Contoh lengkapnya adalah `RB-20942`. Setiap arah tetap memuat `title`, `proposal`, `importance`, dan `minimum_output` yang jelas; `importance` menjelaskan mengapa arah itu mayor, dan `minimum_output` menjaga agar tetap terjangkau.
 
+Bila arah bersandar pada sumber penting (misalnya teorema yang sudah dikenal dan disebut sebagai bekal, atau artikel yang memuat definisi dan hasil pembanding), cantumkan sumber itu pada field opsional `references`: larik objek `{"title", "url"}`. Situs menampilkannya di bawah Luaran Minimum sebagai daftar **Rujukan** yang dapat diklik (tab baru). `title` memuat penulis, tahun, judul, dan nama terbitan; `url` berupa tautan `https`, sebaiknya DOI atau halaman resmi (arXiv, penerbit). Hanya cantumkan sumber yang sudah dibuka dan diperiksa; jangan mengarang DOI. Sumber yang hanya dibaca abstraknya tidak boleh dikutip untuk klaim yang tidak tertulis di abstrak itu. Bila tidak ada sumber penting, jangan isi field ini.
+
 ## Penulisan Matematika
 
 **Semua ekspresi matematika ditulis sebagai LaTeX** `$...$` (atau `$$...$$` untuk rumus terpisah), di mana pun ia muncul: berkas ide, judul, `catalog.json`, dan `history/catalog.json` (ringkasan, objek, metode, hasil, judul resmi, serta usulan pengembangan). Ini mencakup variabel tunggal (`$n$`, `$p$`), indeks dan pangkat (`$\mathbb{Z}_{pq}$`, `$p^2$`), huruf Yunani (`$\rho$`), relasi (`$n \ge 2$`), notasi fungsi atau graf (`$GP(n,1)$`, `$AG(\mathbb{Z}_{2p})$`), dan rumus. Jangan memakai simbol Unicode (², ≥, ρ, ×, −) atau gaya teks seperti `Z_pq` dan `p^2`. Ring bilangan bulat modulo ditulis `$\mathbb{Z}_{n}$`. Nama metode, indeks, atau uji (misalnya F-index, Mann-Whitney U, C-Means, Precision@K) dan angka hasil biasa tetap ditulis sebagai teks. Validator (`scripts/math_check.py`) menolak pola yang dikenali; situs merender LaTeX dengan KaTeX di kartu, ringkasan, dan pembaca. Judul resmi karya terdahulu tetap mengikuti sumber; hanya penulisan notasinya yang diubah ke LaTeX, tanpa mengubah isi.
@@ -92,6 +94,9 @@ Contoh lengkapnya adalah `RB-20942`. Setiap arah tetap memuat `title`, `proposal
           "proposal": "Pertanyaan dan rencana pengembangan yang konkret.",
           "importance": "Mengapa arah ini penting atau menarik.",
           "minimum_output": "Luaran minimum yang realistis untuk skripsi S1.",
+          "references": [
+            {"title": "Penulis (tahun). Judul artikel. Nama jurnal.", "url": "https://doi.org/..."}
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -109,6 +114,6 @@ ID contoh tidak merupakan karya nyata. Bidang yang didukung: `graf`, `kombinator
 
 Setiap penelitian ditampilkan selengkap kartu ide baru: Gagasan Penelitian (`summary`), Objek Penelitian (`object`), Metode (`method`), Hasil yang Dilaporkan (`result`), dan kata kunci (`tags`). Semua isinya diparafrasekan dari abstrak E-Theses dengan bahasa yang mudah dipahami mahasiswa. Cantumkan rumus atau angka hanya jika tertulis jelas dan konsisten di abstrak; jika abstrak terpotong, notasinya hilang, atau versi bahasanya berbeda, katakan demikian dan jangan menebak. Setiap arah pengembangan memuat `title`, `proposal`, `importance` (Mengapa Penting), dan `minimum_output` (Luaran Minimum).
 
-`extensions` dapat kosong. `idea_id` bernilai null sampai diarahkan ke entri S1 yang ada di katalog. `closed_reason` wajib untuk arah tertutup; `result_record_id` opsional menunjuk penelitian lanjutan dalam riwayat. Gunakan tanggal ISO zona Asia/Jakarta. Jangan mengunggah data sumber nonpublik atau identitas mahasiswa selain nama penulis bibliografis yang memang menjadi bagian karya ilmiah publik.
+`extensions` dapat kosong. `idea_id` bernilai null sampai diarahkan ke entri S1 yang ada di katalog. `references` opsional (larik tidak kosong berisi `title` dan `url` `https`); `closed_reason` wajib untuk arah tertutup; `result_record_id` opsional menunjuk penelitian lanjutan dalam riwayat. Gunakan tanggal ISO zona Asia/Jakarta. Jangan mengunggah data sumber nonpublik atau identitas mahasiswa selain nama penulis bibliografis yang memang menjadi bagian karya ilmiah publik.
 
 Pemeriksaan: `python scripts/validate_history.py` dan `python scripts/validate_catalog.py`. Validator memeriksa struktur dan hubungan ID, bukan membuktikan hasil abstrak atau kebaruan ide.

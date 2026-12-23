@@ -125,6 +125,11 @@ function historyDetail(d) {
       prop.append(element("h3",p.title),element("p",p.proposal));
       if(p.importance) prop.append(element("h4","Mengapa Penting"),element("p",p.importance));
       if(p.minimum_output) prop.append(element("h4","Luaran Minimum"),element("p",p.minimum_output));
+      if((p.references||[]).length){
+        const refs=element("ul",null,"history-references");
+        p.references.forEach(r=>{const li=element("li");const a=link(r.title+" ↗",r.url);a.target="_blank";a.rel="noopener noreferrer";li.append(a);refs.append(li);});
+        prop.append(element("h4","Rujukan"),refs);
+      }
       prop.append(element("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
       if(p.status==="closed" && p.closed_reason) prop.append(element("p","Alasan: "+p.closed_reason));
       if(p.idea_id) prop.append(link("Baca ide skripsi lengkap →","#ide/"+encodeURIComponent(p.idea_id)));

@@ -3549,11 +3549,17 @@
           "proposal": "Gunakan struktur graf yang sudah diketahui untuk menentukan bilangan dominasi total, dominasi terhubung, atau dominasi lokasi pada $\\Gamma(\\mathbb{Z}_{4p})$. Bandingkan dengan bilangan dominasi biasa dan jelaskan kapan nilainya sama atau berbeda.",
           "importance": "Variasi dominasi mengukur syarat yang lebih ketat, misalnya himpunan pendominasi harus terhubung atau dapat membedakan setiap titik. Hasilnya memberi gambaran struktur yang lebih rinci.",
           "minimum_output": "Nilai dua jenis dominasi beserta bukti (batas bawah dan konstruksi), dan perbandingan dengan bilangan dominasi biasa.",
+          "references": [
+            {
+              "title": "Domination and Total Domination Numbers in Zero-divisor Graphs of Commutative Rings (arXiv:2506.02953)",
+              "url": "https://arxiv.org/abs/2506.02953"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-33679-P02",
@@ -3561,6 +3567,12 @@
           "proposal": "Untuk $n$ yang bukan pangkat prima dan bukan $2p$, nilai $\\gamma(\\Gamma(\\mathbb{Z}_n))$ sama dengan banyak faktor prima berbeda dari $n$. Nilainya satu ketika $n$ pangkat prima atau $n = 2p$, sebab $\\Gamma(\\mathbb{Z}_{2p})$ berupa bintang. Pola ini sudah tercakup dalam penentuan bilangan dominasi graf pembagi nol atas ring artinian (Jafari Rad, Jafari, dan Mojdeh, 2013), sehingga kedudukannya adalah bekal, bukan temuan. Yang dikerjakan adalah bukti mandiri dan elementer khusus untuk $\\mathbb{Z}_n$. Titik $x$ dengan $\\gcd(x, n) = d$ bertetangga tepat dengan kelipatan $n/d$ selain dirinya. Batas atas diperoleh dari himpunan $\\{n/q : q \\text{ prima}, q \\mid n\\}$. Batas bawah diperoleh dengan menunjukkan bahwa satu titik tidak dapat mendominasi kelas $\\gcd = n/q$ untuk dua prima $q$ yang berbeda sekaligus.",
           "importance": "Bukti berbasis kelas $\\gcd$ menjelaskan mengapa $\\mathbb{Z}_{4p}$ memberi nilai dua dan menjadi lemma dasar bagi penghitungan himpunan dominasi minimum pada Arah 3. Pengecualian $n = 2p$ menunjukkan pentingnya memeriksa kasus kecil secara cermat.",
           "minimum_output": "Bukti elementer rumus bilangan dominasi untuk semua $n$, termasuk kasus pengecualian, perbandingannya dengan hasil umum untuk ring artinian, dan tabel verifikasi komputasional untuk $n \\le 150$.",
+          "references": [
+            {
+              "title": "N. Jafari Rad, S. H. Jafari, D. A. Mojdeh (2013). On Domination in Zero-Divisor Graphs. Canadian Mathematical Bulletin 56(2), 407–411.",
+              "url": "https://doi.org/10.4153/CMB-2011-156-1"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
@@ -3573,6 +3585,12 @@
           "proposal": "Selain ukurannya, tentukan banyak himpunan dominasi minimum $\\Gamma(\\mathbb{Z}_n)$. Titik $x$ dengan $\\gcd(x, n) = d$ bertetangga tepat dengan kelipatan $n/d$ selain dirinya. Lingkungan terbesar dimiliki titik pada kelas $\\gcd = n/q$ untuk prima $q \\mid n$, dan kelas itu berukuran $\\varphi(q) = q - 1$. Pemeriksaan komputasional untuk $n \\le 150$ menunjukkan bahwa setiap himpunan dominasi minimum memuat tepat satu titik dari setiap kelas tersebut, kecuali bila $n = 2p$ atau $n = 3q$. Akibatnya, banyak himpunan dominasi minimum sama dengan $\\prod_{q \\mid n} (q - 1)$. Untuk $\\mathbb{Z}_{4p}$ dengan $p > 2$, banyaknya adalah $p - 1$. Pengecualian $n = 3q$ dengan $q > 3$ muncul karena $\\Gamma(\\mathbb{Z}_{3q})$ berupa graf bipartit lengkap $K_{2,q-1}$. Sisi berukuran dua, yaitu $\\{q, 2q\\}$, juga merupakan himpunan dominasi minimum, sehingga banyaknya menjadi $2(q - 1) + 1 = 2q - 1$. Pada $n = p^k$ dengan $k \\ge 2$, banyaknya sama dengan banyak titik universal, yaitu $p - 1$. Rumus hasil kali saja tidak berlaku untuk semua $n$. Di antara $n$ yang bukan pangkat prima dan bukan $2p$, contoh penyangkal terkecil adalah $n = 15$, dengan sembilan himpunan, bukan delapan. Langkah pertama adalah membuktikan lemma tentang kelas berlingkungan terbesar tersebut.",
           "importance": "Penghitungan ini lebih halus daripada menentukan ukuran minimum. Hasilnya berupa karakterisasi lengkap semua himpunan dominasi minimum, bukan satu contoh himpunan. Kasus pengecualian memperlihatkan bahwa satu struktur graf kecil dapat mematahkan rumus umum, sehingga pembuktian harus memisahkan kasus dengan cermat.",
           "minimum_output": "Lemma kelas berlingkungan terbesar beserta bukti, rumus banyak himpunan dominasi minimum untuk $\\Gamma(\\mathbb{Z}_{4p})$ dan untuk $n$ dengan tepat dua faktor prima berbeda (termasuk kasus $n = 2p$ dan $n = 3q$), serta tabel verifikasi komputasional untuk $n \\le 150$.",
+          "references": [
+            {
+              "title": "N. Jafari Rad, S. H. Jafari, D. A. Mojdeh (2013). On Domination in Zero-Divisor Graphs. Canadian Mathematical Bulletin 56(2), 407–411.",
+              "url": "https://doi.org/10.4153/CMB-2011-156-1"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,

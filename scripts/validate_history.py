@@ -14,7 +14,7 @@ FIELDS = {"graf", "kombinatorika", "optimasi", "fuzzy"}
 ORIGINS = {"agent", "pemilik", "abstrak"}
 RECORD_KEYS = {"id", "title", "author", "year", "primary_field", "fields", "summary", "object", "method", "result", "tags", "sources", "source_group", "extensions", "updated"}
 EXT_KEYS = {"id", "title", "proposal", "importance", "minimum_output", "origin", "status", "idea_id", "created", "updated"}
-OPTIONAL_EXT = {"closed_reason", "result_record_id"}
+OPTIONAL_EXT = {"closed_reason", "result_record_id", "references"}
 errors = []
 def check(test, message):
     if not test:
@@ -112,6 +112,17 @@ def main():
                 check(not STUDENT_NARRATION.search(str(e.get(k,""))),f"{eid}: describe the research, not what students do ({k})")
                 bad=sorted(set(math_problems(e.get(k,""))))
                 check(not bad,f"{eid}: math outside LaTeX in {k}: {bad[:6]}")
+            if "references" in e:
+                refs=e["references"]
+                if check(isinstance(refs,list) and refs,f"{eid}: references must be a non-empty array"):
+                    for ref in refs:
+                        if not check(isinstance(ref,dict) and set(ref)=={"title","url"} and valid_text(ref.get("title")),f"{eid}: reference needs title and url"):
+                            continue
+                        u=urlparse(ref["url"]) if isinstance(ref["url"],str) else None
+                        check(u is not None and u.scheme=="https" and bool(u.netloc),f"{eid}: reference url must be https")
+                        bad=sorted(set(math_problems(ref["title"])))
+                        check(not bad,f"{eid}: math outside LaTeX in reference title: {bad[:6]}")
+                    check(len({r.get("url") for r in refs if isinstance(r,dict)})==len(refs),f"{eid}: duplicate reference url")
             check(e["origin"] in ORIGINS,f"{eid}: origin invalid")
             check(e["status"] in {"open","closed"},f"{eid}: invalid status")
             if e["status"]=="closed":

@@ -76,6 +76,11 @@ function recordDetail(record) {
       prop.append(el("h3",p.title),el("p",p.proposal));
       if(p.importance) prop.append(el("h4","Mengapa Penting"),el("p",p.importance));
       if(p.minimum_output) prop.append(el("h4","Luaran Minimum"),el("p",p.minimum_output));
+      if((p.references||[]).length){
+        const refs=el("ul",null,"history-references");
+        p.references.forEach(r=>{const li=el("li");const a=link(r.title+" ↗",r.url);a.target="_blank";a.rel="noopener noreferrer";li.append(a);refs.append(li);});
+        prop.append(el("h4","Rujukan"),refs);
+      }
       prop.append(el("span",ORIGINS[p.origin]+" · "+(p.status==="open"?"Terbuka":"Ditutup"),"history-origin"));
       if(p.status==="closed" && p.closed_reason) prop.append(el("p","Alasan: "+p.closed_reason));
       if(p.idea_id) prop.append(link("Baca ide skripsi lengkap ↗","./#ide/"+encodeURIComponent(p.idea_id)));
