@@ -613,6 +613,55 @@
       ],
       "created": "2026-12-20",
       "updated": "2026-12-22"
+    },
+    {
+      "id": "S1-0016",
+      "title": "Banyaknya Rute Terjebak pada Perbaikan 2-opt dan Peran Titik di Dalam Selubung Cembung",
+      "slug": "rute-terjebak-2-opt",
+      "path": "ideas/S1-0016-rute-terjebak-2-opt.md",
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Perbaikan rute dengan langkah 2-opt dapat berhenti pada rute yang belum terpendek. Berapa banyak rute terjebak seperti itu, dan bagaimana banyaknya ditentukan oleh titik-titik di dalam selubung cembung?",
+      "object": "Masalah rute kunjungan simetris dengan jarak Euclid pada titik di bidang, dengan $h$ titik pada batas selubung cembung dan $k$ titik dalam.",
+      "importance": "Banyaknya rute terjebak menunjukkan apakah suatu instans memerlukan metaheuristik dan menjelaskan mengapa parameter algoritma sering tidak berpengaruh nyata pada instans kecil.",
+      "potential": "Rute terjebak diduga tumbuh jauh lebih lambat daripada banyaknya poligon sederhana; pada jarak jalan, sifat geometris dapat gagal dan menghasilkan contoh penyangkal.",
+      "applications": [
+        "Distribusi barang",
+        "Bus sekolah",
+        "Kunjungan wisata",
+        "Patroli dan pemeliharaan jaringan",
+        "Pengeboran papan sirkuit"
+      ],
+      "contribution": "Batas atas dan konstruksi yang mencapainya untuk satu titik dalam, tabel dan dugaan untuk dua atau tiga titik dalam, ukuran kemudahan instans dari peluang mencapai rute terpendek, serta contoh penyangkal pada jarak jalan.",
+      "exploration": [
+        "Letak titik dalam",
+        "Selubung berlapis",
+        "Jarak tidak simetris",
+        "Kualitas rute terjebak",
+        "Ketahanan terhadap perubahan jarak"
+      ],
+      "related": [
+        "S1-0010",
+        "S1-0004",
+        "S1-0003"
+      ],
+      "difficulty": "menengah",
+      "status": "draft",
+      "data": "sintetis",
+      "tags": [
+        "TSP",
+        "2-opt",
+        "optimum lokal",
+        "selubung cembung",
+        "poligon sederhana",
+        "lanskap pencarian"
+      ],
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
     }
   ]
 }
