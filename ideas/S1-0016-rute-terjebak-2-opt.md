@@ -1,4 +1,4 @@
-# Banyaknya Rute Terjebak pada Perbaikan 2-opt dan Peran Titik di Dalam Selubung Cembung
+# Pengaruh Sebaran Titik terhadap Banyaknya Rute yang Terjebak pada 2-opt
 
 | Metadata | Nilai |
 | --- | --- |
@@ -13,133 +13,188 @@
 
 ## Sekilas
 
-- **Masalah:** Perbaikan rute dengan langkah 2-opt dapat berhenti pada rute yang belum terpendek, dan belum jelas ciri sebaran lokasi yang membuat rute terjebak seperti itu banyak atau sedikit.
-- **Penerapan:** Distribusi barang, bus sekolah, kunjungan wisata, patroli dan pemeliharaan jaringan, serta pengeboran papan sirkuit.
-- **Ruang eksplorasi:** Banyak titik di dalam selubung cembung, susunan titik pada batas, peluang mencapai rute terpendek dari awal acak, jarak jalan yang tidak Euclid, dan operator perbaikan lain.
+- **Masalah:** Suatu rute kunjungan dapat berhenti diperbaiki meskipun masih ada rute lain yang lebih pendek. Apakah banyaknya lokasi di bagian tengah wilayah membuat keadaan tersebut lebih sering terjadi?
+- **Penerapan:** Penyusunan rute distribusi barang, bus sekolah, perjalanan wisata, pemeriksaan fasilitas, dan pergerakan mesin bor.
+- **Ruang eksplorasi:** Banyak dan letak titik di dalam selubung cembung, susunan titik terluar, pengaruh rute awal, dan penggunaan jarak jalan.
 
 ## Masalah Penelitian
 
-Banyak skripsi rute di riwayat bimbingan mencari rute kunjungan terpendek dengan algoritma semut, algoritma genetika, koloni lebah, simulated annealing, atau tabu search. Sejumlah di antaranya melaporkan bahwa perubahan parameter tidak berpengaruh nyata. Satu penjelasan yang mungkin adalah instansnya terlalu mudah. Penjelasan itu belum diukur dalam penelitian tersebut.
+Misalkan suatu kendaraan harus mengunjungi beberapa lokasi, kemudian kembali ke tempat keberangkatan. Tujuannya adalah memperoleh urutan kunjungan dengan total jarak sekecil mungkin. Salah satu cara mencari rute tersebut adalah memulai dari sebarang rute, lalu mengubah urutan kunjungan sedikit demi sedikit. Setiap perubahan hanya diterima jika menghasilkan rute yang lebih pendek. Pada metode 2-opt, perubahan dilakukan dengan melepas dua ruas perjalanan dan menyambungkan kembali keempat ujungnya hingga terbentuk satu rute baru.
 
-Ukuran kemudahan yang wajar adalah banyaknya rute terjebak. Rute terjebak adalah rute yang tidak dapat diperpendek dengan satu langkah 2-opt, yaitu mengganti dua ruas rute dengan dua ruas lain. Bila hanya ada satu rute terjebak, rute itu pasti rute terpendek, sehingga perbaikan sederhana dari awal mana pun sudah cukup. Bila rute terjebak banyak, metode yang lebih canggih baru diperlukan.
+Masalah muncul ketika tidak ada lagi perubahan 2-opt yang dapat memperpendek rute. Proses perbaikan pun berhenti, padahal belum tentu diperoleh rute terpendek. Rute yang tidak dapat diperpendek lagi dengan cara tersebut disebut rute terjebak.
 
-Contoh kecil memperlihatkan gejalanya. Empat lokasi membentuk persegi panjang, dan satu lokasi terletak di dalamnya. Dari dua belas rute yang mungkin, terdapat dua rute terjebak. Rute terjebak yang kedua sekitar $0.8\%$ lebih panjang daripada rute terpendek. Perhitungannya ada di bagian Bekal Teori. Sebaliknya, bila semua lokasi terletak pada batas selubung cembung, rute terjebak hanya satu.
+Letak lokasi ternyata berkaitan dengan masalah ini. Misalkan terdapat empat lokasi di sudut suatu persegi panjang. Hanya ada satu rute tanpa persilangan, yaitu rute yang mengelilingi persegi panjang. Dengan jarak garis lurus, perbaikan 2-opt akan berakhir pada rute tersebut dari mana pun proses dimulai. Jika ditambahkan satu lokasi di bagian dalam persegi panjang, keadaannya dapat berubah. Pada contoh di bagian Bekal Teori, terdapat dua rute yang sama-sama tidak dapat diperpendek lagi dengan 2-opt. Namun, salah satunya lebih panjang sekitar $0.8\%$ daripada yang lain.
 
-Masalahnya adalah menjelaskan bagaimana banyaknya rute terjebak ditentukan oleh susunan lokasi, terutama oleh banyaknya titik di dalam selubung cembung, serta membuktikan batas dan pola yang muncul.
+Persegi panjang pada contoh tersebut merupakan selubung cembung, yaitu daerah cembung terkecil yang memuat seluruh lokasi. Secara umum, selubung cembung dapat berbentuk poligon lain, bergantung pada posisi lokasi terluar.
+
+Masalahnya adalah menentukan bagaimana banyaknya titik di dalam selubung cembung dan letak titik-titik tersebut memengaruhi banyaknya rute terjebak.
 
 ## Mengapa Masalah Ini Penting?
 
-Secara praktis, banyaknya rute terjebak menentukan apakah suatu instans memerlukan metaheuristik. Ukuran ini juga memberi cara membaca ulang hasil penelitian parameter yang tidak signifikan. Secara matematis, masalah ini menghubungkan optimasi rute dengan geometri kombinatorial. Rute terjebak pada jarak Euclid selalu berupa poligon sederhana, sehingga banyaknya dibatasi oleh banyaknya poligon sederhana yang melalui semua titik. Hubungan itu memberi keluarga objek berparameter yang dapat dihitung, dijelajahi, dan dibuktikan sebagian.
+Jika hanya terdapat satu rute terjebak, rute tersebut pasti merupakan rute terpendek. Perbaikan 2-opt dari sebarang rute awal akan berakhir pada rute yang sama. Jika terdapat beberapa rute terjebak, hasil akhir mungkin bergantung pada rute awal dan urutan perbaikan. Sebagian rute akhir dapat lebih panjang daripada rute terpendek.
+
+Mengetahui banyaknya rute terjebak, panjang masing-masing rute, dan peluang mencapai rute terpendek membantu menjelaskan kapan metode sederhana sudah memadai dan kapan pencarian perlu diulang atau diperluas. Banyaknya rute terjebak saja belum cukup untuk menyatakan bahwa suatu masalah sulit diselesaikan.
+
+Sejumlah penelitian rute dalam riwayat bimbingan melaporkan bahwa perubahan parameter algoritma semut, algoritma genetika, atau metode pencarian lainnya tidak banyak mengubah hasil. Salah satu kemungkinan adalah bahwa susunan lokasi yang digunakan memang memungkinkan rute terpendek ditemukan dengan mudah. Hubungan tersebut perlu diuji, bukan langsung dianggap sebagai penyebab.
 
 ## Contoh Penerapan
 
-Titik mewakili lokasi yang harus dikunjungi, jarak antartitik mewakili panjang perjalanan, dan rute mewakili urutan kunjungan yang kembali ke titik awal.
+Setiap titik mewakili lokasi yang harus dikunjungi. Jarak antartitik digunakan untuk menghitung total panjang perjalanan.
 
-- **Distribusi barang:** Kendaraan mengantar ke toko-toko dalam satu wilayah. Mengetahui bahwa susunan toko hanya memiliki sedikit rute terjebak membantu memutuskan bahwa perbaikan 2-opt sederhana sudah memadai tanpa perangkat lunak optimasi yang mahal.
-- **Bus sekolah:** Rute penjemputan disusun ulang setiap tahun ajaran. Bila rumah siswa banyak berada di tengah wilayah, rute terjebak diduga bertambah. Ukuran ini membantu perencana memutuskan kapan beberapa kali percobaan dari awal berbeda perlu dilakukan.
-- **Kunjungan wisata:** Paket wisata satu hari mengunjungi beberapa objek. Ukuran banyaknya rute terjebak menjelaskan mengapa berbagai algoritma memberi rute yang sama pada kota kecil, dan kapan perbedaan mulai muncul.
-- **Patroli dan pemeliharaan jaringan:** Petugas memeriksa menara atau gardu yang tersebar. Bila semua lokasi terletak pada batas selubung cembung, satu kali perbaikan sudah menghasilkan rute terpendek. Bila banyak lokasi di tengah, pengecekan tambahan diperlukan.
-- **Pengeboran papan sirkuit:** Mesin bor berpindah antarlubang dengan jarak lurus. Susunan lubang yang menghasilkan banyak rute terjebak memerlukan strategi pencarian yang lebih kuat untuk menghemat waktu produksi.
+- **Distribusi barang:** Suatu kendaraan mengirim barang ke sejumlah toko. Sebaran toko dapat digunakan untuk menilai apakah satu kali perbaikan rute sudah memadai atau diperlukan beberapa kali pencarian dengan rute awal yang berbeda.
+- **Bus sekolah:** Rumah siswa tersebar di suatu wilayah. Hasil penelitian dapat membantu menilai pengaruh sebaran rumah terhadap ketepatan rute penjemputan yang diperoleh dengan metode sederhana.
+- **Kunjungan wisata:** Wisatawan ingin mengunjungi beberapa objek dalam satu perjalanan. Susunan lokasi objek wisata dapat membantu menjelaskan mengapa beberapa metode menghasilkan rute yang sama, sedangkan pada wilayah lain hasilnya berbeda.
+- **Pemeriksaan fasilitas:** Petugas mengunjungi sejumlah gardu listrik atau menara komunikasi. Perbandingan hasil dari beberapa rute awal dapat membantu memilih urutan kunjungan dengan jarak tempuh lebih pendek.
+- **Pengeboran papan sirkuit:** Mesin bor berpindah dari satu lubang ke lubang lain. Posisi lubang menentukan jarak yang harus ditempuh mesin. Penelitian dapat membantu mengenali susunan lubang yang memerlukan pencarian rute lebih teliti.
 
-Penerapan di atas menggambarkan motivasi. Penelitian S1 ini bekerja pada model matematis dan data terkontrol; penerapan pada sistem nyata memerlukan data dan validasi tersendiri.
+Model utama memakai jarak garis lurus. Penggunaan jarak jalan, batas waktu kunjungan, kapasitas kendaraan, dan kendala lain pada penerapan nyata memerlukan penyesuaian model serta pemeriksaan data tersendiri.
 
 ## Kontribusi yang Diharapkan
 
-- Batas atas dan konstruksi yang mencapainya untuk banyaknya rute terjebak ketika hanya ada satu titik di dalam selubung cembung.
-- Tabel dan pola banyaknya rute terjebak serta banyaknya poligon sederhana untuk dua atau tiga titik dalam, disertai dugaan yang diberi batas jelas.
-- Ukuran kemudahan instans, yaitu peluang perbaikan 2-opt dari rute awal acak mencapai rute terpendek, beserta hubungannya dengan banyaknya titik dalam.
-- Contoh penyangkal yang memperlihatkan kapan sifat-sifat di atas gagal pada jarak jalan yang tidak Euclid.
+- Batas atas banyaknya rute terjebak untuk susunan lokasi dengan tepat satu titik di dalam selubung cembung, beserta konstruksi susunan titik yang mencapai batas tersebut jika dapat dibuktikan.
+- Pola hubungan antara banyaknya titik di bagian dalam dan banyaknya rute terjebak, dimulai dari kasus dua atau tiga titik dalam.
+- Hubungan antara banyaknya rute terjebak, selisih panjang rute terhadap rute terpendek, dan peluang memperoleh rute terpendek dari rute awal acak.
+- Contoh susunan lokasi atau matriks jarak jalan yang menunjukkan kapan pola geometris tersebut tidak lagi berlaku.
 
-Fakta bahwa rute terpendek mengunjungi titik batas selubung cembung menurut urutan pada selubung, dan fakta bahwa rute terjebak pada jarak Euclid tidak memiliki persilangan, sudah dikenal dan dipakai sebagai bekal. Kontribusi yang dicari adalah hitungan, batas, dan pola banyaknya rute terjebak.
+Sifat bahwa rute terpendek pada jarak Euclid tidak bersilangan sudah dikenal. Kontribusi yang dicari adalah penjelasan tentang banyaknya rute yang tidak dapat diperpendek lagi dengan 2-opt, bukan pembuktian ulang sifat tersebut semata.
 
 ## Usulan Rumusan Masalah
 
-Setiap pertanyaan berikut cukup untuk satu skripsi dan dapat dipersempit lagi dalam diskusi bimbingan.
+Satu skripsi cukup memilih satu pertanyaan utama.
 
-1. Untuk $h$ titik pada batas selubung cembung dan satu titik dalam, berapa banyak rute terjebak paling banyak, dan susunan titik seperti apa yang mencapainya?
-2. Untuk dua atau tiga titik dalam, bagaimana banyaknya poligon sederhana dan banyaknya rute terjebak bergantung pada $h$ dan pada letak titik dalam?
-3. Bagaimana peluang perbaikan 2-opt dari rute awal acak mencapai rute terpendek berubah ketika banyaknya titik dalam bertambah, sedangkan banyaknya titik tetap?
-4. Pada koordinat lokasi nyata dari skripsi rute terdahulu, berapa banyak titik dalam dan rute terjebak, dan apakah ukuran ini menjelaskan mengapa parameter metaheuristik tidak berpengaruh nyata?
-5. Bila jarak Euclid diganti jarak jalan, sifat mana yang tetap berlaku dan sifat mana yang gagal, dan seberapa banyak rute terjebak bertambah?
-6. Apakah operator lain, misalnya or-opt atau gabungan 2-opt dengan or-opt, mengurangi banyaknya rute terjebak secara berarti pada keluarga instans yang sama?
+1. Jika terdapat tepat satu titik di dalam selubung cembung, berapa banyak rute terjebak yang mungkin terbentuk dan susunan titik seperti apa yang menghasilkan jumlah terbanyak?
+2. Jika terdapat dua atau tiga titik di dalam selubung cembung, bagaimana letak titik tersebut dan banyaknya titik terluar menentukan banyaknya rute terjebak?
+3. Jika jumlah seluruh lokasi tetap, bagaimana perubahan banyaknya titik dalam memengaruhi peluang 2-opt memperoleh rute terpendek dari rute awal acak?
+4. Pada koordinat lokasi dari penelitian rute terdahulu yang datanya tersedia, bagaimana hubungan antara sebaran lokasi, banyaknya rute terjebak, dan keberhasilan beberapa kali pencarian 2-opt?
+5. Apakah sifat rute terjebak pada jarak garis lurus masih berlaku jika jarak antarlokasi diganti dengan panjang perjalanan melalui jalan?
+6. Seberapa banyak rute terjebak dapat dihilangkan apabila selain 2-opt digunakan pula or-opt, yaitu perbaikan dengan memindahkan satu atau beberapa lokasi berurutan ke posisi lain dalam rute?
 
 ## Arah Eksplorasi
 
-Cabang berikut menjadi perluasan setelah pertanyaan pilihan terjawab; satu atau dua cabang sudah memadai.
-
-- **Letak titik dalam:** Apakah titik dalam yang dekat ke batas menghasilkan lebih sedikit rute terjebak daripada titik di tengah? Yang divariasikan: jarak titik dalam ke batas selubung.
-- **Selubung berlapis:** Bila titik dalam sendiri membentuk lapisan cembung kedua, apakah banyaknya rute terjebak mengikuti pola tertentu? Yang divariasikan: banyaknya titik pada lapisan kedua.
-- **Jarak tidak simetris:** Bagaimana definisi rute terjebak berubah bila jarak pergi dan pulang berbeda? Yang divariasikan: tingkat asimetri jarak.
-- **Kualitas rute terjebak:** Seberapa jauh rute terjebak terpanjang dari rute terpendek? Yang divariasikan: banyak dan letak titik dalam; kaitkan dengan [S1-0010](S1-0010-kualitas-greedy-knapsack.md) yang mengkaji selisih heuristik terhadap optimum.
-- **Ketahanan terhadap perubahan jarak:** Apakah rute terjebak berubah bila satu jarak diubah sedikit? Kaitkan dengan [S1-0004](S1-0004-stabilitas-lintasan-bobot.md). Yang divariasikan: besar perubahan satu jarak.
+- **Letak titik dalam:** Bandingkan susunan dengan titik dalam dekat batas dan susunan dengan titik dalam dekat pusat wilayah. Banyaknya titik dan posisi titik terluar dibuat tetap.
+- **Selubung berlapis:** Bentuk selubung cembung dari titik-titik dalam, kemudian periksa pengaruh banyaknya titik pada lapisan kedua terhadap banyaknya rute terjebak.
+- **Jarak tidak simetris:** Periksa perubahan rute terjebak ketika jarak perjalanan dari suatu lokasi ke lokasi lain tidak sama dengan jarak perjalanan sebaliknya. Gunakan definisi langkah perbaikan yang sesuai dengan arah perjalanan.
+- **Kualitas rute terjebak:** Ukur selisih antara rute terjebak terpanjang dan rute terpendek ketika banyak dan letak titik dalam diubah. Hubungannya serupa dengan masalah mutu solusi pada [S1-0010](S1-0010-kualitas-greedy-knapsack.md).
+- **Ketahanan terhadap perubahan jarak:** Periksa apakah perubahan kecil pada satu jarak dapat menambah atau mengurangi rute terjebak. Lihat juga [S1-0004](S1-0004-stabilitas-lintasan-bobot.md).
 
 ## Objek Penelitian
 
-- **Objek matematika:** Masalah rute kunjungan (TSP) simetris pada $n$ titik di bidang dengan jarak Euclid, yaitu graf lengkap $K_n$ berbobot jarak, dengan $h$ titik pada batas selubung cembung dan $k = n - h$ titik dalam.
-- **Input/kondisi:** Koordinat titik dalam posisi umum, yaitu tidak ada tiga titik segaris dan tidak ada dua rute dengan panjang sama.
-- **Fokus analisis:** Pengaruh $h$, $k$, dan letak titik dalam terhadap banyaknya rute terjebak.
-- **Keluaran:** Banyaknya rute terjebak, banyaknya poligon sederhana, peluang mencapai rute terpendek dari awal acak, serta batas dan dugaan yang dibuktikan atau diuji.
+- **Objek matematika:** Traveling Salesman Problem (TSP) simetris pada $n$ titik di bidang, dengan $n\ge 3$. Setiap pasangan titik dihubungkan oleh satu sisi yang bobotnya merupakan jarak Euclid, sehingga terbentuk graf lengkap $K_n$.
+- **Input:** Koordinat $n$ titik berbeda. Tidak ada tiga titik yang segaris sehingga titik pada batas selubung cembung tepat merupakan titik sudutnya.
+- **Parameter:** Banyaknya titik pada batas selubung cembung dinotasikan dengan $h$, sedangkan banyaknya titik di bagian dalam dinotasikan dengan $k$. Dengan demikian, $k=n-h$.
+- **Keluaran:** Banyaknya rute terjebak, panjang rute tersebut, banyaknya rute tanpa persilangan, dan peluang memperoleh rute terpendek dengan 2-opt dari rute awal acak.
 
 ## Bekal Teori
 
-### Rute, Langkah 2-opt, dan Rute Terjebak
+### 1. Cara Kerja 2-opt
 
-Rute adalah urutan kunjungan semua $n$ titik yang kembali ke titik awal. Rute dan kebalikannya dianggap sama, sehingga banyaknya rute berbeda adalah $(n-1)!/2$. Langkah 2-opt menghapus dua ruas tak bersebelahan, misalnya $ab$ dan $cd$, lalu menyambung kembali dengan $ac$ dan $bd$ sehingga tetap terbentuk satu rute. Rute terjebak adalah rute yang tidak dapat diperpendek dengan satu langkah 2-opt mana pun.
+Rute kunjungan adalah urutan yang mengunjungi setiap titik tepat satu kali dan kembali ke titik awal. Pada jarak yang simetris, rute yang dibaca dengan arah sebaliknya memiliki panjang sama dan dianggap sebagai rute yang sama. Jika terdapat $n$ titik, banyaknya rute berbeda adalah $(n-1)!/2$.
 
-### Fakta yang Sudah Dikenal
+Misalkan terdapat rute $A\to B\to C\to D\to A$. Langkah 2-opt dapat dilakukan sebagai berikut.
 
-Selubung cembung adalah poligon cembung terkecil yang memuat semua titik. Titik batas adalah titik sudut selubung, sedangkan titik dalam adalah titik lainnya. Dua fakta berikut menjadi bekal.
+1. Hapus ruas $AB$ dan $CD$.
+2. Sambungkan $A$ dengan $C$ serta $B$ dengan $D$.
+3. Rute baru menjadi $A\to C\to B\to D\to A$.
 
-- **Rute terjebak tanpa persilangan:** Bila dua ruas $ab$ dan $cd$ bersilangan di titik $x$, ketaksamaan segitiga memberi $|ac| + |bd| < |ax| + |xc| + |bx| + |xd| = |ab| + |cd|$. Dengan demikian satu langkah 2-opt memperpendek rute, sehingga rute terjebak merupakan poligon sederhana.
-- **Urutan selubung:** Poligon sederhana yang melalui semua titik mengunjungi titik batas menurut urutan siklisnya pada selubung. Akibatnya, bila $k = 0$, poligon sederhana hanya satu, dan rute terjebak tunggal sekaligus rute terpendek.
+Jika jumlah panjang ruas $AC$ dan $BD$ lebih kecil daripada jumlah panjang ruas $AB$ dan $CD$, rute baru lebih pendek. Perbaikan dilakukan berulang kali sampai tidak ada pilihan dua ruas yang dapat menghasilkan rute lebih pendek.
 
-### Kasus Satu Titik Dalam
+Rute akhir tersebut disebut optimum lokal terhadap 2-opt, atau rute terjebak. Istilah optimum lokal berarti rute sudah terbaik di antara rute-rute yang dapat diperoleh melalui satu langkah 2-opt. Istilah tersebut tidak berarti rute itu terpendek di antara semua rute yang mungkin. Rute terpendek juga termasuk optimum lokal.
 
-Misalkan $k = 1$ dengan titik dalam $p$. Setiap poligon sederhana diperoleh dengan menyisipkan $p$ di antara dua titik batas yang berurutan, sehingga terdapat tepat $h$ poligon sederhana. Menyisipkan $p$ pada sisi $ab$ menambah panjang sebesar $c(ab) = |ap| + |pb| - |ab|$. Memindahkan $p$ ke sisi tetangga merupakan satu langkah 2-opt. Karena itu rute terjebak harus memiliki $c$ yang lebih kecil daripada kedua sisi tetangganya. Akibatnya banyaknya rute terjebak paling banyak $\lfloor h/2 \rfloor$. Syarat itu perlu, tetapi tidak cukup: langkah 2-opt lain juga dapat memperpendek rute. Uji komputasi awal menemukan susunan yang mencapai $\lfloor h/2 \rfloor$ untuk setiap $h$ genap dengan $4 \le h \le 20$ dan setiap $h$ ganjil dengan $5 \le h \le 13$. Pada susunan itu titik batas terletak pada lingkaran dengan jarak sudut berselang panjang dan pendek, dan $p$ terletak di dekat pusat. Untuk $h$ ganjil ditambahkan satu jarak sudut sisa. Bukti umum konstruksi tersebut masih perlu disusun.
+### 2. Selubung Cembung dan Persilangan Rute
 
-### Contoh Numerik
+Misalkan beberapa titik tersebar pada bidang datar. Jika karet gelang direntangkan mengelilingi seluruh titik, kemudian dilepaskan hingga mengencang, bentuk yang mengikuti titik-titik terluar menggambarkan batas selubung cembung (*convex hull*). Daerah yang dibatasi oleh bentuk tersebut merupakan daerah cembung terkecil yang memuat semua titik.
 
-Tinjau persegi panjang $A(0,0)$, $B(6,0)$, $C(6,2)$, $D(0,2)$ dan titik dalam $P(3, 0.9)$. Terdapat $4!/2 = 12$ rute, dan empat di antaranya poligon sederhana. Rute $A \to D \to C \to B \to P \to A$ menyisipkan $P$ pada sisi $AB$ dan panjangnya sekitar $16.264$. Rute ini terpendek. Rute $A \to B \to C \to P \to D \to A$ menyisipkan $P$ pada sisi $CD$ dan panjangnya sekitar $16.391$. Kedua rute yang menyisipkan $P$ pada sisi pendek panjangnya sekitar $20.327$. Tidak ada langkah 2-opt yang memperpendek rute kedua, sehingga perbaikan 2-opt yang tiba pada rute itu berhenti di sana.
+Terdapat dua jenis titik dalam penelitian ini. Titik batas berada pada sudut selubung cembung, sedangkan titik dalam berada di bagian dalamnya.
+
+Pada jarak Euclid, rute yang memiliki persilangan masih dapat diperpendek dengan 2-opt. Misalkan ruas $ab$ dan $cd$ berpotongan di $x$, dengan keempat ujung berbeda. Berdasarkan ketaksamaan segitiga,
+
+$$
+|ac|+|bd|<|ax|+|xc|+|bx|+|xd|=|ab|+|cd|.
+$$
+
+Notasi $|ab|$ menyatakan jarak antara titik $a$ dan $b$. Jika penyambungan yang mempertahankan satu rute adalah $ad$ dan $bc$, ketaksamaan serupa berlaku. Ketaksamaan tersebut menunjukkan bahwa melepas ruas yang bersilangan dan menyambungkannya kembali dapat memperpendek rute. Oleh karena itu, setiap rute terjebak merupakan poligon sederhana (rute tertutup tanpa persilangan).
+
+Dalam poligon sederhana yang melalui seluruh titik, titik batas harus dikunjungi mengikuti urutannya di sepanjang selubung cembung. Jika semua titik merupakan titik batas, hanya ada satu rute tanpa persilangan. Rute tersebut sekaligus merupakan rute terpendek dan satu-satunya rute terjebak.
+
+### 3. Apa yang Berubah jika Ada Satu Titik Dalam?
+
+Misalkan terdapat $h$ titik batas dan satu titik dalam $p$. Urutan kunjungan titik batas sudah ditentukan oleh selubung cembung. Satu-satunya pilihan untuk membentuk rute tanpa persilangan adalah menentukan di antara dua titik batas mana titik $p$ dikunjungi.
+
+Jika $p$ disisipkan di antara dua titik batas berurutan, misalnya $a$ dan $b$, ruas $ab$ digantikan oleh ruas $ap$ dan $pb$. Tambahan panjang akibat penyisipan tersebut adalah
+
+$$
+c(ab)=|ap|+|pb|-|ab|.
+$$
+
+Terdapat $h$ pilihan sisi selubung untuk menyisipkan $p$, sehingga terdapat tepat $h$ rute tanpa persilangan. Masing-masing memiliki panjang yang sama dengan keliling selubung ditambah nilai $c$ pada sisi tempat $p$ disisipkan.
+
+Memindahkan $p$ dari satu sisi selubung ke sisi tetangganya dapat dilakukan dengan satu langkah 2-opt. Oleh karena itu, jika tambahan panjang pada salah satu sisi tetangga lebih kecil, rute semula belum terjebak. Jika biaya penyisipan pada setiap pasangan sisi bertetangga berbeda, sisi yang menghasilkan rute terjebak harus mempunyai biaya lebih kecil daripada kedua tetangganya. Dua sisi yang bertetangga tidak mungkin sama-sama memenuhi syarat ini. Karena terdapat $h$ sisi yang tersusun melingkar, banyaknya rute terjebak paling banyak $\lfloor h/2\rfloor$.
+
+Batas tersebut belum menjamin bahwa setiap sisi dengan biaya penyisipan terkecil di antara kedua tetangganya menghasilkan rute terjebak. Masih ada langkah 2-opt lain yang harus diperiksa. Apakah batas tersebut dapat dicapai untuk setiap $h$ menjadi salah satu pertanyaan penelitian.
+
+Catatan eksplorasi awal mencatat susunan titik yang mencapai batas tersebut untuk $h$ genap dari 4 sampai 20 dan $h$ ganjil dari 5 sampai 13. Titik batas diletakkan pada suatu lingkaran dengan selang sudut yang bergantian besar dan kecil, sedangkan titik dalam berada di dekat pusat. Untuk jumlah titik batas ganjil, terdapat satu selang sudut tambahan. Hasil awal tersebut perlu direproduksi dan belum merupakan bukti untuk setiap $h$.
+
+### 4. Contoh Numerik
+
+Misalkan terdapat empat titik batas yang membentuk persegi panjang, yaitu $A=(0,0)$, $B=(6,0)$, $C=(6,2)$, dan $D=(0,2)$. Titik $P=(2.9,0.9)$ berada di dalam persegi panjang.
+
+Keliling persegi panjang adalah 16. Jika titik $P$ harus dikunjungi, terdapat empat pilihan sisi selubung tempat titik tersebut dapat disisipkan. Panjang rute untuk masing-masing pilihan adalah sebagai berikut.
+
+| Sisi yang diganti | Rute | Panjang |
+| --- | --- | ---: |
+| $AB$ | $A\to P\to B\to C\to D\to A$ | 16.264 |
+| $BC$ | $A\to B\to P\to C\to D\to A$ | 20.517 |
+| $CD$ | $A\to B\to C\to P\to D\to A$ | 16.391 |
+| $DA$ | $A\to B\to C\to D\to P\to A$ | 20.138 |
+
+Dari seluruh $4!/2=12$ rute yang mungkin, delapan rute memiliki persilangan dan empat rute lainnya tercantum pada tabel. Rute terpendek diperoleh dengan menyisipkan $P$ pada sisi $AB$.
+
+Namun, rute yang menyisipkan $P$ pada sisi $CD$ juga tidak dapat diperpendek lagi dengan satu langkah 2-opt. Terdapat lima kemungkinan langkah 2-opt dari rute tersebut. Panjang rute terpendek di antara kelima hasil perubahan itu sekitar 16.650, masih lebih panjang daripada 16.391. Dengan demikian, apabila proses 2-opt mencapai rute tersebut, proses perbaikan berhenti sebelum memperoleh rute terpendek.
+
+Contoh ini penting karena menunjukkan bahwa dua rute yang tidak dapat diperpendek lagi belum tentu memiliki panjang yang sama. Susunan lima titik saja sudah cukup untuk menghasilkan dua optimum lokal.
 
 ## Ruang Lingkup
 
-- Kajian utama memakai jarak Euclid dan titik dalam posisi umum, dengan $n \le 11$ agar semua rute dapat dienumerasi, serta $k \le 3$ untuk hitungan teoretis.
-- Instans yang lebih besar dipakai hanya untuk memperkirakan peluang mencapai rute terpendek dengan banyak percobaan dari awal acak.
-- Jarak jalan dan jarak tidak simetris dipakai sebagai bahan uji batas berlakunya hasil, bukan sebagai objek pembuktian.
-- Penelitian tidak merancang metaheuristik baru dan tidak mengklaim hasil untuk TSP berukuran besar.
+- Kajian utama memakai jarak Euclid. Pembuktian dan perhitungan dimulai dari kasus tanpa titik dalam atau dengan satu titik dalam. Kasus dua atau tiga titik dalam menjadi perluasan.
+- Pemeriksaan seluruh rute dimulai pada $n\le 9$. Ukuran dapat ditingkatkan hingga $n=11$ jika waktu komputasi memungkinkan.
+- Untuk memperoleh batas yang melibatkan $\lfloor h/2\rfloor$, biaya penyisipan pada dua sisi bertetangga diasumsikan berbeda. Kasus biaya yang sama dapat dikaji secara terpisah.
+- Untuk jumlah lokasi yang lebih besar, percobaan dari banyak rute awal dapat memperkirakan peluang mencapai rute terpendek yang diketahui secara pasti. Jika nilai optimum belum dapat dipastikan, hasil dibandingkan dengan rute terbaik yang diketahui dan tidak disebut peluang mencapai optimum.
+- Jarak jalan dan jarak tidak simetris merupakan perluasan. Penelitian tidak mewajibkan perancangan metaheuristik baru.
 
 ## Arah Metode
 
-1. Periksa contoh persegi panjang secara manual, lalu buktikan ulang kedua fakta bekal dan rumus banyaknya poligon sederhana untuk $k = 1$.
-2. Susun program yang mengenumerasi semua rute untuk $n$ kecil, menandai poligon sederhana, dan memeriksa setiap rute terhadap semua langkah 2-opt.
-3. Bangkitkan keluarga instans dengan $h$ dan $k$ terkendali dan seed tercatat. Catat banyaknya rute terjebak, banyaknya poligon sederhana, dan peluang mencapai rute terpendek dari awal acak.
-4. Susun dugaan dari tabel, cari contoh penyangkal dengan pencarian acak dan pendakian bukit pada letak titik, lalu buktikan dugaan yang bertahan sejauh mungkin.
-5. Uji hasil pada koordinat lokasi nyata dan pada matriks jarak jalan, lalu jelaskan selisihnya terhadap model Euclid.
+1. Gambar contoh lima titik di atas. Hitung panjang keempat rute tanpa persilangan dan periksa setiap langkah 2-opt. Gunakan hasil tersebut untuk memeriksa program.
+2. Untuk sejumlah kecil titik, buat daftar semua rute yang berbeda. Periksa setiap rute untuk menentukan apakah ada satu langkah 2-opt yang membuatnya lebih pendek. Jika tidak ada, masukkan ke daftar rute terjebak. Catat pula banyaknya rute tanpa persilangan.
+3. Bentuk beberapa susunan titik dengan jumlah titik keseluruhan tetap. Ubah banyaknya titik dalam atau letaknya, satu faktor pada satu waktu. Catat koordinat, banyaknya rute terjebak, dan panjang setiap rute terjebak.
+4. Tetapkan aturan pemilihan langkah 2-opt, misalnya selalu memilih perubahan yang memberi pengurangan panjang terbesar. Ulangi dari beberapa rute awal yang dipilih secara acak. Hitung proporsi percobaan yang berakhir pada rute terpendek. Gunakan aturan yang sama ketika membandingkan susunan titik.
+5. Rumuskan pola dari hasil komputasi. Pada kasus satu titik dalam, uji apakah batas banyaknya rute terjebak dapat dicapai dan cari alasan matematis di balik pola tersebut. Cari pula contoh yang tidak memenuhi dugaan.
+6. Uji pola pada koordinat lokasi nyata yang tersedia. Jika tersedia matriks jarak jalan, bandingkan hasil dengan jarak Euclid untuk lokasi yang sama.
 
 ## Data dan Perangkat
 
-- **Jenis dan sumber data:** Titik sintetis dengan $h$ dan $k$ terkendali. Sebagai bahan uji, koordinat lokasi publik (misalnya objek wisata atau kantor layanan) dapat diambil dari peta terbuka.
-- **Perangkat:** Python dengan NumPy dan SciPy (fungsi selubung cembung), serta Matplotlib untuk menggambar rute; enumerasi $n \le 11$ masih terjangkau komputer biasa.
-- **Keterulangan:** Simpan koordinat, seed, dan daftar rute terjebak setiap instans, lalu cocokkan program dengan contoh manual.
+- **Data sintetis:** Susunan titik yang dibuat secara sistematis agar pengaruh banyak dan letak titik dalam dapat dipisahkan.
+- **Data nyata:** Koordinat lokasi publik seperti objek wisata, kantor layanan, atau lokasi dari penelitian rute terdahulu jika datanya dapat diakses. Jika matriks jarak jalan tidak tersedia, penelitian utama tetap dapat dilakukan dengan jarak Euclid.
+- **Perangkat:** Python untuk membuat daftar rute dan memeriksa langkah 2-opt, SciPy untuk menentukan selubung cembung, serta Matplotlib untuk menggambar lokasi dan rute.
+- **Keterulangan:** Simpan koordinat setiap susunan, bilangan awal pembangkit acak, aturan pemilihan langkah perbaikan, daftar rute terjebak, dan toleransi pembandingan panjang numerik.
 
 ## Potensi Temuan
 
-- Banyaknya rute terjebak diduga tumbuh jauh lebih lambat daripada banyaknya poligon sederhana, sehingga instans dengan sedikit titik dalam tetap mudah walaupun titiknya banyak.
-- Titik dalam yang dekat ke pusat dan sisi selubung yang panjangnya berselang diduga menghasilkan rute terjebak terbanyak.
-- Pada jarak jalan, rute terjebak dapat memuat ruas yang tampak bersilangan pada peta. Hal ini menjadi contoh penyangkal yang menunjukkan bahwa sifat geometris tidak berlaku otomatis pada data nyata.
-- Bila peluang mencapai rute terpendek tidak berhubungan dengan banyaknya titik dalam, ukuran kemudahan lain, misalnya kualitas rute terjebak terburuk, perlu dipertimbangkan.
+- Selubung cembung dengan sedikit titik dalam mungkin menghasilkan relatif sedikit rute terjebak, meskipun terdapat banyak pilihan rute tanpa persilangan.
+- Letak titik dalam di dekat pusat dan panjang sisi selubung yang bergantian mungkin menghasilkan banyak optimum lokal.
+- Menambah titik dalam belum tentu selalu menambah banyaknya rute terjebak atau menurunkan peluang mencapai rute terpendek. Susunan yang tidak memenuhi dugaan dapat digunakan untuk mengenali faktor geometris lain.
+- Pada jarak jalan, rute terjebak mungkin memiliki ruas antarlokasi yang tampak bersilangan jika digambar sebagai garis lurus pada peta. Sifat geometris 2-opt tidak otomatis berlaku pada matriks jarak tersebut.
 
-Semua potensi di atas adalah hipotesis/kemungkinan, bukan temuan yang telah diverifikasi.
+Pernyataan tersebut merupakan arah pembuktian dan pengujian, bukan hasil penelitian yang sudah diperoleh.
 
 ## Ide Terkait
 
-- [S1-0010: Kualitas solusi greedy pada knapsack](S1-0010-kualitas-greedy-knapsack.md): sama-sama mencari kondisi data yang membuat heuristik berhasil atau gagal.
-- [S1-0004: Stabilitas lintasan terpendek](S1-0004-stabilitas-lintasan-bobot.md): mengkaji kepekaan solusi optimum terhadap perubahan jarak.
-- [S1-0003: Urutan titik pada pewarnaan greedy](S1-0003-urutan-greedy-pewarnaan-graf.md): mengkaji pengaruh titik awal atau urutan terhadap mutu heuristik.
+- [S1-0010: Kualitas solusi greedy pada knapsack](S1-0010-kualitas-greedy-knapsack.md): sama-sama mencari ciri data yang menentukan keberhasilan metode pencarian sederhana.
+- [S1-0004: Stabilitas lintasan terpendek](S1-0004-stabilitas-lintasan-bobot.md): mempelajari pengaruh perubahan bobot terhadap solusi.
+- [S1-0003: Urutan titik pada pewarnaan greedy](S1-0003-urutan-greedy-pewarnaan-graf.md): mempelajari pengaruh urutan terhadap hasil suatu metode.
 
 ## Pertanyaan Terbuka
 
-Perlu disepakati apakah rute dengan panjang sama dianggap terjebak, apakah dipakai jarak Euclid murni atau jarak jalan sebagai objek utama, dan berapa batas $n$ yang masih realistis untuk enumerasi pada perangkat yang tersedia.
+Perlu ditetapkan aturan pemilihan langkah 2-opt, perlakuan terhadap dua rute dengan panjang sama, dan skala enumerasi yang sesuai dengan perangkat. Pembuktian bahwa batas pada kasus satu titik dalam dapat dicapai secara umum masih terbuka. Data jarak jalan digunakan jika tersedia dan tidak menjadi syarat penelitian utama.
 
 ## Referensi
 
@@ -151,4 +206,6 @@ Perlu disepakati apakah rute dengan panjang sama dianggap terjebak, apakah dipak
 
 ## Riwayat Revisi
 
-- 2026-12-23: Usulan topik dicatat dari keterkaitan beberapa skripsi rute terdahulu yang melaporkan pengaruh parameter metaheuristik yang lemah pada instans kecil.
+- 2026-12-23: Usulan topik dicatat dari keterkaitan beberapa skripsi rute terdahulu yang melaporkan pengaruh parameter metaheuristik yang lemah pada masalah berukuran kecil.
+
+- 2026-12-23: Uraian disusun kembali dari masalah rute, cara kerja 2-opt, selubung cembung, hingga kasus satu titik dalam. Contoh numerik diperiksa ulang dan syarat batas atas serta pengukuran keberhasilan dipertegas.
