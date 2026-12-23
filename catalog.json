@@ -662,6 +662,55 @@
       ],
       "created": "2026-12-23",
       "updated": "2026-12-23"
+    },
+    {
+      "id": "S1-0017",
+      "title": "Dominansi Alternatif ketika Hanya Urutan Kepentingan Kriteria yang Diketahui",
+      "slug": "dominansi-urutan-kepentingan-kriteria",
+      "path": "ideas/S1-0017-dominansi-urutan-kepentingan-kriteria.md",
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "kombinatorika",
+        "graf"
+      ],
+      "summary": "Pengambil keputusan sering sepakat tentang urutan kepentingan kriteria, tetapi tidak tentang besar bobotnya. Perbandingan alternatif mana yang tetap berlaku untuk semua bobot yang sesuai urutan itu, berapa banyak pasangan yang dapat diputuskan, dan peringkat apa saja yang masih mungkin bagi setiap alternatif?",
+      "object": "Matriks keputusan dengan skor berbobot SAW, himpunan bobot yang sesuai urutan kepentingan kriteria, dan urutan parsial dominansi yang digambarkan sebagai diagram Hasse.",
+      "importance": "Perbandingan yang berlaku untuk semua bobot sesuai urutan tidak dapat dibantah dengan memilih bobot lain, sedangkan pasangan yang tersisa menunjukkan bagian keputusan yang benar-benar memerlukan kesepakatan bobot.",
+      "potential": "Banyak pasangan yang tidak sebanding tanpa bobot mungkin menjadi sebanding; peluang keterbandingan dapat dihitung tepat pada model acak, tetapi diduga berubah ketika kriteria berkorelasi atau berbeda skala.",
+      "applications": [
+        "Daerah prioritas bantuan",
+        "Seleksi beasiswa",
+        "Prioritas penagihan pajak",
+        "Pemilihan pemasok",
+        "Prioritas intervensi kesehatan"
+      ],
+      "contribution": "Bukti syarat jumlah parsial dan sifat urutan parsialnya, perluasan ke urutan kepentingan sebagian, rumus peluang keterbandingan beserta pola penyimpangannya, rentang peringkat dengan contoh penyangkal, dan penerapan pada data kemiskinan Jawa Timur.",
+      "exploration": [
+        "Urutan kepentingan sebagian",
+        "Batas selisih bobot",
+        "Kriteria berkorelasi",
+        "Skor fuzzy",
+        "Pertumbuhan banyaknya alternatif"
+      ],
+      "related": [
+        "S1-0007"
+      ],
+      "difficulty": "menengah",
+      "status": "draft",
+      "data": "terbuka",
+      "tags": [
+        "pengambilan keputusan multikriteria",
+        "SAW",
+        "Rank Order Centroid",
+        "bobot terurut",
+        "dominansi",
+        "urutan parsial",
+        "diagram Hasse",
+        "rentang peringkat"
+      ],
+      "created": "2026-12-24",
+      "updated": "2026-12-24"
     }
   ]
 }
