@@ -3558,41 +3558,41 @@
         {
           "id": "RB-33679-P02",
           "title": "Bilangan dominasi graf pembagi nol untuk semua $n$",
-          "proposal": "Pemeriksaan komputasional untuk $n \\le 60$ menunjukkan bahwa $\\gamma(\\Gamma(\\mathbb{Z}_n))$ sama dengan banyak faktor prima berbeda dari $n$, kecuali bernilai satu ketika $n$ pangkat prima atau $n = 2p$, sebab $\\Gamma(\\mathbb{Z}_{2p})$ berupa bintang. Buktikan pola ini. Batas atas diperoleh dari himpunan $\\{n/q : q \\text{ prima}, q \\mid n\\}$, sedangkan batas bawah memerlukan argumen tentang titik-titik yang tidak dapat didominasi bersama.",
-          "importance": "Rumus untuk semua $n$ menggantikan hasil untuk satu keluarga modulus dan menjelaskan mengapa $\\mathbb{Z}_{4p}$ memberi nilai dua. Pengecualian $n = 2p$ menunjukkan pentingnya memeriksa kasus kecil secara cermat.",
-          "minimum_output": "Bukti rumus bilangan dominasi untuk semua $n$, termasuk kasus pengecualian, dan tabel verifikasi komputasional.",
+          "proposal": "Untuk $n$ yang bukan pangkat prima dan bukan $2p$, nilai $\\gamma(\\Gamma(\\mathbb{Z}_n))$ sama dengan banyak faktor prima berbeda dari $n$. Nilainya satu ketika $n$ pangkat prima atau $n = 2p$, sebab $\\Gamma(\\mathbb{Z}_{2p})$ berupa bintang. Pola ini sudah tercakup dalam penentuan bilangan dominasi graf pembagi nol atas ring artinian (Jafari Rad, Jafari, dan Mojdeh, 2013), sehingga kedudukannya adalah bekal, bukan temuan. Yang dikerjakan adalah bukti mandiri dan elementer khusus untuk $\\mathbb{Z}_n$. Titik $x$ dengan $\\gcd(x, n) = d$ bertetangga tepat dengan kelipatan $n/d$ selain dirinya. Batas atas diperoleh dari himpunan $\\{n/q : q \\text{ prima}, q \\mid n\\}$. Batas bawah diperoleh dengan menunjukkan bahwa satu titik tidak dapat mendominasi kelas $\\gcd = n/q$ untuk dua prima $q$ yang berbeda sekaligus.",
+          "importance": "Bukti berbasis kelas $\\gcd$ menjelaskan mengapa $\\mathbb{Z}_{4p}$ memberi nilai dua dan menjadi lemma dasar bagi penghitungan himpunan dominasi minimum pada Arah 3. Pengecualian $n = 2p$ menunjukkan pentingnya memeriksa kasus kecil secara cermat.",
+          "minimum_output": "Bukti elementer rumus bilangan dominasi untuk semua $n$, termasuk kasus pengecualian, perbandingannya dengan hasil umum untuk ring artinian, dan tabel verifikasi komputasional untuk $n \\le 150$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-33679-P03",
-          "title": "Menghitung semua himpunan dominasi minimum",
-          "proposal": "Selain ukurannya, tentukan banyak himpunan dominasi minimum $\\Gamma(\\mathbb{Z}_{4p})$ dan perluas ke $\\Gamma(\\mathbb{Z}_n)$ secara umum. Titik-titik dengan $\\gcd(x, n)$ sama memiliki lingkungan yang sama, sehingga banyak himpunan dapat dihitung dengan memilih wakil dari setiap kelas. Turunkan rumus banyak himpunan dominasi minimum sebagai hasil kali ukuran kelas.",
-          "importance": "Penghitungan seperti ini adalah pertanyaan kombinatorika yang lebih halus daripada menentukan ukuran minimum, dan menunjukkan seberapa banyak pilihan yang tersedia dalam penerapan dominasi.",
-          "minimum_output": "Rumus banyak himpunan dominasi minimum untuk $\\Gamma(\\mathbb{Z}_{4p})$ dan keluarga $n$ yang lebih luas, beserta bukti dan verifikasi komputasional.",
+          "title": "Banyak himpunan dominasi minimum graf pembagi nol",
+          "proposal": "Selain ukurannya, tentukan banyak himpunan dominasi minimum $\\Gamma(\\mathbb{Z}_n)$. Titik $x$ dengan $\\gcd(x, n) = d$ bertetangga tepat dengan kelipatan $n/d$ selain dirinya. Lingkungan terbesar dimiliki titik pada kelas $\\gcd = n/q$ untuk prima $q \\mid n$, dan kelas itu berukuran $\\varphi(q) = q - 1$. Pemeriksaan komputasional untuk $n \\le 150$ menunjukkan bahwa setiap himpunan dominasi minimum memuat tepat satu titik dari setiap kelas tersebut, kecuali bila $n = 2p$ atau $n = 3q$. Akibatnya, banyak himpunan dominasi minimum sama dengan $\\prod_{q \\mid n} (q - 1)$. Untuk $\\mathbb{Z}_{4p}$ dengan $p > 2$, banyaknya adalah $p - 1$. Pengecualian $n = 3q$ dengan $q > 3$ muncul karena $\\Gamma(\\mathbb{Z}_{3q})$ berupa graf bipartit lengkap $K_{2,q-1}$. Sisi berukuran dua, yaitu $\\{q, 2q\\}$, juga merupakan himpunan dominasi minimum, sehingga banyaknya menjadi $2(q - 1) + 1 = 2q - 1$. Pada $n = p^k$ dengan $k \\ge 2$, banyaknya sama dengan banyak titik universal, yaitu $p - 1$. Rumus hasil kali saja tidak berlaku untuk semua $n$. Di antara $n$ yang bukan pangkat prima dan bukan $2p$, contoh penyangkal terkecil adalah $n = 15$, dengan sembilan himpunan, bukan delapan. Langkah pertama adalah membuktikan lemma tentang kelas berlingkungan terbesar tersebut.",
+          "importance": "Penghitungan ini lebih halus daripada menentukan ukuran minimum. Hasilnya berupa karakterisasi lengkap semua himpunan dominasi minimum, bukan satu contoh himpunan. Kasus pengecualian memperlihatkan bahwa satu struktur graf kecil dapat mematahkan rumus umum, sehingga pembuktian harus memisahkan kasus dengan cermat.",
+          "minimum_output": "Lemma kelas berlingkungan terbesar beserta bukti, rumus banyak himpunan dominasi minimum untuk $\\Gamma(\\mathbb{Z}_{4p})$ dan untuk $n$ dengan tepat dua faktor prima berbeda (termasuk kasus $n = 2p$ dan $n = 3q$), serta tabel verifikasi komputasional untuk $n \\le 150$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-33679-P04",
           "title": "Titik kembar dan himpunan dominasi-lokasi",
-          "proposal": "Dua titik dengan lingkungan terbuka yang sama disebut kembar. Pada graf pembagi nol, semua titik dengan $\\gcd(x, n)$ sama adalah kembar, sehingga himpunan dominasi-lokasi harus memuat semua kecuali paling banyak satu titik dari setiap kelas kembar. Gunakan pengamatan ini untuk menurunkan batas bawah bilangan dominasi-lokasi $\\gamma_L(\\Gamma(\\mathbb{Z}_n))$, lalu tentukan nilainya secara tepat untuk $\\mathbb{Z}_{4p}$ dan keluarga lain.",
-          "importance": "Dominasi-lokasi menuntut setiap titik di luar himpunan dikenali dari tetangganya di dalam himpunan, sehingga jauh lebih sulit daripada dominasi biasa. Struktur kembar membuat masalah ini dapat diselesaikan pada graf pembagi nol, dan hasilnya berkaitan dengan aplikasi deteksi lokasi.",
-          "minimum_output": "Lemma titik kembar dan batas bawahnya, nilai $\\gamma_L$ untuk $\\Gamma(\\mathbb{Z}_{4p})$ beserta konstruksi himpunan optimal, dan tabel nilai untuk $n$ kecil.",
+          "proposal": "Dua titik disebut kembar bila lingkungan terbukanya sama (kembar terbuka) atau lingkungan tertutupnya sama (kembar tertutup). Pada graf pembagi nol, semua titik dengan $\\gcd(x, n) = d$ adalah kembar. Kelas tersebut berupa kembar tertutup bila $n \\mid d^2$ dan kembar terbuka bila tidak. Sebagai contoh, titik 6 dan 30 pada $\\Gamma(\\mathbb{Z}_{36})$ saling bertetangga sehingga merupakan kembar tertutup. Pada kedua jenis kembar, himpunan dominasi-lokasi harus memuat semua kecuali paling banyak satu titik dari setiap kelas. Akibatnya, $\\gamma_L(\\Gamma(\\mathbb{Z}_n)) \\ge \\sum_{d} (\\varphi(n/d) - 1)$, dengan $d$ menjalani pembagi sejati $n$ yang lebih dari satu. Untuk $\\mathbb{Z}_{4p}$ batas ini bernilai $2p - 3$. Perhitungan program bilangan bulat untuk $p \\le 17$ memberi $\\gamma_L(\\Gamma(\\mathbb{Z}_{4p})) = 2p - 2$, tepat satu di atas batas kembar. Buktikan nilai ini, dengan bagian utama berupa alasan mengapa satu titik tambahan selalu diperlukan, lalu kaji keluarga lain seperti $n = pq$.",
+          "importance": "Dominasi-lokasi menuntut setiap titik di luar himpunan dikenali dari tetangganya di dalam himpunan, sehingga jauh lebih sulit daripada dominasi biasa. Struktur kembar membuat masalah ini dapat diselesaikan pada graf pembagi nol. Selisih antara batas kembar dan nilai sebenarnya merupakan pertanyaan matematis yang jelas dan berkaitan dengan aplikasi deteksi lokasi.",
+          "minimum_output": "Lemma kelas kembar (terbuka dan tertutup) beserta batas bawahnya, bukti $\\gamma_L(\\Gamma(\\mathbb{Z}_{4p})) = 2p - 2$ dengan konstruksi himpunan optimal, dan tabel nilai untuk $n$ kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-32847",
