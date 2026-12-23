@@ -5119,30 +5119,54 @@
         },
         {
           "id": "RB-24734-P03",
-          "title": "Spektrum matriks Randić dan energi Randić",
-          "proposal": "Matriks Randić memiliki entri $1/\\sqrt{d_u d_v}$ untuk setiap sisi. Gunakan struktur graf unit $\\mathbb{Z}_p$ sebagai join satu titik dengan graf pesta koktail untuk menentukan nilai eigen matriks Randić melalui partisi ekuitabel, lalu hitung energi Randić-nya.",
-          "importance": "Indeks Randić adalah setengah jumlah entri matriks Randić. Spektrumnya memberi informasi yang jauh lebih kaya, terkait dengan Laplacian ternormalisasi dan perilaku jalan acak pada graf.",
-          "minimum_output": "Nilai eigen matriks Randić graf unit $\\mathbb{Z}_p$ beserta bukti, rumus energi Randić, dan verifikasi numerik.",
+          "title": "Energi Randić graf unit $\\mathbb{Z}_n$ dan kaitannya dengan graf Cayley uniter",
+          "proposal": "Matriks Randić memiliki entri $1/\\sqrt{d_u d_v}$ untuk setiap sisi $uv$, dan energi Randić adalah jumlah nilai mutlak nilai eigennya. Untuk $n = p$ prima, graf unit merupakan join satu titik dengan graf pesta koktail. Partisi ekuitabel menghasilkan nilai eigen $1$, $-\\tfrac{1}{p-2}$, $0$ (multiplisitas $\\tfrac{p-1}{2}$), dan $-\\tfrac{2}{p-2}$ (multiplisitas $\\tfrac{p-3}{2}$). Dengan demikian energi Randić graf unit $\\mathbb{Z}_p$ selalu sama dengan 2, berapa pun $p$. Untuk $n$ genap, graf unit $\\mathbb{Z}_n$ isomorfik dengan graf Cayley uniter $X_n$ dan bersifat $\\varphi(n)$-reguler. Karena energi $X_n$ adalah $2^{\\omega(n)}\\varphi(n)$, dengan $\\omega(n)$ banyak faktor prima berbeda dari $n$, energi Randić-nya tepat $2^{\\omega(n)}$. Pertanyaan utamanya adalah kasus $n$ ganjil komposit. Di sana graf tidak reguler, dan matriksnya merupakan matriks sirkulan kiri dikurangi matriks diagonal pada titik unit. Komputasi untuk $n < 260$ menunjukkan energi Randić selalu sedikit di atas $2^{\\omega(n)}$, misalnya 4.0714 untuk $n = 15$ dan 2.8 untuk $n = 9$. Buktikan pola ini, mulai dari $n = p^2$ dan $n = pq$, atau temukan contoh penyangkalnya.",
+          "importance": "Indeks Randić hanya merupakan setengah jumlah entri matriks Randić, sedangkan spektrumnya terkait dengan Laplacian ternormalisasi dan jalan acak pada graf. Hasil untuk $n$ prima dan $n$ genap sudah dapat diturunkan dengan alat aljabar linear dasar, sehingga menjadi bekal yang kokoh. Kasus $n$ ganjil komposit mengubah pertanyaan dari menghitung rumus menjadi membuktikan batas, karena gangguan diagonal merusak keteraturan.",
+          "minimum_output": "Bukti spektrum matriks Randić dan energi Randić sama dengan 2 untuk $n$ prima, bukti energi Randić $2^{\\omega(n)}$ untuk $n$ genap, tabel numerik untuk $n$ ganjil, serta bukti atau dugaan yang teruji untuk satu keluarga $n$ ganjil komposit.",
+          "references": [
+            {
+              "title": "Bozkurt, Ş. B., Güngör, A. D., Gutman, I., & Çevik, A. S. (2010). Randić matrix and Randić energy. MATCH Communications in Mathematical and in Computer Chemistry, 64, 239-250.",
+              "url": "https://hdl.handle.net/20.500.12395/25200"
+            },
+            {
+              "title": "Ramaswamy, H. N., & Veena, C. R. (2009). On the energy of unitary Cayley graphs. The Electronic Journal of Combinatorics, 16, N24.",
+              "url": "https://doi.org/10.37236/262"
+            },
+            {
+              "title": "Najiya, V. K., Chithra, A. V., & Palanivel, N. (2023). A study on $A_\\alpha$-spectrum and $A_\\alpha$-energy of unitary addition Cayley graphs. arXiv:2304.02905.",
+              "url": "https://arxiv.org/abs/2304.02905"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-24734-P04",
           "title": "Indeks Randić graf unit $\\mathbb{Z}_n$ untuk semua $n$",
-          "proposal": "Graf unit $\\mathbb{Z}_n$ bersifat $\\varphi(n)$-reguler untuk $n$ genap, sedangkan untuk $n$ ganjil derajatnya $\\varphi(n) - 1$ atau $\\varphi(n)$. Tentukan banyak sisi antara kedua kelompok derajat untuk $n$ ganjil, lalu turunkan indeks Randić dan reciprocal Randić untuk semua $n$, termasuk ring dengan pembagi nol.",
-          "importance": "Rumus untuk semua $n$ mencakup kasus prima pada penelitian asal maupun arah pengembangan ke ring dengan pembagi nol, sehingga jauh lebih lengkap dan dapat diverifikasi.",
-          "minimum_output": "Bukti sebaran derajat dan banyak sisi antarkelompok derajat, rumus kedua indeks untuk semua $n$, dan verifikasi komputasional.",
+          "proposal": "Graf unit $\\mathbb{Z}_n$ dikenal juga sebagai graf Cayley penjumlahan uniter. Graf ini bersifat $\\varphi(n)$-reguler untuk $n$ genap, sehingga indeks Randić-nya langsung bernilai $n/2$. Untuk $n$ ganjil, titik unit berderajat $\\varphi(n) - 1$ dan titik nonunit berderajat $\\varphi(n)$. Misalkan $\\psi(n) = n \\prod_{p \\mid n} (1 - 2/p)$, yaitu banyak unit $x$ yang membuat $x + 1$ juga unit. Buktikan dengan teorema sisa Cina bahwa banyak sisi unit-unit adalah $\\tfrac12 \\varphi(n)(\\psi(n) - 1)$, banyak sisi unit-nonunit adalah $\\varphi(n)(\\varphi(n) - \\psi(n))$, dan banyak sisi nonunit-nonunit adalah $\\tfrac12 \\varphi(n)(n - 2\\varphi(n) + \\psi(n))$. Dari ketiga bilangan ini turunkan rumus tertutup indeks Randić dan reciprocal Randić untuk semua $n$. Tunjukkan pula bahwa $\\tfrac{n}{2} - R = \\tfrac12 \\sum_{uv \\in E} (1/\\sqrt{d_u} - 1/\\sqrt{d_v})^2$, sehingga selisih ini hanya ditentukan oleh sisi unit-nonunit. Selisih tersebut terbesar pada $n = 3$, yaitu $\\tfrac{3 - 2\\sqrt{2}}{2}$, dan menuju nol ketika $n$ membesar.",
+          "importance": "Rumus untuk semua $n$ mencakup kasus prima pada penelitian asal dan semua ring dengan pembagi nol sekaligus. Identitas selisih menunjukkan bahwa indeks Randić graf unit hampir tidak berbeda dari $n/2$, sehingga indeks ini kurang membedakan ring. Pertanyaan lanjutannya adalah apakah reciprocal Randić lebih mampu membedakan ring. Temuan ini memberi alasan matematis untuk memilih indeks yang tepat pada penelitian sejenis.",
+          "minimum_output": "Bukti sebaran derajat dan ketiga rumus banyak sisi, rumus kedua indeks untuk semua $n$, bukti identitas selisih beserta batasnya, dan verifikasi komputasional untuk $n$ hingga beberapa ratus.",
+          "references": [
+            {
+              "title": "Najiya, V. K., Chithra, A. V., & Palanivel, N. (2023). A study on $A_\\alpha$-spectrum and $A_\\alpha$-energy of unitary addition Cayley graphs. arXiv:2304.02905.",
+              "url": "https://arxiv.org/abs/2304.02905"
+            },
+            {
+              "title": "Sinha, D., Garg, P., & Singh, A. (2011). Some properties of unitary addition Cayley graphs. Notes on Number Theory and Discrete Mathematics, 17(3), 49-59.",
+              "url": "https://nntdm.net/?p=648"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     }
   ]
 }
