@@ -3765,15 +3765,21 @@
       "extensions": [
         {
           "id": "RB-32847-P01",
-          "title": "Dominasi total pada graf tidak komutatif grup dihedral",
-          "proposal": "Lakukan langkah yang sama untuk grup dihedral $D_{2n}$: tentukan unsur yang tidak komutatif, bentuk grafnya, dan cari bilangan dominasi totalnya untuk $n$ ganjil dan genap. Bandingkan dengan hasil pada $Q_{4n}$.",
-          "importance": "Pusat grup dihedral berbeda untuk $n$ ganjil dan genap, sehingga graf tidak komutatifnya juga berbeda. Ini menguji apakah nilai 2 pada $Q_{4n}$ merupakan pola umum atau kebetulan struktural.",
-          "minimum_output": "Nilai dominasi total untuk $D_{2n}$ beserta bukti, dan perbandingan dengan hasil $Q_{4n}$.",
+          "title": "Batas umum bilangan dominasi total graf tidak komutatif dan grup dengan nilai besar",
+          "proposal": "Misalkan $G$ grup tak abelian dan $S$ himpunan unsur nonsentral. Himpunan $S$ mendominasi total $\\Gamma(G)$ jika dan hanya jika $C_G(\\langle S \\rangle) = Z(G)$, yaitu irisan sentralisator semua unsur $S$ sama dengan pusat. Syarat bahwa setiap unsur $S$ bertetangga dengan unsur lain di $S$ terpenuhi dengan sendirinya. Alasannya, unsur yang komutatif dengan semua unsur $S$ termuat dalam $C_G(\\langle S \\rangle) = Z(G)$, padahal unsur $S$ nonsentral. Dari kesetaraan ini diturunkan batas $\\left\\lceil \\log |G : Z(G)| / \\log b(G) \\right\\rceil \\le \\gamma_t(\\Gamma(G)) \\le d(G)$. Di sini $b(G)$ adalah ukuran kelas konjugasi terbesar dan $d(G)$ adalah banyak pembangkit minimum $G$. Batas bawah berasal dari sifat indeks: $|G : H \\cap K| \\le |G : H|\\,|G : K|$, dengan $|G : C_G(x)|$ sama dengan ukuran kelas konjugasi $x$. Batas atas berasal dari himpunan pembangkit minimum, yang tidak memuat unsur sentral. Keluarga uji utamanya adalah grup ekstraspesial berorde $p^{1+2m}$. Pada grup ini $G/Z(G) \\cong \\mathbb{Z}_p^{2m}$ dan setiap sentralisator unsur nonsentral berindeks $p$, sehingga kedua batas bernilai $2m$. Pemeriksaan komputasional dengan pencarian lengkap memberi $\\gamma_t = 2$ untuk orde 8 dan 27, serta $\\gamma_t = 4$ untuk orde 32 dan 243.",
+          "importance": "Penelitian asal dan arah lain hanya menghasilkan nilai $\\gamma_t = 2$. Arah ini menjawab apakah nilai itu dapat besar, dan jawabannya ya: $\\gamma_t$ tidak terbatas pada keluarga grup ekstraspesial. Kesetaraan dengan $C_G(\\langle S \\rangle) = Z(G)$ juga menunjukkan bahwa $\\gamma_t(\\Gamma(G))$ sama dengan ukuran basis terkecil aksi konjugasi $G$ pada dirinya sendiri, suatu konsep baku dalam teori grup permutasi. Dengan demikian, pertanyaan graf berubah menjadi pertanyaan struktur grup yang dapat dibuktikan.",
+          "minimum_output": "Bukti kesetaraan dan kedua batas, bukti $\\gamma_t = 2m$ untuk grup ekstraspesial (dapat dimulai dari $p = 2$ dan $m = 2$, yaitu orde 32, melalui bentuk simplektik pada $\\mathbb{Z}_2^{4}$), serta tabel perbandingan batas bawah, batas atas, dan nilai sebenarnya untuk beberapa grup kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23",
+          "references": [
+            {
+              "title": "Vatandoost, E., & Khalili, M. (2018). Domination number of the non-commuting graph of finite groups. Electronic Journal of Graph Theory and Applications, 6(2), 228–237.",
+              "url": "https://doi.org/10.5614/ejgta.2018.6.2.3"
+            }
+          ]
         },
         {
           "id": "RB-32847-P02",
@@ -3789,15 +3795,15 @@
         },
         {
           "id": "RB-32847-P03",
-          "title": "Syarat sentralisator untuk $\\gamma_t = 2$",
-          "proposal": "Himpunan $\\{x, y\\}$ mendominasi total graf tidak komutatif jika dan hanya jika setiap unsur nonsentral tidak komutatif dengan $x$ atau dengan $y$, yaitu $C_G(x) \\cap C_G(y) = Z(G)$. Buktikan karakterisasi ini, lalu periksa grup-grup berorde kecil yang bukan grup AC, misalnya grup simetri $S_4$ dan grup berorde 16, untuk menentukan mana yang memiliki $\\gamma_t = 2$.",
-          "importance": "Karakterisasi melalui sentralisator mengubah pertanyaan graf menjadi pertanyaan teori grup yang tepat, dan menunjukkan kapan hasil penelitian asal berlaku di luar keluarga quaternion.",
-          "minimum_output": "Bukti karakterisasi sentralisator, tabel bilangan dominasi total untuk grup-grup berorde kecil, dan contoh grup dengan $\\gamma_t > 2$ bila ada.",
+          "title": "Syarat sentralisator untuk $\\gamma_t = 2$ dan dominasi total pada hasil kali langsung",
+          "proposal": "Himpunan $\\{x, y\\}$ mendominasi total graf tidak komutatif jika dan hanya jika $C_G(x) \\cap C_G(y) = Z(G)$. Karakterisasi ini adalah kasus dua unsur dari kesetaraan pada Arah 1. Akibatnya, setiap grup tak abelian yang dibangun oleh dua unsur memiliki $\\gamma_t = 2$, misalnya $S_n$ dan $A_n$ untuk $n \\ge 4$, $D_{2n}$, dan $Q_{4n}$. Pertanyaan yang tersisa menyangkut grup yang memerlukan lebih dari dua pembangkit. Untuk itu buktikan rumus hasil kali langsung: untuk grup tak abelian $G$ dan $H$ berlaku $\\gamma_t(\\Gamma(G \\times H)) = \\max\\{\\gamma_t(\\Gamma(G)), \\gamma_t(\\Gamma(H))\\}$, dan untuk grup abelian $A$ berlaku $\\gamma_t(\\Gamma(G \\times A)) = \\gamma_t(\\Gamma(G))$. Batas atas diperoleh dengan memasangkan himpunan dominasi kedua faktor. Batas bawah diperoleh dengan memproyeksikan himpunan dominasi ke masing-masing faktor. Sebagai contoh, $D_8 \\times D_8$ memerlukan empat pembangkit, tetapi $\\gamma_t = 2$. Pencarian lengkap mengonfirmasi rumus ini pada $S_3 \\times D_8$, $A_4 \\times S_3$, dan hasil kali grup ekstraspesial berorde 27 dengan $D_8$ (semuanya bernilai 2), serta pada hasil kali grup ekstraspesial berorde 32 dengan $S_3$ (bernilai 4).",
+          "importance": "Karakterisasi melalui sentralisator mengubah pertanyaan graf menjadi pertanyaan teori grup yang tepat. Rumus hasil kali langsung menghasilkan keluarga baru dari keluarga yang sudah diketahui. Contoh $D_8 \\times D_8$ juga menunjukkan bahwa batas atas $d(G)$ pada Arah 1 dapat jauh dari nilai sebenarnya.",
+          "minimum_output": "Bukti karakterisasi dua unsur beserta akibatnya untuk grup yang dibangun dua unsur, bukti rumus hasil kali langsung, dan verifikasi komputasional pada beberapa hasil kali grup kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-32847-P04",
@@ -3812,7 +3818,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-32660",
