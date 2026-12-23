@@ -4925,54 +4925,82 @@
       "extensions": [
         {
           "id": "RB-20752-P01",
-          "title": "Indeks Wiener graf total pembagi nol untuk modulus lain",
-          "proposal": "Bentuk graf total pembagi nol untuk $\\mathbb{Z}_{p^2}$ atau $\\mathbb{Z}_{pq}$, tentukan kapan grafnya terhubung, lalu turunkan indeks Wiener dan hiper-Wiener. Bandingkan pertumbuhannya dengan hasil pada $\\mathbb{Z}_{4p}$.",
-          "importance": "Keterhubungan dan diameter graf total pembagi nol bergantung pada struktur ring. Mengkaji modulus lain menunjukkan kapan rumus sederhana seperti pada $\\mathbb{Z}_{4p}$ masih berlaku.",
-          "minimum_output": "Syarat keterhubungan, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
+          "title": "Pasangan berjarak tiga dan indeks Wiener $ZT(\\mathbb{Z}_n)$ yang terhubung",
+          "proposal": "Pada graf total pembagi nol $ZT(R)$, titiknya adalah pembagi nol taknol, dan dua titik $x \\ne y$ bertetangga jika $xy = 0$ dan $x + y$ pembagi nol. Đurić dkk. telah membuktikan bahwa $ZT(\\mathbb{Z}_n)$ dengan $n = p_1^{a_1} \\cdots p_k^{a_k}$ terhubung jika dan hanya jika semua $a_i \\ge 2$, dan diameternya 3 bila $k \\ge 2$. Hasil ini dipakai sebagai bekal. Langkah pertama adalah membuktikan lemma ketetanggaan: untuk pembagi nol $x$ dan $y$, berlaku $x \\sim y$ jika dan hanya jika $xy \\equiv 0 \\pmod{n}$ dan $\\gcd(x, y, n) > 1$. Langkah kedua adalah membuktikan dugaan bahwa pada graf terhubung dengan $k \\ge 2$ berlaku $d(x, y) = 3$ jika dan hanya jika $\\gcd(x, y, n) = 1$. Kedua pernyataan sudah diperiksa secara komputasi untuk semua $n < 700$ tanpa contoh penyangkal. Jika graf memiliki $N$ titik, $m$ sisi, dan $t_3$ pasangan berjarak 3, maka $W = 2\\binom{N}{2} - m + t_3$ dan $WW = 3\\binom{N}{2} - 2m + 3t_3$. Kerjakan dahulu $n = p^2q^2$. Pada keluarga ini $N = p^2q + pq^2 - pq - 1$ dan $t_3 = p^2q^2(p-1)(q-1)$, misalnya $N = 23$, $m = 34$, dan $t_3 = 72$ untuk $n = 36$. Setelah itu perluas ke $n = p^aq^b$ dengan $a, b \\ge 2$.",
+          "importance": "Pada $\\mathbb{Z}_{p^2}$ graf ini lengkap dan pada $\\mathbb{Z}_{pq}$ graf ini tidak bersisi, sehingga indeks jaraknya trivial. Kasus yang menarik adalah keluarga terhubung berdiameter 3, yang tidak tercakup oleh identitas diameter dua. Karakterisasi pasangan berjarak 3 melalui faktor prima bersama mengubah perhitungan jarak antarsemua pasangan menjadi perhitungan teori bilangan. Hasilnya adalah rumus untuk keluarga modulus dengan dua parameter prima, bukan satu keluarga $4p$.",
+          "minimum_output": "Bukti lemma ketetanggaan, bukti karakterisasi pasangan berjarak 3, rumus $m$, $W$, dan $WW$ untuk $n = p^2q^2$ beserta bukti, dan verifikasi komputasi. Perluasan ke $n = p^aq^b$ menjadi sasaran tambahan.",
+          "references": [
+            {
+              "title": "Alen Đurić, Sara Jevđenić, Polona Oblak, Nik Stopar (2018). The total zero-divisor graph of commutative rings. arXiv:1803.05628.",
+              "url": "https://arxiv.org/abs/1803.05628"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-20752-P02",
-          "title": "Hubungan $WW = 2W - \\binom{N}{2}$ pada graf berdiameter dua",
-          "proposal": "Pada graf berdiameter paling banyak dua dengan $N$ titik dan $m$ sisi, berlaku $W = 2\\binom{N}{2} - m$ dan $WW = 3\\binom{N}{2} - 2m$, sehingga $WW = 2W - \\binom{N}{2}$. Buktikan identitas ini, tentukan apakah graf total pembagi nol $\\mathbb{Z}_{4p}$ berdiameter dua, lalu periksa rumus penelitian asal terhadap identitas tersebut dan terhadap banyak titik graf.",
-          "importance": "Identitas ini memeriksa konsistensi kedua rumus penelitian asal dan menunjukkan bahwa indeks Wiener dan hiper-Wiener ditentukan oleh banyak titik dan sisi saja. Perhitungan jarak antarsemua pasangan menjadi tidak diperlukan.",
-          "minimum_output": "Bukti identitas, pemeriksaan diameter graf yang dikaji, dan pemeriksaan konsistensi rumus penelitian asal beserta koreksinya bila diperlukan.",
+          "title": "Selisih $WW - 2W + \\binom{N}{2}$ sebagai ukuran jarak dari diameter dua",
+          "proposal": "Untuk graf terhubung dengan $N$ titik, buktikan identitas $WW - 2W + \\binom{N}{2} = \\sum_{\\{u,v\\}} \\binom{d(u,v) - 1}{2}$. Akibatnya, $WW = 2W - \\binom{N}{2}$ jika dan hanya jika diameter graf paling banyak 2, dan pada graf berdiameter 3 selisih itu sama dengan banyak pasangan berjarak 3. Pada diameter paling banyak 2 berlaku pula $W = 2\\binom{N}{2} - m$ dan $WW = 3\\binom{N}{2} - 2m$. Gunakan identitas ini untuk memeriksa rumus penelitian asal. Graf $ZT(\\mathbb{Z}_{4p})$ sebenarnya tidak terhubung: $ZT(\\mathbb{Z}_{4p}) \\cong K_{1,2p-2} \\cup 2K_1$, dengan pusat bintang $2p$ dan titik terasing $p$ dan $3p$. Rumus penelitian asal adalah indeks komponen bintang $K_{1,k}$ dengan $k = 2p - 2$, yaitu $W = k^2 = (2p-2)^2$ dan $WW = k + 3\\binom{k}{2} = 6p^2 - 13p + 7$. Buktikan struktur ini dan nyatakan dengan jelas bahwa indeks dihitung pada komponen.",
+          "importance": "Identitas ini memeriksa konsistensi kedua rumus penelitian asal tanpa menghitung ulang jarak. Selisih $WW - 2W + \\binom{N}{2}$ juga memberi uji cepat apakah suatu graf berdiameter dua. Pemeriksaan struktur meluruskan bahwa graf yang dikaji tidak terhubung, sehingga rumus asal berlaku untuk komponen bintang dan bukan untuk seluruh graf.",
+          "minimum_output": "Bukti identitas selisih dan kedua akibatnya, bukti $ZT(\\mathbb{Z}_{4p}) \\cong K_{1,2p-2} \\cup 2K_1$, dan pemeriksaan rumus penelitian asal terhadap identitas tersebut.",
+          "references": [
+            {
+              "title": "Alen Đurić, Sara Jevđenić, Polona Oblak, Nik Stopar (2018). The total zero-divisor graph of commutative rings. arXiv:1803.05628.",
+              "url": "https://arxiv.org/abs/1803.05628"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-20752-P03",
-          "title": "Kapan graf total pembagi nol $\\mathbb{Z}_n$ terhubung",
-          "proposal": "Abstrak penelitian asal hanya menangani kasus terhubung. Tentukan semua $n$ yang membuat graf total pembagi nol $\\mathbb{Z}_n$ terhubung, dengan bukti untuk keluarga umum dan pemeriksaan komputasional untuk $n$ kecil. Untuk kasus tidak terhubung, uraikan komponennya dan definisikan indeks Wiener per komponen.",
-          "importance": "Karakterisasi keterhubungan adalah hasil struktural dasar yang diperlukan sebelum indeks jarak didefinisikan. Penanganan kasus tidak terhubung melengkapi penelitian asal dengan jujur.",
-          "minimum_output": "Karakterisasi $n$ yang membuat graf terhubung beserta bukti, struktur komponen untuk kasus tidak terhubung, dan definisi serta nilai indeks per komponen.",
+          "title": "Titik terasing dan komponen $ZT(\\mathbb{Z}_n)$ yang tidak terhubung",
+          "proposal": "Syarat keterhubungan $ZT(\\mathbb{Z}_n)$ sudah dikenal (Đurić dkk.): graf terhubung jika dan hanya jika setiap pangkat prima dalam faktorisasi $n$ paling sedikit 2. Arah ini mengkaji kasus sebaliknya, yaitu ketika ada prima $p$ dengan $p \\mid n$ dan $p^2 \\nmid n$. Buktikan tiga dugaan yang sudah diperiksa secara komputasi untuk semua $n < 700$. Pertama, titik $x$ terasing jika dan hanya jika ada prima $p$ seperti itu dengan $p \\mid x$ dan $\\gcd(x, n/p) = 1$, sehingga banyak titik terasing adalah $\\sum \\varphi(n/p)$ atas semua prima $p$ tersebut. Kedua, titik yang tidak terasing, bila ada, membentuk tepat satu komponen. Ketiga, komponen itu berdiameter 3 jika $n$ memiliki paling sedikit empat faktor prima berbeda, atau tepat tiga faktor prima berbeda dan $n$ tidak bebas kuadrat; selain itu diameternya paling banyak 2. Contohnya, $ZT(\\mathbb{Z}_{30})$ memiliki 14 titik terasing dan satu komponen berdiameter 2 dengan 7 titik, sedangkan komponen $ZT(\\mathbb{Z}_{60})$ berdiameter 3. Definisikan indeks Wiener dan hiper-Wiener pada komponen tersebut, lalu hitung untuk keluarga $n = p^2q$ dan $n = pqr$.",
+          "importance": "Penelitian asal menghitung indeks pada bagian yang terhubung tanpa menjelaskan titik yang tertinggal. Karakterisasi titik terasing dan diameter komponen melengkapi teorema keterhubungan yang sudah dikenal dengan informasi kuantitatif. Hasilnya menjadi dasar yang sah untuk mendefinisikan indeks jarak pada semua $n$, bukan hanya pada $n$ yang membuat graf terhubung.",
+          "minimum_output": "Bukti karakterisasi dan rumus banyak titik terasing, bukti bahwa komponen taktrivial tunggal, penentuan diameter komponen beserta bukti, dan nilai indeks pada komponen untuk satu keluarga modulus dengan verifikasi komputasi.",
+          "references": [
+            {
+              "title": "Alen Đurić, Sara Jevđenić, Polona Oblak, Nik Stopar (2018). The total zero-divisor graph of commutative rings. arXiv:1803.05628.",
+              "url": "https://arxiv.org/abs/1803.05628"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-20752-P04",
-          "title": "Banyak sisi untuk semua $n$ melalui kelas pembagi",
-          "proposal": "Jika graf berdiameter paling banyak dua, indeks Wiener hanya bergantung pada banyak titik dan banyak sisi. Kelompokkan titik graf total pembagi nol $\\mathbb{Z}_n$ menurut $\\gcd(x, n)$, tentukan banyak pasangan yang bertetangga antarkelas, lalu turunkan rumus banyak sisi, dan dengan demikian indeks Wiener dan hiper-Wiener, untuk semua $n$ yang grafnya berdiameter dua.",
-          "importance": "Pekerjaan yang tersisa setelah identitas diameter dua hanyalah menghitung sisi, sebuah pertanyaan teori bilangan yang terjangkau. Hasilnya adalah rumus untuk seluruh keluarga $n$, bukan satu keluarga modulus.",
-          "minimum_output": "Rumus banyak sisi untuk semua $n$ yang dikaji, rumus indeks Wiener dan hiper-Wiener yang dihasilkan, dan verifikasi komputasional.",
+          "title": "Banyak sisi untuk semua $n$ melalui fungsi Pillai",
+          "proposal": "Lemma ketetanggaan pada Arah 1 memungkinkan banyak sisi $ZT(\\mathbb{Z}_n)$ dihitung dengan fungsi multiplikatif. Banyak pasangan terurut $(x, y)$ di $\\mathbb{Z}_n$ dengan $xy \\equiv 0 \\pmod{n}$ adalah fungsi Pillai $P(n) = \\sum_{k=1}^{n} \\gcd(k, n)$, dengan $P(p^a) = (a+1)p^a - ap^{a-1}$; fakta ini sudah dikenal dan dipakai sebagai bekal. Banyak pasangan dengan $xy \\equiv 0$ tetapi tanpa faktor prima bersama adalah $H(n) = \\prod_{p^a \\parallel n} 2\\varphi(p^a)$. Banyak $x$ dengan $x^2 \\equiv 0$ adalah $S(n) = \\prod_{p^a \\parallel n} p^{\\lfloor a/2 \\rfloor}$. Buktikan rumus $|E| = \\frac{1}{2}\\bigl(P(n) - H(n) - 2(n - \\varphi(n)) - S(n) + 2\\bigr)$, yang sudah cocok dengan perhitungan langsung untuk semua $n < 500$; misalnya rumus ini memberi $2p - 2$ sisi untuk $n = 4p$. Terapkan rumus pada $\\mathbb{Z}_{p^k}$ dengan $k \\ge 3$, yang berdiameter 2, untuk memperoleh indeks Wiener dan hiper-Wiener melalui identitas Arah 2. Rumus yang sama memberi nilai $m$ yang diperlukan pada Arah 1.",
+          "importance": "Penghitungan sisi kelas demi kelas menjadi rumit bila $n$ memiliki banyak faktor prima. Dengan memandang sisi sebagai solusi kongruensi, banyak sisi untuk semua $n$ diperoleh dari tiga fungsi multiplikatif yang sederhana. Hasil ini mempertemukan teori graf aljabar dengan fungsi aritmetika dan menjadi alat hitung bagi arah lain.",
+          "minimum_output": "Bukti rumus banyak sisi untuk semua $n$, tabel verifikasi komputasi, dan rumus tertutup indeks Wiener dan hiper-Wiener untuk $ZT(\\mathbb{Z}_{p^k})$ dengan $k \\ge 3$.",
+          "references": [
+            {
+              "title": "László Tóth (2010). A survey of gcd-sum functions. Journal of Integer Sequences, 13, Article 10.8.1.",
+              "url": "https://cs.uwaterloo.ca/journals/JIS/VOL13/Toth/toth10.html"
+            },
+            {
+              "title": "Alen Đurić, Sara Jevđenić, Polona Oblak, Nik Stopar (2018). The total zero-divisor graph of commutative rings. arXiv:1803.05628.",
+              "url": "https://arxiv.org/abs/1803.05628"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-22595",
