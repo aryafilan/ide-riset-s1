@@ -4173,15 +4173,21 @@
       "extensions": [
         {
           "id": "RB-22530-P01",
-          "title": "Grup automorfisme graf identitas, bukan hanya ukurannya",
-          "proposal": "Tentukan struktur grup automorfisme graf identitas $\\mathbb{Z}_{2p}$, misalnya sebagai hasil kali langsung atau wreath product dari grup-grup kecil. Cocokkan ordenya dengan rumus banyak automorfisme yang sudah ada, lalu cek dengan perangkat lunak teori grup.",
-          "importance": "Banyaknya automorfisme hanya ukuran grup. Mengetahui struktur grupnya menjelaskan dari mana rumus itu berasal dan membuka jalan ke keluarga ring lain.",
-          "minimum_output": "Deskripsi struktur grup automorfisme beserta bukti, kecocokan dengan rumus lama, dan verifikasi komputasi untuk $p$ kecil.",
+          "title": "Spektrum graf identitas dan kapan energinya lebih kecil dari banyak titiknya",
+          "proposal": "Menurut Arah 2, graf identitas ditentukan oleh dua bilangan: banyak involusi $t$ dan banyak pasangan saling invers $s$. Grafnya adalah $K_1 \\vee (sK_2 \\cup tK_1)$, yaitu identitas yang dihubungkan dengan $t$ titik ujung dan $s$ segitiga. Akibatnya grup automorfismenya langsung isomorfik dengan $S_t \\times (\\mathbb{Z}_2 \\wr S_s)$, sehingga pertanyaan struktur grup tidak lagi berdiri sendiri. Arah ini beralih ke spektrum. Untuk $t \\ge 1$ dan $s \\ge 1$, nilai eigen graf identitas adalah $-1$ sebanyak $s$ kali, $1$ sebanyak $s - 1$ kali, $0$ sebanyak $t - 1$ kali, dan tiga akar polinom $\\lambda^3 - \\lambda^2 - (2s + t)\\lambda + t$. Untuk $t = 0$ diperoleh spektrum graf persahabatan yang sudah dikenal. Polinom itu memiliki tepat satu akar negatif $r$, dan energi graf sama dengan $2s - 2r$. Graf disebut hipoenergetik bila energinya kurang dari banyak titiknya, $1 + t + 2s$. Dengan memeriksa tanda polinom di $-(t+1)/2$, syarat ini setara dengan $2sm < (m-1)^2(m+1)$, dengan $m = (t+1)/2$. Pada $U(\\mathbb{Z}_n)$, $t + 1$ adalah banyak penyelesaian $x^2 \\equiv 1 \\pmod n$ dan selalu berupa pangkat dua. Komputasi untuk $3 \\le n \\le 300000$ menunjukkan bahwa graf identitas $U(\\mathbb{Z}_n)$ hipoenergetik tepat untuk $n \\in \\{8, 12, 24, 40, 48, 60, 120, 168, 240, 840\\}$. Energi sama dengan banyak titik hanya pada $n = 3, 4, 6$, ketika grafnya $K_2$. Tugas utamanya adalah membuktikan bahwa daftar ini lengkap. Sebagai pemanasan, spektrum Laplace graf identitas adalah $0$, $1$ sebanyak $s + t - 1$ kali, $3$ sebanyak $s$ kali, dan $1 + t + 2s$, sehingga banyak pohon rentangnya $3^s$.",
+          "importance": "Energi graf banyak dikaji pada graf dari grup dan ring, tetapi biasanya berhenti pada rumus untuk satu keluarga. Di sini syarat hipoenergetik berubah menjadi perbandingan aritmetika antara $\\varphi(n)$ dan kuadrat banyak akar kuadrat dari $1$ modulo $n$. Karena $\\varphi(n)$ tumbuh jauh lebih cepat, hanya berhingga banyak $n$ yang memenuhi. Hasil akhirnya adalah karakterisasi lengkap berupa daftar berhingga, luaran yang jarang dan tetap terjangkau.",
+          "minimum_output": "Bukti spektrum adjacency dan Laplace graf identitas dalam $t$ dan $s$, rumus energi $2s - 2r$, bukti kriteria hipoenergetik, dan bukti bahwa daftar sepuluh nilai $n$ lengkap. Bukti terakhir memakai batas bawah $\\varphi(n)$ terhadap banyak faktor prima untuk membatasi $n$, lalu pemeriksaan komputasi pada sisanya.",
+          "references": [
+            {
+              "title": "Abdollahi, A., Janbaz, S., & Oboudi, M. R. (2013). Graphs cospectral with a friendship graph or its complement. arXiv:1307.5411.",
+              "url": "https://arxiv.org/abs/1307.5411"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-22530-P02",
@@ -4198,14 +4204,14 @@
         {
           "id": "RB-22530-P03",
           "title": "Bilangan pembeda graf identitas",
-          "proposal": "Bilangan pembeda adalah banyak warna terkecil untuk mewarnai titik sehingga tidak ada automorfisme selain identitas yang mempertahankan warna. Tentukan bilangan pembeda graf identitas sebagai fungsi $t$ dan $s$, lalu untuk $U(\\mathbb{Z}_n)$. Lakukan hal yang sama untuk bilangan penentu, yaitu ukuran himpunan titik terkecil yang jika ditetapkan menghilangkan semua automorfisme.",
-          "importance": "Grup automorfisme yang besar menimbulkan pertanyaan seberapa sulit memecah simetrinya. Bilangan pembeda dan bilangan penentu adalah parameter yang relatif baru dan dapat dihitung tuntas pada struktur sesederhana graf identitas.",
-          "minimum_output": "Rumus bilangan pembeda dan bilangan penentu graf identitas beserta bukti, dan nilainya untuk $U(\\mathbb{Z}_n)$ pada beberapa keluarga $n$.",
+          "proposal": "Bilangan pembeda adalah banyak warna terkecil untuk mewarnai titik sehingga tidak ada automorfisme selain identitas yang mempertahankan warna. Bilangan penentu adalah ukuran himpunan titik terkecil yang jika ditetapkan menghilangkan semua automorfisme. Indeks pembeda adalah padanan bilangan pembeda untuk pewarnaan sisi. Pada graf identitas dengan $t \\ge 1$ involusi dan $s$ pasangan saling invers, pemeriksaan menyeluruh pada graf kecil mendukung tiga dugaan. Bilangan pembeda sama dengan $\\max\\{t, k_0\\}$, dengan $k_0$ bilangan bulat positif terkecil yang memenuhi $\\binom{k_0}{2} \\ge s$. Bilangan penentu sama dengan $(t - 1) + s$. Indeks pembeda sama dengan $\\max\\{t, k_1\\}$, dengan $k_1$ terkecil yang memenuhi $k_1\\binom{k_1}{2} \\ge s$. Ketiga dugaan perlu dibuktikan, kecuali kasus kecil $K_2$ pada $n = 3, 4, 6$. Selanjutnya, terapkan pada $U(\\mathbb{Z}_n)$: tentukan apakah banyak involusi atau banyak pasangan invers yang menentukan nilainya, dan cirikan $n$ yang membuat bilangan pembeda sama dengan indeks pembeda.",
+          "importance": "Grup automorfisme yang besar menimbulkan pertanyaan seberapa sulit memecah simetrinya. Pada graf identitas, ketiga parameter dapat dihitung tuntas, dan perbandingan pewarnaan titik dengan pewarnaan sisi memperlihatkan bagaimana segitiga memberi lebih banyak ruang untuk membedakan. Pada $U(\\mathbb{Z}_n)$ pertanyaannya menjadi persaingan antara banyak akar kuadrat dari $1$ dan $\\varphi(n)$.",
+          "minimum_output": "Bukti ketiga rumus untuk graf identitas, nilainya pada $U(\\mathbb{Z}_n)$ untuk beberapa keluarga $n$, karakterisasi $n$ dengan bilangan pembeda sama dengan indeks pembeda, serta verifikasi komputasi pada graf kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "id": "RB-22530-P04",
@@ -4220,7 +4226,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "id": "RB-19445",
