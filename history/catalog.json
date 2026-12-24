@@ -4753,54 +4753,84 @@
       "extensions": [
         {
           "id": "RB-20254-P01",
-          "title": "Indeks jarak derajat pada graf unit $\\mathbb{Z}_{pq}$",
-          "proposal": "Mulai dari rumus untuk $\\mathbb{Z}_p$ yang ada di naskah lengkap. Lalu bentuk graf unit $\\mathbb{Z}_{pq}$ untuk beberapa pasangan prima kecil, kelompokkan titik menurut derajat dan jarak, dan turunkan kedua indeks secara umum.",
-          "importance": "Graf unit $\\mathbb{Z}_p$ sangat sederhana karena semua unsur tak nol adalah unit. Pada $\\mathbb{Z}_{pq}$ muncul pembagi nol, sehingga pola derajat dan jaraknya lebih menarik.",
-          "minimum_output": "Klasifikasi titik untuk $\\mathbb{Z}_{pq}$, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
+          "title": "Indeks jarak derajat graf unit $\\mathbb{Z}_n$ untuk semua $n$ ganjil",
+          "proposal": "Graf unit $G(\\mathbb{Z}_n)$ menghubungkan $x \\ne y$ bila $x + y$ unit. Untuk $n$ ganjil, derajat titik $x$ sama dengan $\\varphi(n) - 1$ bila $x$ unit dan $\\varphi(n)$ bila tidak; fakta ini sudah dikenal sebagai bekal. Langkah pertama adalah membuktikan bahwa $G(\\mathbb{Z}_n)$ berdiameter dua untuk setiap $n \\ge 3$ ganjil. Bukti dapat memakai Teorema Sisa Cina: dua titik tak bertetangga memiliki tetangga bersama karena setiap faktor prima $p$ dari $n$ memenuhi $p \\ge 3$, sehingga selalu ada residu yang menghindari $-x$ dan $-y$ modulo $p$. Langkah kedua adalah lemma umum untuk graf berdiameter dua dengan $N$ titik dan $m$ sisi: pasangan bertetangga berjarak satu dan pasangan lain berjarak dua. Akibatnya $DD = 4(N-1)m - M_1$ dan $RDD = \\tfrac12 M_1 + (N-1)m$, dengan $M_1$ indeks Zagreb pertama. Dengan $m = \\tfrac12 (n-1)\\varphi(n)$ dan $M_1 = \\varphi(n)\\,(n\\varphi(n) - 2\\varphi(n) + 1)$ diperoleh $DD = \\varphi(n)\\,[2(n-1)^2 - (n-2)\\varphi(n) - 1]$ dan $RDD = \\tfrac12 \\varphi(n)\\,[(n-1)^2 + (n-2)\\varphi(n) + 1]$. Untuk $n = p$ prima rumus ini menjadi $DD = (p-1)(p^2 - p - 1)$ dan $RDD = \\tfrac12 (p-1)(2p^2 - 5p + 4)$, sehingga hasil penelitian asal dapat diperiksa langsung. Kasus $\\mathbb{Z}_{pq}$ cukup dengan $\\varphi(pq) = (p-1)(q-1)$. Pemeriksaan komputasional untuk semua $n$ ganjil dengan $3 \\le n \\le 151$ mengonfirmasi rumus derajat, diameter dua, dan kedua rumus indeks.",
+          "importance": "Penelitian asal hanya membahas $\\mathbb{Z}_p$, dan rumusnya hilang dari abstrak. Lemma diameter dua mengubah perhitungan jarak menjadi perhitungan derajat. Hasilnya satu rumus untuk semua $n$ ganjil yang hanya bergantung pada $n$ dan $\\varphi(n)$. Rumus itu sekaligus menunjukkan bahwa pada keluarga ini kedua indeks tidak membawa informasi di luar barisan derajat.",
+          "minimum_output": "Bukti diameter dua untuk $n$ ganjil, bukti lemma $DD$ dan $RDD$ pada graf berdiameter dua, rumus tertutup kedua indeks untuk semua $n$ ganjil beserta kasus $n = p$ dan $n = pq$, serta tabel verifikasi untuk $n \\le 51$.",
+          "references": [
+            {
+              "title": "Sinha, D., Garg, P., dan Singh, A. (2011). Some properties of unitary addition Cayley graphs. Notes on Number Theory and Discrete Mathematics, 17(3), 49-59",
+              "url": "https://nntdm.net/papers/nntdm-17/NNTDM-17-3-49-59.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-20254-P02",
-          "title": "Graf unit $\\mathbb{Z}_p$ sebagai join titik dengan graf pesta koktail",
-          "proposal": "Pada graf unit $\\mathbb{Z}_p$, titik $0$ bertetangga dengan semua titik lain, sedangkan setiap $x \\ne 0$ bertetangga dengan semua titik tak nol kecuali $-x$. Jadi grafnya adalah join $K_1$ dengan graf pesta koktail berorde $p - 1$, dengan diameter dua. Buktikan struktur ini, lalu turunkan sekaligus indeks jarak derajat, resiproknya, indeks Gutman, dan indeks Schultz dalam bentuk tertutup.",
-          "importance": "Struktur join ini menjelaskan rumus penelitian asal dan memberi banyak indeks sekaligus dari satu deskripsi. Pembaca juga dapat memeriksa rumus yang hilang dari abstrak secara mandiri.",
-          "minimum_output": "Bukti struktur graf unit $\\mathbb{Z}_p$, rumus tertutup keempat indeks, dan verifikasi komputasional untuk beberapa $p$.",
+          "title": "Spektrum eksak graf unit $\\mathbb{Z}_{pq}$ melalui hasil kali Kronecker",
+          "proposal": "Bekal yang sudah dikenal: untuk $n$ genap, $G(\\mathbb{Z}_n)$ isomorfik dengan graf Cayley uniter $X_n$, sehingga spektrum dan energinya mengikuti $X_n$. Untuk $n = p^m$ spektrum eksaknya sudah diketahui, sedangkan untuk $n$ ganjil umum yang tersedia baru batas energi. Arah ini menurunkan spektrum eksak untuk $n = pq$ dengan $p < q$ prima ganjil. Misalkan $P$ matriks permutasi $x \\mapsto -x$ dan $E_{00}$ matriks dengan satu entri 1 pada posisi $(0,0)$. Melalui Teorema Sisa Cina, matriks ketetanggaan $G(\\mathbb{Z}_{pq})$ sama dengan $(J_p - P_p) \\otimes (J_q - P_q) - (I_p - E_{00}) \\otimes (I_q - E_{00})$. Ruang vektor atas $\\mathbb{Z}_p$ dipecah menjadi vektor antisimetris ($f(-x) = -f(x)$), ruang dua dimensi yang direntang $e_0$ dan vektor satu, serta sisanya. Setiap hasil kali Kronecker dari dua bagian menjadi ruang invarian. Hasilnya sebagai berikut. Nilai eigen $0$ bermultiplisitas $\\tfrac14[(p-1)(q-1) + (p-3)(q-3)]$. Nilai eigen $-2$ bermultiplisitas $\\tfrac14[(p-1)(q-3) + (p-3)(q-1)]$. Akar $\\lambda^2 - (q-3)\\lambda - (q-1) = 0$ masing-masing bermultiplisitas $\\tfrac12(p-1)$. Akar $\\lambda^2 + (q-1)\\lambda - (q-1) = 0$ masing-masing bermultiplisitas $\\tfrac12(p-3)$. Dua keluarga terakhir juga muncul dengan peran $p$ dan $q$ ditukar. Sisanya empat akar polinomial berderajat empat dengan suku tetap $(p-1)^2(q-1)^2$. Prediksi ini cocok dengan spektrum numerik untuk $n = 15, 21, 33, 35, 55, 69, 91$. Eksplorasi lanjutannya membandingkan energi $E(G(\\mathbb{Z}_{pq}))$ dengan $4\\varphi(pq)$, yaitu energi $X_{pq}$. Untuk $p = 3, 5, 7$ energi melampaui $4\\varphi(pq)$ tepat ketika $q \\ge 23$, $q \\ge 53$, dan $q \\ge 101$ (diperiksa untuk $q < 3000$). Dugaan bahwa ketaksamaan ini ditentukan oleh sifat bebas kuadrat gagal: $n = 69$ bebas kuadrat tetapi energinya di atas $4\\varphi(69)$.",
+          "importance": "Struktur hasil kali Kronecker menjelaskan mengapa spektrum kasus ganjil sulit dihitung langsung, sekaligus memecahnya menjadi matriks berukuran paling besar empat. Arah ini melengkapi hasil yang sudah ada pada kelas $n = pq$, yang baru memiliki batas energi. Pola ambang $q$ memberi dugaan konkret yang dapat dibuktikan dengan memperkirakan akar-akar polinomial kecil.",
+          "minimum_output": "Lemma bentuk Kronecker matriks ketetanggaan, spektrum $G(\\mathbb{Z}_{pq})$ lengkap dengan multiplisitas dan polinomial derajat empatnya, verifikasi numerik untuk beberapa pasangan $(p, q)$, serta tabel energi dan bukti atau dugaan ambang $q$ untuk $p = 3$.",
+          "references": [
+            {
+              "title": "Sinha, D., Garg, P., dan Singh, A. (2011). Some properties of unitary addition Cayley graphs. Notes on Number Theory and Discrete Mathematics, 17(3), 49-59",
+              "url": "https://nntdm.net/papers/nntdm-17/NNTDM-17-3-49-59.pdf"
+            },
+            {
+              "title": "Palanivel, N. dan Chithra, A. V. (2019). Energy and Laplacian energy of unitary addition Cayley graphs. Filomat, 33(11), 3599-3613",
+              "url": "https://doi.org/10.2298/FIL1911599P"
+            },
+            {
+              "title": "Klotz, W. dan Sander, T. (2007). Some properties of unitary Cayley graphs. The Electronic Journal of Combinatorics, 14(1), R45",
+              "url": "https://doi.org/10.37236/963"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-20254-P03",
-          "title": "Graf unit lapangan berhingga dan peran karakteristik",
-          "proposal": "Perluas dari $\\mathbb{Z}_p$ ke lapangan berhingga $\\mathbb{F}_q$. Untuk $q$ ganjil strukturnya sama seperti pada $\\mathbb{Z}_p$. Untuk $q = 2^k$, berlaku $x + y = 0$ jika dan hanya jika $x = y$, sehingga graf unitnya graf lengkap. Buktikan kedua kasus, hitung indeks jarak derajat untuk keduanya, lalu bahas mengapa karakteristik dua mengubah struktur.",
-          "importance": "Arah ini menunjukkan bahwa yang menentukan struktur graf unit adalah karakteristik lapangan, bukan ukurannya. Hasilnya memperluas penelitian asal ke semua lapangan berhingga dengan sedikit pekerjaan tambahan.",
-          "minimum_output": "Bukti struktur graf unit $\\mathbb{F}_q$ untuk karakteristik ganjil dan dua, serta rumus indeks jarak derajat untuk kedua kasus.",
+          "title": "Graf unit ring hingga yang hanya ditentukan lapangan residu dan ideal maksimal",
+          "proposal": "Misalkan $R$ ring lokal hingga dengan ideal maksimal $\\mathfrak{m}$, $q = |R/\\mathfrak{m}|$, dan $s = |\\mathfrak{m}|$. Ketetanggaan $x + y \\notin \\mathfrak{m}$ hanya bergantung pada koset $x + \\mathfrak{m}$ dan $y + \\mathfrak{m}$. Untuk $q$ ganjil, komplemen $G(R)$ adalah $K_s \\cup \\tfrac12 (q-1) K_{s,s}$: koset $\\mathfrak{m}$ membentuk himpunan bebas, setiap koset $a + \\mathfrak{m}$ dengan $a \\ne 0$ membentuk klik, dan koset $a + \\mathfrak{m}$ tidak bertetangga dengan koset $-a + \\mathfrak{m}$. Untuk $q$ genap, $G(R)$ adalah graf $q$-partit lengkap dengan bagian berukuran $s$. Kasus $q = 2$, yaitu graf bipartit lengkap, sudah dikenal sebagai bekal. Akibatnya ring yang tidak isomorfik dapat memiliki graf unit yang sama, misalnya $\\mathbb{Z}_9$ dan $\\mathbb{Z}_3[x]/(x^2)$, atau $\\mathbb{Z}_8$, $\\mathbb{Z}_2[x]/(x^3)$, dan $\\mathbb{Z}_4[x]/(2x, x^2)$. Untuk ring hingga $R \\cong R_1 \\times \\cdots \\times R_t$ dengan $R_i$ lokal, grafnya hanya bergantung pada daftar pasangan $(q_i, s_i)$. Pertanyaan utamanya adalah kebalikannya: apakah $G(R)$ menentukan daftar itu? Jawabannya tidak selalu. $\\mathbb{Z}_2 \\times \\mathbb{Z}_8$ dan $\\mathbb{Z}_4 \\times \\mathbb{Z}_4$ memiliki graf unit yang isomorfik walaupun daftarnya berbeda. Pemeriksaan semua daftar dengan paling banyak tiga komponen dan orde paling besar 30 hanya menemukan contoh penyangkal ini. Pada orde 32 muncul pasangan serupa, $\\mathbb{Z}_2 \\times \\mathbb{Z}_{16}$ dan $\\mathbb{Z}_4 \\times \\mathbb{Z}_8$, dan semua kebetulan yang ditemukan melibatkan lapangan residu $\\mathbb{F}_2$. Dugaan kerjanya: bila semua $q_i \\ge 3$, daftar $(q_i, s_i)$ ditentukan oleh grafnya. Sebagai hasil sampingan, bila semua $q_i$ ganjil, rumus $DD$ dan $RDD$ pada Arah 1 berlaku dengan $\\varphi(n)$ diganti $|U(R)|$. Untuk ring lokal dengan $q$ genap berlaku $DD = N(N-s)(N+s-2)$ dengan $N = qs$.",
+          "importance": "Arah ini memindahkan pertanyaan dari satu ring ke kelas semua ring hingga. Teorema struktur ring lokal menjelaskan dengan tepat informasi ring yang terbaca oleh graf unit dan informasi yang hilang. Pertanyaan kebalikan menghubungkan teori graf dengan klasifikasi ring. Contoh penyangkal yang sudah ditemukan menunjukkan bahwa jawabannya tidak trivial.",
+          "minimum_output": "Bukti teorema struktur $G(R)$ untuk ring lokal dengan $q$ ganjil dan genap, contoh ring tak isomorfik dengan graf unit sama, verifikasi $\\mathbb{Z}_2 \\times \\mathbb{Z}_8$ dan $\\mathbb{Z}_4 \\times \\mathbb{Z}_4$, rumus $DD$ untuk ring lokal, serta pemeriksaan dugaan kebalikan untuk orde kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-20254-P04",
-          "title": "Graf unit $\\mathbb{Z}_n$ dengan $n$ genap",
-          "proposal": "Untuk $n$ genap, jumlah dua unsur hanya mungkin unit jika paritasnya berbeda, sehingga graf unit $\\mathbb{Z}_n$ bipartit dan, seperti dikonfirmasi secara komputasional, $\\varphi(n)$-reguler. Tentukan diameter dan sebaran jaraknya, lalu turunkan indeks jarak derajat untuk keluarga $n$ genap, misalnya $n = 2^k$ dan $n = 2p$.",
-          "importance": "Graf bipartit memiliki pasangan titik berjarak tiga atau lebih, sehingga indeks jarak benar-benar bergantung pada struktur jarak dan tidak hanya pada derajat. Kasus ini melengkapi gambaran graf unit $\\mathbb{Z}_n$.",
-          "minimum_output": "Bukti sifat bipartit dan reguler, sebaran jarak untuk keluarga $n$ yang dikaji, dan rumus indeks jarak derajat beserta verifikasi.",
+          "title": "Graf unit $\\mathbb{Z}_n$ untuk $n$ genap sebagai graf bipartit berdiameter tiga",
+          "proposal": "Untuk $n$ genap, $x + y$ unit hanya bila $x$ dan $y$ berbeda paritas. Akibatnya $G(\\mathbb{Z}_n)$ bipartit dengan dua bagian berukuran $\\tfrac12 n$ dan $\\varphi(n)$-reguler; keduanya sudah dikenal sebagai bekal, begitu pula isomorfismenya dengan graf Cayley uniter $X_n$. Arah ini menentukan sebaran jaraknya secara langsung. Dua titik berparitas sama selalu berjarak dua, karena Teorema Sisa Cina memberi tetangga bersama. Bila $n$ memiliki faktor prima ganjil, dua titik berbeda paritas yang tidak bertetangga berjarak tiga. Untuk $n = 2^k$ grafnya $K_{n/2,\\,n/2}$. Banyak pasangan berjarak tiga adalah $\\tfrac14 n(n - 2\\varphi(n))$. Dari sini diperoleh indeks Wiener $W = \\tfrac14 n(5n - 4 - 4\\varphi(n))$, $DD = 2\\varphi(n)\\,W = \\tfrac12 \\varphi(n)\\, n(5n - 4 - 4\\varphi(n))$, dan $RDD = \\tfrac{1}{12}\\varphi(n)\\, n(5n + 8\\varphi(n) - 6)$. Pemeriksaan komputasional mengonfirmasi sifat bipartit, keregularan, diameter, dan rumus $W$, $DD$, serta $RDD$ untuk semua $n$ genap dengan $4 \\le n \\le 150$. Isomorfisme dengan $X_n$ melalui $x \\mapsto x$ untuk $x$ genap dan $x \\mapsto -x$ untuk $x$ ganjil diperiksa untuk $n \\le 200$.",
+          "importance": "Berbeda dengan kasus ganjil pada Arah 1, grafnya berdiameter tiga sehingga indeks jarak benar-benar bergantung pada struktur jarak. Hasilnya rumus untuk semua $n$ genap yang hanya memuat $n$ dan $\\varphi(n)$. Bukti langsung melalui tetangga bersama juga memberi cara mandiri untuk memeriksa diameter $X_n$ yang sudah dikenal.",
+          "minimum_output": "Bukti sifat bipartit dan reguler, lemma jarak dua dan jarak tiga, rumus $W$, $DD$, dan $RDD$ untuk semua $n$ genap, serta tabel verifikasi untuk beberapa $n$ termasuk $n = 2^k$ dan $n = 2p$.",
+          "references": [
+            {
+              "title": "Sinha, D., Garg, P., dan Singh, A. (2011). Some properties of unitary addition Cayley graphs. Notes on Number Theory and Discrete Mathematics, 17(3), 49-59",
+              "url": "https://nntdm.net/papers/nntdm-17/NNTDM-17-3-49-59.pdf"
+            },
+            {
+              "title": "Klotz, W. dan Sander, T. (2007). Some properties of unitary Cayley graphs. The Electronic Journal of Combinatorics, 14(1), R45",
+              "url": "https://doi.org/10.37236/963"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-24604",
