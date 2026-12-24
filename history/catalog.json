@@ -4565,54 +4565,70 @@
       "extensions": [
         {
           "id": "RB-19445-P01",
-          "title": "Mengkaji ulang dan melengkapi eksentrisitas graf non-nilradical",
-          "proposal": "Baca naskah lengkapnya untuk mengetahui keluarga ring dan hasil yang sudah diperoleh. Lalu verifikasi rumus yang ada secara komputasi untuk beberapa ring kecil, dan lengkapi untuk keluarga ring yang belum dibahas.",
-          "importance": "Karena abstraknya tidak lengkap, langkah pertama yang jujur adalah memastikan apa yang sudah terbukti sebelum memperluasnya.",
-          "minimum_output": "Ringkasan hasil yang sudah ada, verifikasi komputasi, dan rumus untuk satu keluarga ring tambahan beserta bukti.",
+          "title": "Titik terisolasi dan inti terhubung graf non-nilradikal $\\Omega(\\mathbb{Z}_n)$",
+          "proposal": "Graf non-nilradikal $\\Omega(\\mathbb{Z}_n)$ memiliki titik berupa pembagi nol tak nol yang tidak nilpoten. Dua titik $x \\ne y$ bertetangga bila $xy = 0$. Tulis $n = p_1^{e_1} \\cdots p_k^{e_k}$ dengan $k \\ge 2$; untuk $k = 1$ graf ini kosong. Melalui Teorema Sisa Cina, setiap $x$ ditulis sebagai $(x_1, \\dots, x_k)$ dengan $x_i \\in \\mathbb{Z}_{p_i^{e_i}}$. Titik $x$ tidak nilpoten tepat ketika suatu $x_i$ unit. Annihilator $x$ memuat titik tak nilpoten tepat ketika suatu $x_i = 0$. Dari sini buktikan bahwa $x$ terisolasi jika dan hanya jika tidak ada $i$ dengan $p_i^{e_i} \\mid x$. Banyak titik terisolasi adalah $I(n) = \\prod_i (p_i^{e_i} - 1) - \\prod_i \\varphi(p_i^{e_i}) - \\prod_i (p_i^{e_i - 1} - 1)$. Akibatnya $\\Omega(\\mathbb{Z}_n)$ tak terhubung tepat ketika $n$ tidak bebas kuadrat. Titik sisanya membentuk inti $C$, yaitu titik yang habis dibagi suatu $p_i^{e_i}$ dan relatif prima terhadap suatu $p_j$. Banyaknya $|C| = n - \\prod_i (p_i^{e_i} - 1) - \\prod_i p_i^{e_i - 1} + \\prod_i (p_i^{e_i - 1} - 1)$. Buktikan bahwa inti selalu terhubung. Untuk $k = 2$ inti isomorfik dengan $K_{\\varphi(p_2^{e_2}), \\varphi(p_1^{e_1})}$, sedangkan untuk $k \\ge 3$ diameternya 3. Nilai uji: $\\Omega(\\mathbb{Z}_{12}) = K_{2,2} \\cup 2K_1$, $\\Omega(\\mathbb{Z}_{36}) = K_{2,6} \\cup 10K_1$, dan $\\Omega(\\mathbb{Z}_{60})$ memiliki 34 titik inti serta 8 titik terisolasi.",
+          "importance": "Eksentrisitas total dan indeks konektivitas eksentrik hanya bermakna pada graf terhubung. Teorema ini menunjukkan bahwa $\\Omega(\\mathbb{Z}_n)$ terhubung hanya untuk $n$ bebas kuadrat. Untuk $n$ lain, kedua indeks harus dihitung pada inti, dan bagian terisolasi perlu dinyatakan secara eksplisit. Karena abstrak penelitian asal terpotong, struktur umum ini memberi dasar yang dapat diperiksa untuk keluarga $n$ apa pun yang dikaji di naskah, sekaligus menjadi pijakan Arah 3.",
+          "minimum_output": "Bukti kriteria titik terisolasi dan rumus $I(n)$ serta $|C|$, bukti keterhubungan inti dan struktur $K_{s,t}$ untuk $k = 2$, serta tabel pemeriksaan komputasi. Sebagai akibat, untuk $k = 2$ dengan $s, t \\ge 2$ diperoleh eksentrisitas total $2(s + t)$ dan indeks konektivitas eksentrik $4st$. Untuk $n = 2q^b$ inti berupa bintang $K_{1,t}$ dengan nilai $2t + 1$ dan $3t$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Bishop, A., Cuchta, T., Lokken, K., Pechenik, O. (2008). The nilradical and non-nilradical graphs of commutative rings. International Journal of Algebra, 2(17-20), 981-994.",
+              "url": "https://mds.marshall.edu/mathematics_faculty/59"
+            },
+            {
+              "title": "Chandra, S., Prakash, O., Suthar, S. (2017). Some properties of the nilradical and non-nilradical graphs over finite commutative ring $\\mathbb{Z}_n$. Algebra and Discrete Mathematics, 24(2), 181-190.",
+              "url": "https://www.mathnet.ru/eng/adm626"
+            }
+          ]
         },
         {
           "id": "RB-19445-P02",
-          "title": "Reduksi ke ring tereduksi $\\mathbb{Z}_{\\operatorname{rad}(n)}$",
-          "proposal": "Nilradikal $\\mathbb{Z}_n$ adalah himpunan kelipatan $\\operatorname{rad}(n)$, yaitu hasil kali faktor prima berbeda dari $n$. Untuk definisi graf yang ketetanggaannya hanya bergantung pada apakah suatu hasil kali termasuk nilradikal, ketetanggaan $x$ dan $y$ hanya bergantung pada kelasnya modulo $\\operatorname{rad}(n)$. Buktikan bahwa graf non-nilradikal $\\mathbb{Z}_n$ adalah ledakan graf $\\mathbb{Z}_{\\operatorname{rad}(n)}$, lalu turunkan perubahan eksentrisitas total dan indeks konektivitas eksentrik di bawah ledakan.",
-          "importance": "Abstrak penelitian asal tidak lengkap, sehingga pondasi yang kuat diperlukan sebelum hasilnya dikembangkan. Reduksi ini membatasi pekerjaan pada ring tereduksi dan memberi hasil untuk semua $n$ sekaligus.",
-          "minimum_output": "Definisi graf yang dipakai dan bukti lemma ledakan, rumus perubahan kedua indeks di bawah ledakan, dan verifikasi komputasional.",
+          "title": "Graf non-nilradikal pada ring komutatif hingga sembarang",
+          "proposal": "Ketetanggaan pada $\\Omega(R)$ ditentukan oleh $xy = 0$, bukan oleh $xy \\in \\operatorname{Nil}(R)$. Karena itu $\\Omega(\\mathbb{Z}_n)$ bukan ledakan graf $\\Omega(\\mathbb{Z}_{\\operatorname{rad}(n)})$. Contoh penyangkalnya $\\Omega(\\mathbb{Z}_{12}) = K_{2,2} \\cup 2K_1$, sedangkan setiap ledakan $\\Omega(\\mathbb{Z}_6) = K_{1,2}$ tidak memiliki titik terisolasi. Arah ini memperumum Arah 1 ke setiap ring komutatif hingga $R \\cong R_1 \\times \\cdots \\times R_k$ dengan $R_i$ ring lokal dengan ideal maksimal $\\mathfrak{m}_i$. Buktikan bahwa $x$ terisolasi jika dan hanya jika tidak ada koordinat $x_i = 0$. Inti terdiri atas titik dengan suatu koordinat nol dan suatu koordinat unit, dengan $|C| = |R| - \\prod_i (|R_i| - 1) - \\prod_i |\\mathfrak{m}_i| + \\prod_i (|\\mathfrak{m}_i| - 1)$. Untuk $k = 2$ inti isomorfik dengan $K_{|U(R_2)|, |U(R_1)|}$. Derajat titik inti adalah $\\deg x = \\prod_i |\\operatorname{ann}(x_i)| - \\prod_{x_i \\ne 0} |\\operatorname{ann}(x_i)| \\prod_{x_i = 0} |\\mathfrak{m}_i|$. Pertanyaan utamanya adalah invarian ring yang menentukan $\\Omega(R)$ hingga isomorfisme. Untuk $k = 2$ graf ditentukan oleh $|U(R_1)|$, $|U(R_2)|$, dan banyak titik terisolasi, sehingga $\\Omega(\\mathbb{Z}_8 \\times \\mathbb{Z}_3) \\cong \\Omega(\\mathbb{F}_2[x,y]/(x,y)^2 \\times \\mathbb{Z}_3)$. Untuk $k \\ge 3$ ukuran ring dan banyak unit tidak cukup. Sebagai contoh, $\\Omega(\\mathbb{Z}_8 \\times \\mathbb{Z}_2 \\times \\mathbb{Z}_3)$ memiliki 60 sisi, sedangkan $\\Omega(\\mathbb{F}_2[x,y]/(x,y)^2 \\times \\mathbb{Z}_2 \\times \\mathbb{Z}_3)$ memiliki 68 sisi. Sebaliknya, $\\mathbb{Z}_8$ dan $\\mathbb{F}_2[x]/(x^3)$ memberi graf isomorfik pada posisi yang sama.",
+          "importance": "Struktur ring lokal di luar $\\mathbb{Z}_n$, misalnya ring yang bukan ring rantai, mengubah ukuran annihilator dan karena itu mengubah graf. Perumuman ini memisahkan bagian teori yang hanya bergantung pada banyak unit dan ukuran ideal maksimal dari bagian yang bergantung pada perkalian di dalam ideal maksimal. Pertanyaan tentang invarian penentu graf memberi kontribusi berupa karakterisasi, bukan sekadar perhitungan indeks.",
+          "minimum_output": "Bukti kriteria titik terisolasi, rumus $|C|$, struktur $k = 2$, dan rumus derajat untuk ring hingga sembarang. Pemeriksaan komputasi pada hasil kali dua atau tiga ring lokal kecil, misalnya $\\mathbb{Z}_4$, $\\mathbb{F}_2[x]/(x^2)$, $\\mathbb{F}_4$, $\\mathbb{Z}_8$, $\\mathbb{F}_2[x]/(x^3)$, $\\mathbb{F}_2[x,y]/(x,y)^2$, dan $\\mathbb{Z}_9$. Satu dugaan tentang invarian penentu $\\Omega(R)$ untuk $k = 3$, lengkap dengan contoh penyangkal di atas.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Bishop, A., Cuchta, T., Lokken, K., Pechenik, O. (2008). The nilradical and non-nilradical graphs of commutative rings. International Journal of Algebra, 2(17-20), 981-994.",
+              "url": "https://mds.marshall.edu/mathematics_faculty/59"
+            }
+          ]
         },
         {
           "id": "RB-19445-P03",
-          "title": "Hasil kali lapangan dan kombinatorika himpunan bagian",
-          "proposal": "Untuk $n = p_1 p_2 \\cdots p_k$, setiap unsur $\\mathbb{Z}_n$ ditentukan oleh himpunan indeks $i$ dengan komponen tak nol modulo $p_i$. Nyatakan ketetanggaan graf non-nilradikal dalam bahasa himpunan bagian tersebut, lalu hitung eksentrisitas setiap titik dengan argumen kombinatorika pada himpunan kuasa $\\{1, \\dots, k\\}$.",
-          "importance": "Pendekatan himpunan bagian mengubah pertanyaan tentang ring menjadi pertanyaan kombinatorika yang bersih. Hasilnya berlaku untuk banyak faktor prima, yang tidak mungkin ditangani dengan perhitungan kasus demi kasus.",
-          "minimum_output": "Deskripsi ketetanggaan dalam bahasa himpunan bagian, rumus eksentrisitas setiap kelas titik, dan rumus eksentrisitas total untuk $n$ bebas kuadrat.",
+          "title": "Eksentrisitas titik inti untuk $n$ dengan sedikitnya tiga faktor prima",
+          "proposal": "Misalkan $k \\ge 3$ dan $x, y$ titik inti $\\Omega(\\mathbb{Z}_n)$. Buktikan bahwa $d(x,y) \\le 2$ jika dan hanya jika $xy = 0$ atau terdapat $i$ dengan $x_i = y_i = 0$. Dari sini, eksentrisitas $x$ bernilai 2 bila $x_i = 0$ untuk semua koordinat kecuali satu, dan bernilai 3 untuk titik inti lainnya. Akibatnya eksentrisitas total inti adalah $\\zeta = 3|C| - \\sum_i \\varphi(p_i^{e_i})$. Misalkan $d = \\gcd(x, n)$ dan $E(x) = \\{i : p_i^{e_i} \\mid x\\}$. Buktikan bahwa $\\deg x = d - d / \\prod_{i \\in E(x)} p_i$. Dengan rumus ini, indeks konektivitas eksentrik inti adalah $\\xi^c = 6|E(\\Omega)| - \\sum_i \\varphi(p_i^{e_i}) \\left( n / p_i^{e_i} \\right) \\left( 1 - p_i / \\operatorname{rad}(n) \\right)$. Untuk $n$ bebas kuadrat, $\\Omega(\\mathbb{Z}_n)$ sama dengan graf pembagi nol. Pada kasus ini $2|E| = \\prod_i (2p_i - 1) - 2n + 1$, $\\zeta = 3(n - \\varphi(n) - 1) - \\sum_i (p_i - 1)$, dan $\\xi^c = 3\\left( \\prod_i (2p_i - 1) - 2n + 1 \\right) - \\sum_i (p_i - 1)(n/p_i - 1)$. Pekerjaan yang tersisa adalah bentuk tertutup $|E(\\Omega)|$ untuk keluarga tak bebas kuadrat, misalnya $n = p^a q r$.",
+          "importance": "Penelitian berbasis indeks biasanya menghitung satu keluarga $n$ demi satu. Kaidah eksentrisitas ini berlaku untuk semua $n$ dengan sedikitnya tiga faktor prima sekaligus. Kaidahnya hanya bergantung pada pola koordinat nol, sehingga perhitungan indeks berubah menjadi perhitungan banyak sisi. Pendekatan himpunan bagian untuk $n$ bebas kuadrat tetap menjadi kasus pertama yang paling bersih.",
+          "minimum_output": "Bukti kriteria jarak, kaidah eksentrisitas, rumus $\\zeta$, rumus derajat, dan rumus $\\xi^c$. Bentuk tertutup lengkap untuk $n$ bebas kuadrat dengan nilai uji $n = 30$ ($|E| = 38$, $\\zeta = 56$, $\\xi^c = 176$) dan $n = 105$ ($|E| = 188$, $\\zeta = 156$, $\\xi^c = 896$). Bentuk tertutup $|E(\\Omega)|$ untuk satu keluarga tak bebas kuadrat, dengan nilai uji $n = 60$ ($|E| = 92$, $\\zeta = 94$, $\\xi^c = 448$).",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-19445-P04",
-          "title": "Hubungan dengan graf nilradikal dan graf pembagi nol",
-          "proposal": "Bandingkan graf non-nilradikal dengan graf nilradikal dan graf pembagi nol pada $\\mathbb{Z}_n$, dari sisi himpunan titik, inklusi himpunan sisi, keterhubungan, dan eksentrisitas. Tentukan untuk $n$ mana salah satu graf merupakan komplemen atau subgraf graf lainnya.",
-          "importance": "Graf non-nilradikal jarang dikaji dibandingkan graf pembagi nol. Menempatkannya di antara graf-graf yang dikenal membantu pembaca memahami ciri khasnya dan memberi cara memeriksa hasil dengan teori yang sudah ada.",
-          "minimum_output": "Tabel perbandingan ketiga graf untuk beberapa keluarga $n$, teorema inklusi atau komplemen yang ditemukan, dan contoh penyangkal untuk dugaan yang gagal.",
+          "title": "Keterjagaan jarak graf non-nilradikal di dalam graf pembagi nol",
+          "proposal": "Himpunan titik graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ terbagi menjadi titik nilpoten tak nol dan titik $\\Omega(\\mathbb{Z}_n)$. Graf nilradikal dan graf non-nilradikal masing-masing merupakan subgraf terinduksi pada kedua bagian itu, dan $\\Gamma(\\mathbb{Z}_n) = \\Omega(\\mathbb{Z}_n)$ tepat ketika $n$ bebas kuadrat. Untuk titik inti $x, y$, buktikan bahwa $d_\\Gamma(x,y) < d_\\Omega(x,y)$ jika dan hanya jika $d_\\Omega(x,y) = 3$ dan terdapat $i$ dengan $x_i$ dan $y_i$ keduanya bukan unit. Jalan pintasnya melalui titik nilpoten $w$ dengan $w_i = p_i^{e_i - 1}$ dan koordinat lain nol. Akibatnya inti $\\Omega(\\mathbb{Z}_n)$ isometrik di dalam $\\Gamma(\\mathbb{Z}_n)$ jika dan hanya jika $n$ bebas kuadrat atau $k = 2$. Sebagai contoh, untuk $n = 60$ titik $4$ dan $6$ berjarak 3 di $\\Omega$, tetapi berjarak 2 di $\\Gamma$ melalui titik nilpoten $30$. Pertanyaan lanjutannya adalah banyak pasangan yang jaraknya memendek dan selisih eksentrisitas total inti antara kedua metrik. Nilai ujinya 48 pasangan untuk $n = 60$, 96 untuk $n = 84$, dan 176 untuk $n = 120$.",
+          "importance": "Hasil indeks pada graf pembagi nol tidak dapat dipindahkan begitu saja ke graf non-nilradikal, dan sebaliknya. Arah ini menunjukkan secara tepat peran titik nilpoten sebagai jalan pintas. Hasilnya menjelaskan kapan perbandingan langsung antara kedua graf sah, sehingga melengkapi kajian struktur pada Arah 1.",
+          "minimum_output": "Bukti kriteria pasangan yang memendek dan teorema keisometrian, tabel perbandingan eksentrisitas titik inti di kedua graf untuk beberapa $n$, serta rumus banyak pasangan yang memendek untuk satu keluarga, misalnya $n = 4pq$ dengan $p = 3$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-17522",
