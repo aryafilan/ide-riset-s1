@@ -1998,39 +1998,57 @@
       "extensions": [
         {
           "id": "RB-71351-P01",
-          "title": "Hubungan indeks dan koindeks pada graf total",
-          "proposal": "Setelah rumus indeks dan koindeks untuk $\\mathbb{Z}_{2p}$ tersedia, selidiki apakah ada hubungan umum di antara keduanya (misalnya melalui graf komplemen) yang dapat dibuktikan tanpa menghitung ulang dari awal. Uji hubungan itu pada keluarga lain seperti $\\mathbb{Z}_{3p}$ secara komputasi.",
-          "importance": "Koindeks dihitung dari pasangan titik yang tidak bertetangga, jadi ia berkaitan erat dengan komplemen graf. Hubungan umum seperti ini lebih bermakna daripada sekadar menambah satu rumus baru.",
-          "minimum_output": "Pernyataan dan bukti hubungan indeks–koindeks, verifikasi komputasi pada dua keluarga ring, dan contoh perhitungan.",
+          "title": "Graf total ditentukan oleh medan residu dan orde ring",
+          "proposal": "Pada graf total, dua titik $x$ dan $y$ bertetangga jika $x + y \\in Z(R)$. Untuk ring berhingga $R = R_1 \\times \\cdots \\times R_k$ dengan $R_i$ lokal berideal maksimal $\\mathfrak{m}_i$, berlaku $x + y \\in Z(R)$ jika dan hanya jika ada $i$ dengan $\\bar{x}_i + \\bar{y}_i = 0$ di medan residu $R_i/\\mathfrak{m}_i$. Ketetanggaan hanya bergantung pada bayangan titik di $K = \\prod_i R_i/\\mathfrak{m}_i$. Akibatnya, graf total $R$ adalah perbesaran (blow-up) graf jumlah pada $K$: setiap titik $a \\in K$ diganti $t = |R|/|K|$ salinan, salinan dari titik yang memenuhi $2a \\in Z(K)$ membentuk klik $K_t$, salinan titik lain saling tidak bertetangga, dan dua kelompok bertetangga penuh jika titik asalnya bertetangga. Buktikan teorema ini. Akibatnya, graf total hanya bergantung pada $|R|$ dan multiset ukuran medan residu. Untuk $\\mathbb{Z}_n$, grafnya adalah perbesaran graf pada $\\mathbb{Z}_{r}$ dengan $r = \\operatorname{rad}(n)$ dan $t = n/r$. Pemeriksaan komputasi mengonfirmasi isomorfisme ini untuk 19 nilai $n$ tak bebas kuadrat hingga 98 dan untuk 12 kelompok ring, misalnya $\\mathbb{Z}_8$, $\\mathbb{F}_2[x]/(x^3)$, $\\mathbb{Z}_4[x]/(2x, x^2)$, dan $\\mathbb{F}_2[x,y]/(x,y)^2$ yang memiliki graf total sama, serta pasangan $\\mathbb{Z}_4 \\times \\mathbb{Z}_4$ dan $\\mathbb{Z}_2 \\times \\mathbb{Z}_8$, juga ring Galois $GR(4,2)$ dan $\\mathbb{F}_4[x]/(x^2)$, yang masing-masing memiliki graf total isomorfik. Kebalikannya juga diselidiki: pada semua 179 pasangan (multiset medan residu, $t$) dengan $|R| \\le 64$, parameter berbeda selalu menghasilkan graf tak isomorfik. Buktikan kebalikan ini, misalnya dengan membaca ukuran klik dan banyak komponen. Terakhir, turunkan indeks Randić dan sum-connectivity graf total ring berhingga mana pun dari graf jumlah yang kecil pada $K$.",
+          "importance": "Arah lama menanyakan hubungan indeks dan koindeks secara umum, padahal hubungan itu hanya identitas jumlah atas semua pasangan dan tercakup oleh Arah 3. Teorema perbesaran mengubah pertanyaan: bukan lagi menghitung indeks untuk satu keluarga ring, tetapi menunjukkan bahwa seluruh graf, dan karenanya semua indeksnya, ditentukan oleh sedikit data aritmetis. Teorema ini juga menjelaskan mengapa ring berbeda seperti $\\mathbb{Z}_9$ dan $\\mathbb{F}_3[x]/(x^2)$ selalu memberi rumus indeks yang sama. Struktur untuk kasus $Z(R)$ ideal sudah dikenal (Anderson dan Badawi, lihat survei Nazzal) dan menjadi kasus $k = 1$ yang dipakai sebagai bekal.",
+          "minimum_output": "Bukti teorema perbesaran, bukti atau dukungan komputasi untuk kebalikannya, contoh ring tak isomorfik dengan graf total sama, dan rumus indeks Randić graf total $\\mathbb{Z}_n$ yang diturunkan dari graf pada $\\mathbb{Z}_{\\operatorname{rad}(n)}$.",
+          "references": [
+            {
+              "title": "Nazzal, K. (2016). Total graphs associated to a commutative ring. Palestine Journal of Mathematics, 5 (Special Issue 1), 108–126.",
+              "url": "https://scholar.ptuk.edu.ps/bitstream/123456789/201/1/9%20%20%20KhalidaSurvey%20total%20Graph%20of%20a%20Commutative%20Ring.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-71351-P02",
           "title": "Indeks Randić umum $R_\\alpha$ untuk graf total $\\mathbb{Z}_n$",
-          "proposal": "Pemeriksaan komputasional menunjukkan bahwa graf total $\\mathbb{Z}_{2p}$ adalah graf $p$-reguler, dan secara umum derajat titik graf total $\\mathbb{Z}_n$ hanya bernilai $|Z(\\mathbb{Z}_n)| - 1$ atau $|Z(\\mathbb{Z}_n)|$. Akibatnya, indeks Randić umum $R_\\alpha = \\sum_{uv \\in E} (d_u d_v)^{\\alpha}$ memiliki bentuk tertutup untuk semua $\\alpha$ dan semua $n$. Turunkan bentuk tersebut. Indeks Randić ($\\alpha = -\\tfrac12$), indeks Zagreb kedua ($\\alpha = 1$), dan indeks Randić termodifikasi ($\\alpha = -1$) menjadi kasus khusus.",
-          "importance": "Pada graf reguler, indeks Randić hanya bernilai $N/2$, sehingga hasil penelitian asal sebenarnya mengikuti dari keteraturan graf. Rumus dengan parameter $\\alpha$ menggabungkan banyak indeks dalam satu teorema dan menunjukkan di mana keragaman struktur benar-benar muncul.",
-          "minimum_output": "Bukti sebaran derajat graf total $\\mathbb{Z}_n$, rumus $R_\\alpha$ untuk semua $n$ dan $\\alpha$, dan pemeriksaan kasus-kasus khusus terhadap hasil penelitian asal.",
+          "proposal": "Derajat titik graf total ring berhingga sudah dikenal: $\\deg x = |Z(R)| - 1$ jika $2x \\in Z(R)$ dan $\\deg x = |Z(R)|$ jika tidak. Grafnya reguler tepat ketika $2 \\in Z(R)$, sehingga untuk $n$ genap graf total $\\mathbb{Z}_n$ reguler berderajat $z - 1$ dengan $z = n - \\varphi(n)$, dan $R_\\alpha = \\tfrac{n(z-1)}{2}(z-1)^{2\\alpha}$. Untuk $n$ ganjil, titik pembagi nol berderajat $z - 1$ dan unit berderajat $z$. Indeks $R_\\alpha = \\sum_{uv \\in E} (d_u d_v)^{\\alpha}$ ditentukan oleh banyak sisi di dalam dan di antara kedua kelas. Dengan inklusi-eksklusi per faktor prima dan fungsi Schemmel $\\tau(n) = n\\prod_{p \\mid n}(1 - 2/p)$, yaitu banyak $x$ sehingga $x$ dan $x+1$ keduanya unit, diperoleh $e(U,U) = \\tfrac12\\varphi(n)(\\varphi(n) - \\tau(n))$, $e(Z,U) = \\varphi(n)(n - 2\\varphi(n) + \\tau(n))$, dan $e(Z,Z) = \\tfrac12(n^2 - 3n\\varphi(n) + 3\\varphi(n)^2 - \\varphi(n)\\tau(n) - z)$. Rumus ini cocok dengan perhitungan langsung untuk semua $n \\le 300$. Sebagai nilai pemeriksa, $n = 15$ memberi $(e(Z,Z), e(Z,U), e(U,U)) = (13, 16, 20)$ dan $n = 45$ memberi $(138, 144, 180)$. Buktikan rumus tersebut, turunkan $R_\\alpha$ untuk semua $n$ dan $\\alpha$, lalu tunjukkan bahwa indeks Randić ($\\alpha = -\\tfrac12$), Zagreb kedua ($\\alpha = 1$), dan Randić termodifikasi ($\\alpha = -1$) menjadi kasus khusus. Sebagai tafsiran, buktikan identitas $\\tfrac{N}{2} - R = \\tfrac12\\sum_{uv \\in E}(d_u^{-1/2} - d_v^{-1/2})^2$ untuk graf tanpa titik terasing. Pada graf total $\\mathbb{Z}_n$ dengan $n$ ganjil komposit, identitas ini menjadi $\\tfrac{n}{2} - R = \\tfrac12 e(Z,U)\\big(\\tfrac{1}{\\sqrt{z-1}} - \\tfrac{1}{\\sqrt{z}}\\big)^2$, sehingga selisih dari nilai graf reguler hanya ditentukan oleh sisi antarkelas (diperiksa untuk $n$ ganjil hingga 199).",
+          "importance": "Pada graf reguler, indeks Randić hanya bernilai $N/2$, sehingga hasil penelitian asal untuk $\\mathbb{Z}_{2p}$ mengikuti dari keteraturan graf. Kasus $n$ ganjil adalah tempat struktur benar-benar muncul. Rumus berparameter $\\alpha$ menggabungkan banyak indeks dalam satu teorema, dan identitas selisih menafsirkan indeks Randić sebagai ukuran ketidakteraturan graf. Rumus derajat dicantumkan sebagai bekal, bukan temuan.",
+          "minimum_output": "Bukti rumus banyak sisi per kelas untuk $n$ ganjil, rumus $R_\\alpha$ untuk semua $n$ dan $\\alpha$ beserta kasus khusus, identitas selisih $N/2 - R$, dan tabel pemeriksaan untuk beberapa $n$ ganjil komposit.",
+          "references": [
+            {
+              "title": "Nazzal, K. (2016). Total graphs associated to a commutative ring. Palestine Journal of Mathematics, 5 (Special Issue 1), 108–126.",
+              "url": "https://scholar.ptuk.edu.ps/bitstream/123456789/201/1/9%20%20%20KhalidaSurvey%20total%20Graph%20of%20a%20Commutative%20Ring.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-71351-P03",
           "title": "Koindeks graf total sama dengan indeks graf mahkota",
-          "proposal": "Koindeks dihitung atas pasangan titik yang tidak bertetangga, yaitu atas sisi graf komplemen. Komplemen graf total $\\mathbb{Z}_{2p}$ menghubungkan $x$ dan $y$ jika $x + y$ unit. Pasangan seperti itu selalu berbeda paritas, dan dari setiap pasangan paritas berbeda hanya pasangan dengan $x + y \\equiv 0 \\pmod p$ yang hilang, sehingga komplemennya adalah graf mahkota, yaitu $K_{p,p}$ dikurangi satu perkawinan sempurna. Buktikan identifikasi ini, lalu turunkan semua koindeks dari indeks graf mahkota.",
-          "importance": "Identifikasi komplemen dengan graf yang sudah dikenal mengubah perhitungan koindeks menjadi perhitungan biasa. Hasil ini juga menjelaskan hubungan antara indeks dan koindeks yang menjadi pertanyaan arah pengembangan sebelumnya.",
-          "minimum_output": "Bukti bahwa komplemen graf total $\\mathbb{Z}_{2p}$ adalah graf mahkota, koindeks Randić dan sum-connectivity yang diturunkan darinya, dan perluasan ke $\\mathbb{Z}_{2n}$ dengan $n$ ganjil sejauh dapat dicapai.",
+          "proposal": "Koindeks dihitung atas pasangan titik yang tidak bertetangga, yaitu atas sisi graf komplemen. Untuk ring berhingga, $R = Z(R) \\cup U(R)$, sehingga komplemen graf total adalah graf unit $G(R)$, dengan $x$ dan $y$ bertetangga jika $x + y$ unit. Fakta ini sudah dikenal dan menjadi bekal. Untuk $\\mathbb{Z}_{2p}$, pasangan dengan jumlah unit selalu berbeda paritas, dan dari setiap pasangan berbeda paritas hanya pasangan dengan $x + y \\equiv 0 \\pmod p$ yang hilang. Dengan demikian komplemennya adalah graf mahkota, yaitu $K_{p,p}$ dikurangi satu perkawinan sempurna. Buktikan identifikasi ini. Gunakan pula identitas umum: untuk indeks berbentuk $\\sum_{uv \\in E} f(d_u, d_v)$, indeks ditambah koindeks sama dengan jumlah $f(d_u, d_v)$ atas semua pasangan titik, yang hanya bergantung pada barisan derajat. Untuk $n$ genap, semua derajat graf total bernilai $z - 1$ dan graf unit memiliki $n\\varphi(n)/2$ sisi, sehingga koindeks Randić sama dengan $\\tfrac{n\\varphi(n)}{2(z-1)}$. Kasus $n = 2p$ memberi $p - 1$, dan koindeks sum-connectivity menjadi $\\tfrac{p(p-1)}{\\sqrt{2p}}$. Untuk $n$ ganjil, banyak sisi komplemen per kelas diperoleh dari Arah 2, misalnya $\\binom{z}{2} - e(Z,Z)$ antarpembagi nol. Sebagai nilai pemeriksa, koindeks Randić graf total $\\mathbb{Z}_{15}$ kira-kira 8.6483 dan $\\mathbb{Z}_{45}$ kira-kira 25.7376. Turunkan koindeks Randić dan sum-connectivity untuk semua $n$.",
+          "importance": "Identifikasi komplemen dengan graf unit mengubah perhitungan koindeks menjadi perhitungan indeks biasa pada graf yang sudah banyak diteliti. Arah ini juga menghubungkan penelitian asal dengan penelitian graf unit lain di katalog dan menjawab pertanyaan hubungan indeks dan koindeks secara lengkap.",
+          "minimum_output": "Bukti bahwa komplemen graf total $\\mathbb{Z}_{2p}$ adalah graf mahkota, identitas indeks ditambah koindeks, rumus koindeks Randić dan sum-connectivity untuk $n$ genap dan ganjil, serta pemeriksaan terhadap hasil penelitian asal.",
+          "references": [
+            {
+              "title": "Nazzal, K. (2016). Total graphs associated to a commutative ring. Palestine Journal of Mathematics, 5 (Special Issue 1), 108–126.",
+              "url": "https://scholar.ptuk.edu.ps/bitstream/123456789/201/1/9%20%20%20KhalidaSurvey%20total%20Graph%20of%20a%20Commutative%20Ring.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-71351-P04",
@@ -2045,7 +2063,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-60512",
