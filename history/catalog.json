@@ -831,54 +831,76 @@
       "extensions": [
         {
           "id": "RB-76088-P01",
-          "title": "Contoh dan contoh penyangkal hubungan kekontinuan pada tiga topologi",
-          "proposal": "Ambil ruang fuzzy berhingga yang kecil dan tuliskan ketiga topologinya secara eksplisit. Kelompokkan pemetaan menurut definisi kekontinuan yang dipakai naskah, lalu uji implikasi yang belum dibahas. Cek ulang definisi di naskah sebelum mulai.",
-          "importance": "Hasil kekontinuan pada topologi-tri bersifat umum. Contoh berhingga yang eksplisit membantu memahami definisi dan menunjukkan implikasi mana yang tidak berlaku.",
-          "minimum_output": "Contoh ruang fuzzy berhingga dengan tiga topologi, klasifikasi pemetaan menurut kekontinuannya, dan sedikitnya satu contoh penyangkal yang dibuktikan.",
+          "title": "Dua definisi kekontinuan-tri dan hierarkinya",
+          "proposal": "Literatur ruang topologi-tri memakai dua definisi kekontinuan yang berbeda. Misalkan $f : (X, \\tau_1, \\tau_2, \\tau_3) \\to (Y, \\sigma_1, \\sigma_2, \\sigma_3)$ dan $\\mathcal{U}(\\tau) = \\tau_1 \\cup \\tau_2 \\cup \\tau_3$ adalah keluarga himpunan fuzzy terbuka-tri. Definisi gabungan (D1) menuntut $f^{-1}(\\nu) \\in \\mathcal{U}(\\tau)$ untuk setiap $\\nu \\in \\mathcal{U}(\\sigma)$. Definisi per indeks (D2) menuntut $f^{-1}(\\sigma_i) \\subseteq \\tau_i$ untuk $i = 1, 2, 3$, dengan $f^{-1}(\\nu) = \\nu \\circ f$. Langkah pertama adalah menentukan definisi mana yang dipakai naskah. Buktikan bahwa D2 berakibat D1. Tunjukkan bahwa D1 tidak berakibat D2, bahkan setelah indeks $\\sigma_i$ dipermutasi. Contoh penyangkal yang sudah diperiksa adalah pemetaan identitas pada $X = \\{a, b\\}$ dengan $\\tau_1 = \\{0, \\chi_{\\{a\\}}, 1\\}$, $\\tau_2 = \\{0, \\chi_{\\{b\\}}, 1\\}$, $\\tau_3 = \\{0, 1\\}$, $\\sigma_1 = \\{0, \\chi_{\\{a\\}}, \\chi_{\\{b\\}}, 1\\}$, dan $\\sigma_2 = \\sigma_3 = \\{0, 1\\}$. Di bawah D2, kekontinuan-tri hanyalah tiga kekontinuan fuzzy Chang yang terpisah. Karena itu, setiap teorema naskah dikelompokkan menjadi teorema yang langsung diturunkan dari teori topologi fuzzy biasa dan teorema yang benar-benar memerlukan D1.",
+          "importance": "Tanpa pembedaan ini, sumbangan naskah sulit dinilai. Bila naskah memakai D2, sebagian besar teoremanya merupakan akibat langsung dari teori Chang yang diterapkan tiga kali. Bila naskah memakai D1, keluarga $\\mathcal{U}(\\tau)$ umumnya bukan topologi, sehingga bukti lama tidak otomatis berlaku dan hasilnya memang baru. Arah ini mengubah pertanyaan dari \"apakah fungsi kontinu\" menjadi \"bagian mana dari teori yang bergantung pada definisi\".",
+          "minimum_output": "Lemma D2 berakibat D1 beserta buktinya, contoh penyangkal yang dibuktikan untuk kebalikannya (termasuk terhadap permutasi indeks), dan tabel teorema naskah yang dikelompokkan menurut definisi yang diperlukan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Kovár, M. M. (2000). On 3-topological version of $\\theta$-regularity. International Journal of Mathematics and Mathematical Sciences, 23(6), 393–398",
+              "url": "https://doi.org/10.1155/S0161171200001678"
+            }
+          ]
         },
         {
           "id": "RB-76088-P02",
           "title": "Kekontinuan-tri dan topologi gabungan",
-          "proposal": "Bandingkan kekontinuan pada ruang topologi-tri dengan kekontinuan terhadap topologi gabungan, yaitu topologi terkecil yang memuat $\\tau_1 \\cup \\tau_2 \\cup \\tau_3$, dan terhadap irisan $\\tau_1 \\cap \\tau_2 \\cap \\tau_3$. Buktikan implikasi yang berlaku dan bangun contoh penyangkal untuk implikasi yang tidak berlaku. Tentukan syarat agar kekontinuan-tri setara dengan kekontinuan biasa terhadap salah satu topologi tersebut.",
-          "importance": "Jika kekontinuan-tri setara dengan kekontinuan terhadap satu topologi tunggal, banyak teorema dapat diturunkan langsung dari teori topologi fuzzy biasa. Jika tidak setara, contoh penyangkal menunjukkan apa yang benar-benar baru. Kedua hasil itu memperjelas kedudukan konsep ini.",
-          "minimum_output": "Teorema implikasi antara kekontinuan-tri dan kekontinuan terhadap topologi gabungan dan irisan, beserta contoh penyangkal untuk setiap implikasi yang gagal.",
+          "proposal": "Gunakan definisi gabungan D1 dari Arah 1. Misalkan $\\tau^{\\vee}$ adalah topologi fuzzy terkecil yang memuat $\\tau_1 \\cup \\tau_2 \\cup \\tau_3$ dan $\\tau^{\\wedge} = \\tau_1 \\cap \\tau_2 \\cap \\tau_3$. Buktikan bahwa D1 berakibat kekontinuan $f : (X, \\tau^{\\vee}) \\to (Y, \\sigma^{\\vee})$. Kuncinya adalah $f^{-1}$ mempertahankan supremum dan infimum, sehingga cukup diperiksa pada subbasis $\\mathcal{U}(\\sigma)$. Kebalikannya gagal. Contoh penyangkal yang sudah diperiksa adalah identitas pada $X = \\{a, b\\}$, dengan himpunan fuzzy ditulis $(\\mu(a), \\mu(b))$, $\\tau_1 = \\{0, (1, \\tfrac{1}{2}), 1\\}$, $\\tau_2 = \\{0, (\\tfrac{1}{2}, 1), 1\\}$, $\\tau_3 = \\{0, 1\\}$, $\\sigma_1 = \\{0, (\\tfrac{1}{2}, \\tfrac{1}{2}), 1\\}$, dan $\\sigma_2 = \\sigma_3 = \\{0, 1\\}$. Terhadap irisan tidak ada implikasi ke arah mana pun; kedua contoh penyangkal sudah ada pada kasus tegas (crisp) dengan $|X| = 2$. Pertanyaan utamanya adalah kapan D1 setara dengan kekontinuan terhadap $\\tau^{\\vee}$ dan $\\sigma^{\\vee}$. Syarat cukupnya adalah $\\mathcal{U}(\\tau)$ dan $\\mathcal{U}(\\sigma)$ sendiri merupakan topologi fuzzy, misalnya bila ketiga topologi tersarang. Syarat tersarang tidak perlu: pada kasus tegas, $\\{\\emptyset, \\{a\\}, X\\} \\cup \\{\\emptyset, \\{b\\}, X\\}$ adalah topologi diskret. Pada kasus fuzzy, gabungan $\\tau_1 \\cup \\tau_2$ dari contoh di atas bukan topologi karena tidak memuat irisan $(\\tfrac{1}{2}, \\tfrac{1}{2})$.",
+          "importance": "Hasil ini menempatkan D1 secara tepat di antara dua kekontinuan biasa. Implikasi ke $\\tau^{\\vee}$ memberi alat untuk mewarisi teorema topologi fuzzy biasa. Kegagalan kebalikannya menunjukkan bahwa D1 memang konsep yang lebih halus. Karakterisasi kapan gabungan tiga topologi fuzzy kembali menjadi topologi merupakan pertanyaan struktural yang tidak muncul pada kasus satu topologi, dan perbedaannya dengan kasus tegas jelas terlihat.",
+          "minimum_output": "Teorema D1 berakibat kekontinuan terhadap $\\tau^{\\vee}$ beserta buktinya, tiga contoh penyangkal yang dibuktikan (kebalikan dan kedua arah terhadap irisan), serta syarat perlu dan cukup agar $\\tau_1 \\cup \\tau_2 \\cup \\tau_3$ merupakan topologi fuzzy, dengan contoh yang membedakan kasus tegas dan fuzzy.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-76088-P03",
           "title": "Penjelajahan komputasional pada himpunan berhingga",
-          "proposal": "Pada himpunan berhingga kecil dengan nilai keanggotaan terbatas, misalnya $X = \\{a, b\\}$ dan keanggotaan di $\\{0, \\tfrac{1}{2}, 1\\}$, semua topologi fuzzy dapat dienumerasi dengan program. Enumerasi semua tripel topologi dan semua fungsi antara dua ruang kecil, lalu uji dugaan-dugaan tentang kekontinuan secara menyeluruh. Gunakan hasilnya untuk menemukan contoh penyangkal dan menyusun dugaan baru yang kemudian dibuktikan.",
-          "importance": "Kajian topologi fuzzy biasanya hanya memakai pembuktian manual, sehingga contoh penyangkal sulit ditemukan. Enumerasi berhingga memberi alat yang sistematis untuk menguji dugaan sebelum dibuktikan, dan banyak topologi fuzzy pada himpunan kecil itu sendiri merupakan hasil kombinatorika yang menarik.",
-          "minimum_output": "Program enumerasi yang terdokumentasi, banyak topologi fuzzy dan tripel topologi pada beberapa himpunan kecil, serta daftar dugaan yang terverifikasi atau tersangkal.",
+          "proposal": "Pada himpunan berhingga $X$ dengan nilai keanggotaan di rantai berhingga $L_k = \\{0, \\tfrac{1}{k-1}, \\dots, 1\\}$, ketertutupan terhadap gabungan sebarang cukup diperiksa untuk gabungan berhingga. Akibatnya, topologi fuzzy Chang pada $X$ tepat sama dengan sublatis $L_k^X$ yang memuat $0$ dan $1$. Buktikan korespondensi ini, lalu tulis program yang mengenumerasi semua sublatis tersebut melalui penutupan bertahap. Hitungan yang sudah diperiksa adalah sebagai berikut. Untuk $|X| = 1$ banyaknya $2^{k-2}$. Untuk $k = 2$ diperoleh 1, 4, 29, 355 pada $|X| = 1, 2, 3, 4$, yaitu banyak topologi biasa. Untuk $|X| = 2$ diperoleh 4, 49, 736, 12299 pada $k = 2, 3, 4, 5$, dan untuk $|X| = 3$, $k = 3$ diperoleh 6426. Gunakan enumerasi ini untuk menguji secara menyeluruh dugaan pada Arah 1, Arah 2, dan Arah 4 di semua tripel topologi pada ruang kecil. Setiap dugaan yang lolos uji kemudian dibuktikan, dan setiap kegagalan menghasilkan contoh penyangkal minimal.",
+          "importance": "Kajian topologi fuzzy biasanya hanya memakai pembuktian manual, sehingga contoh penyangkal sulit ditemukan dan sering tidak minimal. Korespondensi dengan sublatis mengubah enumerasi menjadi masalah kombinatorika yang jelas. Pertumbuhan 4, 49, 736, 12299 menunjukkan bahwa ruang pencarian sudah kaya pada dua titik. Hasilnya memberi dasar komputasional untuk semua klaim struktural pada karya ini.",
+          "minimum_output": "Bukti korespondensi topologi fuzzy dengan sublatis, bukti rumus $2^{k-2}$ untuk $|X| = 1$, program enumerasi yang terdokumentasi dengan tabel hitungan di atas, dan daftar dugaan tentang kekontinuan-tri yang terverifikasi atau tersangkal beserta contoh penyangkal minimalnya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "OEIS Foundation. A000798: Number of different quasi-orders (or topologies, or transitive digraphs) with n labeled elements. The On-Line Encyclopedia of Integer Sequences",
+              "url": "https://oeis.org/A000798"
+            }
+          ]
         },
         {
           "id": "RB-76088-P04",
-          "title": "Komposisi dan ruang hasil kali",
-          "proposal": "Buktikan atau sangkal bahwa komposisi dua fungsi fuzzy kontinu-tri kembali kontinu-tri, dan definisikan topologi-tri hasil kali pada $X \\times Y$ sedemikian sehingga proyeksi kontinu-tri. Periksa apakah sifat universal hasil kali berlaku, yaitu fungsi ke ruang hasil kali kontinu-tri jika dan hanya jika setiap komponennya kontinu-tri.",
-          "importance": "Komposisi dan hasil kali adalah sifat struktural yang diharapkan dari konsep kekontinuan yang baik. Jika salah satunya gagal, definisi kekontinuan-tri perlu dipertanyakan. Arah ini melengkapi penelitian asal dengan teorema yang menentukan apakah konsep tersebut layak dikembangkan lebih jauh.",
-          "minimum_output": "Teorema atau contoh penyangkal untuk komposisi, definisi topologi-tri hasil kali, dan bukti sifat universal atau penjelasan kegagalannya.",
+          "title": "Ruang hasil kali dan sifat universal",
+          "proposal": "Komposisi tidak perlu diteliti karena langsung berlaku untuk D1 maupun D2, sebab $(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$; cukup dicatat sebagai lemma. Pertanyaan yang sebenarnya adalah ruang hasil kali. Definisikan topologi-tri hasil kali pada $X \\times Y$ sebagai $(\\tau_i \\times \\sigma_i)_{i=1}^{3}$, dengan $\\tau_i \\times \\sigma_i$ topologi hasil kali fuzzy Wong yang dibangun oleh $\\mu \\circ \\pi_1$ dan $\\nu \\circ \\pi_2$. Kedua proyeksi kontinu-tri menurut kedua definisi. Di bawah D2, sifat universal berlaku: $f = (g, h)$ kontinu-tri jika dan hanya jika $g$ dan $h$ kontinu-tri, karena sifat itu berlaku per indeks. Di bawah D1, sifat universal gagal. Contoh penyangkal yang sudah diperiksa memakai $Z = \\{1, 2, 3\\}$ dengan $\\rho_1 = \\{\\emptyset, \\{1, 2\\}, Z\\}$, $\\rho_2 = \\{\\emptyset, \\{2, 3\\}, Z\\}$, $\\rho_3$ trivial, $X = Y = \\{a, b\\}$, $\\tau_1 = \\{\\emptyset, \\{a\\}, X\\}$, $\\sigma_1 = \\{\\emptyset, \\{b\\}, Y\\}$, topologi lain trivial, $g^{-1}(\\{a\\}) = \\{1, 2\\}$, dan $h^{-1}(\\{b\\}) = \\{2, 3\\}$. Kedua komponen kontinu-tri, tetapi $f^{-1}(\\{a\\} \\times \\{b\\}) = \\{2\\}$ tidak terbuka-tri. Buktikan bahwa sifat universal di bawah D1 berlaku bila $\\rho_1 \\cup \\rho_2 \\cup \\rho_3$ merupakan topologi fuzzy, lalu selidiki apakah syarat ini juga perlu.",
+          "importance": "Sifat universal hasil kali adalah ujian standar bagi suatu konsep kekontinuan. Kegagalannya di bawah D1 menunjukkan bahwa definisi gabungan tidak cocok dengan konstruksi hasil kali yang wajar. Hal ini tidak tampak bila hanya komposisi yang diperiksa. Syarat perbaikan yang dicari menghubungkan arah ini dengan pertanyaan pada Arah 2 tentang kapan gabungan tiga topologi menjadi topologi.",
+          "minimum_output": "Lemma komposisi untuk kedua definisi, bukti kontinuitas proyeksi, bukti sifat universal di bawah D2, contoh penyangkal yang dibuktikan di bawah D1, dan bukti syarat cukup di atas beserta jawaban (bukti atau contoh penyangkal) atas kebutuhannya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Wong, C. K. (1974). Fuzzy topology: product and quotient theorems. Journal of Mathematical Analysis and Applications, 45(2), 512–521",
+              "url": "https://doi.org/10.1016/0022-247X(74)90090-0"
+            },
+            {
+              "title": "Sharma, R., Deole, B. A., & Verma, S. (2018). Fuzzy connectedness in fuzzy quad topological space. International Journal of Mathematics Trends and Technology, 57(3), 166–171",
+              "url": "https://doi.org/10.14445/22315373/IJMTT-V57P524"
+            }
+          ]
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-76126",
