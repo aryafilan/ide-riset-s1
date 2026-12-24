@@ -3126,54 +3126,90 @@
       "extensions": [
         {
           "id": "RB-34794-P01",
-          "title": "Graf koprima grup Heisenberg atas $\\mathbb{Z}_n$ dengan $n$ komposit",
-          "proposal": "Grup matriks unitriangular atas berukuran $3 \\times 3$ (grup Heisenberg) dengan entri di $\\mathbb{Z}_n$ berorde $n^3$ dan tidak abelian. Untuk $n$ komposit, teorema sisa Cina menguraikannya menjadi hasil kali grup Heisenberg atas $\\mathbb{Z}_{p^a}$, sehingga unsurnya memiliki orde campuran. Tentukan sebaran orde unsur dengan bantuan komputasi untuk $n$ kecil, bentuk graf koprimanya, lalu cari pola strukturnya sebelum menghitung indeks.",
-          "importance": "Atas $\\mathbb{Z}_p$, grup Heisenberg adalah $p$-grup, sehingga graf koprimanya tetap berupa bintang seperti pada kasus $2 \\times 2$ (lihat Arah 2). Perluasan ke ukuran matriks yang lebih besar baru menghasilkan graf baru jika modulusnya komposit. Dengan modulus komposit, grup yang tidak abelian dan berorde campuran memberi graf koprima yang benar-benar kaya struktur.",
-          "minimum_output": "Sebaran orde unsur untuk beberapa $n$ komposit kecil, deskripsi graf koprima dan dugaan pola strukturnya, serta rumus satu indeks untuk keluarga $n$ yang dapat ditangani.",
+          "title": "Batas bawah banyak sisi graf koprima dan pengenalan grup nilpoten",
+          "proposal": "Misalkan $G$ grup berorde $N = \\prod_{p \\mid N} p^{a_p}$ dan $\\Pi(N) = \\prod_{p \\mid N} (2p^{a_p} - 1)$. Dugaan yang hendak dibuktikan adalah $|E(\\Gamma(G))| \\ge \\tfrac12 \\bigl(\\Pi(N) - 1\\bigr)$, dengan kesamaan tepat ketika $G$ nilpoten. Kerangka buktinya sebagai berikut. Tulis $\\pi(x)$ untuk himpunan prima pembagi orde $x$ dan $F(T)$ untuk banyak unsur $x$ dengan $\\pi(x) \\subseteq T$. Banyak pasangan terurut $(x, y)$ berorde saling prima sama dengan $\\sum_{x \\in G} F\\bigl(\\pi(x)^c\\bigr)$, dan satu-satunya pasangan dengan $x = y$ adalah $(e, e)$. Teorema Frobenius menyatakan bahwa banyak solusi $x^m = e$ merupakan kelipatan $m$ untuk setiap $m \\mid N$. Akibatnya $F(T) \\ge N_T$, dengan $N_T = \\prod_{p \\in T} p^{a_p}$. Identitas $N_{S^c} = \\sum_{T \\supseteq S} \\prod_{p \\notin T} (p^{a_p} - 1)$ mengubah jumlah tadi menjadi $\\sum_{T} \\prod_{p \\notin T}(p^{a_p} - 1)\\, F(T)$. Penerapan $F(T) \\ge N_T$ sekali lagi memberikan batas bawah $\\Pi(N)$ untuk banyak pasangan terurut. Kesamaan memaksa $F(\\{p\\}) = p^{a_p}$ untuk setiap $p$, yaitu subgrup Sylow-$p$ tunggal, sehingga $G$ nilpoten. Dua akibat langsung perlu diturunkan. Pertama, $\\Gamma(G) \\cong \\Gamma(\\mathbb{Z}_N)$ jika dan hanya jika $G$ nilpoten, sehingga graf koprima mengenali kenilpotenan; ini menjawab untuk graf koprima pertanyaan umum Grazian, Lucchini, dan Monetta tentang graf yang mempertahankan kenilpotenan. Kedua, untuk $N \\ge 3$ identitas bereksentrisitas 1 dan titik lain bereksentrisitas 2 (Arah 3), sehingga indeks eksentrisitas Zagreb kedua memenuhi $M_2^*(\\Gamma(G)) = 4|E| - 2(N-1) \\ge 2\\Pi(N) - 2N$ dengan kesamaan tepat untuk grup nilpoten. Pemeriksaan komputasional dengan GAP pada semua 3736 grup berorde paling besar 200 di luar orde 128 (semua grup berorde 128 merupakan 2-grup) mengonfirmasi ketaksamaan $F(T) \\ge N_T$, batas sisi, dan kasus kesamaannya. Sebagai lanjutan eksploratif, data yang sama menunjukkan bahwa banyak sisi terbesar untuk orde 6, 10, 12, 20, 21, 24, dan 60 dicapai oleh $S_3$, $D_{10}$, $A_4$, $\\mathbb{Z}_5 \\rtimes \\mathbb{Z}_4$, $\\mathbb{Z}_7 \\rtimes \\mathbb{Z}_3$, $S_4$, dan $A_5$. Susun dugaan tentang grup yang memaksimumkan banyak sisi pada orde tetap dan uji pada orde lain.",
+          "importance": "Arah lama tentang grup Heisenberg atas $\\mathbb{Z}_n$ ternyata tidak menghasilkan graf baru, karena grup itu nilpoten dan graf koprimanya sama dengan $\\Gamma(\\mathbb{Z}_{n^3})$ (Arah 3). Arah pengganti ini mengubah perhitungan indeks menjadi teorema ekstrem dengan karakterisasi kasus kesamaan. Buktinya hanya memerlukan teorema Frobenius dan penjumlahan atas himpunan bagian prima, sehingga terjangkau, tetapi hasilnya berlaku untuk semua grup berhingga dan memberi alat pemeriksa rumus pada penelitian graf koprima lain.",
+          "minimum_output": "Bukti lengkap batas $|E(\\Gamma(G))| \\ge \\tfrac12(\\Pi(N) - 1)$ beserta kasus kesamaannya, bukti kedua akibat, tabel banyak sisi semua grup berorde paling besar 60 dibandingkan dengan batas tersebut, dan daftar grup yang memaksimumkan banyak sisi untuk setiap orde dalam tabel.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Ma, X., Wei, H., dan Yang, L. (2014). The coprime graph of a group. International Journal of Group Theory, 3(3), 13-23",
+              "url": "https://doaj.org/article/620006d1b8974aa99926f2c3f1bba78b"
+            },
+            {
+              "title": "Grazian, V., Lucchini, A., dan Monetta, C. (2024). Group nilpotency from a graph point of view. International Journal of Group Theory, 13(4), 351-367",
+              "url": "https://doi.org/10.22108/ijgt.2023.137059.1834"
+            }
+          ]
         },
         {
           "id": "RB-34794-P02",
           "title": "Grup $G_p$ isomorfik dengan $\\mathbb{Z}_p$, sehingga grafnya bintang",
-          "proposal": "Matriks unitriangular atas $\\begin{pmatrix} 1 & a \\\\ 0 & 1 \\end{pmatrix}$ dengan $a \\in \\mathbb{Z}_p$ membentuk grup yang isomorfik dengan $(\\mathbb{Z}_p, +)$. Pada grup berorde $p$, setiap unsur selain identitas berorde $p$, sehingga graf koprimanya adalah bintang $K_{1,p-1}$. Buktikan hal ini, turunkan rumus penelitian asal sebagai indeks eksentrisitas Zagreb pada bintang, dan tunjukkan bahwa graf koprima setiap $p$-grup, termasuk grup unitriangular berukuran lebih besar atas $\\mathbb{Z}_p$, juga berupa bintang.",
+          "proposal": "Matriks unitriangular atas $\\begin{pmatrix} 1 & a \\\\ 0 & 1 \\end{pmatrix}$ dengan $a \\in \\mathbb{Z}_p$ membentuk grup yang isomorfik dengan $(\\mathbb{Z}_p, +)$. Pada grup berorde $p$, setiap unsur selain identitas berorde $p$, sehingga graf koprimanya adalah bintang $K_{1,p-1}$. Buktikan hal ini dan turunkan rumus penelitian asal sebagai indeks eksentrisitas Zagreb pada bintang. Buktikan pula karakterisasi lengkapnya: $\\Gamma(G)$ berupa bintang jika dan hanya jika $G$ merupakan $p$-grup. Arah maju berlaku karena orde setiap unsur tak identitas habis dibagi $p$. Arah balik berlaku karena dua prima berbeda $p$ dan $q$ pembagi $|G|$ memberikan, menurut teorema Cauchy, dua unsur tak identitas berorde $p$ dan $q$ yang bertetangga. Akibatnya grup unitriangular berukuran berapa pun atas $\\mathbb{Z}_p$ juga menghasilkan bintang.",
           "importance": "Arah ini mengungkap bahwa objek penelitian asal sebenarnya graf bintang, dan bahwa memperbesar ukuran matriks atas $\\mathbb{Z}_p$ tidak menghasilkan graf baru. Pengamatan ini penting agar penelitian lanjutan memilih grup yang benar-benar menghasilkan struktur baru.",
-          "minimum_output": "Bukti isomorfisme dan bentuk bintang, penurunan ulang rumus penelitian asal, dan teorema bahwa graf koprima setiap $p$-grup adalah bintang.",
+          "minimum_output": "Bukti isomorfisme dan bentuk bintang, penurunan ulang rumus penelitian asal, dan bukti karakterisasi bintang untuk $p$-grup beserta akibatnya bagi grup unitriangular atas $\\mathbb{Z}_p$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Ma, X., Wei, H., dan Yang, L. (2014). The coprime graph of a group. International Journal of Group Theory, 3(3), 13-23",
+              "url": "https://doaj.org/article/620006d1b8974aa99926f2c3f1bba78b"
+            },
+            {
+              "title": "Ma, X., Zhai, L., dan Gao, N. (2025). Which coprime graphs are divisor graphs? arXiv:2501.14339",
+              "url": "https://arxiv.org/abs/2501.14339"
+            }
+          ]
         },
         {
           "id": "RB-34794-P03",
-          "title": "Matriks unitriangular atas $\\mathbb{Z}_n$ dengan $n$ komposit",
-          "proposal": "Atas $\\mathbb{Z}_n$, grup matriks unitriangular $2 \\times 2$ isomorfik dengan $(\\mathbb{Z}_n, +)$, yang memuat unsur dengan berbagai orde. Tentukan graf koprimanya dengan mengelompokkan unsur menurut orde, yaitu pembagi $d$ dari $n$ dengan $\\varphi(d)$ unsur masing-masing, lalu hitung eksentrisitas dan indeks Zagreb eksentrisitas untuk semua $n$.",
-          "importance": "Mengganti $\\mathbb{Z}_p$ dengan $\\mathbb{Z}_n$ adalah perubahan kecil yang menghasilkan graf yang benar-benar tidak sederhana. Rumus yang dinyatakan melalui pembagi $n$ berlaku untuk seluruh keluarga.",
-          "minimum_output": "Struktur graf koprima $\\mathbb{Z}_n$ menurut kelas orde, rumus eksentrisitas setiap kelas, dan rumus indeks Zagreb eksentrisitas untuk semua $n$ beserta verifikasi.",
+          "title": "Graf koprima grup nilpoten hanya bergantung pada ordenya",
+          "proposal": "Atas $\\mathbb{Z}_n$, grup matriks unitriangular $2 \\times 2$ isomorfik dengan $(\\mathbb{Z}_n, +)$. Pertanyaan yang lebih luas menyangkut semua grup nilpoten $G = \\prod_{p} P_p$ berorde $N$. Unsur $x$ dikelompokkan menurut $\\pi(x)$, himpunan prima pembagi ordenya. Kelas $S$ berukuran $\\prod_{p \\in S} (p^{a_p} - 1)$, dua titik bertetangga tepat ketika kelasnya saling lepas, dan setiap kelas tak kosong tidak memuat sisi. Dengan demikian $\\Gamma(G) \\cong \\Gamma(\\mathbb{Z}_N)$ untuk setiap grup nilpoten berorde $N$. Grup unitriangular $UT_k(\\mathbb{Z}_n)$ terurai menurut teorema sisa Cina menjadi hasil kali $p$-grup, sehingga nilpoten. Khususnya, graf koprima grup Heisenberg atas $\\mathbb{Z}_n$ sama dengan $\\Gamma(\\mathbb{Z}_{n^3})$. Dari struktur kelas diperoleh $|E| = \\tfrac12\\bigl(\\Pi(N) - 1\\bigr)$ dengan $\\Pi(N) = \\prod_{p \\mid N}(2p^{a_p} - 1)$. Untuk $N \\ge 3$, identitas bereksentrisitas 1 dan titik lain bereksentrisitas 2. Akibatnya $\\sum_v e(v)^2 = 4N - 3$, $M_1^* = \\sum_{uv \\in E}\\bigl(e(u) + e(v)\\bigr) = 2\\Pi(N) - N - 1$, dan $M_2^* = \\sum_{uv \\in E} e(u)e(v) = 2\\Pi(N) - 2N$. Rumus ini terverifikasi pada 1144 grup nilpoten berorde paling besar 200 dan dengan perhitungan langsung pada $UT_3(\\mathbb{Z}_n)$ untuk $n = 4, 6, 10, 12$ serta $UT_4(\\mathbb{Z}_6)$ berorde 46656. Bagian yang belum ringan adalah bilangan kebebasan. Himpunan bebas bersesuaian dengan keluarga himpunan prima yang saling beririsan, dengan bobot ukuran kelas. Dugaan awal bahwa himpunan bebas terbesar adalah semua unsur yang ordenya habis dibagi satu prima tertentu, berukuran $N - N/p^{a_p}$, keliru. Contoh penyangkalnya $\\Gamma(\\mathbb{Z}_{105})$: unsur yang ordenya habis dibagi sedikitnya dua dari 3, 5, dan 7 membentuk himpunan bebas berukuran 92, sedangkan pilihan satu prima paling banyak memberi 90. Hal serupa terjadi pada $\\mathbb{Z}_{60}$ (50 terhadap 48). Buktikan teorema struktur dan ketiga rumus indeks, lalu tentukan bilangan kebebasan untuk $N$ dengan dua dan tiga faktor prima.",
+          "importance": "Arah ini menunjukkan bahwa seluruh keluarga grup nilpoten, termasuk semua grup matriks unitriangular atas $\\mathbb{Z}_n$, hanya menghasilkan satu graf koprima untuk setiap orde. Rumus indeks eksentrisitas Zagreb untuk semua keluarga tersebut menjadi satu teorema. Bilangan kebebasan menghubungkan graf koprima dengan soal keluarga himpunan yang saling beririsan, dan contoh penyangkal $\\mathbb{Z}_{105}$ memperlihatkan bahwa jawabannya bergantung pada ukuran relatif komponen Sylow.",
+          "minimum_output": "Bukti teorema struktur graf koprima grup nilpoten, rumus $|E|$, $\\sum_v e(v)^2$, $M_1^*$, dan $M_2^*$ beserta verifikasi, akibat untuk $UT_k(\\mathbb{Z}_n)$, dan rumus bilangan kebebasan untuk $N$ dengan dua faktor prima disertai tabel untuk $N$ dengan tiga faktor prima.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Ma, X., Zhai, L., dan Gao, N. (2025). Which coprime graphs are divisor graphs? arXiv:2501.14339",
+              "url": "https://arxiv.org/abs/2501.14339"
+            },
+            {
+              "title": "Ma, X., Wei, H., dan Yang, L. (2014). The coprime graph of a group. International Journal of Group Theory, 3(3), 13-23",
+              "url": "https://doaj.org/article/620006d1b8974aa99926f2c3f1bba78b"
+            }
+          ]
         },
         {
           "id": "RB-34794-P04",
-          "title": "Grup matriks segitiga atas dengan orde campuran",
-          "proposal": "Grup matriks segitiga atas $2 \\times 2$ yang dapat dibalik atas $\\mathbb{Z}_p$ berorde $p(p-1)^2$ dan memuat unsur berorde pembagi $p - 1$ maupun $p$. Tentukan sebaran orde unsurnya, bentuk graf koprimanya, dan indeks eksentrisitas Zagreb-nya. Bandingkan dengan grup abelian yang berorde sama.",
-          "importance": "Grup ini adalah keluarga matriks yang dekat dengan objek penelitian asal tetapi tidak abelian dan memiliki orde campuran, sehingga graf koprimanya kaya struktur. Arah ini mempertahankan konteks matriks sambil menghasilkan objek yang benar-benar baru.",
-          "minimum_output": "Sebaran orde unsur grup segitiga atas, struktur graf koprimanya, rumus indeks eksentrisitas Zagreb, dan perbandingan dengan grup abelian berorde sama.",
+          "title": "Graf koprima grup matriks segitiga atas dan jaraknya dari batas nilpoten",
+          "proposal": "Grup $B(p)$ berisi matriks segitiga atas $\\begin{pmatrix} a & b \\\\ 0 & d \\end{pmatrix}$ yang dapat dibalik atas $\\mathbb{Z}_p$ dan berorde $p(p-1)^2$. Matriks dengan $a = d = 1$ membentuk subgrup normal berorde $p$, sehingga subgrup Sylow-$p$ tunggal. Untuk $p \\ge 3$, grup ini tidak nilpoten. Unsur yang ordenya habis dibagi $p$ adalah matriks dengan $a = d$ dan $b \\ne 0$, berjumlah $(p-1)^2$. Sisanya, $(p-1)^3$ unsur, berorde pembagi $p - 1$. Pada grup nilpoten berorde sama, unsur yang ordenya habis dibagi $p$ berjumlah $(p-1)^3$ dan unsur berorde pembagi $p - 1$ hanya $(p-1)^2$. Akibatnya unsur berorde $p$ di $B(p)$ berderajat $(p-1)^3$, sedangkan di grup nilpoten berorde sama berderajat $(p-1)^2$. Perhitungan langsung memberi banyak sisi 25, 331, 2645, 19401, dan 42011 untuk $p = 3, 5, 7, 11, 13$, dibandingkan dengan batas nilpoten 17, 139, 773, 3601, dan 6587 dari Arah 1. Tentukan orde setiap unsur $B(p)$ dari pasangan $(a, d)$ dan nilai $b$, kelompokkan unsur menurut himpunan prima pembagi ordenya, lalu turunkan rumus $|E(\\Gamma(B(p)))|$ dan $M_2^*$ yang bergantung pada pembagi $p - 1$. Akhiri dengan selisih terhadap batas Arah 1 dan perilaku rasio keduanya ketika $p$ membesar.",
+          "importance": "Grup ini tetap dalam konteks matriks penelitian asal, tetapi tidak nilpoten, sehingga grafnya benar-benar berbeda dari graf grup abelian berorde sama. Perbandingan dengan batas Arah 1 memberi ukuran konkret seberapa jauh suatu grup dari kenilpotenan bila dilihat melalui graf koprimanya.",
+          "minimum_output": "Sebaran orde unsur $B(p)$ beserta bukti, struktur kelas graf koprimanya, rumus $|E|$ dan $M_2^*$ untuk $p$ dengan $p - 1$ berbentuk $2^k$ atau $2q$ (misalnya $p = 3, 5, 7, 17$), serta tabel selisih terhadap batas nilpoten untuk $p \\le 31$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Ma, X., Wei, H., dan Yang, L. (2014). The coprime graph of a group. International Journal of Group Theory, 3(3), 13-23",
+              "url": "https://doaj.org/article/620006d1b8974aa99926f2c3f1bba78b"
+            }
+          ]
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-43094",
