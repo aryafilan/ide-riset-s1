@@ -4293,30 +4293,50 @@
         },
         {
           "id": "RB-32660-P03",
-          "title": "Polinomial kromatik graf dual",
-          "proposal": "Tentukan polinomial kromatik $P(Br_n^{*}, k)$, yaitu banyak pewarnaan titik sejati dengan $k$ warna, sebagai fungsi $n$ dan $k$. Gunakan rumus penghapusan-kontraksi atau matriks transfer untuk memperoleh rekurensi terhadap $n$, lalu periksa bahwa akar-akarnya konsisten dengan bilangan kromatik yang telah diketahui.",
-          "importance": "Polinomial kromatik memuat jauh lebih banyak informasi daripada bilangan kromatik, misalnya banyak cara mewarnai dengan tiga warna. Rekurensi terhadap $n$ adalah hasil kombinatorika yang jelas dan dapat diverifikasi.",
-          "minimum_output": "Rekurensi atau rumus tertutup $P(Br_n^{*}, k)$ beserta bukti, nilai untuk beberapa $n$ dan $k$, dan pemeriksaan konsistensi dengan bilangan kromatik.",
+          "title": "Polinomial kromatik graf dual dan bukti ulang kasus empat warna",
+          "proposal": "Polinomial kromatik $P(Br_n^{*}, k)$ adalah banyak pewarnaan titik sejati $Br_n^{*}$ dengan $k$ warna. Graf dual memiliki $3n-3$ titik. Titik itu adalah muka luar $O$, muka kipas $w_i = v v_i v_{i+1}$, muka $v_i^{*} = v_i v_{i+1} u_i$, dan muka $u_i^{*} = u_i u_{i+1} v_{i+1}$. Muka $O$ bertetangga dengan $w_1$, $w_{n-1}$, $v_1^{*}$, $v_{n-1}^{*}$, dan semua $u_i^{*}$. Muka lainnya membentuk pita: lintasan $w_1, \\dots, w_{n-1}$, lintasan $v_1^{*}, u_1^{*}, v_2^{*}, \\dots, v_{n-1}^{*}$, dan anak tangga $w_i v_i^{*}$. Warna $O$ ditetapkan lebih dahulu. Pasangan warna $(w_i, v_i^{*})$ dikelompokkan menjadi tiga keadaan relatif terhadap warna $O$: $w_i$ sewarna dengan $O$, $v_i^{*}$ sewarna dengan $O$, atau keduanya berbeda dari $O$. Perpindahan dari indeks $i$ ke $i+1$ menambah $u_i^{*}$, $w_{i+1}$, dan $v_{i+1}^{*}$. Banyak cara perpindahan antarkeadaan membentuk matriks transfer $$M(k) = \\begin{pmatrix} 0 & (k-1)(k-2) & (k-2)^3 \\\\ (k-1)(k-2) & (k-1)(k-2) & (k-2)^3 \\\\ (k-2)^2 & (k-2)^2 & (k-3)(k^2-4k+5) \\end{pmatrix}.$$ Hasil yang dibuktikan adalah $P(Br_n^{*}, k) = k(k-1)(k-2)\\,[M(k)^{n-2}]_{33}$ untuk $n \\ge 2$. Sebagai contoh, $P(Br_3^{*}, k) = k(k-1)(k-2)(k-3)(k^2-4k+5)$. Teorema Cayley-Hamilton memberi rekurensi $P_n = c_1 P_{n-1} + c_2 P_{n-2} + c_3 P_{n-3}$ untuk $n \\ge 5$, dengan $c_1 = k^3 - 6k^2 + 14k - 13$, $c_2 = (k-2)(k^2-4k+5)(k^2-3k+3)$, dan $c_3 = (k-1)(k-2)^2$. Kasus $k = 3$ memberi bukti ulang teorema penelitian asal. Matriks $M(3)$ memiliki entri $[M(3)]_{33} = 0$, sehingga $Br_3^{*}$ tidak dapat diwarnai dengan tiga warna. Semua entri $M(3)^2$ positif, sehingga $[M(3)^{m}]_{33} > 0$ untuk setiap $m \\ge 2$ dan $Br_n^{*}$ dapat diwarnai dengan tiga warna untuk $n \\ge 4$. Banyak pewarnaan dengan tiga warna untuk $n = 2, 3, \\dots, 9$ adalah 6, 0, 12, 36, 144, 528, 1992, 7440. Barisan ini memenuhi $a_n = 2a_{n-1} + 6a_{n-2} + 2a_{n-3}$, dan rasio $a_{n+1}/a_n$ menuju akar terbesar $\\lambda \\approx 3.745$ dari $\\lambda^3 - 2\\lambda^2 - 6\\lambda - 2$. Langkah pertama adalah menurunkan sembilan entri $M(k)$ dengan menghitung pilihan warna untuk $u_i^{*}$, lalu $v_{i+1}^{*}$, lalu $w_{i+1}$.",
+          "importance": "Polinomial kromatik memuat lebih banyak informasi daripada bilangan kromatik, misalnya banyak cara mewarnai peta dengan tiga atau empat warna. Matriks transfer mengubah perhitungan pada graf yang makin besar menjadi perpangkatan satu matriks $3 \\times 3$. Hasilnya berupa rumus untuk seluruh keluarga, bukan nilai untuk beberapa $n$. Artikel penelitian asal hanya menunjukkan gambar untuk $n = 3$ dan tidak memuat bukti bahwa tiga warna tidak cukup. Arah ini memberi bukti lengkap untuk kasus itu sekaligus untuk $n \\ge 4$, dengan cara yang berbeda dari pewarnaan langsung dan dari argumen roda pada Arah 2. Rumus di atas telah dicocokkan dengan polinomial kromatik hasil penghapusan-kontraksi untuk $n = 3$ dan $n = 4$. Rumus juga dicocokkan dengan pencacahan langsung semua pewarnaan, yaitu untuk $k = 3$ sampai $n = 8$ dan untuk $k = 4$ sampai $n = 6$.",
+          "minimum_output": "Penurunan matriks transfer $M(k)$ beserta bukti rumus $P(Br_n^{*}, k) = k(k-1)(k-2)\\,[M(k)^{n-2}]_{33}$. Rekurensi orde tiga untuk $P_n$ dan polinomial eksplisit untuk $n \\le 6$. Bukti $\\chi(Br_3^{*}) = 4$ dan $\\chi(Br_n^{*}) = 3$ untuk $n \\ge 4$ melalui $M(3)$. Tabel banyak pewarnaan dengan tiga dan empat warna yang dicocokkan dengan pencacahan langsung.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Anwar, N. H., Jauhari, M. N., & Ismiarti, D. (2022). Bilangan Kromatik Titik dari Dual Graf Berlian. Jurnal Riset Mahasiswa Matematika, 1(5), 256-263",
+              "url": "https://ejournal.uin-malang.ac.id/index.php/jrmm/article/view/14517"
+            },
+            {
+              "title": "Shrock, R. (1999). Chromatic Polynomials and their Zeros and Asymptotic Limits for Families of Graphs. Makalah undangan British Combinatorial Conference 1999, arXiv:cond-mat/9908387",
+              "url": "https://arxiv.org/abs/cond-mat/9908387"
+            }
+          ]
         },
         {
           "id": "RB-32660-P04",
-          "title": "Apakah graf dual bergantung pada cara menggambar",
-          "proposal": "Graf dual ditentukan oleh penyematan bidang, bukan oleh graf saja. Menurut teorema Whitney, graf bidang yang terhubung-3 memiliki penyematan tunggal. Periksa apakah graf berlian terhubung-3. Jika tidak, bangun penyematan lain, tentukan graf dualnya, dan periksa apakah bilangan kromatiknya berubah.",
-          "importance": "Hasil penelitian asal secara diam-diam bergantung pada satu gambar graf. Arah ini memastikan apakah hasil tersebut sifat graf berlian atau hanya sifat gambarnya, sebuah pertanyaan yang sering terlewat dalam kajian graf dual.",
-          "minimum_output": "Pemeriksaan keterhubungan-3 graf berlian, penyematan alternatif bila ada beserta graf dualnya, dan perbandingan bilangan kromatik.",
+          "title": "Ketunggalan graf dual pada graf berlian dan keluarga kata",
+          "proposal": "Graf dual ditentukan oleh penyematan bidang, bukan oleh graf saja. Teorema Whitney menjadi bekal: graf bidang yang terhubung-3 memiliki penyematan tunggal, sehingga graf dualnya tunggal. Pertanyaan untuk $Br_n$ terjawab oleh lemma berikut. Graf $Br_n$ terhubung-3 untuk $n \\ge 3$, sehingga $Br_n^{*}$ tidak bergantung pada cara menggambar. Graf $Br_2$ adalah $K_4 - e$ dengan keterhubungan 2, tetapi semua penyematannya memiliki himpunan muka yang sama. Pertanyaan yang tersisa menyangkut keluarga kata atas huruf $T$ dan $B$ pada Arah 2, dengan graf $G_w$ untuk kata $w$. Dugaan pertama: $G_w$ terhubung-3 jika dan hanya jika $w$ diawali dan diakhiri huruf $T$ serta memuat sedikitnya dua huruf $T$. Bila $w$ diawali huruf $B$, titik $b_1$ hanya bertetangga dengan $a_1$ dan $b_2$. Bila $w$ memuat tepat satu huruf $T$, titik puncak berderajat 2. Untuk kata selain itu, penyematan tidak tunggal dan graf dualnya dapat berbeda. Sebagai contoh, kata $TBBB$ dan $TBTBB$ masing-masing menghasilkan dua graf dual sederhana yang tidak isomorfik, sedangkan $TTBBB$ menghasilkan empat. Dugaan kedua: bilangan kromatik $\\chi(G_w^{*})$ tetap sama untuk semua penyematan $G_w$. Nilai 2 sudah pasti tidak bergantung pada penyematan, karena muka dapat diwarnai dua warna jika dan hanya jika semua titik berderajat genap. Bagian yang perlu dibuktikan adalah bahwa nilai 3 dan 4 juga tidak berubah. Langkah pertama adalah mendaftar pasangan pemisah $G_w$, lalu menjelaskan perubahan muka akibat pembalikan Whitney pada setiap pasangan itu.",
+          "importance": "Penelitian asal secara diam-diam bergantung pada satu gambar graf. Arah ini memastikan bahwa hasil untuk $Br_n$ adalah sifat graf, lalu menunjukkan bahwa kepastian itu hilang pada anggota lain keluarga kata. Graf dualnya memang berubah bila gambarnya berubah, sehingga ketidakbergantungan bilangan kromatik merupakan pernyataan yang tidak trivial. Dugaan pertama telah diperiksa untuk semua kata dengan panjang sampai 10. Dugaan kedua telah diperiksa untuk semua penyematan dari kata yang tidak terhubung-3 dengan panjang sampai 5, kecuali tujuh kata dengan penyematan terlalu banyak untuk dicacah. Penelusuran 297 dari 306 graf bidang terhubung-2 tetapi tidak terhubung-3 dengan paling banyak tujuh titik juga tidak menemukan graf yang bilangan kromatik dualnya berubah. Ruang lingkup dugaan tetap dibatasi pada keluarga kata.",
+          "minimum_output": "Bukti bahwa $Br_n$ terhubung-3 untuk $n \\ge 3$ dan pemeriksaan penyematan $Br_2$. Bukti karakterisasi keterhubungan-3 untuk keluarga kata. Daftar pasangan pemisah dan contoh dua penyematan dengan graf dual berbeda untuk $TBBB$. Bukti, atau contoh penyangkal, bahwa $\\chi(G_w^{*})$ tidak bergantung pada penyematan, sedikitnya untuk kata yang diawali huruf $B$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Brinkmann, G. (2020). A simple and elementary proof of Whitney's unique embedding theorem. arXiv:2005.04895",
+              "url": "https://arxiv.org/abs/2005.04895"
+            },
+            {
+              "title": "Anwar, N. H., Jauhari, M. N., & Ismiarti, D. (2022). Bilangan Kromatik Titik dari Dual Graf Berlian. Jurnal Riset Mahasiswa Matematika, 1(5), 256-263",
+              "url": "https://ejournal.uin-malang.ac.id/index.php/jrmm/article/view/14517"
+            }
+          ]
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-32489",
