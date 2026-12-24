@@ -1193,54 +1193,72 @@
       "extensions": [
         {
           "id": "RB-76847-P01",
-          "title": "Berapa proporsi individu elit yang ideal pada algoritma genetika untuk TSP?",
-          "proposal": "Ubah hanya proporsi individu elit, dengan ukuran populasi dan jumlah evaluasi yang sama. Bandingkan kualitas rute, keragaman populasi, dan kecenderungan macet pada beberapa ukuran graf.",
-          "importance": "Elitism terbukti membantu, tetapi proporsi elit yang terlalu besar dapat membuat populasi cepat seragam. Proporsi yang seimbang perlu diketahui.",
-          "minimum_output": "Tabel kualitas rute, keragaman populasi, dan tanda-tanda stagnasi untuk beberapa proporsi elit dan ukuran graf.",
+          "title": "Banyaknya individu elit, hilangnya rute terbaik, dan kecepatan populasi menjadi seragam",
+          "proposal": "Pertanyaan tentang proporsi elit yang ideal dirumuskan sebagai model seleksi murni. Misalkan populasi berukuran $N$ memuat $i_t$ salinan rute terbaik pada generasi $t$. Sebanyak $k$ individu terbaik disalin langsung sebagai elit, dan $N-k$ tempat lainnya diisi dengan seleksi turnamen biner dengan pengembalian. Peluang satu turnamen memilih rute terbaik adalah $q(i) = 1 - (1 - i/N)^2$, sehingga $i_{t+1} = \\min(i_t, k) + B$ dengan $B \\sim \\mathrm{Bin}(N-k, q(i_t))$. Model ini merupakan rantai Markov pada $\\{0, 1, \\dots, N\\}$. Waktu pengambilalihan (takeover time) $\\tau(N,k)$ adalah banyak generasi harapan sampai seluruh populasi berisi rute terbaik, dimulai dari $i_0 = 1$. Tanpa elit ($k = 0$), rute terbaik dapat hilang. Perhitungan eksak memberi peluang hilang 0.184, 0.193, 0.199, dan 0.201 untuk $N = 10, 20, 50, 100$. Nilai ini tampak mendekati 0.2032, yaitu akar $s = e^{2(s-1)}$ dari proses percabangan Poisson dengan rata-rata 2; hubungan ini merupakan dugaan yang perlu dijelaskan. Untuk $k \\ge 1$, keadaan $0$ tidak dapat dicapai sehingga pengambilalihan pasti terjadi. Lemma pembanding sudah diperiksa untuk semua $N < 60$: untuk $i \\le k$, selisih harapan $E[i_{t+1}]$ dengan dan tanpa elit adalah $i - k\\,q(i)$, sedangkan untuk $i > k$ selisihnya $k(1 - q(i)) \\ge 0$. Dengan demikian elitism tidak pernah menurunkan harapan banyak salinan bila $k \\le N/2$, dan menurunkannya pada $i$ kecil tepat ketika $k(2 - i/N) > N$. Akibatnya $\\tau(N,k)$ tidak monoton terhadap $k$. Untuk $N = 20$ diperoleh $\\tau = 5.77$ pada $k = 1$, minimum 5.26 pada $k = 4$, 6.05 pada $k = 10$, dan 42.0 pada $k = 19$. Untuk $N = 100$ minimumnya 7.50 pada $k = 17$. Batas bawah sederhana $\\tau(N,k) \\ge (N-1)/(N-k)$ berlaku karena setiap generasi menambah paling banyak $N-k$ salinan baru. Pertanyaan utamanya adalah perilaku $k^*(N)$ yang meminimumkan $\\tau$; rasio $k^*/N$ yang teramati adalah 0.3, 0.2, 0.2, dan 0.17 untuk $N = 10, 20, 50, 100$. Setelah itu, prediksi model dibandingkan dengan laju hilangnya keragaman pada algoritma genetika lengkap untuk 15 destinasi.",
+          "importance": "Arah sebelumnya hanya mengganti satu parameter dan mengamati hasilnya. Model rantai Markov menjelaskan mengapa proporsi elit berpengaruh, dalam bentuk peluang hilang dan waktu pengambilalihan yang dapat dihitung eksak. Model ini juga mengoreksi anggapan bahwa proporsi elit yang besar selalu membuat populasi cepat seragam. Pada model seleksi murni, proporsi elit yang sangat besar justru memperlambat pengambilalihan karena tempat untuk seleksi turnamen menyempit. Hasilnya berupa keluarga rantai berparameter $(N,k)$ dengan lemma yang dapat dibuktikan dan pola $k^*(N)$ yang dapat dieksplorasi.",
+          "minimum_output": "Matriks transisi rantai untuk $N \\le 100$ dan semua $k$, tabel peluang hilang untuk $k = 0$ dan waktu pengambilalihan $\\tau(N,k)$, bukti lemma pembanding dan batas bawah $(N-1)/(N-k)$, grafik $k^*(N)$, serta perbandingan dengan keragaman populasi pada algoritma genetika 15 destinasi untuk beberapa nilai $k$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Goldberg, D. E., & Deb, K. (1991). A comparative analysis of selection schemes used in genetic algorithms. Foundations of Genetic Algorithms (Morgan Kaufmann).",
+              "url": "https://www.cse.unr.edu/~sushil/class/gas/papers/Select.pdf"
+            }
+          ]
         },
         {
           "id": "RB-76847-P02",
           "title": "Rute terbaik dan rata-rata: membaca ulang pengaruh elitism",
-          "proposal": "Elitism memperbaiki rute terbaik dari $80{,}32$ km menjadi $65{,}12$ km, tetapi rata-ratanya hanya berubah dari $73{,}505$ km menjadi $72{,}445$ km. Hitung optimum 15 destinasi secara eksak dengan pemrograman dinamis Held-Karp. Bandingkan sebaran lengkap hasil 100 percobaan dengan dan tanpa elitism, termasuk proporsi percobaan yang mencapai optimum.",
-          "importance": "Selisih besar pada nilai terbaik dan selisih kecil pada rata-rata menunjukkan bahwa elitism lebih memengaruhi peluang mendapat hasil sangat baik daripada hasil umumnya. Penafsiran berbasis sebaran dan optimum memberi kesimpulan yang lebih tepat daripada membandingkan satu angka.",
-          "minimum_output": "Optimum 15 destinasi, histogram atau diagram kotak hasil kedua varian, dan proporsi pencapaian optimum beserta uji statistik yang sesuai.",
+          "proposal": "Abstrak melaporkan rute 65.12 km dengan elitism dan 80.32 km tanpa elitism, serta rata-rata 100 percobaan 72.445 km dan 73.505 km. Angka 80.32 km lebih besar daripada rata-rata 73.505 km. Dengan demikian angka itu tidak mungkin merupakan rute terbaik dari 100 percobaan yang sama. Kedua angka pertama kemungkinan berasal dari satu percobaan atau perhitungan manual, dan asalnya perlu dicek pada naskah. Perbandingan yang sah dibangun dari sebaran lengkap 100 percobaan. Optimum 15 destinasi dihitung eksak dengan pemrograman dinamis Held-Karp, yang memerlukan sekitar $14^2 \\cdot 2^{14} \\approx 3.2$ juta langkah. Setiap percobaan kemudian dinilai dari selisih relatifnya terhadap optimum. Proporsi percobaan yang mencapai optimum, $p$, dihitung untuk kedua varian. Peluang bahwa $r$ percobaan independen mencapai optimum sedikitnya sekali adalah $1 - (1-p)^r$. Rumus ini menjawab berapa kali algoritma perlu dijalankan agar optimum diperoleh dengan peluang yang diinginkan, untuk varian dengan dan tanpa elitism.",
+          "importance": "Perbandingan dua angka yang berasal dari pengukuran berbeda dapat menyesatkan. Selisih rata-rata yang hanya sekitar 1 km menunjukkan bahwa pengaruh elitism pada hasil umumnya jauh lebih kecil daripada kesan dari selisih 65.12 km dan 80.32 km. Penilaian terhadap optimum eksak dan peluang keberhasilan $1 - (1-p)^r$ mengubah hasil eksperimen menjadi panduan keputusan yang jelas: berapa kali algoritma dijalankan dan seberapa jauh hasilnya dari rute terbaik.",
+          "minimum_output": "Optimum 15 destinasi dari Held-Karp, histogram atau diagram kotak selisih relatif terhadap optimum untuk kedua varian, uji statistik yang sesuai untuk dua sebaran, nilai $p$ untuk kedua varian, dan tabel banyak percobaan $r$ yang diperlukan untuk beberapa tingkat peluang.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Held, M., & Karp, R. M. (1962). A dynamic programming approach to sequencing problems. Journal of the Society for Industrial and Applied Mathematics, 10(1), 196–210.",
+              "url": "https://doi.org/10.1137/0110015"
+            }
+          ]
         },
         {
           "id": "RB-76847-P03",
-          "title": "Teorema konvergensi GA elitis pada kasus kecil",
-          "proposal": "Algoritma genetika tanpa elitism tidak menjamin konvergensi ke optimum, sedangkan versi elitis menjamin kekonvergenan dalam peluang. Uraikan hasil tersebut dengan model rantai Markov, lalu verifikasi pada instans sangat kecil, misalnya lima kota dengan populasi kecil, dengan menghitung matriks transisi dan peluang bahwa populasi memuat optimum setelah $t$ generasi.",
-          "importance": "Teorema ini menjadi dasar teoretis mengapa elitism penting, dan versi kecilnya dapat dihitung tuntas. Penelitian asal memperoleh isi matematis yang menghubungkan eksperimen dengan teori peluang.",
-          "minimum_output": "Uraian teorema konvergensi dan modelnya, perhitungan matriks transisi pada instans kecil, dan grafik peluang memuat optimum terhadap generasi untuk kedua varian.",
+          "title": "Kekonvergenan algoritma genetika elitis sebagai rantai Markov pada kasus kecil",
+          "proposal": "Rudolph (1994) membuktikan bahwa algoritma genetika kanonik dengan peluang mutasi $0 < p_m < 1$ tidak konvergen ke optimum global: peluang populasi memuat optimum menuju limit yang kurang dari 1. Varian yang selalu menyimpan solusi terbaik yang pernah ditemukan terbukti konvergen. Teorema tersebut tidak langsung mencakup elitism yang dipakai penelitian asal, ketika individu terbaik disalin ke generasi berikutnya dan juga ikut bereproduksi. Untuk varian ini terdapat argumen sederhana. Himpunan populasi yang memuat optimum bersifat tertutup, karena optimum yang sudah ada selalu disalin. Himpunan itu dapat dicapai dari keadaan mana pun, karena mutasi tukar posisi (swap) membangkitkan semua permutasi. Rantai Markov berhingga dengan himpunan seperti itu terserap ke dalamnya dengan peluang 1. Hal ini sudah diperiksa pada lima kota dengan 24 urutan kunjungan berawal dari kota pertama, populasi berukuran 2, turnamen biner, dan mutasi tukar dengan $p_m = 0.3$, sehingga rantai memiliki 300 keadaan. Peluang populasi memuat optimum pada generasi 1, 10, 50, dan 100 adalah 0.18, 0.29, 0.317, dan 0.3175 tanpa elitism, dengan limit 0.3175. Dengan elitism peluangnya 0.21, 0.62, 0.991, dan 0.9999. Pertanyaan lanjutannya adalah bagaimana limit tanpa elitism dan waktu harapan mencapai optimum dengan elitism bergantung pada $p_m$ dan ukuran populasi.",
+          "importance": "Teorema kekonvergenan menjadi dasar teoretis mengapa elitism penting, tetapi syaratnya sering dikutip tanpa ketelitian. Arah ini membedakan dengan jelas varian yang dicakup teorema Rudolph dan varian elitism penelitian asal, lalu memberi bukti untuk varian kedua. Kasus kecil dapat dihitung tuntas, sehingga teori peluang dan hasil eksperimen bertemu pada angka yang sama.",
+          "minimum_output": "Pernyataan teorema Rudolph beserta syaratnya, bukti kekonvergenan untuk varian elitism penelitian asal, matriks transisi untuk lima kota dengan populasi kecil, grafik peluang memuat optimum terhadap generasi untuk kedua varian, dan tabel limit serta waktu harapan untuk beberapa nilai $p_m$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Rudolph, G. (1994). Convergence analysis of canonical genetic algorithms. IEEE Transactions on Neural Networks, 5(1), 96–101.",
+              "url": "https://doi.org/10.1109/72.265964"
+            }
+          ]
         },
         {
           "id": "RB-76847-P04",
           "title": "Jam buka dan lama kunjungan: rencana wisata satu hari",
-          "proposal": "Destinasi wisata memiliki jam buka dan waktu kunjungan yang berbeda. Rumuskan masalah sebagai TSP dengan jendela waktu, atau sebagai masalah orienteering jika tidak semua destinasi dapat dikunjungi dalam satu hari. Sesuaikan representasi dan fungsi kebugaran GA dengan penalti pelanggaran waktu, lalu bandingkan rencana yang dihasilkan dengan rute terpendek tanpa jendela waktu.",
-          "importance": "Rute terpendek belum tentu dapat dijalankan jika destinasi tutup saat didatangi. Penambahan jendela waktu mengubah masalah secara mendasar dan menguji kembali peran elitism pada ruang solusi yang lebih terbatas.",
-          "minimum_output": "Formulasi dengan jendela waktu atau orienteering, fungsi kebugaran dengan penalti, dan perbandingan rencana kunjungan dengan rute tanpa jendela waktu.",
+          "proposal": "Destinasi wisata memiliki jam tutup dan lama kunjungan yang berbeda. Masalah dirumuskan sebagai TSP dengan jendela waktu, atau sebagai masalah orienteering jika tidak semua destinasi dapat dikunjungi dalam satu hari. Algoritma genetika menangani jendela waktu melalui kebugaran berpenalti $F_M(T) = L(T) + M\\,v(T)$, dengan $L(T)$ panjang rute $T$ dan $v(T)$ total keterlambatan dalam menit setelah jam tutup. Misalkan $L^*$ adalah panjang rute layak terpendek. Ambang penalti didefinisikan sebagai $M^* = \\max\\{(L^* - L(T))/v(T) : v(T) > 0,\\ L(T) < L^*\\}$, dan $M^* = 0$ bila himpunan itu kosong. Lemma: bila $M > M^*$, setiap peminimum $F_M$ layak dan merupakan rute layak terpendek; bila $M < M^*$, tidak ada peminimum yang layak. Lemma ini sudah diperiksa dengan enumerasi pada 300 susunan acak tujuh titik dengan data bilangan bulat. Sebanyak 79 susunan tidak memiliki rute layak sama sekali, dan 103 susunan memiliki $M^* = 0$. Semua 429 pemeriksaan di luar titik batas $M = M^*$ sesuai dengan lemma. Batas cukup yang lazim, $(L_{\\max} - L_{\\min})/v_{\\min}$, secara median 97 kali lebih besar daripada $M^*$, dengan rentang 2 sampai 4715 kali. Pertanyaannya adalah bagaimana nilai $M$ terhadap $M^*$ memengaruhi kerja algoritma genetika: penalti yang terlalu kecil membuat populasi konvergen ke rute tidak layak, sedangkan penalti yang terlalu besar meratakan perbedaan antarrute tidak layak.",
+          "importance": "Rute terpendek belum tentu dapat dijalankan jika destinasi sudah tutup saat didatangi. Jendela waktu mengubah masalah secara mendasar. Lemma ambang penalti memberi syarat eksak kapan fungsi kebugaran berpenalti mencari rute yang benar, sehingga nilai $M$ tidak lagi ditebak. Banyaknya susunan tanpa rute layak juga menunjukkan bahwa rumusan orienteering sering diperlukan.",
+          "minimum_output": "Formulasi dengan jendela waktu atau orienteering, bukti lemma ambang penalti, nilai $M^*$ untuk data destinasi yang dipakai, dan perbandingan hasil algoritma genetika untuk beberapa nilai $M$ di bawah, sekitar, dan jauh di atas $M^*$, termasuk perbandingan dengan rute tanpa jendela waktu.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-65184",
