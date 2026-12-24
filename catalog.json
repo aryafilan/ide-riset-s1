@@ -711,6 +711,55 @@
       ],
       "created": "2026-12-24",
       "updated": "2026-12-24"
+    },
+    {
+      "id": "S1-0018",
+      "title": "Pangkat Fuzzy Kritis yang Menyatukan Semua Pusat Klaster pada Fuzzy C-Means",
+      "slug": "pangkat-fuzzy-kritis-fcm",
+      "path": "ideas/S1-0018-pangkat-fuzzy-kritis-fcm.md",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy",
+        "optimasi"
+      ],
+      "summary": "Fuzzy C-Means dapat menghasilkan semua pusat klaster di rata-rata seluruh data dan semua derajat keanggotaan sama besar, padahal data jelas berkelompok. Pada pangkat fuzzy berapa hal itu terjadi, dan bagaimana batas itu bergantung pada banyaknya indikator dan jarak antarkelompok?",
+      "object": "Iterasi Fuzzy C-Means sebagai pemetaan pusat klaster, titik tetap rata-rata seluruh data, dan matriks arah data yang nilai eigen terbesarnya menentukan pangkat fuzzy kritis.",
+      "importance": "Hasil yang menyatukan semua pusat tidak menampilkan pesan galat dan dapat ditafsirkan sebagai pengelompokan yang sah, padahal pangkat fuzzy 2 yang biasa dipakai dapat berada di atas nilai kritis bila indikatornya banyak.",
+      "potential": "Pangkat fuzzy kritis diduga turun ketika banyaknya indikator bertambah, sehingga jarak antarkelompok yang diperlukan agar pangkat fuzzy 2 masih bermakna tumbuh kira-kira sebanding dengan akar banyaknya indikator; penyatuan total tidak pernah menarik pada data berdimensi satu atau dua.",
+      "applications": [
+        "Pemetaan wilayah rawan stunting",
+        "Pengelompokan daerah menurut indikator kemiskinan",
+        "Segmentasi pelanggan",
+        "Pengelompokan gen menurut pola ekspresi",
+        "Segmentasi citra"
+      ],
+      "contribution": "Penurunan kriteria kestabilan dengan linearisasi, rumus pangkat fuzzy kritis untuk keluarga data simetris seperti titik sudut kubus berdimensi $d$ dengan $m^{*} = d/(d-2)$, peta pangkat fuzzy kritis untuk dua kelompok Gaussian, gambaran perilaku di sekitar nilai kritis, dan pengujian pada data terbuka.",
+      "exploration": [
+        "Pengaruh standardisasi",
+        "Pengurangan dimensi",
+        "Pencilan",
+        "Varian possibilistic",
+        "Banyaknya data"
+      ],
+      "related": [
+        "S1-0008",
+        "S1-0006"
+      ],
+      "difficulty": "menengah",
+      "status": "draft",
+      "data": "terbuka",
+      "tags": [
+        "Fuzzy C-Means",
+        "pangkat fuzzy",
+        "titik tetap",
+        "kestabilan",
+        "nilai eigen",
+        "dimensi tinggi",
+        "pengelompokan",
+        "stunting"
+      ],
+      "created": "2026-12-24",
+      "updated": "2026-12-24"
     }
   ]
 }
