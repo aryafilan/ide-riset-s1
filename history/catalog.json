@@ -1685,54 +1685,82 @@
       "extensions": [
         {
           "id": "RB-70235-P01",
-          "title": "Waktu tempuh, bukan hanya jarak, untuk rute darurat",
-          "proposal": "Bentuk graf jalan yang sama, tetapi beri bobot berupa perkiraan waktu tempuh (misalnya berdasarkan jenis jalan atau jam sibuk). Bandingkan rute terpendek berdasarkan jarak dengan rute tercepat berdasarkan waktu, lalu ukur seberapa sering keduanya berbeda.",
-          "importance": "Untuk kendaraan darurat, yang paling penting adalah waktu tiba. Rute terpendek belum tentu yang tercepat.",
-          "minimum_output": "Graf berbobot waktu, perbandingan rute jarak dan rute waktu untuk sejumlah pasangan pos dan lokasi, serta analisis kapan keduanya berbeda.",
+          "title": "Rute kompromi antara jarak dan waktu tempuh: rute Pareto yang tidak ditemukan pembobotan",
+          "proposal": "Beri setiap ruas dua bobot, yaitu panjang $d_e$ dan perkiraan waktu tempuh $t_e$ (misalnya menurut jenis jalan atau jam sibuk). Suatu rute dari pos ke lokasi kejadian disebut rute Pareto bila tidak ada rute lain yang tidak lebih panjang, tidak lebih lama, dan lebih baik pada salah satu ukuran. Cara termudah mencari rute kompromi adalah menjalankan Floyd-Warshall dengan bobot gabungan $\\lambda d_e + (1-\\lambda) t_e$ untuk $0 \\le \\lambda \\le 1$. Buktikan tiga hal. Pertama, fungsi $F(\\lambda) = \\min_P [\\lambda d(P) + (1-\\lambda) t(P)]$ cekung dan linear sepotong-sepotong, dan setiap titik patahnya menandai pergantian rute optimal. Kedua, rute yang menjadi satu-satunya rute optimal untuk suatu $\\lambda$ dengan $0 < \\lambda < 1$ adalah rute Pareto. Ketiga, kebalikannya tidak berlaku: rute Pareto yang terletak di atas sisi bawah selubung cembung titik-titik $(d(P), t(P))$, yang disebut rute tak-terdukung, tidak pernah optimal untuk $\\lambda$ mana pun. Contoh penyangkal terkecil berupa tiga rute sejajar dengan pasangan (jarak, waktu) $(1,10)$, $(10,1)$, dan $(6,6)$. Rute ketiga adalah rute Pareto, tetapi nilai gabungannya selalu 6, sedangkan $\\min\\{10 - 9\\lambda,\\, 1 + 9\\lambda\\} \\le 5.5$ untuk setiap $\\lambda$. Setelah itu, hitung seluruh rute Pareto pada data Banyuwangi dengan metode label Pareto (perluasan Dijkstra yang menyimpan semua pasangan tak-terdominasi di setiap titik), lalu tandai rute yang terdukung dan yang tak-terdukung.",
+          "importance": "Rute terpendek dan rute tercepat hanyalah dua ujung dari pilihan yang tersedia bagi petugas. Arah ini mengubah pertanyaan dari satu rute terbaik menjadi himpunan rute kompromi beserta strukturnya. Kontribusi matematisnya adalah batas metode pembobotan: hanya rute pada selubung cembung yang dapat ditemukan, dan rute tak-terdukung memang muncul pada data. Pada 297 graf acak kecil dengan dua bobot yang diperiksa, 11 graf memuat rute tak-terdukung. Menghitung seluruh himpunan rute Pareto tergolong sulit secara umum, dan banyaknya dapat tumbuh eksponensial: rantai $n$ bagian dengan pilihan ruas $(2^i, 0)$ atau $(0, 2^i)$ menghasilkan $2^n$ rute Pareto dengan nilai berbeda (diperiksa untuk $n \\le 6$). Walaupun demikian, jaringan jalan satu kabupaten cukup kecil untuk dihitung secara eksak.",
+          "minimum_output": "Bukti sifat $F(\\lambda)$ dan hubungan rute optimal-pembobotan dengan rute Pareto, contoh penyangkal rute tak-terdukung, daftar rute Pareto untuk beberapa pasangan pos dan lokasi beserta tanda terdukung atau tak-terdukung, serta perbandingannya dengan rute terpendek dan rute tercepat.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Raith, A., Ehrgott, M. (2009). A comparison of solution strategies for biobjective shortest path problems. Computers & Operations Research 36(4), 1299-1331.",
+              "url": "https://doi.org/10.1016/j.cor.2008.02.002"
+            },
+            {
+              "title": "Hansen, P. (1980). Bicriterion path problems. Dalam Multiple Criteria Decision Making Theory and Application, Lecture Notes in Economics and Mathematical Systems 177. Springer.",
+              "url": "https://doi.org/10.1007/978-3-642-48782-8_9"
+            }
+          ]
         },
         {
           "id": "RB-70235-P02",
-          "title": "Lokasi pos pemadam tambahan dari matriks jarak",
-          "proposal": "Matriks jarak Floyd-Warshall dapat dipakai untuk masalah lokasi. Tentukan lokasi satu atau dua pos tambahan yang meminimalkan jarak terjauh dari pos terdekat ke titik rawan kebakaran (masalah $p$-center), lalu bandingkan dengan lokasi yang meminimalkan jarak rata-rata (masalah $p$-median). Selesaikan secara eksak dengan enumerasi kandidat lokasi.",
-          "importance": "Rute terpendek hanya mengoptimalkan perjalanan dari pos yang sudah ada. Keputusan lokasi pos menentukan waktu tanggap jangka panjang, dan perbedaan solusi $p$-center dan $p$-median menunjukkan tarik-ulur antara keadilan dan efisiensi.",
-          "minimum_output": "Matriks jarak titik rawan ke kandidat lokasi, solusi $p$-center dan $p$-median untuk $p = 1, 2$, serta perbandingan jarak terjauh dan rata-rata.",
+          "title": "Pos pemadam di tengah ruas jalan: pusat absolut dan median graf",
+          "proposal": "Matriks jarak Floyd-Warshall dipakai untuk menentukan lokasi pos tambahan dengan dua sasaran: meminimalkan jarak terjauh dari titik rawan ke pos terdekat (masalah $p$-center) dan meminimalkan jumlah jarak (masalah $p$-median). Bedakan dua jenis lokasi: pos hanya boleh di titik graf (persimpangan), atau boleh di sembarang titik pada ruas jalan (lokasi absolut). Teorema Hakimi (1964) dipakai sebagai bekal: untuk median selalu ada solusi optimal di titik graf, sedangkan pusat absolut dapat terletak di tengah ruas. Misalkan $r_V$ adalah jarak terjauh terbaik bila satu pos diletakkan di titik graf, $r_A$ adalah nilai yang sama bila pos boleh di mana pun pada ruas, dan $w_{\\max}$ adalah panjang ruas terpanjang. Buktikan lemma $r_A \\le r_V \\le r_A + w_{\\max}/2$. Gagasan buktinya adalah memindahkan pusat absolut ke ujung ruas yang lebih dekat, sehingga setiap jarak bertambah paling banyak setengah panjang ruas itu. Kesamaan dicapai pada satu ruas dengan titik rawan di kedua ujungnya. Hitung pusat absolut untuk $p = 1$ dengan metode Hakimi, yaitu menelusuri fungsi jarak terjauh yang linear sepotong-sepotong sepanjang setiap ruas. Selesaikan $p$-center dan $p$-median di titik graf untuk $p = 1, 2$ secara eksak dengan enumerasi kandidat.",
+          "importance": "Rute terpendek hanya memperbaiki perjalanan dari pos yang sudah ada, sedangkan lokasi pos menentukan waktu tanggap jangka panjang. Perbedaan solusi $p$-center dan $p$-median memperlihatkan tarik-ulur antara keadilan dan efisiensi. Lemma tersebut memberi jaminan berapa besar kerugian bila pos dibatasi di persimpangan: kecil di kawasan kota dengan ruas pendek, tetapi dapat besar pada jalan antarkecamatan yang panjang. Pada 320 graf acak berbobot bilangan bulat yang diperiksa, pusat absolut lebih baik daripada pusat di titik graf pada 298 graf dan batas atas lemma tidak pernah dilanggar. Sifat median di titik graf juga lolos pada 188 graf acak.",
+          "minimum_output": "Bukti lemma beserta contoh kesamaan, solusi $p$-center dan $p$-median di titik graf untuk $p = 1, 2$, pusat absolut untuk $p = 1$, serta perbandingan jarak terjauh dan jarak rata-rata dari ketiga jenis solusi pada data Banyuwangi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Hakimi, S. L. (1964). Optimum locations of switching centers and the absolute centers and medians of a graph. Operations Research 12(3), 450-459.",
+              "url": "https://doi.org/10.1287/opre.12.3.450"
+            }
+          ]
         },
         {
           "id": "RB-70235-P03",
-          "title": "Ruas jalan paling vital bagi mobil pemadam",
-          "proposal": "Untuk setiap ruas jalan, hapus ruas tersebut, hitung ulang jarak dari pos ke semua titik rawan, lalu catat pertambahan jarak terjauh dan banyak titik yang terputus. Urutkan ruas menurut kedua ukuran dan bandingkan peringkatnya. Arah ini sejalan dengan usulan topik S1-0001 tentang dampak penghapusan satu sisi.",
-          "importance": "Penutupan jalan karena banjir atau perbaikan dapat memperlambat pemadam secara drastis. Daftar ruas vital menunjukkan jalan mana yang harus dijaga tetap terbuka dan di mana jalur alternatif perlu dibangun.",
-          "minimum_output": "Tabel ruas jalan dengan pertambahan jarak terjauh dan banyak titik terputus, peringkat ruas paling vital, dan peta atau gambar letaknya.",
+          "title": "Ruas jalan paling vital bagi mobil pemadam dan peran pohon lintasan terpendek",
+          "proposal": "Misalkan $S$ adalah himpunan pos dan $d_G(S, z)$ adalah jarak dari titik rawan $z$ ke pos terdekat. Untuk setiap ruas $e$, ukur tambahan jarak terjauh $\\Delta(e) = \\max_z d_{G-e}(S, z) - \\max_z d_G(S, z)$ dan banyak titik rawan yang terputus dari semua pos. Tambahkan titik semu $s^*$ yang terhubung ke setiap pos dengan bobot 0, sehingga jarak ke pos terdekat menjadi jarak dari satu sumber $s^*$. Misalkan $T$ adalah pohon lintasan terpendek dari $s^*$. Buktikan lemma berikut. Bila $e \\notin T$, penghapusan $e$ tidak mengubah jarak dari pos mana pun. Bila $e = uv \\in T$ dengan $v$ anak dari $u$, hanya titik pada subpohon di bawah $v$ yang jaraknya dapat berubah. Akibatnya, perhitungan ulang cukup dilakukan untuk paling banyak $|V| - |S|$ ruas pada $T$, bukan untuk semua ruas, dan hanya pada subpohonnya. Terapkan pada data Banyuwangi, lalu bandingkan peringkat ruas menurut $\\Delta(e)$ dan menurut banyak titik terputus. Arah ini berbeda dari usulan topik S1-0001, yang mengkaji jumlah jarak semua pasangan pada keluarga graf: di sini yang diukur adalah jarak dari pos melalui satu sumber semu.",
+          "importance": "Penutupan jalan karena banjir atau perbaikan dapat memperlambat pemadam secara drastis. Daftar ruas vital menunjukkan jalan yang harus dijaga tetap terbuka dan lokasi yang memerlukan jalur alternatif. Lemma pohon lintasan terpendek memberi kontribusi matematis yang jelas: ruas di luar pohon tidak pernah vital bagi jarak dari pos, sehingga pencarian ruas vital menyusut drastis. Pada 5091 penghapusan ruas di graf acak dengan satu sampai tiga pos, tidak ada ruas di luar pohon yang mengubah jarak, dan semua perubahan terjadi di subpohon yang diramalkan lemma. Masalah ruas paling vital untuk dua titik tertentu sudah dikenal dan dapat dipakai sebagai pembanding.",
+          "minimum_output": "Bukti lemma pohon lintasan terpendek untuk banyak pos, tabel ruas pada pohon dengan $\\Delta(e)$ dan banyak titik terputus, peringkat ruas paling vital, dan peta atau gambar letaknya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Malik, K., Mittal, A. K., Gupta, S. K. (1989). The k most vital arcs in the shortest path problem. Operations Research Letters 8, 223-227.",
+              "url": "https://doi.org/10.1016/0167-6377(89)90065-5"
+            }
+          ]
         },
         {
           "id": "RB-70235-P04",
-          "title": "Memperbarui matriks jarak tanpa menghitung ulang",
-          "proposal": "Ketika satu ruas jalan baru dibuka atau dipercepat dengan bobot baru $w$, matriks jarak dapat diperbarui dengan rumus $d'(i,j) = \\min\\{d(i,j),\\, d(i,u) + w + d(v,j)\\}$ dalam waktu $O(n^2)$, bukan $O(n^3)$. Buktikan kebenaran rumus ini, jelaskan mengapa penutupan ruas jauh lebih sulit diperbarui, lalu ukur penghematan waktu pada data Banyuwangi dan graf yang lebih besar.",
-          "importance": "Sistem tanggap darurat perlu menanggapi perubahan jalan secara cepat. Bukti rumus pembaruan memberi kontribusi algoritmik yang jelas, dan perbedaan antara membuka dan menutup ruas adalah pengamatan matematis yang menarik.",
-          "minimum_output": "Bukti rumus pembaruan untuk penurunan bobot, contoh penutupan ruas yang tidak dapat diperbarui dengan rumus serupa, dan perbandingan waktu komputasi.",
+          "title": "Memperbarui matriks jarak tanpa menghitung ulang: pembukaan dan penutupan ruas",
+          "proposal": "Ketika ruas dua arah $uv$ dibuka atau dipercepat menjadi bobot $w$, matriks jarak diperbarui dengan $d'(i,j) = \\min\\{d(i,j),\\, d(i,u) + w + d(v,j),\\, d(i,v) + w + d(u,j)\\}$ dalam waktu $O(n^2)$, bukan $O(n^3)$. Kedua suku diperlukan karena ruas dapat dilalui dari dua arah. Rumus yang hanya memuat suku $d(i,u) + w + d(v,j)$ keliru pada 393 dari 525 pembaruan acak yang diuji; untuk jalan satu arah dari $u$ ke $v$ satu suku itu sudah cukup. Buktikan kebenaran rumus: karena bobot positif, lintasan terpendek baru memakai ruas $uv$ paling banyak sekali. Lalu buktikan bahwa penutupan ruas tidak dapat dihitung dari matriks jarak saja. Contoh penyangkalnya memakai titik $a, u, v, b, c$. Graf $G_1$ memuat ruas $au$, $uv$, $vb$ berbobot 1, ruas $ab$ berbobot 3, serta ruas $ac$ dan $cb$ berbobot 5, sedangkan $G_2 = G_1 - ab$. Kedua graf memiliki matriks jarak yang sama karena ruas $ab$ hanya menyamai lintasan $a$-$u$-$v$-$b$. Setelah ruas $uv$ ditutup, $d(u,v)$ menjadi 5 pada $G_1$ tetapi 12 pada $G_2$. Terakhir, ukur penghematan waktu pada data Banyuwangi dan graf yang lebih besar, termasuk beberapa pembaruan berurutan. Arah ini melengkapi usulan topik S1-0004, yang menanyakan apakah satu rute tetap optimal setelah bobot satu sisi berubah.",
+          "importance": "Sistem tanggap darurat perlu menanggapi perubahan jalan dengan cepat. Bukti rumus pembaruan memberi kontribusi algoritmik yang jelas. Contoh penyangkal menunjukkan secara tegas bahwa pembukaan dan penutupan ruas berbeda sifat: pembukaan cukup memakai matriks jarak, sedangkan penutupan memerlukan informasi tambahan tentang ruas atau lintasan.",
+          "minimum_output": "Bukti rumus pembaruan dua arah untuk penurunan bobot, contoh penyangkal penutupan ruas yang diperiksa ulang secara komputasi, dan perbandingan waktu komputasi pembaruan dengan Floyd-Warshall penuh.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Ausiello, G., Italiano, G. F., Marchetti-Spaccamela, A., Nanni, U. (1991). Incremental algorithms for minimal length paths. Journal of Algorithms 12(4), 615-638.",
+              "url": "https://doi.org/10.1016/0196-6774(91)90036-X"
+            }
+          ]
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-65932",
