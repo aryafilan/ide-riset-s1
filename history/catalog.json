@@ -367,27 +367,37 @@
       "extensions": [
         {
           "id": "RB-85388-P01",
-          "title": "Seperti apa kurva tarik-ulur antara akurasi dan keragaman rekomendasi?",
-          "proposal": "Coba serangkaian nilai $\\lambda$ dengan pembagian data latih dan uji yang sama pada data terbuka. Cari konfigurasi yang tidak kalah di kedua sisi sekaligus, berdasarkan Precision@K dan intra-list diversity.",
-          "importance": "Penelitian asal menemukan tarik-ulur akurasi dan keragaman. Kurva tarik-ulur yang lengkap membantu memilih konfigurasi sesuai kebutuhan, bukan hanya satu titik terbaik.",
-          "minimum_output": "Grafik tarik-ulur Precision@K terhadap keragaman untuk berbagai nilai $\\lambda$, beserta daftar konfigurasi yang tidak didominasi.",
+          "title": "Lintasan solusi terhadap $\\lambda$: kemonotonan keragaman dan susunan Pareto yang terlewat",
+          "proposal": "Pemilihan $K$ film ditulis sebagai maksimisasi $R(S) + \\lambda D(S)$. Di sini $R(S)$ adalah jumlah skor relevansi film terpilih. Besaran $D(S)$ adalah jumlah jarak genre antarpasangan film terpilih, misalnya jarak Jaccard $1 - |A \\cap B|/|A \\cup B|$. Bila ILD memakai jarak yang sama, ILD sama dengan $D(S)/\\binom{K}{2}$, sehingga kurva $(R, D)$ adalah kurva relevansi terhadap keragaman. Pada solusi optimum eksak, kenaikan $\\lambda$ tidak pernah menurunkan keragaman. Misalkan $\\lambda_1 < \\lambda_2$ dengan optimum $S_1$ dan $S_2$. Penjumlahan dua ketaksamaan optimalitas memberi $(\\lambda_2 - \\lambda_1)\\bigl(D(S_2) - D(S_1)\\bigr) \\ge 0$. Akibatnya $D(S_2) \\ge D(S_1)$ dan $R(S_2) \\le R(S_1)$. Nilai optimum $F(\\lambda)$ merupakan fungsi cembung sepotong-sepotong linear, dan setiap potongan berpadanan dengan satu susunan. Dua pertanyaan diteliti. Pertama, apakah greedy mewarisi kemonotonan ini. Pada 300 contoh acak (8 sampai 11 film, $K = 3$ atau $4$, genre acak, $\\lambda$ dari 0 sampai 2 dengan langkah 0,01), keragaman optimum eksak selalu monoton. Keragaman solusi greedy turun ketika $\\lambda$ naik pada 6 contoh, dan contoh dengan lima film sudah ada. Untuk $K = 2$ greedy tetap monoton karena film pertama selalu film dengan relevansi tertinggi. Kedua, berapa banyak susunan Pareto yang tidak pernah terpilih untuk nilai $\\lambda$ mana pun. Susunan yang terletak di bawah selubung cekung titik-titik $(R, D)$ tidak dapat diperoleh dari bobot $\\lambda$. Pada 110 dari 300 contoh acak yang sama terdapat susunan seperti ini, seluruhnya 205 dari 911 nilai Pareto. Formulasi kendala, yaitu memaksimumkan $R(S)$ dengan syarat $D(S) \\ge \\delta$, menjangkau semua titik Pareto. Kurva dari sapuan $\\lambda$ dibandingkan dengan kurva dari formulasi kendala pada data MovieLens, baik untuk solusi eksak ($K$ kecil) maupun untuk greedy.",
+          "importance": "Penelitian asal menyapu $\\lambda$ dan membaca tarik-ulur dari hasil greedy. Arah ini menjelaskan apa yang dijamin dan apa yang tidak dijamin oleh sapuan itu. Pada optimum eksak, keragaman pasti naik terhadap $\\lambda$. Pada greedy, kenaikan $\\lambda$ dapat menurunkan keragaman, sehingga titik pada kurva empiris tidak selalu dapat dibaca sebagai pilihan tarik-ulur. Sapuan bobot juga melewatkan sebagian susunan Pareto yang mungkin lebih disukai pengguna. Hasilnya adalah panduan memilih konfigurasi yang bersandar pada lemma sederhana, bukan sekadar grafik dari satu kali percobaan.",
+          "minimum_output": "Bukti lemma kemonotonan dan kecembungan $F(\\lambda)$, contoh kecil dengan $K = 3$ ketika keragaman greedy turun saat $\\lambda$ naik, contoh susunan Pareto yang tidak terjangkau sapuan bobot, serta kurva tarik-ulur dari sapuan $\\lambda$ dan dari formulasi kendala untuk sejumlah pengguna MovieLens.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-85388-P02",
-          "title": "Seberapa jauh greedy dari susunan rekomendasi terbaik",
-          "proposal": "Rumuskan pemilihan $K$ film sebagai masalah optimasi: maksimumkan jumlah skor relevansi dikurangi $\\lambda$ kali jumlah kemiripan antarpasangan film terpilih. Untuk $K$ kecil, hitung optimum dengan enumerasi atau pemrograman bilangan bulat, lalu ukur selisih greedy terhadap optimum untuk berbagai $\\lambda$. Kaitkan dengan teori diversifikasi max-sum, yang untuk bentuk tertentu memberi jaminan bahwa greedy paling buruk setengah dari optimum.",
-          "importance": "Greedy dipakai karena cepat, tetapi kualitasnya belum pernah diukur. Arah ini memberi dasar teoretis (submodularitas dan jaminan pendekatan) sekaligus bukti empiris kapan greedy hampir optimal dan kapan tidak.",
-          "minimum_output": "Formulasi masalah yang tepat, nilai optimum untuk sejumlah pengguna dan nilai $K$ kecil, tabel rasio greedy terhadap optimum menurut $\\lambda$, dan ringkasan teori jaminan pendekatan yang relevan.",
+          "title": "Penalti kemiripan dan hadiah keragaman: optimum sama, jaminan greedy berbeda",
+          "proposal": "Fungsi tujuan bentuk penalti adalah $P(S) = R(S) - \\lambda \\sum_{\\{u,v\\} \\subseteq S} s(u,v)$, dengan $s$ kemiripan genre. Bila $s = 1 - d$ untuk suatu jarak $d$, maka untuk $|S| = K$ berlaku $P(S) = R(S) + \\lambda D(S) - \\lambda \\binom{K}{2}$, dengan $D(S)$ jumlah jarak antarpasangan. Dengan demikian bentuk penalti dan bentuk hadiah keragaman memiliki susunan optimum yang sama. Greedy pada bentuk penalti memilih film dengan $r_u - \\lambda \\sum_{v \\in S} s(u,v)$ terbesar. Pilihan itu sama dengan greedy pada bentuk hadiah, karena selisih keduanya $\\lambda |S|$ sama untuk semua calon. Untuk bentuk hadiah dengan $d$ metrik, Borodin dkk. membuktikan bahwa greedy yang memakai setengah relevansi, yaitu memilih $\\tfrac12 r_u + \\lambda \\sum_{v \\in S} d(u,v)$ terbesar, mencapai paling sedikit setengah nilai optimum. Jarak Jaccard antarhimpunan genre memenuhi ketaksamaan segitiga, sehingga teorema ini berlaku. Pada bentuk penalti, teorema itu hanya memberi jaminan aditif $P(G) \\ge \\tfrac12 \\bigl(P(S^*) - \\lambda \\binom{K}{2}\\bigr)$, bukan jaminan rasio. Contoh penyangkal untuk jaminan rasio adalah tiga film dengan genre $\\{1,2\\}$, $\\{1\\}$, dan $\\{2\\}$, relevansi 0,10; 0,09; dan 0,09, dengan $K = 2$ dan $\\lambda = 0{,}4$. Greedy memilih dua film pertama dengan nilai penalti $0{,}19 - 0{,}4 \\cdot 0{,}5 = -0{,}01$. Optimum memilih dua film terakhir dengan nilai 0,18. Pada bentuk hadiah, kedua nilai menjadi 0,39 dan 0,58, dengan rasio sekitar 1,49 yang masih dalam jaminan. Pada 2916 contoh acak kecil dengan optimum penalti positif, greedy tepat optimum pada sekitar 94% contoh, tetapi rasio penalti mencapai sekitar 60 dan ada contoh dengan nilai greedy negatif. Pertanyaan berikutnya adalah apakah greedy tanpa faktor setengah, bentuk yang lazim dipakai, juga memiliki jaminan 2. Rasio terburuk yang ditemukan adalah 1,27 pada 3000 contoh acak dengan jarak Jaccard dan 1,40 dengan pencarian lokal atas metrik umum. Rumus penalti pada penelitian asal (jumlah, rata-rata, atau maksimum kemiripan) perlu dipastikan, karena penalti maksimum seperti pada MMR tidak tercakup oleh kesetaraan di atas.",
+          "importance": "Pernyataan bahwa greedy paling buruk setengah dari optimum hanya benar untuk bentuk hadiah dan untuk greedy dengan faktor setengah. Rekomendasi dengan diversity penalty biasanya ditulis dalam bentuk penalti, dan pada bentuk itu rasio tidak terjamin karena nilai optimum dapat mendekati nol. Arah ini memisahkan apa yang dijamin teori dari apa yang hanya tampak baik pada data. Kontribusinya berupa lemma kesetaraan dua bentuk, jaminan aditif yang diturunkan dari teorema yang sudah dikenal, contoh penyangkal yang dapat diperiksa dengan tangan, dan dugaan yang teruji tentang greedy tanpa faktor setengah.",
+          "minimum_output": "Bukti lemma kesetaraan dua bentuk dan jaminan aditif, dengan teorema Borodin dkk. dan ketaksamaan segitiga jarak Jaccard sebagai bekal. Contoh penyangkal di atas beserta perhitungannya. Tabel rasio greedy biasa, greedy setengah, dan optimum eksak pada sejumlah pengguna MovieLens dengan $K \\le 5$, serta kesimpulan apakah penalti versi maksimum memerlukan perlakuan lain.",
+          "references": [
+            {
+              "title": "Borodin, A., Jain, A., Lee, H. C., & Ye, Y. (2017). Max-Sum Diversification, Monotone Submodular Functions, and Dynamic Updates. ACM Transactions on Algorithms, 13(3).",
+              "url": "https://doi.org/10.1145/3086464"
+            },
+            {
+              "title": "Kosub, S. (2016). A note on the triangle inequality for the Jaccard distance. arXiv:1612.02696.",
+              "url": "https://arxiv.org/abs/1612.02696"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-85388-P03",
@@ -414,7 +424,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-82412",
