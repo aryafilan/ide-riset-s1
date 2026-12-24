@@ -2054,54 +2054,80 @@
       "extensions": [
         {
           "id": "RB-60512-P01",
-          "title": "Hubungan kelas pembagi nol dengan sebaran jarak pada ring pangkat prima",
-          "proposal": "Mulai dari $\\mathbb{Z}_{p^3}$ dan $\\mathbb{Z}_{p^4}$ untuk beberapa bilangan prima. Kelompokkan titik berdasarkan keterbagian oleh $p$, hitung banyak pasangan titik menurut derajat dan jaraknya, lalu cek indeks berbobotnya dengan rumus hasil pengelompokan itu.",
-          "importance": "Abstrak penelitian asal terpotong sehingga rumusnya tidak terbaca. Pendekatan berbasis kelas pembagi nol dapat memverifikasi rumus lama sekaligus memperluasnya ke $\\mathbb{Z}_{p^4}$.",
-          "minimum_output": "Klasifikasi titik menurut keterbagian oleh $p$, verifikasi rumus untuk $\\mathbb{Z}_{p^3}$, dan rumus untuk $\\mathbb{Z}_{p^4}$ beserta bukti.",
+          "title": "Graf pembagi nol $\\mathbb{Z}_{p^3}$ sebagai graf ekstremal indeks Harary berbobot aditif",
+          "proposal": "Pada graf terhubung $G$ dengan $N$ titik dan $m$ sisi, setiap pasangan titik yang tidak bertetangga berjarak paling sedikit dua. Akibatnya, $H_A(G) \\le \\tfrac12 M_1(G) + (N-1)m$, dengan $H_A$ indeks Harary berbobot aditif dan $M_1$ indeks Zagreb pertama. Kesamaan berlaku tepat ketika diameter $G$ paling banyak dua (lihat Arah 3). Teorema Ahlswede-Katona menyatakan bahwa banyak pasangan sisi yang bersisian, yaitu $\\sum_v \\binom{d(v)}{2} = \\tfrac12 M_1 - m$, mencapai maksimum pada graf kuasi-bintang atau graf kuasi-lengkap dengan $N$ dan $m$ yang sama. Graf $\\Gamma(\\mathbb{Z}_{p^3})$ terdiri atas klik berisi $p-1$ titik yang bertetangga dengan semua $p^2-p$ titik lain, sedangkan titik-titik lain itu saling tidak bertetangga. Graf ini adalah kuasi-bintang tanpa titik sisa. Buktikan bahwa untuk setiap prima $p$, $\\Gamma(\\mathbb{Z}_{p^3})$ memaksimumkan $M_1$ dan $H_A$ di antara semua graf terhubung dengan $N = p^2-1$ titik dan $m = \\binom{p-1}{2} + (p-1)(p^2-p)$ sisi. Langkah intinya adalah menunjukkan bahwa kuasi-bintang mengungguli kuasi-lengkap untuk pasangan $(N, m)$ ini. Selanjutnya, ukur jarak $\\Gamma(\\mathbb{Z}_{p^k})$ dengan $k \\ge 4$ dari maksimum tersebut. Pemeriksaan komputasional memberi kesamaan untuk semua prima $p < 200$ pada $k = 3$ dan juga untuk $\\mathbb{Z}_{16}$. Pada kasus lain yang diperiksa ($p \\le 11$, $4 \\le k \\le 7$), selisihnya positif. Rasio $M_1(\\Gamma(\\mathbb{Z}_{p^k}))$ terhadap nilai maksimumnya tampak menuju $\\tfrac{2}{k-1}$ ketika $p \\to \\infty$, sedangkan rasio $H_A$ tampak menuju $\\tfrac{2k}{3(k-1)}$. Sebagai contoh, untuk $k = 4$ dan $p = 101$ kedua rasio itu 0.677 dan 0.892. Buktikan atau perbaiki dugaan limit ini dengan membandingkan suku dominan kedua graf.",
+          "importance": "Penelitian asal menghasilkan satu rumus tanpa pembanding. Arah ini menjawab pertanyaan yang lebih bermakna: seberapa besar nilai itu dibandingkan semua graf lain yang berukuran sama. Jawabannya ternyata ekstrem: graf pembagi nol $\\mathbb{Z}_{p^3}$ mencapai nilai terbesar yang mungkin, sedangkan untuk pangkat yang lebih tinggi sifat ini hilang secara terukur. Bekal utamanya adalah satu teorema ekstremal klasik dan satu ketaksamaan elementer, sehingga terjangkau. Hasilnya berupa teorema untuk seluruh keluarga $p$ dan pola limit yang dapat dibuktikan.",
+          "minimum_output": "Bukti ketaksamaan $H_A \\le \\tfrac12 M_1 + (N-1)m$ beserta syarat kesamaannya, bukti bahwa $\\Gamma(\\mathbb{Z}_{p^3})$ ekstremal untuk semua prima $p$, tabel selisih terhadap maksimum untuk beberapa $p$ dan $k \\ge 4$, serta bukti atau dukungan numerik untuk limit rasio pada $k = 4$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Ahlswede, R., Katona, G. O. H. (1978). Graphs with maximal number of adjacent pairs of edges. Acta Mathematica Academiae Scientiarum Hungaricae 32, 97–120.",
+              "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/31.pdf"
+            },
+            {
+              "title": "Alizadeh, Y., Iranmanesh, A., Došlić, T. (2012). Additively weighted Harary index of some composite graphs. Discrete Mathematics.",
+              "url": "https://doi.org/10.1016/j.disc.2012.09.011"
+            }
+          ]
         },
         {
           "id": "RB-60512-P02",
-          "title": "Graf pembagi nol $\\mathbb{Z}_{p^k}$ sebagai graf ambang",
-          "proposal": "Pada $\\mathbb{Z}_{p^3}$, unsur berbentuk $p^2 u$ membentuk klik dan bertetangga dengan semua titik, sedangkan unsur berbentuk $pu$ saling tidak bertetangga, sehingga grafnya graf split lengkap. Secara umum, pemeriksaan komputasional menunjukkan bahwa $\\Gamma(\\mathbb{Z}_{p^k})$ adalah graf ambang (threshold) untuk semua $k$: lingkungan titik tersusun bertingkat menurut valuasi $p$. Buktikan sifat ini, lalu turunkan indeks Harary berbobot aditif untuk semua $k$ dari barisan pembentuk graf ambang.",
-          "importance": "Graf ambang memiliki struktur yang sangat teratur sehingga banyak indeks dapat dihitung untuk seluruh keluarga $\\mathbb{Z}_{p^k}$ sekaligus. Kasus $k = 3$ pada penelitian asal menjadi satu contoh dari teorema yang lebih umum.",
-          "minimum_output": "Bukti bahwa $\\Gamma(\\mathbb{Z}_{p^k})$ graf ambang, barisan pembentuknya, dan rumus indeks Harary berbobot aditif untuk semua $k$ beserta verifikasinya.",
+          "title": "Rumus indeks Harary berbobot aditif untuk seluruh keluarga $\\mathbb{Z}_{p^k}$",
+          "proposal": "Sudah diketahui bahwa $\\Gamma(\\mathbb{Z}_{p^k})$ adalah graf ambang (threshold). Fakta ini menjadi bekal, bukan temuan. Tuliskan strukturnya secara eksplisit. Setiap pembagi nol tak nol berbentuk $x = p^i u$ dengan $1 \\le i \\le k-1$ dan $u$ unit, dan $x$ bertetangga dengan $y = p^j w$ tepat ketika $i + j \\ge k$. Kelas valuasi $i$ berisi $p^{k-i-1}(p-1)$ titik. Setiap titik di kelas itu berderajat $p^i - 1 - [2i \\ge k]$, dengan $[2i \\ge k]$ bernilai 1 bila $2i \\ge k$ dan 0 bila tidak. Turunkan barisan pembentuk graf ambangnya, banyak sisi, $M_1$, dan indeks Harary berbobot aditif untuk semua $k$ melalui identitas pada Arah 3. Banyak sisi yang diperoleh dari kelas valuasi memenuhi $2m = (k-1)(p-1)p^{k-1} - p^{k-1} - p^{\\lfloor k/2 \\rfloor} + 2$; rumus ini telah dicek untuk $k \\le 8$ dan $p \\le 13$. Untuk $k = 3$, hasilnya $H_A = \\tfrac12\\left[(p-1)(p^2-2)^2 + (p^2-p)(p-1)^2\\right] + (p^2-2)\\left[\\binom{p-1}{2} + (p-1)(p^2-p)\\right]$, misalnya 152 untuk $p = 3$ dan 3196 untuk $p = 5$. Bandingkan rumus ini dengan rumus dalam naskah penelitian asal, karena abstraknya terpotong.",
+          "importance": "Penelitian asal hanya menangani $k = 3$, dan rumusnya tidak terbaca dari abstrak. Struktur graf ambang memungkinkan satu penurunan untuk seluruh keluarga $\\mathbb{Z}_{p^k}$ sekaligus, sehingga rumus lama menjadi satu kasus khusus yang dapat dicek. Barisan pembentuk dan rumus derajat per kelas juga menjadi bahan dasar bagi Arah 1 dan Arah 4.",
+          "minimum_output": "Bukti kriteria ketetanggaan dan rumus derajat per kelas valuasi, barisan pembentuk graf ambang, rumus tertutup banyak sisi, $M_1$, dan $H_A$ untuk semua $k$, serta verifikasi komputasional dan pencocokan dengan rumus penelitian asal untuk $k = 3$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Raja, R., Wagay, S. A. (2022). Realization of zero-divisor graphs of finite commutative rings as threshold graphs. arXiv:2203.14217.",
+              "url": "https://arxiv.org/abs/2203.14217"
+            },
+            {
+              "title": "Alizadeh, Y., Iranmanesh, A., Došlić, T. (2012). Additively weighted Harary index of some composite graphs. Discrete Mathematics.",
+              "url": "https://doi.org/10.1016/j.disc.2012.09.011"
+            }
+          ]
         },
         {
           "id": "RB-60512-P03",
           "title": "Indeks jarak menjadi indeks derajat pada graf berdiameter dua",
-          "proposal": "Pada graf berdiameter paling banyak dua dengan $N$ titik dan $m$ sisi, pasangan bertetangga berjarak satu dan pasangan lain berjarak dua. Akibatnya, indeks Harary berbobot aditif sama dengan $\\tfrac12 M_1 + (N-1)m$, dengan $M_1$ indeks Zagreb pertama. Buktikan identitas ini, turunkan identitas serupa untuk indeks jarak lain, lalu terapkan pada graf pembagi nol $\\mathbb{Z}_{p^k}$, yang diameternya dua karena memiliki titik universal.",
-          "importance": "Identitas ini menunjukkan bahwa pada banyak graf aljabar, indeks berbasis jarak tidak membawa informasi baru di luar barisan derajat. Hasilnya menyederhanakan banyak perhitungan dan memberi alasan untuk memilih graf dengan diameter lebih besar dalam penelitian indeks jarak.",
-          "minimum_output": "Bukti identitas untuk indeks Harary berbobot aditif dan beberapa indeks jarak lain pada graf berdiameter dua, serta penerapannya pada $\\Gamma(\\mathbb{Z}_{p^k})$.",
+          "proposal": "Pada graf terhubung dengan $N$ titik dan $m$ sisi, pasangan bertetangga berjarak satu dan pasangan lain berjarak paling sedikit dua. Karena $\\sum_{\\{u,v\\}} (d(u)+d(v)) = 2(N-1)m$, diperoleh $H_A \\le \\tfrac12 M_1 + (N-1)m$. Kesamaan berlaku tepat ketika diameter paling banyak dua. Dengan cara yang sama, pada graf berdiameter paling banyak dua berlaku $W = N(N-1) - m$ untuk indeks Wiener, $DD = 4(N-1)m - M_1$ untuk indeks jarak derajat, dan $Gut = 4m^2 - M_1 - M_2$ untuk indeks Gutman, dengan $M_2$ indeks Zagreb kedua. Semua identitas ini telah dicek pada lebih dari 1700 graf acak berdiameter dua. Buktikan identitas tersebut dan susun daftar indeks jarak yang tereduksi menjadi indeks derajat. Terapkan pada graf pembagi nol $\\Gamma(\\mathbb{Z}_{p^k})$, yang berdiameter dua untuk $k \\ge 3$ karena memiliki titik universal $p^{k-1}$. Periksa juga graf aljabar lain di katalog yang berdiameter dua.",
+          "importance": "Identitas ini menunjukkan bahwa pada banyak graf aljabar, indeks berbasis jarak tidak membawa informasi baru di luar barisan derajat. Hasilnya menyederhanakan banyak perhitungan. Hasil ini juga memberi alasan untuk memilih graf berdiameter lebih besar dalam penelitian indeks jarak. Ketaksamaannya menjadi lemma utama Arah 1.",
+          "minimum_output": "Bukti ketaksamaan dan identitas untuk indeks Harary berbobot aditif, Wiener, jarak derajat, dan Gutman pada graf berdiameter paling banyak dua, serta penerapannya pada $\\Gamma(\\mathbb{Z}_{p^k})$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-60512-P04",
           "title": "Ring berbeda dengan graf pembagi nol yang sama",
-          "proposal": "Ring berorde $p^3$ tidak hanya $\\mathbb{Z}_{p^3}$, tetapi juga misalnya $\\mathbb{Z}_p[x]/(x^3)$ dan $\\mathbb{Z}_{p^2}[x]/(px, x^2)$. Tentukan graf pembagi nol beberapa ring lokal berorde $p^3$, lalu periksa mana yang isomorfik dengan $\\Gamma(\\mathbb{Z}_{p^3})$. Cari ciri ring, misalnya panjang rantai ideal, yang menentukan bentuk grafnya.",
-          "importance": "Jika ring yang berbeda memiliki graf yang sama, semua indeks graf tidak dapat membedakan ring tersebut. Pertanyaan ini menghubungkan teori graf dengan struktur ring secara langsung dan memberi batas pada apa yang dapat diketahui dari graf pembagi nol.",
-          "minimum_output": "Graf pembagi nol beberapa ring lokal berorde $p^3$, hasil pemeriksaan isomorfisme, dan teorema atau dugaan tentang ciri ring yang menentukan grafnya.",
+          "proposal": "Ring berorde $p^3$ tidak hanya $\\mathbb{Z}_{p^3}$. Ring lokal lain berorde $p^3$ misalnya $\\mathbb{Z}_p[x]/(x^3)$, $\\mathbb{Z}_{p^2}[x]/(px, x^2 - up)$ dengan $u$ unit, $\\mathbb{Z}_{p^2}[x]/(px, x^2)$, dan $\\mathbb{Z}_p[x,y]/(x,y)^2$. Pemeriksaan untuk $p = 2, 3, 5$ menunjukkan pola yang jelas. Bila ideal maksimal $\\mathfrak{m}$ memenuhi $\\mathfrak{m}^2 \\ne 0$, ringnya adalah ring rantai dan grafnya isomorfik dengan $\\Gamma(\\mathbb{Z}_{p^3})$. Bila $\\mathfrak{m}^2 = 0$, grafnya graf lengkap $K_{p^2-1}$. Buktikan pola ini, lalu perluas ke dugaan berikut: graf pembagi nol ring rantai berhingga hanya bergantung pada orde medan residunya dan indeks nilpotennya. Sebagai contoh, $\\mathbb{Z}_2[x]/(x^4)$ dan $\\mathbb{Z}_4[x]/(x^2-2)$ memberi graf yang isomorfik dengan $\\Gamma(\\mathbb{Z}_{16})$, dan $\\mathbb{Z}_3[x]/(x^4)$ memberi graf yang isomorfik dengan $\\Gamma(\\mathbb{Z}_{81})$. Sebaliknya, ring lokal bukan rantai $\\mathbb{Z}_4[x]/(x^2)$ memberi graf yang bukan graf ambang, sehingga tidak isomorfik dengan $\\Gamma(\\mathbb{Z}_{16})$. Selidiki apakah sifat rantai merupakan ciri yang menentukan untuk ring lokal berorde $p^4$.",
+          "importance": "Jika ring yang berbeda memiliki graf yang sama, semua indeks graf tidak dapat membedakan ring tersebut. Pertanyaan ini menghubungkan teori graf dengan struktur ideal ring secara langsung. Hasilnya juga memperluas semua rumus pada Arah 1 sampai Arah 3 dari $\\mathbb{Z}_{p^k}$ ke seluruh ring rantai tanpa perhitungan baru.",
+          "minimum_output": "Graf pembagi nol semua ring lokal berorde $p^3$ dengan medan residu $\\mathbb{Z}_p$ beserta bukti isomorfisme, bukti bahwa graf ring rantai hanya bergantung pada orde medan residu dan indeks nilpoten, serta pemeriksaan beberapa ring lokal berorde 16 atau 81.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Raja, R., Wagay, S. A. (2022). Realization of zero-divisor graphs of finite commutative rings as threshold graphs. arXiv:2203.14217.",
+              "url": "https://arxiv.org/abs/2203.14217"
+            }
+          ]
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-52584",
