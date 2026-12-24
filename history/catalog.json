@@ -1569,54 +1569,72 @@
       "extensions": [
         {
           "id": "RB-70679-P01",
-          "title": "Pola eksentrisitas graf annihilator untuk modulus dengan dua faktor prima",
-          "proposal": "Pilih keluarga $\\mathbb{Z}_{p^m q}$ atau $\\mathbb{Z}_{pq}$ setelah memeriksa literatur, bentuk graf annihilatornya untuk beberapa nilai kecil dengan bantuan komputasi (misalnya SageMath), lalu kelompokkan titik menurut derajat dan eksentrisitas sebelum merumuskan indeks Ediz secara umum.",
-          "importance": "Pada $\\mathbb{Z}_{p^m}$, struktur pembagi nolnya bertingkat menurut pangkat $p$. Modulus dengan dua faktor prima memberi struktur yang berbeda, sehingga cara mengelompokkan titik dan bentuk rumusnya ikut berubah; ini latihan yang baik untuk memahami asal-usul rumus, bukan sekadar mengganti angka.",
-          "minimum_output": "Tabel derajat dan eksentrisitas untuk kasus kecil, dugaan rumus yang dicek secara komputasi, dan bukti untuk keluarga yang dipilih.",
+          "title": "Titik universal $AG(\\mathbb{Z}_n)$ dan reduksi indeks berbasis eksentrisitas ke data derajat",
+          "proposal": "Graf annihilator terhubung dan berdiameter paling banyak dua. Akibatnya, setiap titik bereksentrisitas 1 bila universal (bertetangga dengan semua titik lain) dan 2 bila tidak. Misalkan $N$ banyak titik, $|E|$ banyak sisi, $M_1 = \\sum_u d_u^2$ indeks Zagreb pertama, dan $U$ banyak titik universal. Indeks Ediz didefinisikan sebagai $\\xi^{E}_{c} = \\sum_u S_u / e(u)$, dengan $S_u$ jumlah derajat tetangga $u$. Karena $\\sum_u S_u = M_1$ dan titik universal memiliki $S_u = 2|E| - (N-1)$, untuk $N \\ge 2$ berlaku $\\xi^{E}_{c} = \\tfrac12\\left(M_1 + U\\,(2|E| - N + 1)\\right)$. Dengan cara yang sama, eksentrisitas total sama dengan $2N - U$ dan indeks konektivitas eksentrik klasik sama dengan $4|E| - U(N-1)$. Jadi, ketiga indeks berbasis eksentrisitas hanya bergantung pada data derajat dan pada $U$. Langkah berikutnya adalah menentukan $U$. Tulis $n = \\prod p^{e_p}$ dan $d_x = \\gcd(x, n)$. Pemeriksaan komputasional memberi teorema berikut: untuk $n \\ne 2p$, titik $x$ universal tepat ketika $1 \\le v_p(x) \\le e_p - 1$ untuk setiap prima $p \\mid n$, sehingga $U = \\prod_{p \\mid n} \\left(p^{e_p - 1} - 1\\right)$. Untuk $n = 2p$, satu-satunya titik universal adalah $p$, karena grafnya bintang $K_{1,p-1}$. Sebagai contoh, $U = 2$ untuk $n = 36$, $U = 6$ untuk $n = 72$, dan $U = 0$ untuk setiap $n \\ne 2p$ yang memiliki faktor prima berpangkat satu. Bukti memakai kriteria ketetanggaan berikut: $x$ dan $y$ tidak bertetangga tepat ketika $S(d_y) \\subseteq F(d_x)$ atau $S(d_x) \\subseteq F(d_y)$, dengan $S(d)$ himpunan prima pembagi $d$ dan $F(d)$ himpunan prima $p$ dengan $p^{e_p} \\mid d$. Bila $p \\in F(d_x)$, titik $y$ dengan $d_y = p$ tidak bertetangga dengan $x$. Bila $S(d_x)$ bukan himpunan semua prima, titik $y$ dengan $d_y = \\prod_{p \\in S(d_x)} p^{e_p}$ tidak bertetangga dengan $x$.",
+          "importance": "Penelitian asal menghitung eksentrisitas titik demi titik untuk satu keluarga modulus. Arah ini menunjukkan bahwa pada graf annihilator pekerjaan itu tidak diperlukan: eksentrisitas seluruhnya ditentukan oleh banyak titik universal, dan banyak titik universal memiliki rumus hasil kali yang sederhana. Hasilnya berupa satu teorema struktur yang berlaku untuk semua $n$ dan tiga identitas indeks sekaligus. Bekalnya hanya kriteria pembagi dan argumen pemilihan titik penyaksi, sehingga terjangkau.",
+          "minimum_output": "Bukti ketiga identitas untuk graf berdiameter paling banyak dua, bukti karakterisasi titik universal $AG(\\mathbb{Z}_n)$ beserta rumus $U = \\prod_{p \\mid n} (p^{e_p - 1} - 1)$ dan kasus khusus $n = 2p$, serta verifikasi komputasional. Pemeriksaan pembanding: rumus $U$ cocok untuk semua $n \\le 3000$, dan ketiga identitas cocok dengan perhitungan langsung untuk semua $n \\le 150$.",
+          "references": [
+            {
+              "title": "Nikmehr, M. J., Nikandish, R., & Bakhtyiari, M. (2017). More on the annihilator graph of a commutative ring. Hokkaido Mathematical Journal, 46(1), 107–118.",
+              "url": "https://doi.org/10.14492/hokmj/1498788098"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-70679-P02",
-          "title": "$AG(\\mathbb{Z}_{p^m})$ adalah graf lengkap",
-          "proposal": "Pemeriksaan komputasional menunjukkan bahwa graf annihilator $\\mathbb{Z}_{p^m}$ adalah graf lengkap dengan $N = p^{m-1} - 1$ titik. Pada graf lengkap, indeks konektivitas eksentrik Ediz sama dengan $N(N-1)^2$, yang setelah dijabarkan tepat sama dengan rumus penelitian asal. Buktikan kelengkapan graf tersebut dari definisi annihilator, lalu tentukan untuk $n$ mana saja $AG(\\mathbb{Z}_n)$ lengkap.",
-          "importance": "Arah ini menjelaskan mengapa rumus penelitian asal berbentuk demikian dan menunjukkan bahwa tantangan yang sebenarnya terletak pada $n$ yang grafnya tidak lengkap. Karakterisasi kelengkapan juga merupakan hasil struktural yang berguna untuk semua indeks lain.",
-          "minimum_output": "Bukti kelengkapan $AG(\\mathbb{Z}_{p^m})$, penurunan rumus Ediz dari kelengkapan, dan karakterisasi $n$ yang membuat $AG(\\mathbb{Z}_n)$ lengkap beserta verifikasi komputasional.",
+          "title": "Kelengkapan graf annihilator pada ring lokal hingga",
+          "proposal": "Rumus penelitian asal sama dengan $N(N-1)^2$ untuk $N = p^{m-1} - 1$, yaitu nilai indeks Ediz pada graf lengkap $K_N$. Jadi, rumus itu mengikuti dari kelengkapan $AG(\\mathbb{Z}_{p^m})$. Arah ini membuktikan kelengkapan tersebut untuk kelas ring yang jauh lebih luas. Teorema yang diusulkan: untuk ring komutatif hingga $R$ yang memiliki pembagi nol tak nol, $AG(R)$ lengkap tepat ketika $R$ ring lokal atau $R \\cong \\mathbb{Z}_2 \\times \\mathbb{Z}_2$. Syarat cukup untuk ring lokal memakai dua fakta. Pertama, $\\mathrm{ann}(x) \\cup \\mathrm{ann}(y) = \\mathrm{ann}(xy)$ hanya mungkin bila $\\mathrm{ann}(xy)$ sama dengan $\\mathrm{ann}(x)$ atau $\\mathrm{ann}(y)$, karena gabungan dua ideal merupakan ideal hanya bila salah satunya memuat yang lain. Kedua, pada ring lokal hingga setiap pembagi nol nilpoten. Bila $\\mathrm{ann}(xy) = \\mathrm{ann}(x)$, induksi memberi $\\mathrm{ann}(xy^j) = \\mathrm{ann}(x)$ untuk setiap $j$, padahal $y^k = 0$ untuk suatu $k$, sehingga $x = 0$. Kasus $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$ memberi $K_2$. Syarat perlu memakai idempoten: bila $R = A \\times B$ dengan $|A| \\ge 3$, titik $(1, 0)$ dan $(a, 0)$ dengan $a \\notin \\{0, 1\\}$ tidak bertetangga. Akibatnya, untuk setiap ring lokal hingga dengan ideal maksimal $\\mathfrak{m}$ berlaku $\\xi^{E}_{c}(AG(R)) = (|\\mathfrak{m}| - 1)(|\\mathfrak{m}| - 2)^2$. Rumus ini mencakup $\\mathbb{Z}_{p^m}$, $\\mathbb{Z}_p[x]/(x^k)$, dan ring Galois. Untuk $R = \\mathbb{Z}_n$, $AG(\\mathbb{Z}_n)$ lengkap tepat ketika $n = p^k$ dengan $k \\ge 2$. Pemeriksaan komputasional memberi graf lengkap pada delapan ring lokal yang diuji, antara lain $\\mathbb{F}_2[x,y]/(x^2, y^2)$, $\\mathbb{F}_3[x,y]/(x^2, y^2)$, dan $\\mathbb{F}_2[x,y,z]/(x,y,z)^2$, serta graf tak lengkap pada $\\mathbb{Z}_2 \\times \\mathbb{Z}_3$, $\\mathbb{Z}_4 \\times \\mathbb{Z}_2$, $\\mathbb{Z}_2^3$, dan $\\mathbb{Z}_4 \\times \\mathbb{Z}_4$. Periksa makalah Badawi sebelum menyatakan teorema ini sebagai hasil baru, karena hasil sejenis mungkin sudah termuat di sana.",
+          "importance": "Arah ini menjelaskan mengapa rumus penelitian asal berbentuk demikian dan memindahkan hasilnya dari satu keluarga $\\mathbb{Z}_{p^m}$ ke semua ring lokal hingga. Isinya adalah karakterisasi lengkap dengan bukti pendek yang memakai sifat ideal, nilpotensi, dan idempoten, yaitu bahan kuliah struktur aljabar. Setelah kelengkapan terbukti, indeks apa pun pada ring lokal langsung diperoleh.",
+          "minimum_output": "Bukti teorema kelengkapan beserta kedua arah implikasinya, akibat untuk $\\mathbb{Z}_n$, rumus indeks Ediz untuk ring lokal hingga, dan tabel verifikasi untuk beberapa ring lokal dan hasil kali ring.",
+          "references": [
+            {
+              "title": "Badawi, A. (2014). On the annihilator graph of a commutative ring. Communications in Algebra, 42(1), 108–121.",
+              "url": "https://doi.org/10.1080/00927872.2012.707262"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-70679-P03",
-          "title": "Indeks Ediz untuk semua $n$ melalui kelas pembagi",
-          "proposal": "Titik-titik $AG(\\mathbb{Z}_n)$ dengan nilai $\\gcd(x, n)$ yang sama memiliki ketetanggaan yang sama. Kelompokkan titik menurut pembagi $d$ dari $n$. Tentukan ukuran setiap kelas, ketetanggaan antarkelas, derajat, dan eksentrisitas, lalu nyatakan indeks Ediz sebagai jumlah atas pembagi-pembagi $n$.",
-          "importance": "Satu rumus yang berlaku untuk semua $n$ jauh lebih bernilai daripada rumus untuk satu keluarga modulus. Pendekatan kelas pembagi juga dapat dipakai ulang untuk indeks lain pada graf annihilator maupun graf pembagi nol.",
-          "minimum_output": "Deskripsi kelas pembagi dan ketetanggaannya, rumus indeks Ediz sebagai jumlah atas pembagi, dan verifikasi komputasional untuk $n \\le 300$.",
+          "title": "Indeks Ediz $AG(\\mathbb{Z}_n)$ untuk semua $n$ melalui kelas pembagi",
+          "proposal": "Titik-titik dengan nilai $d = \\gcd(x, n)$ yang sama memiliki ketetanggaan yang sama, dan kelas pembagi $d$ berukuran $\\varphi(n/d)$. Dengan identitas $\\xi^{E}_{c} = \\tfrac12\\left(M_1 + U(2|E| - N + 1)\\right)$ dan rumus $U$ pada Arah 1, indeks Ediz cukup dihitung dari derajat setiap kelas. Derajat kelas $d$ sama dengan $N - 1$ dikurangi banyak titik $y \\ne x$ yang memenuhi kriteria tidak bertetangga pada Arah 1. Turunkan bentuk tertutup untuk tiga keluarga. Untuk $n = pq$ dengan $p, q$ prima ganjil berbeda, grafnya $K_{p-1,q-1}$ sehingga $\\xi^{E}_{c} = \\tfrac12 (p-1)(q-1)(p+q-2)$. Untuk $n = 2q$, grafnya bintang sehingga $\\xi^{E}_{c} = \\tfrac12 (q-1)(q+1)$. Untuk $n = p^2 q$ terdapat empat kelas: $d = p$ berukuran $(p-1)(q-1)$ dengan derajat $N - q$, $d = q$ berukuran $p(p-1)$ dengan derajat $N - p^2 + 1$, $d = p^2$ berukuran $q - 1$ dengan derajat $N - pq + p$, dan $d = pq$ berukuran $p - 1$ dengan derajat $N - 1 - p(p-1)$, dengan $N = p^2 q - p(p-1)(q-1) - 1$. Karena $U = 0$, indeksnya sama dengan $\\tfrac12 M_1$. Lanjutkan ke $n = p^2 q^2$, keluarga terkecil dengan $U > 0$ dan $U < N$.",
+          "importance": "Satu rumus yang berlaku untuk semua $n$ jauh lebih bernilai daripada rumus untuk satu keluarga modulus. Identitas pada Arah 1 mengubah masalah eksentrisitas menjadi masalah derajat, sehingga pendekatan kelas pembagi menjadi cukup. Keluarga $n = p^2 q^2$ menguji bagian rumus yang hanya muncul ketika titik universal dan titik tak universal hadir bersama.",
+          "minimum_output": "Rumus derajat setiap kelas pembagi beserta bukti, bentuk tertutup indeks Ediz untuk $n = pq$, $n = 2q$, dan $n = p^2 q$, serta verifikasi komputasional untuk $n \\le 300$. Nilai pemeriksa: $\\xi^{E}_{c}(AG(\\mathbb{Z}_{12})) = 49$, $\\xi^{E}_{c}(AG(\\mathbb{Z}_{30})) = 969$, $\\xi^{E}_{c}(AG(\\mathbb{Z}_{36})) = 2825$, dan $\\xi^{E}_{c}(AG(\\mathbb{Z}_{45})) = 1629$. Bentuk tertutup ketiga keluarga cocok untuk semua prima yang diperiksa di bawah 40, 60, dan 200.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-70679-P04",
-          "title": "Sisi yang ditambahkan graf annihilator terhadap graf pembagi nol",
-          "proposal": "Graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ termuat dalam $AG(\\mathbb{Z}_n)$. Pada $\\mathbb{Z}_{p^m}$, graf pembagi nol berupa graf ambang (threshold), sedangkan graf annihilatornya lengkap. Hitung banyak sisi tambahan untuk setiap $n$, cirikan pasangan titik yang bertetangga di $AG$ tetapi tidak di $\\Gamma$, dan ukur pengaruhnya terhadap diameter dan eksentrisitas.",
-          "importance": "Perbandingan kedua graf menjelaskan apa yang sebenarnya ditambahkan oleh definisi annihilator. Hasilnya membantu memilih graf yang lebih informatif untuk kajian indeks berikutnya.",
-          "minimum_output": "Rumus banyak sisi tambahan, karakterisasi pasangan titik tersebut, dan tabel perbandingan diameter serta eksentrisitas kedua graf.",
+          "title": "Seberapa besar sisi annihilator mengubah indeks Ediz graf pembagi nol",
+          "proposal": "Graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ termuat dalam $AG(\\mathbb{Z}_n)$ dengan himpunan titik yang sama. Menambah sisi tidak menurunkan $S_u$ dan tidak menaikkan eksentrisitas, sehingga $\\xi^{E}_{c}(\\Gamma(\\mathbb{Z}_n)) \\le \\xi^{E}_{c}(AG(\\mathbb{Z}_n))$. Buktikan bahwa kesamaan berlaku tepat ketika kedua graf sama, dan bahwa hal itu terjadi tepat untuk $n = pq$ dan $n = p^2$. Pemeriksaan untuk $n \\le 300$ mendukung karakterisasi ini. Selanjutnya, ukur besar selisihnya. Untuk $n = p^3$, graf $\\Gamma(\\mathbb{Z}_{p^3})$ terdiri atas $p - 1$ titik kelipatan $p^2$ yang bertetangga dengan semua titik dan $p^2 - p$ titik lain yang hanya bertetangga dengan kelas pertama. Perhitungan langsung memberi $\\xi^{E}_{c}(\\Gamma(\\mathbb{Z}_{p^3})) = \\tfrac12 (p-1)(p^4 + 3p^3 - 10p^2 + 8)$, misalnya 80 untuk $p = 3$, sedangkan $\\xi^{E}_{c}(AG(\\mathbb{Z}_{p^3})) = (p^2-1)(p^2-2)^2$, misalnya 392. Akibatnya, rasio kedua indeks setara dengan $\\tfrac{1}{2p}$ ketika $p \\to \\infty$. Rasio juga mengecil pada keluarga $4p$, $2p^2$, dan $pqr$ yang diperiksa, misalnya 0.048 untuk $n = 388$. Tentukan laju penurunan rasio pada keluarga-keluarga itu dan jelaskan kelas sisi tambahan yang paling berpengaruh. Arah ini berbeda dari kajian selisih indeks Wiener: indeks Ediz bergantung pada derajat tetangga, sehingga sisi tambahan berpengaruh dua kali, melalui derajat dan melalui eksentrisitas.",
+          "importance": "Perbandingan ini menjawab pertanyaan pemilihan model: apakah definisi annihilator benar-benar mengubah gambaran indeks, atau hanya menambah sedikit sisi. Hasilnya berupa ketaksamaan dengan karakterisasi kesamaan dan laju asimtotik yang eksplisit. Untuk $n = p^3$, indeks pada graf pembagi nol hanya sekitar $\\tfrac{1}{2p}$ dari indeks pada graf annihilator.",
+          "minimum_output": "Bukti ketaksamaan dan karakterisasi kesamaan $n \\in \\{pq, p^2\\}$, bukti rumus $\\xi^{E}_{c}(\\Gamma(\\mathbb{Z}_{p^3}))$ dan limit rasionya, serta tabel rasio untuk keluarga $4p$, $2p^2$, dan $pqr$ beserta dugaan laju penurunannya.",
+          "references": [
+            {
+              "title": "Nikmehr, M. J., Nikandish, R., & Bakhtyiari, M. (2017). More on the annihilator graph of a commutative ring. Hokkaido Mathematical Journal, 46(1), 107–118.",
+              "url": "https://doi.org/10.14492/hokmj/1498788098"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-70235",
