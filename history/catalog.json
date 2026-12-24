@@ -2467,54 +2467,82 @@
       "extensions": [
         {
           "id": "RB-50448-P01",
-          "title": "Indeks jarak lain pada graf invers grup quaternion diperumum",
-          "proposal": "Manfaatkan data jarak dan eksentrisitas yang sudah dihitung untuk menurunkan indeks jarak lain, misalnya indeks Wiener dan total eksentrisitas. Bandingkan pertumbuhan ketiga indeks terhadap $n$ dan verifikasi secara komputasi.",
-          "importance": "Perhitungan jarak dan eksentrisitas adalah bagian tersulit; setelah tersedia, beberapa indeks dapat diturunkan sekaligus dan dibandingkan.",
-          "minimum_output": "Tabel jarak dan eksentrisitas untuk $n$ kecil, rumus dua indeks tambahan beserta bukti, dan verifikasi komputasi.",
+          "title": "Struktur graf invers ketika unsur berorde paling banyak dua membentuk subgrup",
+          "proposal": "Misalkan $T = \\{x \\in G : x^2 = e\\}$, yaitu identitas bersama semua involusi, dan $r_4$ banyak unsur yang memenuhi $x^4 = e$. Pada graf invers, $xy$ dan $yx = x^{-1}(xy)x$ saling konjugat, sehingga dua titik berbeda $x$ dan $y$ tidak bertetangga tepat ketika $xy \\in T$. Jika $T$ merupakan subgrup, ia otomatis normal. Komplemen $\\Gamma_S(G)$ kemudian merupakan gabungan saling lepas $r_4/|T|$ salinan $K_{|T|}$ dan $(N - r_4)/(2|T|)$ salinan $K_{|T|,|T|}$. Salinan $K_{|T|}$ berasal dari koset $xT$ dengan $x^2 \\in T$. Salinan $K_{|T|,|T|}$ berasal dari pasangan koset $xT$ dan $x^{-1}T$ yang berbeda. Kelas grup ini memuat semua grup abelian, semua grup dengan involusi tunggal (misalnya $\\mathbb{Z}_{2m}$, $Q_{4n}$, $\\mathbb{Z}_3 \\times Q_8$, dan $SL(2,3)$), serta $A_4$. Grup dihedral tidak termasuk karena hasil kali dua pencerminan berupa rotasi. Buktikan teorema struktur ini, tentukan $r_4$ untuk beberapa keluarga grup dalam kelas tersebut, lalu turunkan sekaligus indeks Wiener, total eksentrisitas, indeks jumlah jarak eksentrik, dan indeks Harary dari struktur komplemen. Pemeriksaan komputasional mengonfirmasi struktur komplemen pada dua belas grup, antara lain $\\mathbb{Z}_2 \\times \\mathbb{Z}_6$, $A_4$, $\\mathbb{Z}_2 \\times Q_8$, dan $\\mathbb{Z}_2^2 \\times \\mathbb{Z}_4$.",
+          "importance": "Arah lama tentang indeks jarak lain menjadi sangat ringan, karena $\\Gamma_S(Q_{4n})$ berdiameter dua tanpa titik universal sehingga total eksentrisitasnya langsung $2N$. Teorema struktur ini menggantikan perhitungan satu keluarga grup dengan satu hasil untuk seluruh kelas grup. Kelas itu ditentukan oleh syarat aljabar yang mudah diperiksa, dan semua indeks jarak mengikuti dari dua bilangan $|T|$ dan $r_4$.",
+          "minimum_output": "Bukti teorema struktur komplemen, tabel $|T|$ dan $r_4$ untuk sedikitnya tiga keluarga grup (misalnya $\\mathbb{Z}_n$, $Q_{4n}$, dan $\\mathbb{Z}_2 \\times \\mathbb{Z}_{2m}$), rumus empat indeks jarak untuk seluruh kelas, dan verifikasi komputasional.",
+          "references": [
+            {
+              "title": "Alfuraidan, M. R. dan Zakariya, Y. F. (2017). Inverse graphs associated with finite groups. Electronic Journal of Graph Theory and Applications, 5(1), 142-154",
+              "url": "https://doi.org/10.5614/ejgta.2017.5.1.14"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-50448-P02",
-          "title": "Barisan derajat graf invers $Q_{4n}$ menentukan indeksnya",
-          "proposal": "Pemeriksaan komputasional untuk $n = 2, 3, 4$ menunjukkan bahwa $\\Gamma_S(Q_{4n})$ berdiameter dua. Pada graf berdiameter dua, eksentrisitas titik bernilai satu jika titik itu bertetangga dengan semua titik lain dan dua jika tidak, sedangkan jumlah jarak titik $u$ sama dengan $2(N-1) - d(u)$. Buktikan diameter dua untuk semua $n$, tentukan barisan derajat graf, lalu turunkan indeks jumlah jarak eksentrik dari barisan derajat itu.",
-          "importance": "Pendekatan ini mengganti perhitungan jarak antarsemua pasangan dengan penentuan derajat, yang jauh lebih sederhana dan dapat diperiksa. Rumus penelitian asal dapat diverifikasi dan dinyatakan secara eksplisit.",
-          "minimum_output": "Bukti diameter dua, barisan derajat $\\Gamma_S(Q_{4n})$, rumus indeks jumlah jarak eksentrik yang diturunkan darinya, dan pemeriksaan terhadap hasil penelitian asal.",
+          "title": "Komplemen graf invers $Q_{4n}$ dan rumus eksplisit indeks jumlah jarak eksentrik",
+          "proposal": "Grup $Q_{4n}$ hanya memiliki satu involusi, yaitu $a^n$. Akibatnya titik $x$ tidak bertetangga dengan $y \\ne x$ tepat ketika $y \\in \\{x^{-1}, x^{-1}a^n\\}$. Komplemen $\\Gamma_S(Q_{4n})$ merupakan gabungan saling lepas $n + 1 + \\epsilon$ salinan $K_2$ dan $(n - 1 - \\epsilon)/2$ salinan $C_4$, dengan $\\epsilon = 1$ untuk $n$ genap dan $\\epsilon = 0$ untuk $n$ ganjil. Salinan $K_2$ memuat $\\{e, a^n\\}$, pasangan $\\{a^ib, a^{i+n}b\\}$, dan $\\{a^{n/2}, a^{3n/2}\\}$ bila $n$ genap. Dengan demikian $2n + 2 + 2\\epsilon$ titik berderajat $4n - 2$ dan titik lainnya berderajat $4n - 3$. Graf ini tidak memiliki titik universal, sehingga setiap titik bereksentrisitas 2 dan indeks jumlah jarak eksentrik sama dengan $4W$. Diperoleh $\\xi^{ds}(\\Gamma_S(Q_{4n})) = 32n^2 + 4n - 4 - 4\\epsilon$. Pemeriksaan komputasional untuk $2 \\le n \\le 25$ mengonfirmasi struktur komplemen, barisan derajat, dan rumus ini. Buktikan struktur komplemen langsung dari presentasi $Q_{4n}$, lalu bandingkan rumus di atas dengan rumus penelitian asal.",
+          "importance": "Struktur komplemen memberikan bukti pendek dan lengkap untuk diameter dua, barisan derajat, dan semua eksentrisitas sekaligus. Rumus tertutup yang diperoleh dapat dipakai untuk memeriksa hasil penelitian asal secara langsung, termasuk perbedaan rumus untuk $n$ genap dan ganjil.",
+          "minimum_output": "Bukti struktur komplemen $\\Gamma_S(Q_{4n})$, barisan derajat, rumus $\\xi^{ds}$ dengan pemisahan paritas $n$, tabel pembanding untuk $2 \\le n \\le 10$, dan catatan kesesuaian dengan rumus penelitian asal.",
+          "references": [
+            {
+              "title": "Alfuraidan, M. R. dan Zakariya, Y. F. (2017). Inverse graphs associated with finite groups. Electronic Journal of Graph Theory and Applications, 5(1), 142-154",
+              "url": "https://doi.org/10.5614/ejgta.2017.5.1.14"
+            },
+            {
+              "title": "Rohmah, I., Jauhari, M. N., dan Herawati, E. (2025). Energi Detour pada Graf Invers dari Grup Quaternion Diperumum. Jurnal Riset Mahasiswa Matematika, 4(3), 110-117",
+              "url": "https://ejournal.uin-malang.ac.id/index.php/jrmm/article/view/30060"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-50448-P03",
-          "title": "Hubungan dengan indeks Wiener: $\\xi^{ds} = 4W - (N-1)k$",
-          "proposal": "Pada graf berdiameter dua dengan $k$ titik universal, $\\sum_u D(u) = 2W$, sehingga indeks jumlah jarak eksentrik sama dengan $4W - (N-1)k$. Buktikan identitas ini, turunkan identitas serupa untuk indeks konektivitas eksentrik dan indeks Wiener eksentrik, lalu gunakan untuk memeriksa hasil-hasil indeks jarak yang sudah ada pada graf invers dan graf aljabar lain.",
-          "importance": "Identitas sederhana ini menghubungkan beberapa indeks yang biasanya diteliti terpisah. Satu perhitungan indeks Wiener dan banyak titik universal cukup untuk memperoleh semuanya, dan identitas tersebut menjadi alat pemeriksa rumus.",
-          "minimum_output": "Bukti identitas dan turunannya, tabel pemeriksaan pada beberapa hasil penelitian sebelumnya, dan catatan bila ditemukan ketidaksesuaian.",
+          "title": "Rumus derajat graf invers untuk grup sembarang dan indeks eksentrik dari tiga bilangan",
+          "proposal": "Misalkan $G$ grup berorde $N$ dengan himpunan involusi $I(G)$. Karena $xy$ dan $yx$ saling konjugat, titik $x$ tidak bertetangga dengan $y = x^{-1}t$ untuk setiap $t \\in I(G) \\cup \\{e\\}$ dengan $t \\ne x^2$. Akibatnya $\\deg(x) = N - 2 - |I(G)| + [x^4 = e]$, dengan $[x^4 = e]$ bernilai 1 bila $x^4 = e$ dan 0 bila tidak. Rumus ini menjawab pertanyaan titik universal: titik universal ada hanya bila $N$ ganjil, dan satu-satunya titik universal adalah $e$. Jika $|I(G)| < N/2 - 1$, setiap dua titik tak bertetangga memiliki tetangga bersama, sehingga diameter graf paling besar dua. Pada keadaan itu indeks Wiener sama dengan $W = \\binom{N}{2} + \\tfrac12 \\bigl(N(|I(G)| + 1) - r_4\\bigr)$ dan indeks jumlah jarak eksentrik sama dengan $4W - (N-1)k$, dengan $r_4$ banyak unsur yang memenuhi $x^4 = e$ dan $k = 1$ bila $N$ ganjil serta $k = 0$ bila $N$ genap. Kedua rumus hanya memerlukan tiga bilangan grup: $N$, $|I(G)|$, dan $r_4$. Buktikan rumus derajat, syarat diameter, dan kedua rumus indeks, lalu turunkan rumus serupa untuk indeks konektivitas eksentrik. Selidiki juga ketajaman syarat diameter: $\\mathbb{Z}_2 \\times \\mathbb{Z}_4$ memenuhi $|I(G)| = N/2 - 1$ tetapi tetap berdiameter dua, sedangkan graf invers $D_{2n}$ tidak terhubung karena rotasi dan pencerminan tidak pernah bertetangga.",
+          "importance": "Rumus derajat ini berlaku untuk semua grup berhingga dan membuat perhitungan indeks jarak graf invers tidak lagi bergantung pada keluarga grup tertentu. Identitas $\\xi^{ds} = 4W - (N-1)k$ menjadi alat pemeriksa rumus pada penelitian graf invers lain, dan titik universal ternyata ditentukan oleh paritas orde grup saja.",
+          "minimum_output": "Bukti rumus derajat, karakterisasi titik universal, syarat cukup diameter dua, rumus $W$ dan $\\xi^{ds}$ dalam $N$, $|I(G)|$, dan $r_4$, serta tabel verifikasi pada $\\mathbb{Z}_n$, $\\mathbb{Z}_2 \\times \\mathbb{Z}_m$, dan $Q_{4n}$ untuk orde kecil.",
+          "references": [
+            {
+              "title": "Alfuraidan, M. R. dan Zakariya, Y. F. (2017). Inverse graphs associated with finite groups. Electronic Journal of Graph Theory and Applications, 5(1), 142-154",
+              "url": "https://doi.org/10.5614/ejgta.2017.5.1.14"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-50448-P04",
-          "title": "Titik universal pada graf invers grup sembarang",
-          "proposal": "Titik $x$ universal pada graf invers jika untuk setiap $y \\ne x$ salah satu dari $xy$ atau $yx$ bukan inversnya sendiri. Cirikan unsur-unsur universal dengan sifat grup, misalnya orde dan banyak involusi, lalu tentukan banyak titik universal pada grup siklik, dihedral, dan quaternion diperumum.",
-          "importance": "Banyak titik universal adalah satu-satunya informasi yang dibutuhkan, selain indeks Wiener, untuk indeks eksentrik pada graf berdiameter dua. Karakterisasi ini menghubungkan indeks graf dengan struktur grup secara langsung.",
-          "minimum_output": "Teorema karakterisasi titik universal graf invers, banyak titik universal untuk tiga keluarga grup, dan verifikasi komputasional.",
+          "title": "Grup berbeda dengan graf invers yang isomorfik",
+          "proposal": "Menurut Arah 3, barisan derajat graf invers hanya bergantung pada $N$, $|I(G)|$, dan $r_4$. Menurut Arah 1, bila unsur berorde paling banyak dua membentuk subgrup, seluruh graf invers ditentukan oleh ketiga bilangan itu. Pemeriksaan komputasional mengonfirmasi pasangan grup tak isomorfik dengan graf invers isomorfik: $A_4$ dan $\\mathbb{Z}_2 \\times \\mathbb{Z}_6$, $SL(2,3)$ dan $\\mathbb{Z}_3 \\times Q_8$, $\\mathbb{Z}_3 \\rtimes \\mathbb{Z}_8$ dan $\\mathbb{Z}_{24}$, grup modular $M_{16}$ dan $\\mathbb{Z}_2 \\times \\mathbb{Z}_8$, serta tiga grup berorde 16: $\\mathbb{Z}_4 \\times \\mathbb{Z}_4$, $\\mathbb{Z}_2 \\times Q_8$, dan $\\mathbb{Z}_4 \\rtimes \\mathbb{Z}_4$. Pasangan $\\mathbb{Z}_m \\times A_4$ dan $\\mathbb{Z}_m \\times \\mathbb{Z}_2 \\times \\mathbb{Z}_6$ untuk $m$ ganjil memberikan keluarga tak hingga (terverifikasi untuk $m = 1, 3$). Di luar kelas tersebut, ketiga bilangan tidak cukup. Grup Pauli (hasil kali sentral $\\mathbb{Z}_4 \\circ D_8$) dan $\\mathbb{Z}_2^2 \\times \\mathbb{Z}_4$ sama-sama memiliki $N = 16$, $|I(G)| = 7$, dan $r_4 = 16$, tetapi graf inversnya tidak isomorfik. Contoh penyangkal ini menjadi titik awal. Buktikan keluarga tak hingga di atas, cari besaran tambahan yang membedakan graf invers bila unsur berorde paling banyak dua tidak membentuk subgrup (misalnya struktur subgraf komplemen yang dibangun oleh unsur-unsur itu), lalu uji besaran tersebut pada grup berorde kecil seperti $D_8 \\times \\mathbb{Z}_3$, $S_3 \\times \\mathbb{Z}_4$, dan $S_4$.",
+          "importance": "Arah lama tentang titik universal ternyata selesai dengan satu lemma pada Arah 3. Pertanyaan pengganti ini membalik arah penelitian: bukan menghitung invarian satu graf, tetapi menentukan seberapa banyak informasi tentang grup yang tersimpan dalam graf inversnya. Jawabannya memberi teorema klasifikasi parsial dan contoh penyangkal yang konkret.",
+          "minimum_output": "Bukti bahwa graf invers grup dalam kelas Arah 1 ditentukan oleh $N$, $|I(G)|$, dan $r_4$, satu keluarga tak hingga pasangan grup tak isomorfik dengan graf invers isomorfik, verifikasi contoh penyangkal grup Pauli, dan satu besaran tambahan yang diuji pada sedikitnya lima grup di luar kelas tersebut.",
+          "references": [
+            {
+              "title": "Alfuraidan, M. R. dan Zakariya, Y. F. (2017). Inverse graphs associated with finite groups. Electronic Journal of Graph Theory and Applications, 5(1), 142-154",
+              "url": "https://doi.org/10.5614/ejgta.2017.5.1.14"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-51972",
