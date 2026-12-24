@@ -1301,54 +1301,96 @@
       "extensions": [
         {
           "id": "RB-70673-P01",
-          "title": "Bagaimana sebaran spektrum detour pada graf invers?",
-          "proposal": "Cek dulu rumus energi detour yang dilaporkan untuk nilai $n$ kecil. Setelah itu, kelompokkan nilai eigen dan multiplisitasnya menurut struktur graf, lalu uji polanya secara analitis pada satu keluarga terbatas.",
-          "importance": "Rumus energi detour sudah diketahui. Memahami sebaran nilai eigennya menjelaskan dari mana rumus itu muncul dan dapat dipakai untuk keluarga graf lain.",
-          "minimum_output": "Verifikasi rumus untuk $n$ kecil, tabel nilai eigen dan multiplisitasnya, serta dugaan atau bukti pola spektrum untuk satu keluarga.",
+          "title": "Kapan graf invers terhubung: karakterisasi melalui grup dihedral diperumum",
+          "proposal": "Spektrum detour $\\Gamma_S(Q_{4n})$ sudah dihitung penuh pada penelitian asal: nilai eigen $(4n-1)^2$ dengan multiplisitas 1 dan $-(4n-1)$ dengan multiplisitas $4n-1$. Rumus itu dan semua rumus sejenis bergantung pada keterhubungan graf. Pertanyaan yang lebih mendasar adalah grup mana yang graf inversnya terhubung. Alfuraidan dan Zakariya membuktikan keterhubungan untuk grup abelian berorde paling sedikit 3 dengan $S \\ne \\emptyset$, dan menunjukkan bahwa graf invers $S_3$ tidak terhubung. Ejima dkk. (2020, Akibat 2) menyatakan bahwa graf invers setiap grup nonabelian berorde genap terpecah menjadi dua bagian saling lepas. Pernyataan itu keliru: graf invers $Q_8$, $Q_{4n}$, $A_4$, $S_4$, $SL(2,3)$, dan $D_8 \\times \\mathbb{Z}_3$ terhubung. Dugaan yang diusulkan: untuk grup $G$ dengan $S \\ne \\emptyset$, $\\Gamma_S(G)$ tidak terhubung tepat ketika $G$ merupakan grup dihedral diperumum $\\mathrm{Dih}(A)$. Artinya, $G$ memiliki subgrup abelian $A$ berindeks 2 dan setiap unsur di luar $A$ merupakan involusi. Komponennya tepat $A$ dan $G \\setminus A$. Arah \"jika\" langsung, karena hasil kali unsur $A$ dengan unsur di luar $A$ selalu berupa involusi. Untuk arah \"hanya jika\", langkah pertamanya sebagai berikut. Titik $e$ bertetangga dengan semua unsur $S$, sehingga semua unsur yang bukan involusi berada pada komponen $C$ yang memuat $e$. Jika $b$ berada di luar $C$, maka $bc$ merupakan involusi atau $e$ untuk setiap $c \\in C$. Dari $(bc)^2 = e$ diperoleh $bcb^{-1} = c^{-1}$, yaitu konjugasi oleh $b$ membalik setiap unsur $C$. Pemeriksaan komputasional pada 80 grup berorde paling banyak 64 dengan $S \\ne \\emptyset$ (siklik, dihedral, quaternion diperumum, semidirect, hasil kali langsung, $A_5$, dan grup Pauli) mengonfirmasi dugaan beserta deskripsi komponennya, tanpa contoh penyangkal.",
+          "importance": "Arah lama tentang sebaran spektrum sudah terjawab oleh penelitian asal. Pertanyaan pengganti ini menentukan kapan rumus energi detour dan indeks jarak lain pada graf invers bermakna sama sekali. Hasilnya berupa karakterisasi aljabar yang lengkap, sekaligus koreksi atas pernyataan yang keliru di literatur.",
+          "minimum_output": "Bukti arah \"jika\" beserta deskripsi kedua komponen, bukti arah \"hanya jika\" atau buktinya untuk kelas terbatas (misalnya grup berorde $2m$ dengan $m$ ganjil), tabel verifikasi pada grup berorde kecil, dan contoh penyangkal tertulis untuk Akibat 2 Ejima dkk.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Alfuraidan, M. R. dan Zakariya, Y. F. (2017). Inverse graphs associated with finite groups. Electronic Journal of Graph Theory and Applications, 5(1), 142-154",
+              "url": "https://doi.org/10.5614/ejgta.2017.5.1.14"
+            },
+            {
+              "title": "Ejima, O., Aremu, K. O., dan Audu, A. (2020). Energy of inverse graphs of dihedral and symmetric groups. Journal of the Egyptian Mathematical Society, 28, 43",
+              "url": "https://doi.org/10.1186/s42787-020-00101-8"
+            }
+          ]
         },
         {
           "id": "RB-70673-P02",
-          "title": "Rumus energi detour berasal dari sifat terhubung-Hamilton",
-          "proposal": "Pemeriksaan komputasional untuk $n = 2, 3, 4$ menunjukkan bahwa $\\Gamma_S(Q_{4n})$ terhubung-Hamilton: setiap dua titik dihubungkan oleh lintasan Hamilton. Pada graf demikian, matriks detour sama dengan $(N-1)(J - I)$ dengan $N = 4n$, sehingga energinya $2(N-1)^2 = 32n^2 - 16n + 2$, tepat rumus penelitian asal. Buktikan sifat terhubung-Hamilton untuk semua $n \\ge 2$ dan turunkan rumus energi sebagai akibatnya.",
-          "importance": "Arah ini mengganti perhitungan nilai eigen dengan satu teorema struktural yang lebih kuat dan lebih umum. Hasilnya juga menunjukkan bahwa energi detour baru informatif pada graf yang tidak terhubung-Hamilton.",
-          "minimum_output": "Bukti bahwa $\\Gamma_S(Q_{4n})$ terhubung-Hamilton, lemma energi detour graf terhubung-Hamilton, dan verifikasi komputasional untuk beberapa nilai $n$.",
+          "title": "Grup yang graf inversnya terhubung-Hamilton dan batas syarat derajat",
+          "proposal": "Penelitian asal membuktikan bahwa $\\Gamma_S(Q_{4n})$ terhubung-Hamilton melalui analisis kasus, lalu memperoleh matriks detour $(N-1)(J-I)$ dengan $N = 4n$. Graf terhubung-Hamilton adalah graf yang setiap dua titiknya dihubungkan oleh lintasan Hamilton. Sifat ini sebenarnya mengikuti dari syarat jumlah derajat klasik (Ore, 1963): jika $d(u) + d(v) \\ge N + 1$ untuk setiap dua titik tak bertetangga, graf terhubung-Hamilton. Pada graf invers grup sembarang berlaku $\\deg(x) = N - 2 - |I(G)| + [x^4 = e]$, dengan $I(G)$ himpunan involusi dan $[x^4 = e]$ bernilai 1 bila $x^4 = e$ serta 0 bila tidak. Rumus ini berlaku karena $xy$ dan $yx$ saling konjugat. Akibatnya setiap grup dengan $|I(G)| \\le (N-5)/2$ memberi graf invers terhubung-Hamilton dan $E_{DD} = 2(N-1)^2$. Kelas ini memuat semua grup berorde ganjil $N \\ge 5$, semua grup dengan tepat satu involusi berorde $N \\ge 8$ (termasuk $Q_{4n}$ untuk $n \\ge 2$ dan $\\mathbb{Z}_{2m}$ untuk $m \\ge 4$), serta $A_4$, $S_4$, dan $\\mathbb{Z}_5 \\rtimes \\mathbb{Z}_4$. Rumus penelitian asal menjadi akibat satu baris. Pertanyaan utamanya adalah seberapa tajam syarat tersebut. Perhitungan matriks detour secara eksak untuk semua grup dalam daftar uji berorde paling banyak 20 memberi dua jenis kasus perbatasan. Pertama, graf invers $\\mathbb{Z}_3$, $\\mathbb{Z}_4$, $\\mathbb{Z}_6$, $\\mathbb{Z}_2 \\times \\mathbb{Z}_4$, dan $\\mathbb{Z}_2^2 \\times \\mathbb{Z}_4$ terhubung tetapi tidak terhubung-Hamilton, dengan energi detour di bawah $2(N-1)^2$, misalnya 92 untuk $\\mathbb{Z}_2 \\times \\mathbb{Z}_4$ (bukan 98) dan 436 untuk $\\mathbb{Z}_2^2 \\times \\mathbb{Z}_4$ (bukan 450). Kedua, grup Pauli melanggar syarat ($N = 16$ dan $|I(G)| = 7$), tetapi graf inversnya tetap terhubung-Hamilton dengan energi 450. Grup Pauli dan $\\mathbb{Z}_2^2 \\times \\mathbb{Z}_4$ memiliki $N$, $|I(G)|$, dan barisan derajat yang sama. Dengan demikian sifat terhubung-Hamilton graf invers tidak ditentukan oleh barisan derajatnya. Buktikan syarat cukup di atas, buktikan bahwa kelima graf pada kasus pertama tidak terhubung-Hamilton dengan menunjukkan pasangan titik tanpa lintasan Hamilton, susun lintasan Hamilton eksplisit untuk grup Pauli, lalu rumuskan dugaan karakterisasi untuk grup abelian.",
+          "importance": "Arah lama meminta bukti yang sebenarnya sudah dikerjakan penelitian asal. Arah pengganti ini mengubah bukti untuk satu keluarga menjadi teorema untuk seluruh kelas grup, lalu menanyakan di mana teorema itu berhenti berlaku. Contoh grup Pauli menunjukkan bahwa jawabannya bergantung pada struktur grup, bukan hanya pada banyak involusi.",
+          "minimum_output": "Bukti syarat cukup $|I(G)| \\le (N-5)/2$ beserta akibatnya untuk $Q_{4n}$, tabel status terhubung-Hamilton dan energi detour untuk grup berorde paling banyak 20, bukti untuk kelima graf yang tidak terhubung-Hamilton, lintasan Hamilton eksplisit pada graf invers grup Pauli, dan satu dugaan karakterisasi untuk grup abelian yang didukung data.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Rohmah, I., Jauhari, M. N., dan Herawati, E. (2025). Energi Detour pada Graf Invers dari Grup Quaternion Diperumum. Jurnal Riset Mahasiswa Matematika, 4(3), 110-117",
+              "url": "https://ejournal.uin-malang.ac.id/index.php/jrmm/article/download/30060/pdf"
+            },
+            {
+              "title": "Ore, O. (1963). Hamilton connected graphs. Journal de Mathématiques Pures et Appliquées, Série 9 (entri indeks MaRDI)",
+              "url": "https://portal.mardi4nfdi.de/wiki/Publication:775674"
+            },
+            {
+              "title": "Yu, G.-D. dan Fan, Y.-Z. (2012). Spectral conditions for a graph to be Hamilton-connected. arXiv:1207.6447",
+              "url": "https://arxiv.org/abs/1207.6447"
+            },
+            {
+              "title": "Alfuraidan, M. R. dan Zakariya, Y. F. (2017). Inverse graphs associated with finite groups. Electronic Journal of Graph Theory and Applications, 5(1), 142-154",
+              "url": "https://doi.org/10.5614/ejgta.2017.5.1.14"
+            }
+          ]
         },
         {
           "id": "RB-70673-P03",
-          "title": "Graf invers grup dihedral dan banyaknya involusi",
-          "proposal": "Graf invers bergantung pada himpunan unsur yang bukan inversnya sendiri, sehingga grup dengan banyak involusi, seperti grup dihedral, menghasilkan graf yang jauh lebih jarang. Tentukan apakah graf invers $D_{2n}$ terhubung-Hamilton. Jika tidak, hitung matriks detour dan energinya, lalu identifikasi pasangan titik yang lintasan terpanjangnya lebih pendek dari $N - 1$.",
-          "importance": "Grup dihedral memberi kasus pertama ketika energi detour tidak lagi ditentukan oleh rumus sederhana. Perbandingan dengan $Q_{4n}$ menjelaskan peran involusi dalam struktur graf invers.",
-          "minimum_output": "Hasil terhubung-Hamilton atau contoh penyangkalnya untuk graf invers $D_{2n}$, matriks detour dan energi untuk beberapa $n$, serta dugaan rumus umum beserta buktinya sejauh dapat dicapai.",
+          "title": "Graf invers grup dihedral diperumum: dua komponen dan energi detour",
+          "proposal": "Graf invers $D_{2n}$ tidak jarang, tetapi padat dan tidak terhubung. Rotasi dan pencerminan tidak pernah bertetangga, karena hasil kali rotasi dan pencerminan selalu berupa pencerminan. Strukturnya dapat dinyatakan untuk semua grup dihedral diperumum $\\mathrm{Dih}(A)$ dengan $A$ abelian. Misalkan $T(A)$ himpunan unsur $A$ berorde paling banyak dua dan $t = |T(A)|$. Karena $A$ abelian, $T(A)$ merupakan subgrup. Untuk pencerminan $sa$ dan $sb$ berlaku $(sa)(sb) = a^{-1}b$, sehingga keduanya tidak bertetangga tepat ketika $a$ dan $b$ berada pada koset $T(A)$ yang sama. Akibatnya $\\Gamma_S(\\mathrm{Dih}(A))$ isomorfik dengan gabungan saling lepas $\\Gamma_S(A)$ dan graf multipartit lengkap $K_{t, \\dots, t}$ dengan $|A|/t$ bagian. Untuk $D_{2n}$, komponen pencerminan adalah $K_n$ bila $n$ ganjil dan $K_{2, \\dots, 2}$ dengan $n/2$ bagian bila $n$ genap. Matriks detour graf tak terhubung memerlukan konvensi. Usulan konvensinya adalah entri antarkomponen bernilai 0, sehingga energi detour sama dengan jumlah energi detour komponen. Konvensi ini perlu dinyatakan eksplisit dan dibandingkan dengan literatur. Graf multipartit lengkap dengan paling sedikit tiga bagian terhubung-Hamilton menurut syarat Ore, sehingga energinya $2(|A|-1)^2$. Dua bagian terjadi tepat ketika $A \\cong \\mathbb{Z}_4 \\times \\mathbb{Z}_2^k$. Graf $K_{t,t}$ tidak terhubung-Hamilton untuk $t \\ge 2$: detour antara dua titik pada bagian yang sama adalah $2t - 2$ dan antara dua bagian adalah $2t - 1$. Nilai eigennya $(2t-2)(t-1) + t(2t-1)$, $2 - 3t$, dan $-(2t-2)$ dengan multiplisitas $2t - 2$, sehingga energinya $8t^2 - 10t + 4$. Pemeriksaan komputasional mengonfirmasi isomorfisme untuk 14 grup abelian $A$ berorde paling banyak 24, rumus energi $K_{t,t}$ untuk $1 \\le t \\le 6$, serta energi $4(n-1)^2$ untuk $D_{2n}$ dengan $n = 5, 7, 8, 9, 10$. Kasus kecil berbeda: $D_8$ memberi $16 + 16 = 32$, $\\mathrm{Dih}(\\mathbb{Z}_2 \\times \\mathbb{Z}_4)$ memberi $92 + 92 = 184$, sedangkan $D_6$ dan $D_{12}$ memberi nilai tak bulat karena $\\Gamma_S(\\mathbb{Z}_3)$ dan $\\Gamma_S(\\mathbb{Z}_6)$ tidak terhubung-Hamilton. Buktikan isomorfisme, turunkan spektrum detour $K_{t,t}$, lalu tentukan energi detour $\\Gamma_S(D_{2n})$ untuk semua $n \\ge 3$.",
+          "importance": "Arah lama berangkat dari dugaan yang keliru bahwa graf invers $D_{2n}$ jarang. Struktur yang benar memisahkan masalah menjadi dua bagian yang dapat dikerjakan: graf invers grup abelian dan graf multipartit lengkap. Kasus $K_{t,t}$ memberi contoh konkret matriks detour yang tidak sama dengan $(N-1)(J-I)$, sehingga energi detour benar-benar membawa informasi.",
+          "minimum_output": "Bukti isomorfisme $\\Gamma_S(\\mathrm{Dih}(A)) \\cong \\Gamma_S(A) \\cup K_{t, \\dots, t}$, pernyataan konvensi detour untuk graf tak terhubung, spektrum detour $K_{t,t}$ beserta buktinya, rumus energi detour $\\Gamma_S(D_{2n})$ untuk semua $n \\ge 3$ (kasus $n = 3, 4, 6$ dihitung langsung), dan tabel verifikasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Ejima, O., Aremu, K. O., dan Audu, A. (2020). Energy of inverse graphs of dihedral and symmetric groups. Journal of the Egyptian Mathematical Society, 28, 43",
+              "url": "https://doi.org/10.1186/s42787-020-00101-8"
+            },
+            {
+              "title": "Alfuraidan, M. R. dan Zakariya, Y. F. (2017). Inverse graphs associated with finite groups. Electronic Journal of Graph Theory and Applications, 5(1), 142-154",
+              "url": "https://doi.org/10.5614/ejgta.2017.5.1.14"
+            },
+            {
+              "title": "Ore, O. (1963). Hamilton connected graphs. Journal de Mathématiques Pures et Appliquées, Série 9 (entri indeks MaRDI)",
+              "url": "https://portal.mardi4nfdi.de/wiki/Publication:775674"
+            }
+          ]
         },
         {
           "id": "RB-70673-P04",
-          "title": "Survei komputasional graf invers grup berorde kecil",
-          "proposal": "Bangun graf invers untuk semua grup berorde kecil yang dapat disusun dari tabel perkalian, misalnya berorde paling banyak 16. Untuk setiap graf, periksa keterhubungan, sifat terhubung-Hamilton, dan energi detour. Cari ciri grup, seperti banyak involusi atau eksponen, yang menentukan apakah energinya sama dengan $2(N-1)^2$.",
-          "importance": "Survei kecil seperti ini menghasilkan dugaan yang berdasar data sebelum pembuktian, dan dapat menemukan keluarga grup baru dengan energi detour yang menarik untuk diteliti.",
-          "minimum_output": "Program pembangkit graf invers dari tabel perkalian, tabel sifat untuk semua grup yang disurvei, dan dugaan tentang ciri grup yang menentukan energi detour.",
+          "title": "Apakah graf terhubung-Hamilton memaksimumkan energi detour?",
+          "proposal": "Rumus penelitian asal $2(N-1)^2$ adalah energi detour setiap graf terhubung-Hamilton berorde $N$. Dugaan yang diusulkan: untuk setiap graf terhubung berorde $N \\ge 2$ berlaku $E_{DD}(G) \\le 2(N-1)^2$, dengan kesamaan tepat ketika $G$ terhubung-Hamilton. Perhitungan eksak pada semua 994 graf terhubung berorde 3 sampai 7 mengonfirmasi dugaan ini, termasuk karakterisasi kesamaannya. Tidak ada contoh penyangkal pada 468 graf berorde 8 dan 9 (graf acak, graf lengkap yang dikurangi beberapa sisi, dan graf bipartit lengkap). Batas entri saja tidak cukup untuk membuktikannya. Sebagai contoh, komplemen graf Petersen memiliki energi ketetanggaan 20, lebih besar dari 18, sehingga matriks $9A$ dengan $A$ matriks ketetanggaannya berentri paling besar $N - 1 = 9$ tetapi berenergi $180 > 2 \\cdot 9^2$. Jadi struktur matriks detour harus dipakai. Langkah pertamanya sebagai berikut. Jika matriks detour hanya memiliki satu nilai eigen positif $\\lambda_1$, energinya sama dengan $2\\lambda_1$ karena jejak matriks nol. Batas Perron-Frobenius $\\lambda_1 \\le$ jumlah baris terbesar $\\le (N-1)^2$ lalu memberi dugaan beserta karakterisasi kesamaannya. Kasus ini mencakup pohon, karena matriks detour pohon sama dengan matriks jaraknya dan matriks jarak pohon memiliki tepat satu nilai eigen positif, serta mencakup $K_{t,t}$. Buktikan dugaan untuk kelas tersebut, lalu untuk kelas lain seperti graf unisiklik atau graf multipartit lengkap, dan kumpulkan data graf yang memiliki lebih dari satu nilai eigen detour positif.",
+          "importance": "Arah lama berupa survei yang kini tercakup oleh Arah 1 dan Arah 2. Pertanyaan pengganti ini menempatkan rumus penelitian asal dalam teori graf ekstrem: nilai $2(N-1)^2$ bukan sekadar hasil satu keluarga, tetapi diduga merupakan nilai maksimum energi detour atas semua graf berorde sama. Jika dugaan benar, energi detour menjadi ukuran seberapa jauh suatu graf dari sifat terhubung-Hamilton.",
+          "minimum_output": "Program penghitung matriks detour dan energinya, tabel verifikasi dugaan untuk semua graf terhubung berorde paling banyak 7, bukti dugaan untuk graf dengan tepat satu nilai eigen detour positif (termasuk pohon dan $K_{t,t}$), dan bukti atau contoh penyangkal untuk satu kelas graf tambahan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-71263",
