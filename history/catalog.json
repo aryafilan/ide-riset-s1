@@ -279,15 +279,21 @@
       "extensions": [
         {
           "id": "RB-86976-P01",
-          "title": "Seberapa penting pemilihan titik awal pada Multi-Start Nearest Neighbor?",
-          "proposal": "Coba semua titik awal pada ATSP sintetis dengan tingkat asimetri yang berbeda. Ukur panjang rute dan waktu komputasinya, dan gunakan solusi optimal eksak sebagai pembanding untuk kasus kecil.",
-          "importance": "Multi-Start Nearest Neighbor memperbaiki rute dengan mencoba banyak titik awal, tetapi biayanya ikut naik. Perlu diketahui seberapa besar manfaatnya dibandingkan biaya, dan bagaimana pengaruh asimetri jarak.",
-          "minimum_output": "Hasil untuk semua titik awal pada beberapa tingkat asimetri, perbandingan dengan solusi optimal untuk kasus kecil, dan rekomendasi kapan multi-start layak dipakai.",
+          "title": "Instans setara dan ketergantungan Multi-Start Nearest Neighbor pada penulisan matriks jarak",
+          "proposal": "Dua matriks jarak $D$ dan $D'$ disebut setara bila panjang setiap rute berubah dengan konstanta yang sama, sehingga rute optimumnya sama. Hasil yang sudah dikenal menyatakan bahwa hal ini terjadi tepat bila $D'_{ij} - D_{ij} = a_i + b_j$ untuk semua $i \\ne j$; untuk $3 \\le n \\le 7$ telah diperiksa secara komputasi bahwa ruang matriks dengan semua rute sama panjang berdimensi $2n - 1$, sama dengan dimensi ruang $a_i + b_j$. Nearest Neighbor memilih $\\min_j D_{ij}$ di dalam satu baris. Akibatnya, penambahan $a_i$ pada baris tidak mengubah rute yang dihasilkan, sedangkan penambahan $b_j$ pada kolom dapat mengubahnya. Contoh penyangkal terkecil yang ditemukan memakai $n = 4$: untuk baris $(0,6,3,6)$, $(4,0,3,7)$, $(5,2,0,5)$, $(4,8,1,0)$, Multi-Start Nearest Neighbor menghasilkan rute optimum sepanjang 13. Setelah kolom kedua ditambah 3, rute yang dihasilkan bernilai 16 pada matriks asal. Pertanyaannya adalah seberapa besar sebaran hasil Multi-Start Nearest Neighbor di dalam satu kelas setara, dan apakah ada wakil kelas yang selalu lebih baik. Wakil yang dibandingkan adalah matriks asal, matriks transpos (rute ditelusuri terbalik), matriks yang dikurangi minimum kolomnya, dan beberapa geseran kolom acak. Uji awal pada 300 ATSP acak dengan 8 titik memberi gambaran berikut. Geseran kolom mengubah hasil pada 242 susunan. Rata-rata selisih terhadap optimum turun dari 2.4% (Multi-Start Nearest Neighbor) menjadi 1.4% bila digabung dengan transpos, dan menjadi 0.1% bila ditambah 20 geseran kolom acak. Pengurangan minimum kolom saja lebih baik pada 79 susunan dan lebih buruk pada 83 susunan, sehingga belum ada wakil tunggal yang unggul.",
+          "importance": "Multi-start hanya memvariasikan titik awal. Padahal ada sumber variasi lain yang sama sekali tidak mengubah masalah, yaitu cara menuliskan matriks jarak. Arah ini mengganti pertanyaan empiris tentang titik awal dengan pertanyaan struktural: sifat apa yang tetap dan apa yang berubah dalam satu kelas setara. Kontribusinya berupa bukti sifat invarian dan contoh penyangkal, ditambah perbaikan murah yang tidak memerlukan algoritma baru.",
+          "minimum_output": "Uraian bukti karakterisasi kelas setara (setidaknya arah yang mudah beserta pemeriksaan dimensi untuk $n$ kecil), bukti invarian terhadap geseran baris, contoh penyangkal untuk geseran kolom, serta tabel selisih terhadap optimum eksak untuk keempat wakil pada ATSP sintetis dengan $n \\le 10$ dan pada data Kantor Pos.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Kabadi, S. N., dan Punnen, A. P. (2003). Weighted graphs with all Hamiltonian cycles of the same length. Discrete Mathematics, 271(1-3), 129-139",
+              "url": "https://doi.org/10.1016/S0012-365X(03)00041-4"
+            }
+          ]
         },
         {
           "id": "RB-86976-P02",
@@ -303,30 +309,36 @@
         },
         {
           "id": "RB-86976-P03",
-          "title": "Seberapa besar kesalahan jika asimetri diabaikan",
-          "proposal": "Definisikan indeks asimetri matriks jarak, misalnya $\\sum_{i<j} |d_{ij} - d_{ji}| / \\sum_{i<j} (d_{ij} + d_{ji})$. Untuk suatu rute $T$, selisih panjang $T$ dan kebalikannya sama dengan jumlah $d_{ij} - d_{ji}$ di sepanjang rute. Buktikan batas atas selisih itu dalam indeks asimetri, lalu bandingkan rute yang diperoleh jika matriks disimetrikan (dirata-rata) dengan rute dari model asimetris.",
-          "importance": "Banyak penelitian rute memakai jarak simetris meskipun jalan satu arah membuat jarak pergi dan pulang berbeda. Hasil ini menjawab kapan penyederhanaan itu aman, dengan dasar teorema sederhana dan pengujian pada data nyata.",
-          "minimum_output": "Indeks asimetri data Kantor Pos, bukti batas selisih rute dan kebalikannya, serta perbandingan panjang rute dari model simetris dan asimetris.",
+          "title": "Bagian asimetri yang benar-benar memengaruhi rute",
+          "proposal": "Tulis $D = S + K$ dengan bagian simetris $S = (D + D^{T})/2$ dan bagian antisimetris $K = (D - D^{T})/2$. Untuk setiap rute $T$ dan kebalikannya $T^{R}$ berlaku $L(T) = L_S(T) + L_K(T)$ dan $L(T^{R}) = L_S(T) - L_K(T)$. Bagian antisimetris diuraikan lagi menjadi $K = G + C$, dengan bagian gradien $G_{ij} = p_i - p_j$ dan $p_i = \\frac{1}{n}\\sum_j K_{ij}$. Uraian ini adalah dekomposisi Hodge pada graf lengkap, dan $p$ merupakan potensial kuadrat terkecil. Jumlah $G$ di sepanjang setiap rute bernilai nol, sehingga hanya bagian sirkulasi $C$ (setiap barisnya berjumlah nol) yang memengaruhi panjang rute. Selisih panjang rute dan kebalikannya sama dengan $2L_C(T)$. Teorema yang dibuktikan: misalkan $T^{*}$ rute optimum asimetris dan $T_S$ rute optimum model simetris $S$ yang ditelusuri pada arah yang lebih pendek. Maka $L(T_S) - L(T^{*}) \\le -L_C(T^{*}) \\le n \\max_{i,j} |C_{ij}|$. Buktinya pendek: $L(T_S) \\le L_S(T_S) \\le L_S(T^{*}) = L(T^{*}) - L_C(T^{*})$, dan $L_C(T^{*}) \\le 0$ karena $T^{*}$ tidak lebih panjang daripada kebalikannya. Khususnya, bila $C = 0$, yang setara dengan $K_{ij} + K_{jk} + K_{ki} = 0$ untuk setiap tiga titik, model simetris memberi rute optimum yang tepat. Asimetri akibat beda ketinggian (tanjakan saat pergi, turunan saat pulang) bertipe gradien. Asimetri akibat jalan satu arah umumnya memuat sirkulasi. Indeks asimetri pada versi sebelumnya diganti dengan porsi sirkulasi $\\lVert C \\rVert / \\lVert K \\rVert$, lalu dihitung untuk data Kantor Pos. Uji awal pada 400 susunan acak dengan 4 sampai 8 titik: batas tidak pernah dilanggar. Pada 100 susunan bertipe gradien selisihnya selalu nol. Pada 300 susunan lainnya model simetris kalah pada 68 susunan, dengan selisih mencapai 83% dari batas $-L_C(T^{*})$.",
+          "importance": "Keputusan untuk memakai jarak simetris tidak ditentukan oleh besarnya asimetri, melainkan oleh bagian sirkulasinya. Matriks yang sangat asimetris tetap aman disimetrikan bila asimetrinya bertipe gradien, sedangkan asimetri kecil yang bersirkulasi dapat mengubah rute. Arah ini memberi teorema dengan bukti pendek, tafsiran fisik yang jelas, dan uji langsung pada data nyata.",
+          "minimum_output": "Bukti dekomposisi $D = S + G + C$ dan teorema batas, contoh dengan asimetri besar tetapi selisih nol, porsi sirkulasi data Kantor Pos, serta perbandingan panjang rute dari model simetris dan asimetris beserta batasnya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Jiang, X., Lim, L.-H., Yao, Y., dan Ye, Y. (2011). Statistical ranking and combinatorial Hodge theory. Mathematical Programming, 127, 203-244",
+              "url": "https://doi.org/10.1007/s10107-010-0419-x"
+            }
+          ]
         },
         {
           "id": "RB-86976-P04",
           "title": "Perbaikan lokal yang tidak membalik arah rute",
-          "proposal": "Gerakan 2-opt membalik satu ruas rute, sehingga pada ATSP biaya ruas yang dibalik ikut berubah dan perhitungan selisihnya tidak lagi sederhana. Turunkan rumus perubahan biaya 2-opt pada kasus asimetris, lalu bandingkan dengan gerakan yang mempertahankan arah, seperti or-opt dan 3-opt tanpa pembalikan. Terapkan sebagai perbaikan setelah Multi-Start Nearest Neighbor.",
+          "proposal": "Gerakan 2-opt membalik satu ruas rute, sehingga pada ATSP biaya ruas yang dibalik ikut berubah. Misalkan sisi $(a,b)$ dan $(c,d)$ dilepas dan ruas dari $b$ sampai $c$ dibalik. Perubahan panjangnya adalah $\\Delta = D_{ac} + D_{bd} - D_{ab} - D_{cd} + (B - F)$, dengan $F$ panjang ruas pada arah lama dan $B$ panjangnya pada arah terbalik; rumus ini telah diperiksa pada 2000 gerakan acak. Dengan jumlah prefiks panjang maju dan mundur, $\\Delta$ dihitung dalam waktu konstan. Bandingkan 2-opt asimetris dengan gerakan yang mempertahankan arah, seperti or-opt dan 3-opt tanpa pembalikan (menukar dua ruas berurutan). Terapkan semuanya sebagai perbaikan setelah Multi-Start Nearest Neighbor. Suku $B - F$ sama dengan $-2L_K$ pada ruas itu, sehingga terhubung dengan uraian $K = G + C$ pada Arah 3.",
           "importance": "Multi-Start Nearest Neighbor hanya membangun rute tanpa memperbaikinya. Menambahkan perbaikan lokal yang sesuai dengan sifat asimetris merupakan langkah alami, dan penurunan rumus biaya gerakan memberi isi matematis yang jelas.",
           "minimum_output": "Rumus perubahan biaya untuk setiap jenis gerakan, implementasinya, dan tabel panjang rute sebelum dan sesudah perbaikan untuk setiap jenis gerakan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-85388",
