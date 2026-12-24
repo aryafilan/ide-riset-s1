@@ -2225,54 +2225,78 @@
       "extensions": [
         {
           "id": "RB-52584-P01",
-          "title": "Bagaimana komunitas kata kunci indeks topologi berubah dari waktu ke waktu?",
-          "proposal": "Ambil data dari sumber bibliografi terbuka dengan kueri yang dicatat jelas, lalu bentuk dua atau tiga jaringan berdasarkan periode terbit. Uji kestabilan centrality dan komunitas terhadap ambang ko-okurensi dan cara menyeragamkan istilah.",
-          "importance": "Penelitian asal hanya melihat satu potret jaringan. Membagi data menurut periode memperlihatkan bagaimana topik penelitian indeks topologi bergeser.",
-          "minimum_output": "Dua atau tiga jaringan kata kunci per periode, perbandingan centrality dan komunitasnya, serta uji kestabilan terhadap ambang dan normalisasi istilah.",
+          "title": "Komunitas kata kunci lintas periode dan batas resolusi modularity",
+          "proposal": "Bentuk dua atau tiga jaringan kata kunci menurut periode terbit, dengan kueri dan aturan penyeragaman istilah yang dicatat jelas. Perbandingan komunitas antarperiode tidak dapat dibaca langsung, karena banyak sisi $m$ setiap jaringan berbeda dan modularity memiliki batas resolusi yang bergantung pada $m$. Lemma pertama memperlihatkan hal ini secara eksak. Tinjau cincin $n$ klik $K_r$ yang setiap klik terhubung ke klik berikutnya oleh satu sisi, dan tulis $C = \\binom{r}{2}$ sehingga $m = n(C+1)$. Dengan parameter resolusi $\\gamma$, pembagian menjadi klik tunggal memberi $Q_1 = \\frac{C}{C+1} - \\frac{\\gamma}{n}$, sedangkan penggabungan klik berpasangan memberi $Q_2 = \\frac{2C+1}{2(C+1)} - \\frac{2\\gamma}{n}$. Akibatnya $Q_2 > Q_1$ jika dan hanya jika $n > 2\\gamma(C+1)$, yaitu $C + 1 < \\sqrt{m/(2\\gamma)}$. Untuk $m = 5.109$ dan $\\gamma = 1$, batas itu sekitar 50.5 sisi, sehingga dalam model ini kelompok sepuluh kata kunci yang saling terkait ($C + 1 = 46$) sudah tergabung dengan tetangganya. Pertanyaan utamanya: perubahan komunitas antarperiode mana yang tetap muncul untuk beberapa nilai $\\gamma$, dan mana yang hanya akibat perbedaan $m$. Turunkan juga versi berbobot dengan $m$ diganti total bobot, lalu periksa rumusnya secara numerik.",
+          "importance": "Penelitian asal hanya melihat satu potret jaringan. Membagi data menurut periode memperlihatkan pergeseran topik, tetapi tanpa memperhitungkan batas resolusi, topik kecil dapat tampak muncul pada periode sepi dan lenyap pada jaringan gabungan hanya karena $m$ bertambah. Lemma cincin klik memberi kontribusi matematis yang dapat dibuktikan dengan aljabar sederhana dan langsung menjadi aturan tafsir bagi perbandingan antarperiode.",
+          "minimum_output": "Bukti lemma cincin klik untuk sembarang $\\gamma$ beserta versi berbobotnya, tabel $m$ dan batas $\\sqrt{m/(2\\gamma)}$ untuk setiap periode, komunitas setiap periode untuk sedikitnya tiga nilai $\\gamma$, dan ukuran kemiripan komunitas antarperiode (misalnya adjusted Rand index) yang membedakan pergeseran topik dari artefak resolusi.",
+          "references": [
+            {
+              "title": "Fortunato, S., & Barthélemy, M. (2007). Resolution limit in community detection. Proceedings of the National Academy of Sciences, 104(1), 36-41.",
+              "url": "https://doi.org/10.1073/pnas.0605965104"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-52584-P02",
-          "title": "Normalisasi kookurensi: sentral karena penting atau karena sering",
-          "proposal": "Kata kunci yang sangat sering muncul otomatis memiliki banyak tetangga. Normalisasi bobot kookurensi dengan kekuatan asosiasi $c_{ij} / (c_i c_j)$, cosinus, atau indeks Jaccard, lalu hitung ulang centrality dan modularity. Periksa apakah Wiener index tetap paling sentral setelah normalisasi.",
-          "importance": "Jika peringkat berubah, kesimpulan penelitian asal sebagian mencerminkan frekuensi, bukan posisi struktural. Normalisasi adalah langkah baku dalam bibliometrika yang mengubah cara membaca jaringan kata kunci.",
-          "minimum_output": "Definisi ketiga normalisasi, tabel peringkat centrality sebelum dan sesudah normalisasi, dan perbandingan komunitas yang terbentuk.",
+          "title": "Sentral karena penting atau karena sering: kekuatan titik dan association strength",
+          "proposal": "Jaringan kookurensi adalah gabungan klik: setiap artikel $a$ menyumbang satu klik pada kata kuncinya, dan bobot $w_{ij}$ menghitung banyak artikel yang memuat $i$ dan $j$. Lemma pertama: kekuatan titik memenuhi $s_i = \\sum_{a \\ni i} (|a| - 1)$. Bila setiap artikel memuat tepat $k$ kata kunci, berlaku $s_i = (k-1) f_i$ dengan $f_i$ frekuensi kata kunci, sehingga peringkat degree centrality berbobot sama persis dengan peringkat frekuensi. Lemma kedua menghubungkan modularity dengan association strength $a_{ij} = 2W w_{ij}/(s_i s_j)$, dengan $W$ total bobot: berlaku $w_{ij} - \\frac{s_i s_j}{2W} = \\frac{s_i s_j}{2W}(a_{ij} - 1)$, sehingga $Q = \\frac{1}{2W} \\sum_{i,j} \\frac{s_i s_j}{2W}(a_{ij} - 1)\\,\\delta(c_i, c_j)$. Dengan demikian modularity pada jaringan mentah sudah mengukur kelebihan association strength di dalam komunitas, sedangkan degree centrality tidak menormalkan frekuensi sama sekali. Hitung ulang centrality setelah normalisasi association strength, cosinus, dan Jaccard, lalu periksa apakah Wiener index tetap paling sentral dan apakah komunitas berubah.",
+          "importance": "Lemma ini menjelaskan bagian mana dari kesimpulan penelitian asal yang hanya mencerminkan frekuensi: peringkat degree hampir ditentukan oleh frekuensi dan panjang daftar kata kunci, sedangkan komunitas modularity sudah memuat koreksi frekuensi. Kontribusinya berupa dua identitas yang dapat dibuktikan langsung dan diuji pada data, bukan sekadar mengganti ukuran.",
+          "minimum_output": "Bukti kedua lemma, perbandingan frekuensi dan kekuatan titik pada data asli (termasuk rata-rata $|a| - 1$ per kata kunci), tabel peringkat centrality sebelum dan sesudah ketiga normalisasi, dan perbandingan komunitas. Kedua identitas sudah diperiksa secara numerik pada 200 jaringan gabungan klik acak.",
+          "references": [
+            {
+              "title": "van Eck, N. J., & Waltman, L. (2009). How to normalize cooccurrence data? An analysis of some well-known similarity measures. Journal of the American Society for Information Science and Technology, 60(8), 1635-1651.",
+              "url": "https://doi.org/10.1002/asi.21075"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-52584-P03",
           "title": "Tulang punggung jaringan dengan filter disparitas",
-          "proposal": "Jaringan dengan 225 titik dan $5.109$ sisi sangat padat, sehingga banyak sisi hanya mencerminkan kebetulan. Terapkan filter disparitas, yang mempertahankan sisi yang bobotnya signifikan secara statistik dibandingkan pembagian bobot acak di setiap titik. Bandingkan centrality dan komunitas pada tulang punggung dengan jaringan lengkap untuk beberapa tingkat signifikansi.",
-          "importance": "Ukuran centrality pada jaringan yang hampir lengkap kurang membedakan titik. Tulang punggung jaringan menonjolkan hubungan yang bermakna dan menghasilkan peta topik yang lebih mudah ditafsirkan.",
-          "minimum_output": "Penjelasan matematis filter disparitas, banyak sisi yang tersisa untuk beberapa tingkat signifikansi, serta centrality dan komunitas pada tulang punggung.",
+          "proposal": "Jaringan penelitian asal memiliki 225 titik dan 5.109 sisi, dengan kepadatan sekitar 0.20 dan rata-rata derajat sekitar 45. Filter disparitas menguji setiap sisi di setiap ujungnya. Untuk titik $i$ berderajat $k$ dan bobot ternormalisasi $p_{ij} = w_{ij}/s_i$, nilai uji adalah $\\alpha_{ij} = (1 - p_{ij})^{k-1}$, dan sisi dipertahankan bila $\\alpha_{ij} < \\alpha$ di sedikitnya satu ujung. Lemma pertama: sisi lolos uji di $i$ jika dan hanya jika $p_{ij} > 1 - \\alpha^{1/(k-1)}$, sehingga titik $i$ meloloskan kurang dari $1/(1 - \\alpha^{1/(k-1)})$ sisi melalui ujinya sendiri, sedikit di atas $(k-1)/\\ln(1/\\alpha)$. Untuk $k = 45$ dan $\\alpha = 0.05$, titik itu meloloskan paling banyak 15 sisi melalui ujinya sendiri. Lemma kedua: karena $(1 - 1/k)^{k-1} > 1/e$, titik dengan bobot seragam tidak meloloskan satu sisi pun untuk $\\alpha < 1/e$, berapa pun derajatnya. Kata kunci yang hanya muncul pada satu artikel memiliki bobot seragam, sehingga sisinya bertahan hanya bila lolos uji di ujung lain. Tentukan banyak sisi dan titik yang tersisa sebagai fungsi $\\alpha$, lalu bandingkan centrality dan komunitas tulang punggung dengan jaringan lengkap.",
+          "importance": "Pada jaringan dengan rata-rata derajat 45, ukuran centrality kurang membedakan titik dan banyak sisi hanya mencerminkan kebetulan. Kedua lemma menjelaskan apa yang sebenarnya dibuang filter: sisi pada titik yang bobotnya merata, termasuk semua kata kunci langka. Hal ini mengubah filter dari prosedur kotak hitam menjadi alat yang perilakunya dapat diramalkan dan dibuktikan.",
+          "minimum_output": "Penurunan $\\alpha_{ij}$ dari model nol pembagian bobot acak, bukti kedua lemma, tabel banyak sisi dan titik yang tersisa untuk beberapa nilai $\\alpha$ dibandingkan dengan batas lemma pertama, serta centrality dan komunitas tulang punggung. Batas dan lemma bobot seragam sudah diperiksa secara numerik untuk $2 \\le k \\le 2000$.",
+          "references": [
+            {
+              "title": "Serrano, M. Á., Boguñá, M., & Vespignani, A. (2009). Extracting the multiscale backbone of complex weighted networks. Proceedings of the National Academy of Sciences, 106(16), 6483-6488.",
+              "url": "https://doi.org/10.1073/pnas.0808904106"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-52584-P04",
           "title": "Meramalkan pasangan kata kunci yang akan muncul",
-          "proposal": "Gunakan data hingga tahun tertentu untuk meramalkan pasangan kata kunci yang belum pernah muncul bersama tetapi akan muncul pada tahun-tahun berikutnya. Bandingkan skor prediksi tautan seperti tetangga bersama, Jaccard, Adamic-Adar, dan alokasi sumber daya dengan ukuran AUC dan presisi pada $k$ teratas.",
-          "importance": "Analisis penelitian asal menggambarkan keadaan saat ini. Prediksi tautan mengubahnya menjadi alat untuk menemukan kombinasi topik yang menjanjikan, yang juga berguna bagi pembimbing untuk merancang topik penelitian indeks topologi.",
-          "minimum_output": "Pembagian data latih dan uji menurut tahun, nilai AUC dan presisi pada $k$ teratas untuk setiap skor, serta daftar pasangan kata kunci dengan skor tertinggi.",
+          "proposal": "Gunakan data hingga tahun tertentu untuk meramalkan pasangan kata kunci yang belum pernah muncul bersama tetapi muncul pada tahun-tahun berikutnya. Bandingkan skor tetangga bersama (CN), Jaccard, Adamic-Adar (AA), dan alokasi sumber daya (RA) dengan AUC, yaitu peluang pasangan yang benar-benar muncul memperoleh skor lebih tinggi daripada pasangan yang tidak muncul (seri dihitung setengah), serta presisi pada $k$ teratas. Kontribusi matematisnya adalah menjelaskan kapan skor-skor itu berbeda. Lemma pertama: pada graf $d$-reguler berlaku $\\mathrm{RA} = \\mathrm{CN}/d$, $\\mathrm{AA} = \\mathrm{CN}/\\ln d$, dan $J = \\mathrm{CN}/(2d - \\mathrm{CN})$, sehingga keempat skor memberi urutan pasangan dan AUC yang sama. Perbedaan AUC karena itu hanya berasal dari keragaman derajat. Lemma kedua: setiap tetangga bersama berderajat sedikitnya 2, sehingga $\\mathrm{RA} < \\mathrm{AA} \\le \\mathrm{CN}/\\ln 2$. Contoh penyangkal terkecil bagi kesamaan urutan CN dan RA berorde 7: segitiga pada titik 0, 1, 2; titik 3 dan 4 bertetangga dengan 1 dan 2; titik 5 bertetangga dengan 2 dan 6. Pasangan $(0,3)$ memiliki CN 2 dan RA $1/4 + 1/5 = 0.45$, sedangkan pasangan $(2,6)$ memiliki CN 1 dan RA $1/2$. Tambahkan skor perkalian kekuatan $s_i s_j$ sebagai pembanding yang murni mencerminkan frekuensi (lihat Arah 2).",
+          "importance": "Analisis penelitian asal menggambarkan keadaan saat ini. Prediksi tautan mengubahnya menjadi alat untuk menemukan kombinasi topik yang menjanjikan. Kedua lemma memberi penjelasan matematis mengapa suatu skor unggul: keunggulan RA atau AA atas CN hanya mungkin bila derajat kata kunci beragam, dan besar keunggulan itu dapat dikaitkan dengan ukuran keragaman derajat.",
+          "minimum_output": "Pembagian data latih dan uji menurut tahun, bukti kedua lemma, nilai AUC dan presisi pada $k$ teratas untuk setiap skor termasuk pembanding $s_i s_j$, serta daftar pasangan kata kunci dengan skor tertinggi. Lemma pertama sudah diperiksa pada 33 graf reguler, lemma kedua pada 100 graf acak, dan contoh penyangkal ditemukan dengan menelusuri semua graf terhubung berorde paling banyak 7.",
+          "references": [
+            {
+              "title": "Zhou, T., Lü, L., & Zhang, Y.-C. (2009). Predicting missing links via local information. The European Physical Journal B, 71(4), 623-630.",
+              "url": "https://doi.org/10.1140/epjb/e2009-00335-8"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-58048",
