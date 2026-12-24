@@ -1847,54 +1847,66 @@
       "extensions": [
         {
           "id": "RB-70760-P01",
-          "title": "Bagaimana panjang jendela waktu memengaruhi centrality jaringan temporal?",
-          "proposal": "Bentuk jaringan temporal dari data umpan yang tersedia publik atau dari simulasi. Ubah hanya panjang jendela waktunya, lalu ukur seberapa stabil peringkat centrality dan seberapa sering pemain yang menonjol berganti.",
-          "importance": "Penelitian asal menunjukkan metode statis dan dinamis memberi pemain kunci yang berbeda. Panjang jendela waktu adalah pilihan penting pada metode dinamis yang belum diuji.",
-          "minimum_output": "Peringkat centrality untuk beberapa panjang jendela waktu, ukuran kestabilannya, dan interpretasi pergantian pemain yang menonjol.",
+          "title": "Centrality yang tidak bergantung pada panjang jendela waktu",
+          "proposal": "Pada metode dinamis, pertandingan dibagi menjadi jendela waktu $W_1, \\dots, W_K$ yang saling lepas, centrality dihitung pada setiap jendela, lalu dirata-ratakan. Langkah pertama adalah lemma aditivitas. Banyak umpan yang diberikan dan diterima pemain $v$ (kekuatan, strength) pada jaringan statis sama dengan jumlah kekuatannya pada semua jendela, $s(v) = \\sum_{k=1}^{K} s_k(v)$. Akibatnya, peringkat menurut kekuatan rata-rata identik dengan peringkat statis untuk setiap pembagian jendela, asalkan pembagi normalisasinya sama untuk semua jendela. Sifat ini hilang bila setiap jendela dinormalisasi dengan banyak umpan pada jendela itu, dan juga hilang untuk derajat tanpa bobot (banyak rekan berbeda). Betweenness tidak aditif. Contoh penyangkal kecil memuat empat umpan: jendela 1 berisi $B \\to C$ dan $C \\to B$, jendela 2 berisi $A \\to C$ dan $B \\to A$. Pada jaringan statis, betweenness $A$ bernilai 0 karena umpan $B \\to C$ langsung tersedia, sedangkan $B$ bernilai 1 karena menjadi perantara $C \\to B \\to A$. Pada metode dinamis, $A$ menjadi perantara $B \\to A \\to C$ di jendela 2, sehingga rata-ratanya 0.5, sedangkan $B$ bernilai 0. Urutan $A$ dan $B$ terbalik. Pertanyaan utamanya: centrality mana yang aditif atau setidaknya mempertahankan urutan, dan seberapa jauh centrality lain (betweenness, closeness, PageRank) berubah ketika panjang jendela diubah dari satu menit sampai seluruh pertandingan.",
+          "importance": "Penelitian asal menemukan pemain kunci yang berbeda antara metode statis dan dinamis, tetapi tidak menjelaskan sumber perbedaannya. Lemma aditivitas memisahkan perbedaan yang mustahil terjadi (kekuatan dengan normalisasi tetap) dari perbedaan yang memang lahir dari urutan waktu umpan (betweenness dan closeness). Contoh penyangkal di atas memperlihatkan mekanismenya: jaringan statis menggabungkan umpan dari waktu yang berbeda menjadi lintasan yang tidak pernah terjadi. Hasilnya berupa pedoman memilih panjang jendela dan centrality, bukan sekadar satu tabel peringkat.",
+          "minimum_output": "Bukti lemma aditivitas beserta syarat normalisasinya, contoh penyangkal kecil untuk derajat tanpa bobot dan betweenness, serta kurva korelasi Kendall antara peringkat dinamis dan statis terhadap panjang jendela pada data umpan publik minimal satu pertandingan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Holme, P. & Saramäki, J. (2012). Temporal networks. Physics Reports, 519, 97–125",
+              "url": "https://doi.org/10.1016/j.physrep.2012.03.001"
+            }
+          ]
         },
         {
           "id": "RB-70760-P02",
           "title": "Pemain kunci atau efek banyak umpan: pembanding jaringan acak",
-          "proposal": "Centrality yang tinggi dapat terjadi hanya karena pemain tersebut sering menerima dan memberi umpan. Bangkitkan jaringan acak yang mempertahankan banyak umpan keluar dan masuk setiap pemain (model konfigurasi berarah), hitung centrality pada jaringan acak tersebut, lalu nyatakan centrality pengamatan sebagai skor-$z$. Bandingkan pemain kunci menurut nilai mentah dan menurut skor-$z$.",
-          "importance": "Tanpa pembanding acak, centrality hanya mengulang statistik banyak umpan. Skor-$z$ menunjukkan pemain yang posisinya dalam jaringan benar-benar istimewa, sehingga kesimpulan tentang pemain kunci menjadi lebih kuat.",
-          "minimum_output": "Prosedur pembangkitan jaringan acak, skor-$z$ setiap pemain untuk beberapa ukuran centrality, dan perbandingan peringkat dengan nilai mentah.",
+          "proposal": "Centrality yang tinggi dapat terjadi hanya karena pemain tersebut sering memberi dan menerima umpan. Bangkitkan jaringan pembanding yang mempertahankan banyak umpan keluar dan masuk setiap pemain, misalnya dengan menukar ujung dua umpan secara acak berulang kali dan menolak pertukaran yang menghasilkan umpan ke diri sendiri. Nyatakan centrality pengamatan sebagai skor-$z$ terhadap jaringan pembanding itu. Dua fakta matematis membatasi tafsirannya. Pertama, kekuatan setiap pemain tetap pada semua jaringan pembanding, sehingga variansnya nol dan skor-$z$ kekuatan tidak terdefinisi. Kedua, bila umpan ke diri sendiri diizinkan, matriks harapan banyak umpan adalah $E_{ij} = s^{\\text{out}}_i s^{\\text{in}}_j / S$ dengan $S$ jumlah seluruh umpan. Setiap baris matriks peluang transisinya sama dengan $s^{\\text{in}}/S$, sehingga PageRank dengan faktor redaman $\\alpha$ bernilai tepat $\\pi_j = \\alpha s^{\\text{in}}_j / S + (1 - \\alpha)/n$. Dengan demikian, pada jaringan harapan, PageRank hanya mengulang peringkat banyak umpan diterima. Pertanyaannya adalah seberapa jauh larangan umpan ke diri sendiri menggeser kesimpulan ini, dan pemain mana yang PageRank atau betweenness-nya menyimpang secara bermakna dari jaringan pembanding.",
+          "importance": "Tanpa pembanding, centrality dapat hanya mengulang statistik banyak umpan. Rumus PageRank pada jaringan harapan memberi garis dasar yang eksak: setiap selisih dari peringkat banyak umpan diterima berasal dari struktur siapa mengumpan kepada siapa, bukan dari volume umpan. Fakta varians nol mencegah kesalahan umum, yaitu melaporkan skor-$z$ untuk ukuran yang dipertahankan oleh model pembanding.",
+          "minimum_output": "Bukti rumus PageRank pada matriks harapan, prosedur pertukaran umpan yang terdokumentasi, skor-$z$ PageRank dan betweenness setiap pemain, serta perbandingan peringkat dengan nilai mentah dan dengan banyak umpan diterima.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-70760-P03",
           "title": "Peluang umpan berakhir menjadi tembakan: model rantai Markov",
-          "proposal": "Modelkan penguasaan bola sebagai rantai Markov: keadaan transien adalah pemain, dan keadaan serap adalah tembakan dan kehilangan bola. Peluang transisi diperkirakan dari data umpan. Hitung matriks fundamental $N = (I - Q)^{-1}$ dan peluang serap ke tembakan dari setiap pemain, lalu bandingkan peringkat pemain menurut ukuran ini dengan centrality statis dan dinamis.",
-          "importance": "Centrality mengukur posisi dalam jaringan umpan, sedangkan pelatih peduli pada sumbangan terhadap peluang mencetak gol. Rantai Markov serap adalah alat matematis yang tepat untuk pertanyaan itu dan memberi ukuran baru yang mudah ditafsirkan.",
-          "minimum_output": "Matriks transisi dari data, matriks fundamental dan peluang serap ke tembakan untuk setiap pemain, serta perbandingan peringkat dengan centrality.",
+          "proposal": "Modelkan penguasaan bola sebagai rantai Markov serap: keadaan transien adalah pemain, sedangkan keadaan serap adalah tembakan dan kehilangan bola. Peluang transisi diperkirakan dari data umpan. Hitung matriks fundamental $N = (I - Q)^{-1}$ dan peluang serap ke tembakan $b = N r$, dengan $r_i$ peluang pemain $i$ langsung menembak. Vektor $b$ memenuhi $b_i = r_i + \\sum_j Q_{ij} b_j$. Dari persamaan ini diperoleh batas dua sisi: bila $\\ell_i$ adalah peluang pemain $i$ langsung kehilangan bola, maka setiap $b_i$ terletak di antara nilai terkecil dan terbesar dari $r_j/(r_j + \\ell_j)$ atas pemain dengan $r_j + \\ell_j > 0$. Buktinya memakai prinsip maksimum: pada pemain dengan $b$ terbesar berlaku $b_{\\max} \\le r_i + (1 - r_i - \\ell_i) b_{\\max}$. Bandingkan peringkat pemain menurut $b$ dengan centrality statis dan dinamis, lalu selidiki kapan pemain dengan $b$ terbesar bukan pemain dengan rasio tembakan langsung terbesar.",
+          "importance": "Centrality mengukur posisi dalam jaringan umpan, sedangkan pelatih peduli pada sumbangan terhadap peluang mencetak gol. Rantai Markov serap menjawab pertanyaan itu dengan ukuran yang mudah ditafsirkan. Batas dua sisi memberi pemeriksaan kewajaran hasil dan menunjukkan bahwa umpan hanya meratakan peluang tembakan di antara pemain, tidak pernah melampaui rasio tembakan langsung terbaik.",
+          "minimum_output": "Matriks transisi dari data, matriks fundamental dan peluang serap ke tembakan setiap pemain, bukti batas dua sisi beserta syarat rantai serap, dan perbandingan peringkat dengan centrality.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-70760-P04",
-          "title": "Bobot umpan dan cara mengubahnya menjadi jarak",
-          "proposal": "Betweenness dan closeness memerlukan jarak, sehingga banyak umpan $w$ harus diubah menjadi jarak, misalnya $1/w$, $-\\ln(w/W)$, atau $\\max w - w$. Hitung centrality dengan setiap transformasi, ukur perubahan peringkat pemain, dan buktikan transformasi mana yang mempertahankan urutan lintasan terpendek untuk jenis graf tertentu.",
-          "importance": "Pilihan transformasi jarang dilaporkan padahal dapat mengubah siapa pemain kunci. Arah ini mengungkap sumber ketidakpastian dalam analisis jaringan berbobot dan memberi pedoman pelaporan yang lebih jujur.",
-          "minimum_output": "Tabel centrality pemain untuk setiap transformasi, ukuran perubahan peringkat, dan hasil matematis tentang transformasi yang mempertahankan lintasan terpendek.",
+          "title": "Lintasan terpendek yang tidak bergantung pada cara mengubah bobot umpan menjadi jarak",
+          "proposal": "Betweenness dan closeness memerlukan jarak, sehingga banyak umpan $w$ harus diubah menjadi jarak $f(w)$ dengan $f$ positif dan turun, misalnya $1/w$, $-\\ln(w/W)$ dengan $W$ lebih besar dari semua bobot, atau $W + 1 - w$. Pilihan $f$ dapat mengubah lintasan terpendek. Contohnya, umpan langsung $u \\to v$ sebanyak 2 kali dibandingkan dengan lintasan $u \\to x \\to v$ yang setiap umpannya terjadi 5 kali. Dengan $1/w$, panjangnya 0.5 dan 0.4, sehingga lintasan lewat $x$ lebih pendek. Dengan $11 - w$, panjangnya 9 dan 12, sehingga umpan langsung lebih pendek. Arah ini membuktikan kriteria dominasi: lintasan $P$ tidak lebih panjang daripada lintasan $Q$ untuk setiap $f$ positif dan turun jika dan hanya jika $|P| \\le |Q|$ dan, untuk setiap ambang $t$, banyak sisi $P$ berbobot kurang dari $t$ tidak melebihi banyak sisi $Q$ berbobot kurang dari $t$. Arah perlu dibuktikan dengan fungsi tangga $f(w) = \\varepsilon + [w < t]$, sedangkan arah cukup dengan menulis $f$ sebagai gabungan fungsi tangga. Akibatnya, lintasan terpendek antara dua pemain tidak bergantung pada $f$ jika dan hanya jika ia mendominasi semua lintasan lain; pada pohon, betweenness tidak bergantung pada $f$ sama sekali. Hitung proporsi pasangan pemain yang lintasan terpendeknya terdominasi pada data umpan nyata, lalu bandingkan dengan perubahan peringkat betweenness antartransformasi.",
+          "importance": "Pilihan transformasi jarang dilaporkan padahal dapat mengubah siapa pemain kunci. Kriteria dominasi memberi jawaban matematis yang tegas: bagian peringkat yang aman untuk semua transformasi dapat dipisahkan dari bagian yang bergantung pada pilihan peneliti. Hasil ini berlaku untuk setiap jaringan berbobot, tidak hanya sepak bola.",
+          "minimum_output": "Bukti kriteria dominasi beserta contoh penyangkal untuk transformasi yang tidak positif, proporsi pasangan pemain yang terdominasi pada minimal satu pertandingan, dan tabel peringkat betweenness untuk tiga transformasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Opsahl, T., Agneessens, F. & Skvoretz, J. (2010). Node centrality in weighted networks: Generalizing degree and shortest paths. Social Networks, 32(3), 245–251",
+              "url": "https://doi.org/10.1016/j.socnet.2010.03.006"
+            }
+          ]
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-69895",
