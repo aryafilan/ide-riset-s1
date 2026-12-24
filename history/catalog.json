@@ -3118,27 +3118,47 @@
       "extensions": [
         {
           "id": "RB-38676-P01",
-          "title": "Indeks eksentrisitas Zagreb pada graf total $\\mathbb{Z}_{pq}$",
-          "proposal": "Tentukan eksentrisitas setiap titik graf total $\\mathbb{Z}_{pq}$ (dua prima berbeda) dengan memeriksa jaraknya ke semua titik lain, lalu turunkan indeks dan koindeks eksentrisitas Zagreb. Cocokkan dengan perhitungan komputasi.",
-          "importance": "Pada $\\mathbb{Z}_{2p}$ hampir semua titik memiliki eksentrisitas yang sama. Pada $\\mathbb{Z}_{pq}$ polanya dapat lebih beragam, sehingga indeks berbasis eksentrisitas lebih informatif.",
-          "minimum_output": "Tabel eksentrisitas, rumus indeks dan koindeks beserta bukti, dan verifikasi komputasi untuk beberapa pasangan prima.",
+          "title": "Eksentrisitas pada subgraf pembagi nol dan subgraf unit graf total ring hingga",
+          "proposal": "Arah lama mengharapkan eksentrisitas yang beragam pada graf total $\\mathbb{Z}_{pq}$. Harapan itu keliru: graf total $\\mathbb{Z}_{pq}$ berdiameter dua tanpa titik universal, sehingga semua eksentrisitasnya bernilai dua (lihat Arah 2). Keragaman baru muncul pada dua subgraf terinduksi yang dikenalkan Anderson dan Badawi, yaitu subgraf pembagi nol $Z(\\Gamma(R))$ dan subgraf unit $Reg(\\Gamma(R))$. Arah ini mengkaji ring komutatif hingga $R \\cong R_1 \\times \\cdots \\times R_k$ dengan $k \\ge 2$, setiap $R_i$ ring lokal berlapangan residu berorde $q_i$ dan ideal maksimal berorde $m_i$. Teorema pertama: di $Z(\\Gamma(R))$, titik $x$ berkesentrisitas satu tepat ketika $x$ nilpoten, dan titik lain berkesentrisitas dua. Bukti syarat perlu bersifat konstruktif: bila $x$ pembagi nol yang tidak nilpoten, ada koordinat $i$ dengan $x_i$ unit; pilih $z$ dengan $z_i = 0$, $z_l = 1 - x_l$ bila $x_l$ tidak unit, dan $z_l = 0$ bila $x_l$ unit, maka $z$ pembagi nol dan $x + z$ unit. Teorema kedua: $Reg(\\Gamma(R))$ graf lengkap tepat ketika salah satu lapangan residu adalah $\\mathbb{F}_2$ atau $R \\cong \\mathbb{F}_3^k$; di luar kedua kasus itu, semua eksentrisitasnya bernilai dua. Kasus $\\mathbb{F}_3 \\times \\mathbb{F}_3$ menarik karena keempat unitnya saling bertetangga, padahal $\\mathbb{Z}_{15}$ tidak demikian. Banyak sisi kedua subgraf memiliki bentuk tertutup. Misalkan $r = |R|$, $u = |U(R)|$, $z = r - u$, dan $P = \\prod_i m_i^2 (q_i - 1)(q_i - 2)$, yaitu banyak pasangan terurut unit yang jumlahnya juga unit. Dengan inklusi-eksklusi diperoleh $|E(Z(\\Gamma))| = (r^2 - 3ur + 3u^2 - P - z)/2$ dan $|E(Reg(\\Gamma))| = (u^2 - P - \\delta u)/2$, dengan $\\delta = 1$ bila $2 \\in Z(R)$ dan $\\delta = 0$ bila tidak. Dari sini indeks eksentrisitas Zagreb kedua subgraf menjadi rumus dalam $|Nil(R)|$, $z$, $u$, dan $P$. Sebagai contoh, $\\sum_{x \\in Z(R)} e(x)^2 = 4z - 3|Nil(R)|$, dan untuk $\\mathbb{Z}_n$ berlaku $|Nil(\\mathbb{Z}_n)| = n/\\mathrm{rad}(n)$. Langkah pertama adalah membuktikan teorema pertama pada $\\mathbb{Z}_{2p}$ dan $\\mathbb{Z}_{pq}$, lalu memeriksa rumus banyak sisi pada $\\mathbb{Z}_{12}$ dan $\\mathbb{Z}_{45}$.",
+          "importance": "Arah ini mengganti objek yang eksentrisitasnya konstan dengan objek yang eksentrisitasnya benar-benar membawa informasi aljabar. Titik berkesentrisitas satu pada subgraf pembagi nol ternyata tepat nilradikal ring, sehingga indeks eksentrisitas membaca besaran aljabar yang nyata. Kriteria kelengkapan subgraf unit memuat kasus pengecualian $\\mathbb{F}_3^k$ yang tidak terlihat bila hanya $\\mathbb{Z}_n$ yang dikaji. Semua hasil berlaku untuk seluruh ring komutatif hingga dengan $Z(R)$ bukan ideal, bukan hanya untuk satu keluarga $\\mathbb{Z}_n$. Fakta bahwa $Z(\\Gamma(R))$ terhubung dan $T(\\Gamma(R))$ berdiameter dua sudah dikenal dan dipakai sebagai bekal, bukan sebagai temuan.",
+          "minimum_output": "Bukti karakterisasi titik berkesentrisitas satu pada $Z(\\Gamma(R))$, bukti kriteria kelengkapan $Reg(\\Gamma(R))$, rumus banyak sisi kedua subgraf beserta indeks eksentrisitas Zagreb-nya untuk $\\mathbb{Z}_n$, dan verifikasi komputasi. Ketiga pernyataan telah diperiksa pada 568 ring hasil kali dua atau tiga ring lokal berorde paling banyak 400, termasuk $\\mathbb{F}_4$, $\\mathbb{F}_9$, $\\mathbb{F}_2[x]/(x^2)$, $\\mathbb{F}_3[x]/(x^2)$, dan $\\mathbb{Z}_4[x]/(2x, x^2)$. Nilai cek: untuk $\\mathbb{Z}_{12}$ ada dua titik berkesentrisitas satu di $Z(\\Gamma)$, yaitu $0$ dan $6$; untuk $\\mathbb{Z}_{45}$ ada tiga, dan $Reg(\\Gamma(\\mathbb{Z}_{45}))$ seluruhnya berkesentrisitas dua.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Nazzal, K. (2016). Total graphs associated to a commutative ring. Palestine Journal of Mathematics, 5 (Special Issue 1), 108–126.",
+              "url": "https://scholar.ptuk.edu.ps/bitstream/123456789/201/1/9%20%20%20KhalidaSurvey%20total%20Graph%20of%20a%20Commutative%20Ring.pdf"
+            },
+            {
+              "title": "Ghorbani, M., & Hosseinzadeh, M. A. (2012). A new version of Zagreb indices. Filomat, 26(1), 93–100.",
+              "url": "https://doi.org/10.2298/FIL1201093G"
+            }
+          ]
         },
         {
           "id": "RB-38676-P02",
-          "title": "Semua eksentrisitas bernilai dua",
-          "proposal": "Graf total $\\mathbb{Z}_{2p}$ adalah graf $p$-reguler dengan diameter dua, dan karena $p < 2p - 1$, tidak ada titik universal. Akibatnya, setiap titik berkesentrisitas dua, sehingga indeks eksentrisitas Zagreb pertama sama dengan $4N$ dan yang kedua sama dengan $4m$, dan koindeksnya ditentukan oleh banyak pasangan yang tidak bertetangga. Buktikan fakta ini dan perluas ke graf total $\\mathbb{Z}_n$ untuk semua $n$ dengan menentukan kapan titik universal muncul.",
-          "importance": "Rumus penelitian asal ternyata hanya menghitung banyak titik dan sisi. Menyadari hal ini menghemat banyak perhitungan dan menunjukkan bahwa indeks eksentrisitas tidak informatif pada graf ini.",
-          "minimum_output": "Bukti bahwa semua eksentrisitas bernilai dua, penurunan ulang rumus penelitian asal, dan karakterisasi titik universal graf total $\\mathbb{Z}_n$.",
+          "title": "Semua eksentrisitas graf total ring hingga bernilai dua",
+          "proposal": "Graf total $\\mathbb{Z}_{2p}$ adalah graf $p$-reguler berdiameter dua tanpa titik universal, sehingga setiap titik berkesentrisitas dua. Fakta ini berlaku jauh lebih luas. Untuk setiap ring komutatif hingga $R$ dengan $Z(R)$ bukan ideal, derajat titik $x$ adalah $|Z(R)| - [2x \\in Z(R)]$. Derajat ini sama dengan $|R| - 1$ hanya bila $|U(R)| \\le 1$, dan ring dengan satu unit adalah $\\mathbb{Z}_2^k$ yang derajatnya $|R| - 2$. Jadi titik universal tidak pernah ada, dan karena diameternya dua (Anderson dan Badawi), semua eksentrisitas bernilai dua. Banyak sisinya adalah $m = |R|(|Z(R)| - 1)/2$ bila $2 \\in Z(R)$ dan $m = |Z(R)|(|R| - 1)/2$ bila tidak. Akibatnya, indeks eksentrisitas Zagreb pertama bernilai $4|R|$ untuk versi jumlah kuadrat eksentrisitas titik, atau $4m$ untuk versi jumlah atas sisi (Ghorbani dan Hosseinzadeh). Indeks kedua bernilai $4m$, dan kedua koindeks bernilai $4\\bar{m}$ dengan $\\bar{m} = \\binom{|R|}{2} - m$. Untuk $\\mathbb{Z}_n$, $Z(\\mathbb{Z}_n)$ bukan ideal tepat ketika $n$ bukan pangkat prima, dan rumus di atas mencakup $\\mathbb{Z}_{2p}$ serta $\\mathbb{Z}_{pq}$. Buktikan teorema ini, tentukan definisi indeks yang dipakai penelitian asal, lalu turunkan ulang rumusnya.",
+          "importance": "Rumus penelitian asal ternyata hanya menghitung banyak titik dan sisi. Teorema ini menjelaskan hal itu sekaligus untuk semua ring komutatif hingga. Hasilnya mencegah penelitian lanjutan menghitung ulang indeks eksentrisitas pada graf total ring lain, karena jawabannya sudah ditentukan oleh $|R|$, $|Z(R)|$, dan apakah $2 \\in Z(R)$.",
+          "minimum_output": "Bukti bahwa graf total ring komutatif hingga dengan $Z(R)$ bukan ideal tidak memiliki titik universal, rumus banyak sisi, penurunan ulang rumus penelitian asal untuk kedua definisi indeks, dan tabel cek untuk $\\mathbb{Z}_n$ dengan $n \\le 80$. Pernyataan ini telah diperiksa pada semua $\\mathbb{Z}_n$ dengan $n < 80$ yang bukan pangkat prima dan pada 568 ring hasil kali ring lokal.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Nazzal, K. (2016). Total graphs associated to a commutative ring. Palestine Journal of Mathematics, 5 (Special Issue 1), 108–126.",
+              "url": "https://scholar.ptuk.edu.ps/bitstream/123456789/201/1/9%20%20%20KhalidaSurvey%20total%20Graph%20of%20a%20Commutative%20Ring.pdf"
+            },
+            {
+              "title": "Ghorbani, M., & Hosseinzadeh, M. A. (2012). A new version of Zagreb indices. Filomat, 26(1), 93–100.",
+              "url": "https://doi.org/10.2298/FIL1201093G"
+            }
+          ]
         },
         {
           "id": "RB-38676-P03",
@@ -3165,7 +3185,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-34794",
