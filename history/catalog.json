@@ -5385,7 +5385,7 @@
         "kombinatorika"
       ],
       "summary": "Bagaimana pola jumlah jarak eksentrik pada graf lily $Ly(m,1)$?",
-      "object": "Graf lily $Ly(m,n)$ dengan $m \\ge 2$, khususnya keluarga $Ly(m,1)$.",
+      "object": "Graf lily $Ly(m,n)$ dengan $m \\ge 2$ dan $n \\ge 1$, khususnya keluarga $Ly(m,1)$. Graf ini memiliki titik pusat $v_c$ dan titik $v_{i,j}$ dengan $0 \\le i \\le n$ dan $0 \\le j \\le m-1$. Titik $v_c$ bertetangga dengan semua $v_{0,j}$, sedangkan $v_{i,j}$ bertetangga dengan $v_{i+1,j}$ dan $v_{i+1,j+1}$ (indeks $j$ dihitung modulo $m$).",
       "method": "Menerapkan definisi jumlah jarak eksentrik $\\xi^{ds}(G) = \\sum_{u} e(u)\\,D(u)$, dengan $e(u)$ eksentrisitas dan $D(u)$ jumlah jarak titik $u$, lalu merumuskan polanya sebagai teorema.",
       "result": "Untuk $Ly(m,1)$ diperoleh $2m(5m + 4)$ saat $m = 2$, $3m(12m - 13)$ saat $m = 3$, dan $m(43m - 49)$ saat $m \\ge 4$. Penulis menyarankan mencari rumus untuk $Ly(m,n)$ dengan $n \\ne 1$.",
       "tags": [
@@ -5401,53 +5401,69 @@
         {
           "id": "RB-24606-P01",
           "title": "Jumlah jarak eksentrik graf lily $Ly(m,2)$",
-          "proposal": "Gunakan definisi graf lily yang sama dengan naskah. Mulai dari $n = 2$: hitung jarak dan eksentrisitas secara komputasi untuk $m$ kecil, lalu kelompokkan titik-titiknya supaya polanya dapat dibuktikan.",
-          "importance": "Penulis asal secara eksplisit menyarankan kajian untuk $n \\ne 1$. $Ly(m,2)$ adalah langkah terdekat untuk melihat bagaimana rumus berubah ketika $n$ bertambah.",
-          "minimum_output": "Tabel jarak dan eksentrisitas untuk $m$ kecil, dugaan rumus untuk $Ly(m,2)$, dan buktinya.",
+          "proposal": "Gunakan definisi graf lily pada naskah asal. Graf $Ly(m,2)$ memiliki pusat $v_c$ dan tiga lapis titik $v_{0,j}$, $v_{1,j}$, $v_{2,j}$, sehingga banyak titiknya $3m + 1$ dan banyak sisinya $5m$. Pemetaan $v_{i,j} \\mapsto v_{i,j+1}$ adalah automorfisma. Akibatnya, jumlah jarak $D(v_{i,j})$ dan eksentrisitas $e(v_{i,j})$ hanya bergantung pada lapis $i$. Hitung keduanya untuk setiap lapis, lalu jumlahkan $\\xi^{ds} = e(v_c)D(v_c) + m\\sum_{i=0}^{2} e(v_{i,0})D(v_{i,0})$. Untuk $m \\ge 6$ hasilnya diduga $\\xi^{ds}(Ly(m,2)) = 186m^2 - 334m$. Kasus $m = 2, 3, 4, 5$ perlu dikerjakan terpisah karena eksentrisitas beberapa lapis masih lebih kecil. Nilai pemeriksa hasil komputasi adalah 170, 504, 1352, 2770 untuk $m = 2, 3, 4, 5$ dan 4692 untuk $m = 6$.",
+          "importance": "Penulis asal secara eksplisit menyarankan kajian untuk $n \\ne 1$. Kasus $n = 2$ adalah langkah terdekat yang masih dapat dikerjakan dengan tangan. Kasus ini juga memperlihatkan pola yang berlaku umum: ambang rumus bergeser dari $m \\ge 4$ pada $n = 1$ menjadi $m \\ge 6$ pada $n = 2$.",
+          "minimum_output": "Tabel $D(v_{i,0})$ dan $e(v_{i,0})$ per lapis, teorema $\\xi^{ds}(Ly(m,2))$ untuk $m \\ge 6$ beserta buktinya, nilai untuk $m = 2, 3, 4, 5$, dan verifikasi komputasi.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-24606-P02",
-          "title": "Rumus untuk semua $Ly(m,n)$ melalui titik potong",
-          "proposal": "Jika graf memiliki titik potong, jarak antara dua titik di sisi yang berbeda sama dengan jumlah jarak masing-masing ke titik potong. Gunakan sifat ini untuk menguraikan jumlah jarak dan eksentrisitas setiap titik $Ly(m,n)$ menurut bagian-bagiannya, lalu turunkan indeks jumlah jarak eksentrik untuk semua $n$, bukan hanya $n = 1$.",
-          "importance": "Penelitian asal menyarankan $Ly(m,n)$ dengan $n \\ne 1$, tetapi pengerjaan satu per satu untuk setiap $n$ tidak efisien. Teknik penguraian melalui titik potong memberi rumus umum dan dapat dipakai pada graf lain yang tersusun dari beberapa bagian.",
-          "minimum_output": "Lemma penguraian jarak melalui titik potong, rumus jumlah jarak dan eksentrisitas setiap jenis titik, dan rumus indeks umum beserta verifikasi.",
+          "title": "Rumus umum $Ly(m,n)$ untuk $m \\ge 2n+2$ melalui lemma jarak",
+          "proposal": "Usulan sebelumnya bertumpu pada titik potong. Graf $Ly(m,n)$ ternyata 2-terhubung, sehingga tidak memiliki titik potong (diperiksa untuk $2 \\le m \\le 12$ dan $1 \\le n \\le 7$). Jalur yang tepat adalah lemma jarak. Misalkan $i \\le i'$, $k = i' - i$, dan $t$ bilangan bulat dengan $t \\equiv j' - j \\pmod{m}$. Naik satu lapis menggeser indeks $j$ sebesar 0 atau 1, sedangkan turun satu lapis menggesernya sebesar 0 atau $-1$. Dari sini diperoleh $d(v_{i,j}, v_{i',j'}) = \\min\\{k + 2\\min_t \\max(0, -t, t - k),\\ i + i' + 2\\}$, dengan suku kedua berupa lintasan melalui $v_c$. Rumus ini cocok dengan jarak hasil komputasi untuk semua pasangan titik pada $2 \\le m \\le 12$ dan $1 \\le n \\le 7$. Untuk $m \\ge 2n+2$, eksentrisitas menjadi sederhana: $e(v_c) = n + 1$ dan $e(v_{i,j}) = i + n + 2$. Dengan automorfisma rotasi $j \\mapsto j + 1$, indeks menjadi $\\xi^{ds} = (n+1)D(v_c) + m\\sum_{i=0}^{n}(i+n+2)D(v_{i,0})$. Hasil komputasi menunjukkan $\\xi^{ds}(Ly(m,n)) = A(n)m^2 - B(n)m$ dengan $A(n) = \\frac{(n+1)^2(n+2)(19n+24)}{12}$ dan $B(n) = \\frac{(n+1)(n+2)(5n^3+21n^2+20n+3)}{6}$. Untuk $n = 1$ rumus ini memberi $m(43m - 49)$, sama dengan teorema naskah asal. Tugasnya adalah membuktikan rumus ini dengan menghitung $D(v_{i,0})$ secara tertutup.",
+          "importance": "Penelitian asal hanya mengerjakan $n = 1$, dan pengerjaan per nilai $n$ tidak pernah selesai. Lemma jarak mengubah masalah menjadi penjumlahan yang teratur, sehingga satu teorema mencakup seluruh keluarga. Ambang $m \\ge 2n+2$ bersifat tajam: rumus gagal pada $m = 2n+1$ untuk setiap $1 \\le n \\le 11$. Teknik yang sama (automorfisma rotasi ditambah jarak berlapis) dapat dipakai pada graf berlapis lain dengan satu pusat.",
+          "minimum_output": "Bukti lemma jarak dan rumus eksentrisitas untuk $m \\ge 2n+2$, rumus tertutup $D(v_c)$ dan $D(v_{i,0})$, teorema $\\xi^{ds}(Ly(m,n)) = A(n)m^2 - B(n)m$ beserta buktinya, serta verifikasi komputasi. Rumus telah dicek pada 110 kasus ($1 \\le n \\le 11$, $2n+2 \\le m \\le 2n+11$).",
+          "references": [
+            {
+              "title": "Gupta, S., Singh, M., Madan, A. K. (2002). Eccentric distance sum: A novel graph invariant for predicting biological and physical properties. Journal of Mathematical Analysis and Applications.",
+              "url": "https://doi.org/10.1016/S0022-247X(02)00373-6"
+            },
+            {
+              "title": "Alizadeh, Y., Klavžar, S. (2020). On the difference between the eccentric connectivity index and eccentric distance sum of graphs. arXiv:2005.02635.",
+              "url": "https://arxiv.org/abs/2005.02635"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-24606-P03",
-          "title": "Mengapa rumus berubah pada $m = 2$, $m = 3$, dan $m \\ge 4$",
-          "proposal": "Rumus penelitian asal berbeda untuk $m = 2$, $m = 3$, dan $m \\ge 4$. Hitung indeks untuk kisi $(m, n)$, misalnya $2 \\le m \\le 30$ dan $1 \\le n \\le 10$. Tentukan di mana bentuk rumus berganti, lalu jelaskan pergantian itu dengan perubahan titik yang mencapai eksentrisitas maksimum.",
-          "importance": "Rumus yang berbeda untuk nilai kecil biasanya menandakan perubahan struktur, bukan kebetulan. Peta kisi parameter membuat perubahan itu terlihat dan memberi bukti yang lebih meyakinkan daripada pola dari beberapa kasus.",
-          "minimum_output": "Tabel indeks pada kisi $(m, n)$, batas-batas pergantian bentuk rumus, dan penjelasan struktural setiap pergantian beserta buktinya.",
+          "title": "Mengapa rumus berganti bentuk: eksentrisitas dan diameter untuk $m < 2n+2$",
+          "proposal": "Naskah asal memberi tiga rumus untuk $n = 1$, yaitu untuk $m = 2$, $m = 3$, dan $m \\ge 4$. Pergantian ini dijelaskan oleh eksentrisitas. Hasil komputasi menunjukkan $e(v_c) = n + 1$ dan $e(v_{i,j}) = \\min\\{i + n + 2,\\ \\max(m,\\ i + 1,\\ n - i)\\}$ untuk semua $m \\ge 2$. Akibatnya, diameter $Ly(m,n)$ sama dengan $\\min\\{\\max(m, n+1),\\ 2n+2\\}$. Untuk $n = 1$ diameter bernilai 2, 3, dan 4 pada $m = 2$, $m = 3$, dan $m \\ge 4$, tepat sesuai tiga kasus naskah asal. Buktikan kedua rumus dengan lemma jarak pada Arah 2. Setelah itu, tentukan pada selang $2 \\le m \\le 2n+1$ di mana bentuk $\\xi^{ds}$ berganti, dan turunkan rumusnya pada setiap selang untuk $n = 2$ dan $n = 3$. Setiap suku pada rumus eksentrisitas perlu ditafsirkan sebagai jenis titik terjauh: titik melalui pusat, titik pada lapis teratas, atau titik yang jauh menurut indeks $j$.",
+          "importance": "Rumus yang berbeda untuk nilai kecil biasanya disangka kebetulan. Di sini pergantian itu mempunyai sebab struktural yang tepat, yaitu persaingan antara lintasan melalui pusat dan lintasan di dalam lapis. Satu rumus eksentrisitas menjelaskan semua ambang sekaligus, termasuk ambang $m \\ge 2n+2$ pada Arah 2.",
+          "minimum_output": "Bukti rumus eksentrisitas dan diameter, tabel $\\xi^{ds}$ untuk $2 \\le m \\le 2n+1$ dan $n \\le 4$, serta rumus per selang untuk $n = 2$ dan $n = 3$. Rumus eksentrisitas telah dicek pada 144 pasangan $(m, n)$ dengan $n \\le 9$ dan $m \\le 2n+7$; nilai pemeriksa untuk $n = 3$ dan $m = 2, \\ldots, 7$ adalah 440, 1086, 2592, 5650, 10362, 16688.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-24606-P04",
-          "title": "Kedudukan graf lily di antara graf berukuran sama",
-          "proposal": "Bandingkan indeks jumlah jarak eksentrik graf lily dengan graf lain yang memiliki banyak titik dan sisi sama, misalnya pohon dan graf unisiklik yang nilai ekstremnya telah diketahui di literatur. Tentukan apakah graf lily mendekati nilai minimum atau maksimum pada kelasnya, dan unsur struktur mana yang menyebabkannya.",
-          "importance": "Nilai indeks baru bermakna jika dibandingkan dengan graf lain. Arah ini menempatkan hasil penelitian asal dalam teori graf ekstrem dan dapat menghasilkan dugaan tentang graf ekstrem pada kelas yang memuat graf lily.",
-          "minimum_output": "Tabel perbandingan dengan graf berukuran sama, ringkasan hasil ekstrem dari literatur yang relevan, dan pembahasan kedudukan graf lily.",
+          "title": "Peran titik pusat: pertumbuhan indeks bila $v_c$ dihapus",
+          "proposal": "Usulan sebelumnya membandingkan graf lily dengan pohon dan graf unisiklik. Perbandingan itu tidak sesuai karena $Ly(m,n)$ adalah graf bipartit dengan $1 + m(n+1)$ titik, $m(2n+1)$ sisi, dan bilangan siklomatik $mn$. Pertanyaan yang lebih tajam adalah peran titik pusat. Bandingkan $\\xi^{ds}(Ly(m,n))$ dengan $\\xi^{ds}(Ly(m,n) - v_c)$, yaitu graf lapis tanpa pusat. Tanpa pusat, dua titik pada lapis yang sama berjarak $2\\min(\\delta, m - \\delta)$ dengan $\\delta$ selisih indeks $j$, sehingga eksentrisitas tumbuh sebanding dengan $m$. Hasil komputasi untuk $n \\le 3$ dan $m < 60$ menunjukkan bahwa untuk $m \\ge 4n+4$ indeks graf tanpa pusat adalah kuasi-polinom berperiode 2 berderajat 4 dalam $m$ dengan koefisien utama $\\frac{(n+1)^2}{2}$. Dengan pusat, indeks hanya berderajat 2 (Arah 2). Sebagai contoh, untuk $n = 2$ dan $m = 8$ nilainya 9232 dengan pusat dan 18688 tanpa pusat. Buktikan orde pertumbuhan dan koefisien utama tersebut, lalu tentukan kuasi-polinom lengkapnya untuk $n = 1$.",
+          "importance": "Graf lily memodelkan jaringan berlapis dengan satu simpul pusat, misalnya jaringan distribusi atau jaringan transit dengan terminal utama. Arah ini mengukur secara tepat seberapa besar pusat memperpendek jarak. Hasilnya berupa perbandingan orde pertumbuhan, bukan sekadar satu angka, sehingga menempatkan hasil penelitian asal dalam sudut pandang ketahanan jaringan.",
+          "minimum_output": "Rumus jarak pada graf tanpa pusat, bukti orde pertumbuhan $m^4$ dan koefisien utama $\\frac{(n+1)^2}{2}$, kuasi-polinom lengkap untuk $n = 1$, dan tabel perbandingan kedua indeks untuk $n \\le 3$.",
+          "references": [
+            {
+              "title": "Gupta, S., Singh, M., Madan, A. K. (2002). Eccentric distance sum: A novel graph invariant for predicting biological and physical properties. Journal of Mathematical Analysis and Applications.",
+              "url": "https://doi.org/10.1016/S0022-247X(02)00373-6"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-20942",
