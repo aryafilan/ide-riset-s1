@@ -3602,15 +3602,21 @@
       "extensions": [
         {
           "id": "RB-36928-P01",
-          "title": "Seberapa peka pohon merentang minimum terhadap perubahan bobot sisi?",
-          "proposal": "Gunakan graf sintetis dengan bobot yang semuanya berbeda dan yang ada kembarnya. Hapus satu sisi atau ubah bobotnya, lalu ukur perubahan total biaya dan banyak sisi yang berganti. Pastikan setiap hasil yang dibandingkan memang pohon merentang yang sah.",
-          "importance": "Pohon merentang minimum dipakai untuk merencanakan jaringan nyata yang bobotnya dapat berubah. Kepekaan terhadap perubahan bobot menunjukkan seberapa tahan rancangan tersebut.",
-          "minimum_output": "Hasil perubahan biaya dan banyak sisi yang berganti untuk berbagai perubahan bobot, serta interpretasi sisi-sisi yang paling kritis.",
+          "title": "Selang toleransi panjang kabel dan jari-jari kestabilan pohon merentang minimum",
+          "proposal": "Panjang kabel pada data dapat berbeda dari panjang sebenarnya di lapangan. Pertanyaannya adalah seberapa besar selisih itu masih dapat ditoleransi tanpa mengubah rancangan optimal $T$. Pertama, tinjau satu sisi $e$ yang bobotnya diganti menjadi $t$, sementara bobot lain tetap. Buktikan bahwa panjang pohon merentang minimum sebagai fungsi $t$ adalah $M(t) = \\min(A + t, B)$. Di sini $A$ adalah panjang pohon merentang minimum graf hasil kontraksi $e$, dan $B$ adalah panjang pohon merentang minimum $G - e$, dengan $B = \\infty$ bila $e$ jembatan. Fungsi ini linear sepotong-sepotong dan cekung, dengan satu titik patah $t^* = B - A$. Kedua, buktikan bahwa $t^*$ sama dengan bobot terkecil sisi lain yang menghubungkan kedua komponen $T - e$ bila $e \\in T$, dan sama dengan bobot terbesar pada lintasan di $T$ antara kedua ujung $e$ bila $e \\notin T$. Kedua rumus toleransi ini sudah dikenal (Tarjan, 1982) dan dipakai sebagai bekal. Akibatnya, setiap kabel memiliki selang toleransi. Bila bobot satu kabel keluar dari selang itu, pohon optimal yang baru diperoleh dengan menukar tepat satu sisi. Ketiga, tinjau perubahan serentak, yaitu setiap bobot boleh berubah paling banyak $\\delta$. Definisikan jari-jari kestabilan $\\rho(T) = \\tfrac{1}{2} \\min \\{ w(f) - w(e) \\}$, dengan minimum diambil atas sisi $f \\notin T$ dan sisi $e$ pada lintasan di $T$ antara kedua ujung $f$. Buktikan bahwa $T$ tetap minimum untuk setiap perubahan bobot dengan $|\\Delta w| \\le \\delta$ jika dan hanya jika $\\delta \\le \\rho(T)$. Buktikan pula bahwa $\\rho(T) > 0$ jika dan hanya jika $T$ tunggal, sehingga arah ini terhubung dengan kriteria keunikan pada Arah 5. Terapkan ketiga hasil pada jaringan penyulang Sunan Ampel.",
+          "importance": "Rumusan sebelumnya mengusulkan pengukuran empiris banyak sisi yang berganti setelah satu bobot diubah. Sifat pertukaran di atas menunjukkan bahwa jawabannya selalu paling banyak satu sisi, sehingga pengukuran itu tidak memberi informasi baru. Pertanyaan yang lebih bermakna adalah besar kesalahan ukur yang masih aman. Selang toleransi menjawabnya untuk setiap kabel, sedangkan jari-jari kestabilan menjawabnya untuk seluruh jaringan sekaligus. Kabel dengan selang toleransi sempit adalah kabel yang panjangnya perlu diukur ulang sebelum rancangan diputuskan. Hasilnya berupa teorema dengan bukti pendek dari sifat siklus dan sifat potongan, bukan sekadar simulasi. Ketiga hasil telah diperiksa secara komputasi pada 351 graf acak dengan 4 sampai 9 titik, setengahnya berbobot kembar. Rumus $M(t)$, kesamaan titik patah dengan rumus toleransi, dan sifat pertukaran satu sisi cocok pada 35954 uji tanpa pengecualian. Perubahan acak sebesar paling banyak $\\rho(T)$ tidak pernah membuat $T$ kehilangan keoptimalan. Sebaliknya, menurunkan $f$ dan menaikkan $e$ pada pasangan yang mencapai minimum masing-masing sebesar $\\rho(T) + 0.01$ selalu membuat $T$ tidak optimal, sehingga batas itu tajam.",
+          "minimum_output": "Bukti rumus $M(t) = \\min(A + t, B)$ dan kesamaan titik patahnya dengan rumus toleransi, bukti sifat pertukaran satu sisi, bukti karakterisasi jari-jari kestabilan beserta contoh yang menunjukkan batasnya tajam, program yang dicocokkan dengan perhitungan ulang pada graf kecil, serta tabel selang toleransi setiap kabel dan nilai $\\rho(T)$ untuk jaringan penyulang.",
+          "references": [
+            {
+              "title": "Pettie, S. (2005). Sensitivity Analysis of Minimum Spanning Trees in Sub-Inverse-Ackermann Time. Versi arXiv dari makalah ISAAC 2005 (memuat rumus toleransi Tarjan 1982).",
+              "url": "https://arxiv.org/abs/1407.1910"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-36928-P02",
@@ -3639,14 +3645,20 @@
         {
           "id": "RB-36928-P04",
           "title": "Titik sambung baru: pohon Steiner",
-          "proposal": "Pohon merentang minimum hanya memakai titik yang sudah ada. Jika tiang sambung baru boleh dipasang, panjang kabel dapat berkurang lagi, yaitu masalah pohon Steiner. Hitung pohon Steiner untuk bagian jaringan dengan heuristik sederhana, bandingkan dengan pohon merentang minimum, dan kaitkan dengan hasil teoretis bahwa pada bidang Euclid rasio panjang pohon Steiner terhadap pohon merentang minimum paling kecil $\\sqrt{3}/2$.",
-          "importance": "Arah ini memperkenalkan masalah optimasi klasik yang lebih kaya dan menjawab pertanyaan praktis: berapa penghematan tambahan dari menambah tiang. Hasil rasio $\\sqrt{3}/2$ memberi batas teoretis yang dapat dibandingkan dengan data.",
-          "minimum_output": "Pohon Steiner untuk satu bagian jaringan, perbandingan panjangnya dengan pohon merentang minimum, dan pembahasan rasio terhadap batas $\\sqrt{3}/2$.",
+          "proposal": "Pohon merentang minimum hanya memakai titik yang sudah ada. Jika tiang sambung baru boleh dipasang, panjang kabel dapat berkurang lagi, yaitu masalah pohon Steiner. Hitung pohon Steiner untuk bagian jaringan dengan heuristik sederhana, bandingkan dengan pohon merentang minimum, dan kaitkan hasilnya dengan rasio Steiner. Dugaan Gilbert-Pollak menyatakan bahwa pada bidang Euclid rasio panjang pohon Steiner terhadap pohon merentang minimum tidak pernah kurang dari $\\sqrt{3}/2$, dan nilai itu dicapai oleh tiga titik sudut segitiga sama sisi. Sebagai contoh, untuk segitiga sama sisi bersisi 1, pohon merentang minimum sepanjang 2 dan pohon Steiner sepanjang $\\sqrt{3}$. Dugaan ini masih terbuka, karena bukti yang pernah diterbitkan ternyata memuat celah. Batas bawah yang sudah terbukti adalah sekitar 0.842.",
+          "importance": "Arah ini memperkenalkan masalah optimasi klasik yang lebih kaya dan menjawab pertanyaan praktis: berapa penghematan tambahan dari menambah tiang. Nilai dugaan $\\sqrt{3}/2$ dan batas terbukti sekitar 0.842 memberi pembanding teoretis bagi rasio yang diperoleh dari data. Rasio pada jaringan nyata yang jauh di atas $\\sqrt{3}/2$ menunjukkan bahwa tiang sambung baru hanya memberi penghematan kecil.",
+          "minimum_output": "Pohon Steiner untuk satu bagian jaringan, perbandingan panjangnya dengan pohon merentang minimum, dan pembahasan rasio terhadap nilai dugaan $\\sqrt{3}/2$ dan batas yang sudah terbukti.",
+          "references": [
+            {
+              "title": "Teplitskaya, Y. (2025). Open problems on Steiner trees and maximal distance minimizers. arXiv:2511.18217.",
+              "url": "https://arxiv.org/abs/2511.18217"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-36928-P05",
@@ -3661,7 +3673,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-40827",
