@@ -2479,54 +2479,84 @@
       "extensions": [
         {
           "id": "RB-59216-P01",
-          "title": "Membandingkan versi-versi indeks ABC pada graf annihilator",
-          "proposal": "Hitung indeks ABC klasik dan versi keempat untuk $AG(\\mathbb{Z}_{pq})$, lalu bandingkan perilakunya ketika $p$ dan $q$ membesar. Periksa apakah salah satu dapat dinyatakan atau dibatasi oleh yang lain untuk keluarga ini.",
-          "importance": "Indeks ABC punya beberapa versi dengan definisi berbeda. Membandingkannya pada keluarga graf yang strukturnya sudah diketahui membantu memahami apa yang sebenarnya diukur setiap versi.",
-          "minimum_output": "Rumus ABC klasik untuk $AG(\\mathbb{Z}_{pq})$, tabel perbandingan dengan versi keempat, dan pernyataan hubungan atau batas yang terbukti.",
+          "title": "Kapan $ABC_4$ turun ketika sisi ditambahkan: pasangan $\\Gamma(\\mathbb{Z}_n) \\subseteq AG(\\mathbb{Z}_n)$",
+          "proposal": "Indeks $ABC$ selalu naik bila satu sisi ditambahkan pada graf terhubung. Indeks $ABC_4$ tidak memiliki sifat ini. Contoh penyangkal terkecil adalah $K_{2,3}$ yang diberi sisi antara dua titik berderajat 3. Nilai $ABC_4$ turun dari $\\sqrt{10} \\approx 3.162$ menjadi $\\frac{3\\sqrt{2}}{10} + \\frac{6\\sqrt{5}}{5} \\approx 3.108$. Penyebabnya adalah jumlah derajat tetangga $S_u$: sisi baru menaikkan $S_u$ pada semua tetangga kedua ujungnya, sehingga suku pada sisi lama mengecil. Pemeriksaan pada semua graf terhubung berorde paling banyak 7 menunjukkan 1121 dari 9182 penambahan satu sisi menurunkan $ABC_4$, sedangkan $ABC$ tidak pernah turun. Graf annihilator memuat graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ (sisi $xy = 0$) sebagai subgraf. Untuk $n \\le 300$, kedua graf sama tepat ketika $n = p^2$ atau $n = pq$, dan pada $n$ lainnya selalu berlaku $ABC_4(AG(\\mathbb{Z}_n)) > ABC_4(\\Gamma(\\mathbb{Z}_n))$. Pertanyaannya adalah mengapa penambahan sisi dari $\\Gamma$ ke $AG$ tidak pernah menurunkan $ABC_4$. Langkah pertama adalah keluarga $\\mathbb{Z}_{p^3}$. Di sana $AG(\\mathbb{Z}_{p^3}) = K_m$ dengan $m = p^2 - 1$, sehingga $ABC_4 = \\frac{m\\sqrt{2m(m-2)}}{2(m-1)}$. Graf $\\Gamma(\\mathbb{Z}_{p^3})$ terdiri atas kelas $\\gcd(x, p^3) = p$ ($p^2 - p$ titik, saling tidak bertetangga, berderajat $p - 1$) dan kelas $\\gcd(x, p^3) = p^2$ ($p - 1$ titik yang membentuk klik dan bertetangga dengan semua titik, berderajat $p^2 - 2$). Sebagai contoh, untuk $p = 3$ diperoleh 5.599 untuk $AG$ dan 4.412 untuk $\\Gamma$. Setelah itu, cari syarat cukup pada derajat dan $S$ kedua ujung sisi baru agar $ABC_4$ naik, lalu periksa apakah syarat itu terpenuhi oleh setiap sisi $AG(\\mathbb{Z}_n)$ yang tidak ada di $\\Gamma(\\mathbb{Z}_n)$.",
+          "importance": "Sifat monoton $ABC$ adalah alat utama untuk menentukan graf ekstrem, misalnya graf lengkap sebagai pemaksimum. Hilangnya sifat itu pada $ABC_4$ berarti hasil ekstrem untuk $ABC$ tidak dapat dipindahkan begitu saja. Pasangan $\\Gamma(\\mathbb{Z}_n) \\subseteq AG(\\mathbb{Z}_n)$ memberi keluarga alami tempat sifat itu tampaknya tetap berlaku. Arah ini mengganti pertanyaan menghitung satu rumus dengan pertanyaan struktur: kapan penambahan sisi aman bagi $ABC_4$.",
+          "minimum_output": "Contoh penyangkal terkecil beserta perhitungan eksaknya, rumus tertutup $ABC_4$ untuk $AG(\\mathbb{Z}_{p^3})$ dan $\\Gamma(\\mathbb{Z}_{p^3})$ beserta bukti ketaksamaannya, syarat cukup lokal agar penambahan sisi menaikkan $ABC_4$, dan verifikasi dugaan untuk $n \\le 500$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Das, K. C., Gutman, I., & Furtula, B. (2011). On atom-bond connectivity index. Chemical Physics Letters, 511(4-6), 452-454.",
+              "url": "https://doi.org/10.1016/j.cplett.2011.06.049"
+            },
+            {
+              "title": "Ghorbani, M., & Hosseinzadeh, M. A. (2010). Computing $ABC_4$ index of nanostar dendrimers. Optoelectronics and Advanced Materials: Rapid Communications, 4(9), 1419-1422.",
+              "url": "https://oam-rc.inoe.ro/articles/computing-abc4-index-of-nanostar-dendrimers"
+            },
+            {
+              "title": "Badawi, A. (2014). On the annihilator graph of a commutative ring. Communications in Algebra, 42(1), 108-121.",
+              "url": "https://doi.org/10.1080/00927872.2012.707262"
+            }
+          ]
         },
         {
           "id": "RB-59216-P02",
           "title": "Indeks apa pun pada $K_{p-1,q-1}$ dan kapan $AG(\\mathbb{Z}_n)$ bipartit lengkap",
-          "proposal": "Pemeriksaan komputasional menunjukkan bahwa $AG(\\mathbb{Z}_{pq}) = K_{p-1,q-1}$. Pada graf bipartit lengkap $K_{a,b}$, setiap indeks berbentuk $\\sum_{uv \\in E} F(d_u, d_v)$ sama dengan $ab\\,F(b, a)$, dan jumlah derajat tetangga setiap titik sama dengan $ab$. Akibatnya, rumus $ABC_4$ penelitian asal langsung diperoleh. Buktikan lemma umum tersebut dan tentukan semua $n$ yang membuat $AG(\\mathbb{Z}_n)$ bipartit lengkap.",
-          "importance": "Arah ini menunjukkan bahwa semua indeks berbasis derajat pada $AG(\\mathbb{Z}_{pq})$ dapat diperoleh sekaligus, sehingga penelitian indeks berikutnya perlu beralih ke $n$ yang grafnya tidak bipartit lengkap. Karakterisasi $n$ tersebut adalah hasil struktural yang berguna.",
-          "minimum_output": "Lemma indeks pada $K_{a,b}$ beserta bukti, penurunan ulang $ABC_4$ penelitian asal, dan karakterisasi $n$ dengan $AG(\\mathbb{Z}_n)$ bipartit lengkap beserta verifikasinya.",
+          "proposal": "Pemeriksaan komputasional menunjukkan bahwa $AG(\\mathbb{Z}_{pq}) = K_{p-1,q-1}$. Pada graf bipartit lengkap $K_{a,b}$, setiap indeks berbentuk $\\sum_{uv \\in E} F(d_u, d_v)$ sama dengan $ab\\,F(b, a)$, dan jumlah derajat tetangga setiap titik sama dengan $ab$. Akibatnya, $ABC(K_{a,b}) = \\sqrt{ab(a+b-2)}$ dan $ABC_4(K_{a,b}) = \\sqrt{2(ab-1)}$. Rumus penelitian asal pun menyederhana menjadi $ABC_4(AG(\\mathbb{Z}_{pq})) = \\sqrt{2(p-1)(q-1) - 2}$. Bagian kedua adalah karakterisasi: $AG(\\mathbb{Z}_n)$ bipartit lengkap tepat ketika $n = pq$ dengan $p \\ne q$ prima atau $n = 9$ (terverifikasi untuk $n < 400$). Alat buktinya adalah kriteria FPB yang terverifikasi untuk $n \\le 200$. Misalkan $a = \\gcd(x, n)$ dan $b = \\gcd(y, n)$. Titik $x$ dan $y$ tidak bertetangga tepat ketika $a \\mid b$ dan $\\gcd(ab, n) = b$, atau sebaliknya dengan peran $a$ dan $b$ ditukar. Kriteria ini sekaligus menunjukkan bahwa ketetanggaan hanya bergantung pada kelas FPB, sehingga $AG(\\mathbb{Z}_n)$ dapat dibaca dari pembagi $n$.",
+          "importance": "Arah ini menunjukkan bahwa semua indeks berbasis derajat pada $AG(\\mathbb{Z}_{pq})$ dapat diperoleh sekaligus, sehingga penelitian indeks berikutnya perlu beralih ke $n$ yang grafnya tidak bipartit lengkap. Kriteria FPB mengubah pemeriksaan himpunan annihilator menjadi aritmetika pembagi, alat yang dipakai juga pada Arah 1 dan Arah 3.",
+          "minimum_output": "Lemma indeks pada $K_{a,b}$ beserta bukti, penurunan ulang dan penyederhanaan $ABC_4$ penelitian asal, bukti kriteria FPB, dan bukti karakterisasi $n$ dengan $AG(\\mathbb{Z}_n)$ bipartit lengkap beserta verifikasinya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Badawi, A. (2014). On the annihilator graph of a commutative ring. Communications in Algebra, 42(1), 108-121.",
+              "url": "https://doi.org/10.1080/00927872.2012.707262"
+            }
+          ]
         },
         {
           "id": "RB-59216-P03",
           "title": "Kasus pertama yang tidak bipartit lengkap: $\\mathbb{Z}_{p^2 q}$",
-          "proposal": "Pada $\\mathbb{Z}_{p^2 q}$, titik terbagi menjadi beberapa kelas menurut $\\gcd(x, p^2 q)$ dengan ketetanggaan yang tidak lagi bipartit lengkap. Tentukan kelas-kelas tersebut, derajat dan jumlah derajat tetangga setiap kelas, lalu turunkan $ABC_4$ dan bandingkan dengan indeks $ABC$ biasa.",
-          "importance": "Indeks $ABC_4$ dirancang untuk membedakan titik dengan derajat sama tetapi lingkungan berbeda, sifat yang tidak muncul pada $K_{a,b}$. Keluarga $\\mathbb{Z}_{p^2 q}$ adalah kasus terkecil tempat kelebihan indeks ini benar-benar terlihat.",
-          "minimum_output": "Struktur kelas titik $AG(\\mathbb{Z}_{p^2 q})$, rumus $ABC_4$ dan $ABC$ beserta bukti, dan verifikasi untuk beberapa pasangan $(p, q)$.",
+          "proposal": "Pada $\\mathbb{Z}_{p^2 q}$, titik terbagi menjadi empat kelas menurut $\\gcd(x, p^2 q)$. Kelas $p$ berukuran $(p-1)(q-1)$, kelas $p^2$ berukuran $q - 1$, kelas $q$ berukuran $p(p-1)$, dan kelas $pq$ berukuran $p - 1$. Kelas $p$ dan kelas $pq$ masing-masing membentuk klik, sedangkan kelas $p^2$ dan kelas $q$ tidak memuat sisi. Antarkelas, sisi muncul tepat pada pasangan kelas $p$ dengan $q$, $p$ dengan $pq$, $p^2$ dengan $q$, dan $p^2$ dengan $pq$; setiap pasangan itu terhubung lengkap. Derajatnya berturut-turut $(p-1)(p+q) - 1$, $p^2 - 1$, $p(q-1)$, dan $pq - 2$ (terverifikasi untuk 45 pasangan $(p, q)$ dengan $p < 12$ dan $q < 30$). Dari struktur ini, hitung jumlah derajat tetangga $S$ setiap kelas, lalu turunkan $ABC_4$ dan $ABC$ sebagai jumlah atas enam jenis sisi. Sebagai nilai cek, $AG(\\mathbb{Z}_{45})$ memiliki 125 sisi dengan $ABC \\approx 47.797$ dan $ABC_4 \\approx 13.802$, sedangkan $AG(\\mathbb{Z}_{75})$ memiliki 274 sisi dengan $ABC_4 \\approx 20.526$. Kelas $p$ dan kelas $pq$ berderajat sama tepat ketika $q = p^2 - p + 1$, misalnya $(p, q) = (3, 7)$ dan $(7, 43)$. Pada $AG(\\mathbb{Z}_{63})$ keduanya berderajat 19, tetapi nilai $S$-nya 355 dan 295, sehingga hanya $ABC_4$ yang membedakan kedua kelas itu.",
+          "importance": "Indeks $ABC_4$ dirancang untuk membedakan titik dengan derajat sama tetapi lingkungan berbeda, sifat yang tidak muncul pada $K_{a,b}$. Keluarga $\\mathbb{Z}_{p^2 q}$ adalah kasus terkecil tempat kelebihan indeks ini benar-benar terlihat, dan struktur empat kelasnya cukup sederhana untuk diturunkan dengan tangan.",
+          "minimum_output": "Bukti struktur empat kelas $AG(\\mathbb{Z}_{p^2 q})$ melalui kriteria FPB pada Arah 2, rumus $S$ setiap kelas, rumus tertutup $ABC_4$ dan $ABC$ beserta bukti, dan verifikasi terhadap nilai cek untuk beberapa pasangan $(p, q)$, termasuk $p = 2$ dan $q = 2$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-59216-P04",
-          "title": "Apakah $ABC_4$ membedakan lebih baik daripada $ABC$",
-          "proposal": "Hitung $ABC$ dan $ABC_4$ untuk semua $AG(\\mathbb{Z}_n)$ dengan $n \\le 500$. Catat berapa banyak pasangan graf tak isomorfik yang memiliki nilai sama untuk setiap indeks, dan bagaimana kedua indeks berkorelasi. Uji dugaan bahwa $ABC_4$ lebih membedakan pada graf yang derajat titiknya seragam tetapi lingkungannya berbeda.",
-          "importance": "Versi keempat indeks $ABC$ dibuat untuk memperbaiki indeks aslinya, tetapi keunggulan itu jarang diuji pada keluarga graf aljabar. Eksplorasi ini memberi bukti apakah perbaikan tersebut berarti.",
-          "minimum_output": "Tabel nilai kedua indeks, ukuran degenerasi dan korelasi, serta pembahasan graf-graf yang dibedakan oleh $ABC_4$ tetapi tidak oleh $ABC$.",
+          "title": "Seberapa jauh $ABC_4$ berada di bawah $ABC$: batas umum dan graf ekstrem",
+          "proposal": "Untuk setiap graf terhubung $G$ berorde paling sedikit 3 dengan derajat maksimum $\\Delta$, berlaku $\\frac{\\sqrt{\\Delta+1}}{\\Delta}\\,ABC(G) \\le ABC_4(G) \\le ABC(G)$. Ketaksamaan ini terverifikasi pada semua 994 graf terhubung berorde 3 sampai 7, pada sekitar 2900 graf acak dan pohon acak berorde sampai 40, dan pada $AG(\\mathbb{Z}_n)$ untuk $n \\le 300$. Buktinya bekerja sisi demi sisi dengan fungsi $f(x, y) = \\sqrt{\\frac{x+y-2}{xy}}$. Fungsi ini tidak naik terhadap $x$ bila $y \\ge 2$, dan berlaku $d_u \\le S_u \\le \\Delta\\, d_u$. Batas atas memerlukan penanganan khusus untuk titik berderajat 1. Batas bawah tereduksi menjadi $d_u + d_v \\le 2\\Delta$, sehingga kesamaannya berlaku tepat pada graf reguler. Pada graf berorde 3 sampai 7, kesamaan batas atas hanya terjadi pada $P_3$. Selanjutnya, hitung rasio $ABC_4/ABC$ pada keluarga $AG(\\mathbb{Z}_n)$: rasionya $\\frac{\\sqrt{m}}{m-1}$ pada $AG(\\mathbb{Z}_{p^k}) = K_m$ dan $\\sqrt{\\frac{2(ab-1)}{ab(a+b-2)}}$ pada $K_{a,b}$. Bandingkan rasio itu dengan batas bawah dan tentukan keluarga yang paling dekat dengan kesamaan.",
+          "importance": "Penelitian $ABC_4$ umumnya berhenti pada satu rumus untuk satu keluarga graf. Batas dua sisi ini menjelaskan apa yang sebenarnya diubah oleh versi keempat: $ABC_4$ selalu lebih kecil, dan penyusutannya dikendalikan oleh derajat maksimum. Hasil ini juga menjadi pemeriksaan otomatis bagi setiap rumus $ABC_4$ yang diturunkan pada arah lain.",
+          "minimum_output": "Bukti kedua batas beserta karakterisasi kasus kesamaan, tabel rasio $ABC_4/ABC$ untuk $AG(\\mathbb{Z}_n)$ dengan $n \\le 300$, rumus rasio untuk keluarga $\\mathbb{Z}_{p^k}$ dan $\\mathbb{Z}_{pq}$, serta pembahasan keluarga yang mendekati batas bawah.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24",
+          "references": [
+            {
+              "title": "Ghorbani, M., & Hosseinzadeh, M. A. (2010). Computing $ABC_4$ index of nanostar dendrimers. Optoelectronics and Advanced Materials: Rapid Communications, 4(9), 1419-1422.",
+              "url": "https://oam-rc.inoe.ro/articles/computing-abc4-index-of-nanostar-dendrimers"
+            },
+            {
+              "title": "Das, K. C., Gutman, I., & Furtula, B. (2011). On atom-bond connectivity index. Chemical Physics Letters, 511(4-6), 452-454.",
+              "url": "https://doi.org/10.1016/j.cplett.2011.06.049"
+            }
+          ]
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-50448",
