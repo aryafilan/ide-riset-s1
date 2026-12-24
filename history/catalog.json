@@ -2779,54 +2779,90 @@
       "extensions": [
         {
           "id": "RB-59272-P01",
-          "title": "Pengaruh pilihan himpunan $H$ pada graf total diperumum",
-          "proposal": "Bandingkan secara sistematis struktur komplemen graf total diperumum ketika $H$ berupa himpunan pembagi nol dan ketika $H$ berupa himpunan unit: derajat, diameter, dan keterhubungan. Jelaskan mengapa rumus indeksnya berbeda dan uji pada $\\mathbb{Z}_{3p}$ secara komputasi.",
-          "importance": "Penelitian asal sudah memisahkan dua pilihan $H$. Menjelaskan perbedaan strukturnya membuat hasil rumus lebih bermakna dan membuka jalan ke keluarga ring lain.",
-          "minimum_output": "Perbandingan sifat struktural kedua graf, penjelasan perbedaan rumus, dan verifikasi pada satu keluarga ring tambahan.",
+          "title": "Pilihan himpunan $H$ yang sah dan graf perbesaran",
+          "proposal": "Pada definisi Anderson dan Badawi, $H$ harus himpunan prima multiplikatif, yaitu gabungan ideal prima. Untuk $\\mathbb{Z}_n$, pilihan yang sah adalah $H_S = \\bigcup_{p \\in S} p\\mathbb{Z}_n$ untuk himpunan tak kosong $S$ dari faktor prima $n$. Himpunan unit tidak termasuk pilihan ini. Misalkan $m = \\prod_{p \\in S} p$ dan $t = n/m$. Pada komplemen $GT_{H_S}(\\mathbb{Z}_n)$, titik $x \\ne y$ bertetangga jika dan hanya jika $\\gcd(x + y, m) = 1$. Ketetanggaan hanya bergantung pada sisa $x$ dan $y$ modulo $m$. Akibatnya, graf ini adalah perbesaran graf unit $G(\\mathbb{Z}_m)$: setiap titik $a$ diganti $t$ salinan, salinan membentuk klik jika $2a$ unit di $\\mathbb{Z}_m$ dan saling tidak bertetangga jika tidak. Buktikan teorema ini, lalu turunkan status resiprokal salinan: $rs(x) = t \\cdot rs_m(a) + (t-1)c_a$ dengan $c_a = 1$ untuk kelompok klik dan $c_a = \\tfrac{1}{2}$ untuk kelompok lain. Dari sini, indeks VLRS untuk $m$ tetap merupakan polinomial berderajat empat dalam $t$. Rumus ini sudah diperiksa terhadap perhitungan langsung pada 231 pasangan $(n, S)$ dengan $n \\le 90$. Penelitian asal adalah kasus $m = 2p$ dan $t = 1$. Sebagai kasus uji, pada $\\mathbb{Z}_{2p}$ pilihan $S = \\{2\\}$ memberi $K_{p,p}$, pilihan $S = \\{p\\}$ memberi indeks $(p-1)(2p-1)(2p^2-2p+1)$, dan perbesaran graf mahkota dengan $S = \\{2, p\\}$ pada $\\mathbb{Z}_{2pt}$ memberi $\\tfrac{1}{72}\\,p(p-1)t^2(9pt - 4t - 3)(9pt - 4t + 9)$. Nilai uji: $\\mathbb{Z}_{12}$ dengan $S = \\{2, 3\\}$ memberi $\\tfrac{2365}{3}$, dan $\\mathbb{Z}_{18}$ dengan $S = \\{2, 3\\}$ memberi 3861.",
+          "importance": "Arah lama hanya meminta perbandingan umum dua pilihan $H$ dan uji pada satu keluarga ring. Arah baru mengubah $H$ menjadi parameter model yang sah dan menunjukkan bahwa seluruh graf ditentukan oleh dua bilangan, $m$ dan $t$. Dengan demikian, satu perhitungan pada graf kecil $G(\\mathbb{Z}_m)$ menghasilkan rumus untuk tak hingga banyak modulus. Hasil ini juga meluruskan pembacaan penelitian asal: himpunan unit bukan pilihan $H$ yang sah, sehingga graf kedua sebaiknya dibaca sebagai $GT_{Z}(\\mathbb{Z}_{2p})$ (lihat Arah 2).",
+          "minimum_output": "Bukti teorema perbesaran untuk $H_S$, rumus status resiprokal salinan, rumus indeks VLRS sebagai polinomial dalam $t$, dan rumus tertutup untuk ketiga pilihan $S$ pada $\\mathbb{Z}_{2p}$ beserta pemeriksaan komputasi.",
+          "references": [
+            {
+              "title": "Anderson, D. F., dan Badawi, A. (2013). The generalized total graph of a commutative ring. Journal of Algebra and Its Applications, 12, 1250212.",
+              "url": "https://doi.org/10.1142/S021949881250212X"
+            },
+            {
+              "title": "Nazzal, K. (2016). Total graphs associated to a commutative ring. Palestine Journal of Mathematics, 5 (Special Issue 1), 108–126.",
+              "url": "https://scholar.ptuk.edu.ps/bitstream/123456789/201/1/9%20%20%20KhalidaSurvey%20total%20Graph%20of%20a%20Commutative%20Ring.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-59272-P02",
-          "title": "Komplemen yang dikaji adalah graf mahkota dan graf total",
-          "proposal": "Untuk $H$ himpunan pembagi nol, komplemen graf total diperumum $\\mathbb{Z}_{2p}$ menghubungkan $x$ dan $y$ jika $x + y$ unit, sehingga grafnya adalah graf mahkota, yaitu $K_{p,p}$ dikurangi satu perkawinan sempurna, dengan diameter tiga. Untuk $H$ himpunan unit, komplemennya adalah graf total $\\mathbb{Z}_{2p}$ itu sendiri, yang $p$-reguler dengan diameter dua. Buktikan kedua identifikasi ini dan turunkan ulang indeks VLRS dari keduanya.",
-          "importance": "Identifikasi dengan graf yang sudah dikenal menjelaskan rumus penelitian asal dan membuat perbedaan kedua pilihan $H$ menjadi jelas. Dari sini, indeks lain pada graf yang sama juga dapat diturunkan dengan mudah.",
-          "minimum_output": "Bukti kedua identifikasi, rumus indeks VLRS dari struktur graf mahkota dan graf total, dan pemeriksaan terhadap hasil penelitian asal.",
+          "title": "Kedua graf penelitian asal adalah graf mahkota dan komplemennya",
+          "proposal": "Untuk $H = Z(\\mathbb{Z}_{2p})$, komplemen graf total diperumum menghubungkan $x$ dan $y$ jika $x + y$ unit. Graf ini adalah graf unit $G(\\mathbb{Z}_{2p})$. Titik genap hanya bertetangga dengan titik ganjil, dan setiap titik genap kehilangan tepat satu tetangga ganjil, yaitu $y$ dengan $x + y \\equiv 0 \\pmod p$. Grafnya adalah graf mahkota, yaitu $K_{p,p}$ dikurangi satu perkawinan sempurna, dengan diameter tiga. Untuk pilihan kedua, komplemen dari graf dengan aturan $x + y \\in U(\\mathbb{Z}_{2p})$ adalah graf dengan aturan $x + y \\in Z(\\mathbb{Z}_{2p})$, yaitu graf total $GT_{Z}(\\mathbb{Z}_{2p})$ itu sendiri. Graf ini isomorfik dengan prisma $K_p \\square K_2$, yang $p$-reguler dengan diameter dua. Dengan demikian, kedua graf penelitian asal saling berkomplemen. Buktikan identifikasi ini, lalu turunkan ulang indeks VLRS. Hasil penelitian asal sudah diperiksa benar dan dapat difaktorkan: $\\tfrac{1}{72}\\,p(p-1)(9p-7)(9p+5)$ untuk graf mahkota dan $\\tfrac{3}{8}\\,p^2(3p-1)(p+1)$ untuk prisma, dengan nilai uji $\\tfrac{160}{3}$ dan 108 untuk $p = 3$. Selidiki juga satu gejala: $K_{p,p}$ dan prisma memiliki indeks VLRS yang sama, sebab keduanya $p$-reguler berorde $2p$ dengan diameter dua.",
+          "importance": "Identifikasi dengan graf yang sudah dikenal menjelaskan rumus penelitian asal tanpa perhitungan jarak titik demi titik. Pengamatan bahwa kedua graf saling berkomplemen memperlihatkan bahwa penelitian asal sebenarnya mengkaji satu pasangan graf dan komplemennya. Kesamaan indeks $K_{p,p}$ dan prisma menunjukkan keterbatasan daya beda indeks ini, yang dijelaskan secara umum pada Arah 3.",
+          "minimum_output": "Bukti kedua identifikasi dan sifat saling berkomplemen, rumus indeks VLRS dalam bentuk terfaktor, pemeriksaan terhadap hasil penelitian asal, dan bukti bahwa $K_{p,p}$ dan prisma memiliki indeks yang sama.",
+          "references": [
+            {
+              "title": "Armeyntan, T. S., Turmudi, dan Jauhari, M. N. (2024). Veerebradiah Lokesha Reciprocal Status Index pada Komplemen Graf Total Diperumum dari Ring Bilangan Bulat Modulo. Jurnal Riset Mahasiswa Matematika, 3(4), 166–171.",
+              "url": "https://ejournal.uin-malang.ac.id/index.php/jrmm/article/view/26657"
+            },
+            {
+              "title": "Lokesha, V., Suvarna, Cevik, A. S., dan Cangul, I. N. (2021). VL Reciprocal Status Index and Co-Index of Graphs. Journal of Mathematics, 2021, 5529080.",
+              "url": "https://doi.org/10.1155/2021/5529080"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-59272-P03",
-          "title": "Profil jarak yang seragam membuat status resiprokal konstan",
-          "proposal": "Pemeriksaan komputasional menunjukkan bahwa pada kedua komplemen, setiap titik memiliki banyak titik yang sama pada setiap jarak, sehingga status resiprokal semua titik sama dan indeks VLRS sama dengan banyak sisi dikalikan satu nilai. Buktikan keseragaman ini dengan automorfisme graf, lalu cari graf aljabar sejenis yang profil jaraknya tidak seragam sebagai objek kajian indeks berbasis status yang lebih informatif.",
-          "importance": "Indeks berbasis status hanya membawa informasi jika status titik berbeda-beda. Arah ini menunjukkan kapan indeks seperti VLRS layak dihitung dan memberi kriteria pemilihan objek penelitian berikutnya.",
-          "minimum_output": "Bukti keseragaman profil jarak, rumus indeks VLRS sebagai akibatnya, dan contoh graf aljabar dengan profil jarak tidak seragam beserta indeks VLRS-nya.",
+          "title": "Batas atas indeks VLRS melalui indeks Zagreb",
+          "proposal": "Pada graf terhubung berorde $N$, setiap titik $u$ berderajat $d_u$ memiliki $d_u$ titik pada jarak satu dan sisanya pada jarak paling sedikit dua. Akibatnya, $rs(u) \\le \\tfrac{1}{2}(N - 1 + d_u)$, dengan kesamaan jika dan hanya jika eksentrisitas $u$ paling besar dua. Buktikan bahwa untuk graf dengan $m$ sisi berlaku $$VLRS(G) \\le \\tfrac{1}{8}\\left[(N-1)(N+3)m + (N+1)M_1 + M_2\\right],$$ dengan $M_1$ dan $M_2$ indeks Zagreb pertama dan kedua. Kesamaan berlaku jika dan hanya jika diameter graf paling besar dua. Pertidaksamaan dan syarat kesamaannya sudah diperiksa pada semua 995 graf terhubung berorde paling banyak tujuh. Pada graf berdiameter dua, indeks VLRS sepenuhnya ditentukan oleh derajat, sehingga dua graf dengan $N$, $m$, $M_1$, dan $M_2$ sama tidak dapat dibedakan. Pada graf berdiameter tiga, selisih terhadap batas hanya berasal dari pasangan titik berjarak tiga. Sebagai contoh, pada graf mahkota penelitian asal setiap titik memiliki tepat satu titik berjarak tiga, dan selisihnya adalah $\\tfrac{1}{72}\\,p(p-1)(18p-1)$. Tentukan rumus selisih umum dalam banyak pasangan berjarak tiga dan derajat titiknya.",
+          "importance": "Arah lama meminta bukti keseragaman profil jarak melalui automorfisme, padahal kedua graf penelitian asal transitif titik sehingga keseragaman itu langsung. Arah baru mengubah pertanyaan menjadi kapan indeks berbasis jarak ini membawa informasi di luar derajat. Jawabannya memberi alat hitung yang cepat untuk semua graf berdiameter dua, termasuk graf pada Arah 1 dan Arah 4, sekaligus kriteria kapan indeks VLRS layak dihitung.",
+          "minimum_output": "Bukti pertidaksamaan dan syarat kesamaannya, contoh pasangan graf tak isomorfik dengan indeks VLRS sama, dan rumus selisih untuk graf berdiameter tiga yang diterapkan pada graf mahkota.",
+          "references": [
+            {
+              "title": "Lokesha, V., Suvarna, Cevik, A. S., dan Cangul, I. N. (2021). VL Reciprocal Status Index and Co-Index of Graphs. Journal of Mathematics, 2021, 5529080.",
+              "url": "https://doi.org/10.1155/2021/5529080"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-59272-P04",
-          "title": "Komplemen graf total diperumum $\\mathbb{Z}_n$ untuk $n$ umum",
-          "proposal": "Perluas identifikasi ke $\\mathbb{Z}_n$ untuk $n$ sembarang. Untuk $n$ genap, komplemen dengan $H$ himpunan pembagi nol bersifat bipartit menurut paritas. Tentukan strukturnya dan pasangan yang dihapus dari graf bipartit lengkap, lalu tentukan diameter dan profil jarak untuk kedua pilihan $H$ serta indeks VLRS yang dihasilkan.",
-          "importance": "Hasil untuk $\\mathbb{Z}_{2p}$ menjadi kasus khusus dari deskripsi umum. Arah ini juga menunjukkan bagaimana struktur faktor prima $n$ menentukan bentuk komplemen.",
-          "minimum_output": "Deskripsi struktur komplemen untuk $n$ umum, tabel diameter dan profil jarak, dan rumus indeks VLRS untuk keluarga $n$ yang dapat ditangani.",
+          "title": "Indeks VLRS graf unit $\\mathbb{Z}_n$ untuk semua $n$",
+          "proposal": "Komplemen $GT_{Z}(\\mathbb{Z}_n)$ adalah graf unit $G(\\mathbb{Z}_n)$, dengan $x$ dan $y$ bertetangga jika $x + y$ unit. Untuk $n$ genap, pemetaan yang mengirim setiap titik ganjil $y$ ke $-y$ menunjukkan bahwa $G(\\mathbb{Z}_n)$ isomorfik dengan graf Cayley unitary $X_n$, yang transitif titik. Dari titik $0$ terdapat $\\varphi(n)$ titik berjarak satu, $\\tfrac{n}{2} - 1$ titik berjarak dua, dan $\\tfrac{n}{2} - \\varphi(n)$ titik berjarak tiga. Akibatnya, $r = \\varphi(n) + \\tfrac{1}{2}(\\tfrac{n}{2} - 1) + \\tfrac{1}{3}(\\tfrac{n}{2} - \\varphi(n))$ dan $VLRS = \\tfrac{1}{4}\\,n\\varphi(n)(2r + r^2)$. Untuk $n$ ganjil, grafnya berdiameter dua dan memiliki dua kelas derajat: unit berderajat $\\varphi(n) - 1$ dan pembagi nol berderajat $\\varphi(n)$. Banyak sisi antarkelas ditentukan oleh fungsi totient Schemmel $\\varphi_2(n) = \\prod_{p^e \\parallel n} p^{e-1}(p-2)$, yaitu banyak unit $u$ dengan $u + 1$ juga unit. Dengan batas pada Arah 3 yang menjadi kesamaan, diperoleh $$VLRS = \\tfrac{1}{16}\\,\\varphi\\left(n^3 + 2n^2\\varphi + n^2 + n\\varphi^2 - 2n\\varphi - 3n - 3\\varphi^2 - 2\\varphi + \\varphi_2 + 4\\right),$$ dengan $\\varphi = \\varphi(n)$ dan $\\varphi_2 = \\varphi_2(n)$. Rumus genap sudah diperiksa untuk semua $n$ genap hingga 150 dan rumus ganjil untuk semua $n$ ganjil hingga 199. Nilai uji: $\\tfrac{2787}{4}$ untuk $\\mathbb{Z}_9$, 3837 untuk $\\mathbb{Z}_{15}$, dan $\\tfrac{2365}{3}$ untuk $\\mathbb{Z}_{12}$. Buktikan kedua rumus, lalu lakukan hal yang sama untuk graf total $GT_{Z}(\\mathbb{Z}_n)$, pasangan komplemennya. Untuk $n$ genap yang bukan pangkat dua, graf total berdiameter dua dan $(n - 1 - \\varphi(n))$-reguler, sedangkan untuk $n = 2^k$ graf itu tak terhubung.",
+          "importance": "Hasil untuk $\\mathbb{Z}_{2p}$ menjadi kasus khusus dari dua rumus tertutup yang hanya memakai $n$, $\\varphi(n)$, dan $\\varphi_2(n)$. Pemisahan menurut paritas juga menjelaskan perbedaan perilaku: untuk $n$ genap semua titik memiliki status resiprokal sama, sedangkan untuk $n$ ganjil unit dan pembagi nol berbeda status. Isomorfisme dengan graf Cayley unitary memungkinkan pemakaian hasil yang sudah dikenal tentang diameter dan struktur $X_n$ sebagai bekal.",
+          "minimum_output": "Bukti isomorfisme untuk $n$ genap, bukti diameter dua dan banyak sisi antarkelas untuk $n$ ganjil, kedua rumus indeks VLRS dengan nilai uji, dan rumus untuk graf total pada $n$ genap yang bukan pangkat dua.",
+          "references": [
+            {
+              "title": "Klotz, W., dan Sander, T. (2007). Some properties of unitary Cayley graphs. The Electronic Journal of Combinatorics, 14, R45.",
+              "url": "https://doi.org/10.37236/963"
+            },
+            {
+              "title": "Nazzal, K. (2016). Total graphs associated to a commutative ring. Palestine Journal of Mathematics, 5 (Special Issue 1), 108–126.",
+              "url": "https://scholar.ptuk.edu.ps/bitstream/123456789/201/1/9%20%20%20KhalidaSurvey%20total%20Graph%20of%20a%20Commutative%20Ring.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-37747",
