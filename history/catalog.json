@@ -4574,54 +4574,80 @@
       "extensions": [
         {
           "id": "RB-17522-P01",
-          "title": "Komplemen graf konjugasi pada grup quaternion diperumum",
-          "proposal": "Tentukan kelas konjugasi grup quaternion diperumum $Q_{4n}$, bentuk graf konjugasi dan komplemennya, lalu hitung eksentrisitas total dan indeks konektivitas eksentrik. Bandingkan pola ganjil-genapnya dengan hasil pada grup dihedral.",
-          "importance": "Pada grup dihedral, hasilnya bergantung pada paritas $n$ karena struktur kelas konjugasinya. Grup quaternion diperumum punya kelas konjugasi yang mirip tetapi tidak sama, sehingga perbandingannya informatif.",
-          "minimum_output": "Deskripsi kelas konjugasi, rumus kedua indeks beserta bukti, dan perbandingan dengan grup dihedral.",
+          "title": "Batas atas indeks konektivitas eksentrik dan grup dengan dua ukuran kelas konjugasi",
+          "proposal": "Misalkan $G$ grup tak abelian berorde $N$, dengan $z = |Z(G)|$ unsur pusat dan $k$ kelas konjugasi. Tulis $\\Gamma(G)$ untuk komplemen graf konjugasinya dan $\\xi^c$ untuk indeks konektivitas eksentriknya. Menurut Arah 2, $\\xi^c = 2N^2 - z(N+1) - 2S$, dengan $S$ jumlah kuadrat ukuran kelas yang tidak sentral. Ada $k - z$ kelas tidak sentral dengan total ukuran $N - z$. Ketaksamaan Cauchy-Schwarz memberi $S \\ge (N-z)^2/(k-z)$. Akibatnya, $\\xi^c \\le 2N^2 - z(N+1) - \\frac{2(N-z)^2}{k-z}$. Kesamaan berlaku tepat ketika semua kelas tidak sentral berukuran sama, yaitu ketika $G$ hanya memiliki dua ukuran kelas, $1$ dan $m$. Teorema Itô (1953) menyatakan bahwa grup seperti itu nilpoten: $m$ merupakan pangkat suatu prima $p$, dan $G$ adalah hasil kali langsung grup-$p$ dengan grup abelian. Contohnya $D_8$, $Q_8$, dan grup ekstraspesial. Buktikan ketaksamaan dan karakterisasi kesamaannya, lalu turunkan batas bawah dari $|x^G| \\le N/(2z)$ untuk setiap $x$ tidak sentral, karena sentralisator $x$ memuat $\\langle Z(G), x \\rangle$. Selanjutnya, tentukan grup yang memaksimumkan dan meminimumkan $\\xi^c$ di antara grup tak abelian berorde sama. Data awal menunjukkan pola yang perlu dijelaskan: pada orde 30, 42, 66, dan 78, minimum dicapai $D_N$ dan maksimum dicapai $\\mathbb{Z}_q \\times S_3$ dengan $q = N/6$, sedangkan pada orde 12 minimum dicapai $A_4$, bukan $D_{12}$.",
+          "importance": "Rumus penelitian asal hanya berlaku untuk satu keluarga dan tidak memperlihatkan apakah nilainya besar atau kecil. Arah ini memberi pembanding untuk semua grup sekaligus. Kasus kesamaan menghubungkan satu ketaksamaan elementer dengan teorema klasik teori grup, sehingga batas indeks menjadi karakterisasi struktur grup. Bekal yang diperlukan hanya persamaan kelas, ketaksamaan Cauchy-Schwarz, dan pernyataan Teorema Itô sebagai hasil yang sudah dikenal.",
+          "minimum_output": "Bukti ketaksamaan dan karakterisasi kesamaan, contoh grup yang mencapai kesamaan, dan tabel nilai minimum serta maksimum $\\xi^c$ untuk setiap orde $N \\le 100$ beserta grup pencapainya. Pemeriksaan pada 5676 grup tak abelian berorde paling banyak 200 dalam pustaka SmallGroups GAP memberi ketaksamaan tanpa pengecualian dan kesamaan tepat pada grup dengan dua ukuran kelas. Luaran tambahan adalah bukti pola $D_N$ dan $\\mathbb{Z}_q \\times S_3$ untuk orde $N = 6q$ dengan $q$ prima, atau contoh penyangkalnya.",
+          "references": [
+            {
+              "title": "Camina, A. R., Camina, R. D. (2010). The influence of conjugacy class sizes on the structure of finite groups: a survey. arXiv:1002.3960.",
+              "url": "https://arxiv.org/abs/1002.3960"
+            },
+            {
+              "title": "Alemany, E., Beltrán, A., Felipe, M. J. (2012). Itô's theorem on groups with two class sizes revisited. Bulletin of the Australian Mathematical Society 85(3), 476-481.",
+              "url": "https://doi.org/10.1017/S0004972711002875"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-17522-P02",
-          "title": "Eksentrisitas total $2|G| - |Z(G)|$ untuk grup sembarang",
-          "proposal": "Graf konjugasi adalah gabungan klik, satu untuk setiap kelas konjugasi, sehingga komplemennya adalah graf multipartit lengkap dengan bagian-bagian berupa kelas konjugasi. Unsur pusat membentuk kelas berukuran satu dan bertetangga dengan semua titik pada komplemen, sedangkan unsur lain berkesentrisitas dua. Akibatnya, eksentrisitas total sama dengan $2|G| - |Z(G)|$ untuk setiap grup tak abelian, yang telah diverifikasi pada $D_{2n}$ untuk beberapa $n$. Buktikan hal ini dan turunkan indeks konektivitas eksentrik dari persamaan kelas.",
-          "importance": "Rumus penelitian asal untuk grup dihedral menjadi kasus khusus dari teorema yang berlaku untuk semua grup. Indeks konektivitas eksentrik juga hanya bergantung pada ukuran kelas konjugasi, sehingga dapat dihitung untuk banyak grup sekaligus.",
-          "minimum_output": "Bukti struktur multipartit lengkap dan rumus eksentrisitas total, rumus indeks konektivitas eksentrik dalam ukuran kelas, dan penerapan pada beberapa keluarga grup.",
+          "title": "Eksentrisitas total $2|G| - |Z(G)|$ dan rumus indeks dari ukuran kelas untuk grup sembarang",
+          "proposal": "Dua unsur bertetangga di $\\Gamma(G)$ tepat ketika keduanya tidak saling konjugat. Jadi $\\Gamma(G)$ adalah graf multipartit lengkap dengan bagian-bagian berupa kelas konjugasi. Unsur pusat membentuk kelas berukuran satu, sehingga bertetangga dengan semua titik lain dan berkesentrisitas satu. Unsur lain berkesentrisitas dua bila $G$ tak abelian. Akibatnya, eksentrisitas total sama dengan $2N - |Z(G)|$ dengan $N = |G|$. Pada graf berdiameter paling banyak dua berlaku identitas $\\xi^c = 4m - u(N-1)$, dengan $m$ banyak sisi dan $u$ banyak titik universal. Untuk $\\Gamma(G)$ diperoleh $2m = N^2 - \\sum_K |K|^2$, dengan jumlah atas semua kelas konjugasi $K$, dan $u = |Z(G)|$. Buktikan kedua rumus ini, lalu terapkan pada beberapa keluarga. Untuk $D_{2n}$ rumus ini memulihkan semua hasil penelitian asal. Grup quaternion diperumum $Q_{4n}$ memiliki multihimpunan ukuran kelas yang sama dengan $D_{4n}$, yaitu $1, 1$, sebanyak $n - 1$ kelas berukuran $2$, dan dua kelas berukuran $n$. Akibatnya, $\\Gamma(Q_{4n}) \\cong \\Gamma(D_{4n})$, eksentrisitas totalnya $8n - 2$, dan $\\xi^c = 28n^2 - 16n + 6$. Keluarga lain yang layak dihitung adalah $\\mathbb{Z}_q \\times S_3$ dan grup Frobenius $\\mathbb{Z}_p \\rtimes \\mathbb{Z}_q$.",
+          "importance": "Rumus penelitian asal untuk grup dihedral menjadi kasus khusus dari teorema yang berlaku untuk semua grup. Kedua indeks ternyata hanya bergantung pada ukuran kelas konjugasi, sehingga perhitungan untuk keluarga grup baru cukup dimulai dari persamaan kelasnya. Isomorfisme $\\Gamma(Q_{4n}) \\cong \\Gamma(D_{4n})$ menunjukkan bahwa kajian terpisah untuk $Q_{4n}$ tidak menghasilkan rumus baru.",
+          "minimum_output": "Bukti struktur multipartit lengkap, rumus eksentrisitas total, identitas $\\xi^c = 4m - |Z(G)|(N-1)$, dan penerapan pada $D_{2n}$, $Q_{4n}$, serta satu keluarga lain. Rumus $D_{2n}$ telah dicocokkan dengan graf yang dibangun langsung untuk $3 \\le n \\le 25$, dan kesamaan ukuran kelas $Q_{4n}$ dan $D_{4n}$ telah diperiksa dengan GAP untuk $2 \\le n \\le 15$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-17522-P03",
-          "title": "Grup tak isomorfik dengan komplemen graf konjugasi yang sama",
-          "proposal": "Karena komplemen graf konjugasi hanya ditentukan oleh multihimpunan ukuran kelas konjugasi, grup yang berbeda dapat menghasilkan graf yang sama. Contohnya $D_8$ dan $Q_8$, keduanya memiliki ukuran kelas $1, 1, 2, 2, 2$. Cari semua pasangan seperti itu di antara grup berorde kecil dan bahas apakah ada indeks graf yang dapat membedakannya.",
-          "importance": "Hasil ini menunjukkan batas informasi yang dapat diperoleh dari graf konjugasi, sehingga penelitian indeks berikutnya dapat memilih graf yang lebih membedakan grup.",
-          "minimum_output": "Daftar pasangan grup tak isomorfik dengan ukuran kelas sama di antara grup berorde kecil, dan pembahasan akibatnya bagi kajian indeks.",
+          "title": "Sifat grup yang terbaca dari komplemen graf konjugasi",
+          "proposal": "Graf multipartit lengkap menentukan ukuran bagian-bagiannya, karena bagian-bagian itu adalah komponen graf komplemennya. Jadi $\\Gamma(G) \\cong \\Gamma(H)$ tepat ketika $G$ dan $H$ berorde sama dan memiliki multihimpunan ukuran kelas konjugasi yang sama. Akibatnya, tidak ada indeks graf yang dapat membedakan grup dengan multihimpunan ukuran kelas yang sama. Pertanyaan yang bermakna adalah sifat grup mana yang ditentukan oleh graf ini. Orde, $|Z(G)|$, banyak kelas konjugasi, dan peluang dua unsur saling komutatif jelas ditentukan. Teorema Cossey-Hawkes-Mann menyatakan bahwa sifat nilpoten juga ditentukan oleh multihimpunan ini. Pertama, buktikan keluarga tak hingga pasangan grup tak isomorfik dengan graf yang sama, yaitu $D_{4n}$ dan $Q_{4n}$ untuk setiap $n \\ge 2$. Kedua, kumpulkan semua pasangan seperti itu untuk orde kecil dan uji sifat lain. Pada semua grup tak abelian berorde paling banyak 200 dalam pustaka SmallGroups GAP, terdapat 449 multihimpunan ukuran kelas yang dimiliki dua grup atau lebih. Pasangan terkecil adalah $D_8$ dan $Q_8$, dan pasangan tak nilpoten terkecil adalah $\\mathbb{Z}_3 \\rtimes \\mathbb{Z}_4$ dan $D_{12}$. Di dalam setiap kelompok itu, sifat terselesaikan (solvable) dan terselesaikan super (supersolvable) tidak pernah berbeda. Tipe pusat dan tipe $G/G'$ dapat berbeda, misalnya $G/G'$ berupa $\\mathbb{Z}_4$ pada $\\mathbb{Z}_3 \\rtimes \\mathbb{Z}_4$ dan $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$ pada $D_{12}$. Orde subgrup komutator $|G'|$ sama di semua kelompok kecuali dua kelompok berorde 128, misalnya grup nomor 36 dan 734 dalam pustaka itu dengan $|G'| = 8$ dan $|G'| = 16$. Tentukan sifat yang terbukti ditentukan, beri contoh penyangkal untuk sifat yang tidak ditentukan, dan jelaskan mengapa $|G'|$ baru berbeda pada orde 128.",
+          "importance": "Rumusan lama bertanya apakah suatu indeks graf dapat membedakan grup tersebut, padahal graf yang isomorfik selalu memiliki indeks yang sama. Rumusan baru mengubah keterbatasan itu menjadi pertanyaan informasi: apa yang dapat dan tidak dapat diketahui tentang grup hanya dari grafnya. Jawabannya memberi batas bagi semua penelitian indeks pada graf ini. Bekal teori yang diperlukan adalah persamaan kelas, dan hasil Cossey-Hawkes-Mann dipakai sebagai teorema yang sudah dikenal, bukan temuan.",
+          "minimum_output": "Bukti bahwa isomorfisme graf setara dengan kesamaan multihimpunan ukuran kelas, bukti keluarga $D_{4n}$ dan $Q_{4n}$, tabel pasangan grup untuk orde paling banyak 64 beserta sifat yang sama dan yang berbeda, serta contoh penyangkal eksplisit untuk tipe pusat, tipe $G/G'$, dan $|G'|$.",
+          "references": [
+            {
+              "title": "Mattarei, S. (2005). Retrieving information about a group from its character degrees or from its class sizes. arXiv:math/0510306.",
+              "url": "https://arxiv.org/abs/math/0510306"
+            },
+            {
+              "title": "Camina, A. R., Camina, R. D. (2010). The influence of conjugacy class sizes on the structure of finite groups: a survey. arXiv:1002.3960.",
+              "url": "https://arxiv.org/abs/1002.3960"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "id": "RB-17522-P04",
-          "title": "Graf konjugasi hanya pada unsur tak sentral",
-          "proposal": "Sebagian literatur mendefinisikan graf konjugasi hanya pada unsur-unsur yang tidak sentral. Tentukan komplemen graf konjugasi dengan definisi ini untuk $D_{2n}$, periksa keterhubungannya, lalu hitung ulang eksentrisitas total dan indeks konektivitas eksentrik. Bandingkan dengan hasil penelitian asal.",
-          "importance": "Pilihan definisi mengubah keberadaan titik universal dan dengan demikian mengubah semua indeks eksentrik. Perbandingan ini membuat hasil penelitian asal dapat dibandingkan dengan literatur yang memakai definisi lain.",
-          "minimum_output": "Struktur graf menurut definisi alternatif, rumus kedua indeks, dan tabel perbandingan dengan hasil penelitian asal.",
+          "title": "Energi komplemen graf konjugasi dan limit rasio emas pada grup dihedral",
+          "proposal": "Teorema Smith menyatakan bahwa graf memiliki tepat satu nilai eigen positif jika dan hanya jika titik-titik yang tidak terisolasi membentuk graf multipartit lengkap. Karena jumlah semua nilai eigen nol, energi $\\Gamma(G)$ sama dengan $2\\lambda_1$, dengan $\\lambda_1$ nilai eigen terbesar. Nilai $\\lambda_1$ adalah akar positif tunggal dari $\\sum_K \\frac{|K|}{x + |K|} = 1$, dengan jumlah atas semua kelas konjugasi. Nilai eigen lainnya adalah $0$, $-c$ dengan kelipatan satu kurang dari banyak kelas berukuran $c$, dan akar negatif persamaan yang sama. Untuk $D_{2n}$ dengan $n$ ganjil, persamaannya $\\frac{1}{x+1} + \\frac{n-1}{x+2} + \\frac{n}{x+n} = 1$. Untuk $n$ genap, persamaannya $\\frac{2}{x+1} + \\frac{n-2}{x+2} + \\frac{n}{x+n/2} = 1$. Substitusi $x = tn$ dengan $n \\to \\infty$ memberi $t^2 - t - 1 = 0$ untuk $n$ ganjil dan $2t^2 - 3t - 1 = 0$ untuk $n$ genap. Akibatnya, energi dibagi orde grup menuju rasio emas $\\frac{1+\\sqrt5}{2}$ untuk $n$ ganjil dan menuju $\\frac{3+\\sqrt{17}}{4}$ untuk $n$ genap. Buktikan limit ini dengan menjepit $\\lambda_1$, tentukan batas $\\frac{4m}{N} \\le E < 2(N-1)$ untuk semua grup tak abelian, dan cari grup yang memaksimumkan energi di antara grup berorde sama. Batas atas menunjukkan bahwa $\\Gamma(G)$ tidak pernah hiperenergetik.",
+          "importance": "Rumusan lama, yaitu graf konjugasi pada unsur tak sentral, hanya menghapus titik universal sehingga semua eksentrisitas bernilai dua dan kedua indeks menjadi rumus satu baris. Arah energi mengganti jenis pertanyaan dari indeks jarak ke spektrum. Teorema Smith membuat seluruh spektrum dapat dihitung dari ukuran kelas melalui satu persamaan rasional. Limit rasio emas memperlihatkan perbedaan ganjil-genap pada penelitian asal sebagai dua konstanta yang berbeda, dan buktinya hanya memerlukan kalkulus serta aljabar linear dasar.",
+          "minimum_output": "Bukti $E = 2\\lambda_1$ dari Teorema Smith, penurunan persamaan untuk $\\lambda_1$ dan spektrum lengkap, persamaan kubik untuk $D_{2n}$ beserta bukti kedua limit, dan tabel energi untuk grup tak abelian berorde kecil. Kesamaan $E = 2\\lambda_1$ dan ketunggalan nilai eigen positif telah diperiksa secara numerik pada semua grup tak abelian berorde paling banyak 40. Kedua limit telah diperiksa melalui akar persamaan untuk $n$ sampai $10^5$, misalnya rasio 1.61802 pada $n = 100001$ dan 1.78076 pada $n = 100000$.",
+          "references": [
+            {
+              "title": "Duan, F., Huang, Q., Huang, X. (2018). Complete characterization of graphs with exactly two positive eigenvalues. arXiv:1805.09151 (memuat Teorema Smith sebagai Teorema 2.2).",
+              "url": "https://arxiv.org/abs/1805.09151"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "RB-20941",
