@@ -3709,7 +3709,7 @@
         {
           "id": "RB-43223-P01",
           "title": "Graf pangkat grup dihedral dan grup quaternion diperumum melalui subgrup siklik",
-          "proposal": "Pada grup dihedral $D_{2n}$, setiap refleksi $s$ hanya membangkitkan $\\{e, s\\}$. Akibatnya, di graf pangkat refleksi hanya bertetangga dengan identitas, sedangkan rotasi membentuk salinan graf pangkat $\\mathbb{Z}_n$ dengan identitas yang memperoleh $n$ tetangga tambahan. Pada grup quaternion diperumum $Q_{4n} = \\langle a, b \\mid a^{2n} = e,\\ b^2 = a^n,\\ b^{-1}ab = a^{-1} \\rangle$, setiap unsur $x$ di luar $\\langle a \\rangle$ berorde 4 dan membangkitkan $\\{e, x, a^n, x^{-1}\\}$, sehingga berderajat 3. Identitas dan $a^n$ masing-masing memperoleh $2n$ tetangga tambahan, sedangkan rotasi lain mempertahankan derajatnya di graf pangkat $\\mathbb{Z}_{2n}$. Buktikan kedua penguraian ini, lalu nyatakan indeks Narumi-Katayama graf pangkat $D_{2n}$ dan $Q_{4n}$ sebagai hasil kali derajat pada graf pangkat grup siklik, misalnya $NK(\\mathcal{P}(D_{2n})) = (2n-1) \\prod_{x \\in \\langle a \\rangle \\setminus \\{e\\}} \\deg_{\\mathcal{P}(\\mathbb{Z}_n)}(x)$. Turunkan bentuk tertutup untuk $n = p$ dan $n = 2p$. Terakhir, bandingkan nilai $\\ln NK$ untuk tiga grup berorde sama $4n$, yaitu $\\mathbb{Z}_{4n}$, $D_{4n}$, dan $Q_{4n}$.",
+          "proposal": "Pada grup dihedral $D_{2n}$, setiap refleksi $s$ hanya membangkitkan $\\{e, s\\}$. Akibatnya, di graf pangkat refleksi hanya bertetangga dengan identitas, sedangkan rotasi membentuk salinan graf pangkat $\\mathbb{Z}_n$ dengan identitas yang memperoleh $n$ tetangga tambahan. Pada grup quaternion diperumum $Q_{4n} = \\langle a, b \\mid a^{2n} = e,\\ b^2 = a^n,\\ b^{-1}ab = a^{-1} \\rangle$, setiap unsur $x$ di luar $\\langle a \\rangle$ berorde 4 dan membangkitkan $\\{e, x, a^n, x^{-1}\\}$, sehingga berderajat 3. Identitas dan $a^n$ masing-masing memperoleh $2n$ tetangga tambahan, sedangkan rotasi lain mempertahankan derajatnya di graf pangkat $\\mathbb{Z}_{2n}$. Arah ini membuktikan kedua penguraian tersebut, lalu menyatakan indeks Narumi-Katayama graf pangkat $D_{2n}$ dan $Q_{4n}$ sebagai hasil kali derajat pada graf pangkat grup siklik, misalnya $NK(\\mathcal{P}(D_{2n})) = (2n-1) \\prod_{x \\in \\langle a \\rangle \\setminus \\{e\\}} \\deg_{\\mathcal{P}(\\mathbb{Z}_n)}(x)$. Bentuk tertutup diturunkan untuk $n = p$ dan $n = 2p$. Terakhir, nilai $\\ln NK$ dibandingkan pada tiga grup berorde sama $4n$, yaitu $\\mathbb{Z}_{4n}$, $D_{4n}$, dan $Q_{4n}$.",
           "importance": "Grup dihedral dan grup quaternion diperumum sering muncul pada riwayat bimbingan ini, tetapi selama ini dikaji melalui graf lain seperti graf komutatif, graf invers, dan graf konjugasi. Penguraian melalui subgrup siklik terbesar mengubah masalah grup tak komutatif menjadi masalah grup siklik, sehingga rumus berbasis pembagi pada Arah 2 dapat dipakai ulang. Perbandingan tiga grup berorde sama memperlihatkan seberapa besar sifat tak komutatif menurunkan indeks.",
           "minimum_output": "Bukti penguraian derajat untuk $D_{2n}$ dan $Q_{4n}$, rumus indeks untuk $n = p$ dan $n = 2p$, tabel $\\ln NK$ ketiga grup berorde $4n$ untuk $n \\le 50$, dan verifikasi komputasi. Penguraian kedua grup sudah dicocokkan secara komputasi untuk $2 \\le n \\le 12$.",
           "references": [
@@ -3722,42 +3722,56 @@
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-43223-P02",
           "title": "Rumus indeks Narumi-Katayama graf pangkat untuk semua $n$",
-          "proposal": "Pada graf pangkat grup siklik $\\mathbb{Z}_n$, unsur berorde $d$ bertetangga dengan unsur yang ordenya membagi $d$ atau dibagi $d$. Akibatnya, derajat unsur berorde $d$ sama dengan $\\deg_d = \\sum_{e \\mid d \\text{ atau } d \\mid e} \\varphi(e) - 1$, dan $NK = \\prod_{d \\mid n} \\bigl(\\deg_d\\bigr)^{\\varphi(d)}$. Rumus derajat ini sudah dicocokkan secara komputasi untuk semua $n \\le 200$. Buktikan rumus tersebut, lalu turunkan ulang kasus $\\mathbb{Z}_{2p}$ penelitian asal. Untuk $p \\ge 3$, unsur berorde 2 berderajat $p$, sehingga rumus umum memberi $NK(\\Gamma(\\mathbb{Z}_{2p})) = p\\,(2p-1)^p\\,(2p-2)^{p-1}$. Untuk $p = 2$, graf pangkat $\\mathbb{Z}_4$ adalah graf lengkap $K_4$ dengan $NK = 3^4 = 81$. Kedua nilai ini berbeda dari rumus yang tercatat pada ringkasan hasil, sehingga perlu dicocokkan dengan naskah asal.",
+          "proposal": "Pada graf pangkat grup siklik $\\mathbb{Z}_n$, unsur berorde $d$ bertetangga dengan unsur yang ordenya membagi $d$ atau dibagi $d$. Akibatnya, derajat unsur berorde $d$ sama dengan $\\deg_d = \\sum_{e \\mid d \\text{ atau } d \\mid e} \\varphi(e) - 1$, dan $NK = \\prod_{d \\mid n} \\bigl(\\deg_d\\bigr)^{\\varphi(d)}$. Rumus derajat ini sudah dikenal dalam bentuk lain (Curtin dan Pourgholi, Lemma 2.8) dan sudah dicocokkan secara komputasi untuk semua $n \\le 200$. Rumus itu dipakai sebagai bekal, dibuktikan ulang dengan bahasa pembagi, lalu dipakai untuk menurunkan ulang kasus $\\mathbb{Z}_{2p}$ penelitian asal. Untuk $p \\ge 3$, unsur berorde 2 berderajat $p$, sehingga rumus umum memberi $NK(\\Gamma(\\mathbb{Z}_{2p})) = p\\,(2p-1)^p\\,(2p-2)^{p-1}$. Untuk $p = 2$, graf pangkat $\\mathbb{Z}_4$ adalah graf lengkap $K_4$ dengan $NK = 3^4 = 81$. Kedua nilai ini berbeda dari rumus yang tercatat pada ringkasan hasil, sehingga perlu dicocokkan dengan naskah asal.",
           "importance": "Satu rumus berbasis pembagi berlaku untuk semua $n$, termasuk $n$ dengan banyak faktor prima, sehingga hasil penelitian asal menjadi kasus khusus. Penurunan ulang kasus $\\mathbb{Z}_{2p}$ sekaligus menjadi pemeriksaan atas hasil lama. Rumus derajat ini juga dapat dipakai untuk indeks berbasis derajat lain pada graf pangkat.",
           "minimum_output": "Bukti rumus derajat graf pangkat $\\mathbb{Z}_n$, rumus $NK$ umum, rumus $\\mathbb{Z}_{2p}$ yang sudah dicocokkan dengan naskah asal, dan verifikasi komputasional untuk $n \\le 500$.",
           "references": [
             {
               "title": "Peter J. Cameron dan Sayyed Heidar Jafari (2020), On the connectivity and independence number of power graphs of groups, Graphs and Combinatorics",
               "url": "https://arxiv.org/abs/1910.06721"
+            },
+            {
+              "title": "Brian Curtin dan G. R. Pourgholi (2014), Edge-maximality of power graphs of finite cyclic groups, Journal of Algebraic Combinatorics",
+              "url": "https://doi.org/10.1007/s10801-013-0490-5"
             }
           ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-43223-P03",
-          "title": "Logaritma indeks Narumi-Katayama dan nilai ekstremnya",
-          "proposal": "Indeks perkalian tumbuh sangat cepat, sehingga lebih mudah dikaji melalui $\\ln NK = \\sum_{d \\mid n} \\varphi(d) \\ln \\deg_d$. Bandingkan $\\ln NK$ dengan nilai pada graf lengkap berorde sama, yaitu $n \\ln(n-1)$, dan tentukan $n$ yang rasionya paling kecil. Kaitkan dengan banyak faktor prima dan sebaran pembagi $n$.",
-          "importance": "Graf pangkat $\\mathbb{Z}_n$ lengkap jika dan hanya jika $n$ pangkat prima. Rasio ini mengukur seberapa jauh graf pangkat dari lengkap dan menghubungkan indeks graf dengan teori bilangan.",
-          "minimum_output": "Grafik rasio $\\ln NK$ terhadap nilai graf lengkap untuk $n \\le 10^4$, daftar $n$ ekstrem, dan dugaan atau bukti tentang ciri $n$ tersebut.",
+          "title": "Batas bawah derajat dan rasio $\\ln NK$ terhadap graf lengkap",
+          "proposal": "Graf pangkat $\\mathbb{Z}_n$ lengkap jika dan hanya jika $n$ pangkat prima, sehingga $NK \\le (n-1)^n$ dengan kesamaan tepat pada pangkat prima. Arah ini mengukur jarak dari graf lengkap melalui rasio $R(n) = \\ln NK / (n \\ln(n-1))$. Alat utamanya adalah lemma derajat berikut. Misalkan $x$ berorde $d$ dan $m = n/d$. Tetangga $x$ terdiri atas $d - 1$ unsur lain di $\\langle x \\rangle$ dan unsur berorde $dk$ dengan $k \\mid m$, $k > 1$. Karena $\\varphi(dk) \\ge \\varphi(d)\\varphi(k)$ dan $\\sum_{k \\mid m} \\varphi(k) = m$, diperoleh $\\deg x \\ge d - 1 + \\varphi(d)(m - 1)$. Kesamaan berlaku jika dan hanya jika $\\gcd(d, m) = 1$, yaitu $d$ pembagi uniter $n$. Akibatnya, untuk $n$ bebas kuadrat berlaku rumus tertutup $NK = \\prod_{d \\mid n} \\bigl(d - 1 + \\varphi(d)(n/d - 1)\\bigr)^{\\varphi(d)}$. Lemma ini juga memberi $\\deg x + 1 \\ge \\varphi(d)\\, n/d \\ge \\varphi(n)$ untuk setiap $x$. Dari sini diperoleh batas $R(n) \\ge 1 - \\ln(n/\\varphi(n)) / \\ln(n-1)$. Batas Rosser-Schoenfeld $n/\\varphi(n) \\le e^{\\gamma} \\ln\\ln n + 2.51/\\ln\\ln n$ untuk $n > 3$ dipakai sebagai bekal. Dengan bekal itu, $R(n) \\to 1$ untuk $n \\to \\infty$, walaupun $NK$ tidak sama dengan nilai graf lengkap kecuali pada pangkat prima. Komputasi untuk $n \\le 30000$ menunjukkan nilai terkecil $R(6) = \\ln 6000 / (6 \\ln 5) \\approx 0.9009$, disusul $R(30) \\approx 0.9197$ dan $R(60) \\approx 0.9233$. Batas di atas sudah lebih besar dari 0.9009 untuk semua $n > 7.5 \\times 10^{7}$. Jadi dugaan bahwa $n = 6$ meminimumkan $R(n)$ tereduksi menjadi pemeriksaan berhingga. Batas itu masih longgar: rata-rata kekurangan $\\delta(n) = \\ln(n-1) - \\ln NK / n$ hanya 0.15 sampai 0.38 kali $\\ln(n/\\varphi(n))$ pada bilangan primorial dari $6$ sampai $223092870$. Rekor $\\delta(n)$ untuk $n \\le 30000$ muncul pada $6, 12, 30, 60, 120, 180, 210, 420, 840, 1260, 2520, 4620, 9240, 13860, 27720$. Barisan ini bukan barisan primorial, karena $2520$ melampaui $2310$.",
+          "importance": "Indeks perkalian tumbuh sangat cepat, sehingga perbandingan mentah antar-$n$ tidak bermakna. Rasio terhadap graf lengkap menjadi ukuran yang dapat dibandingkan. Lemma derajat mengubah pertanyaan numerik menjadi pertanyaan teori bilangan tentang $\\varphi$ dan pembagi uniter. Hasilnya berupa teorema yang dapat dibuktikan, yaitu batas bawah, rumus tertutup untuk $n$ bebas kuadrat, dan limit rasio. Dugaan minimum di $n = 6$ menjadi soal berhingga yang jelas batasnya. Pola rekor $\\delta(n)$ membuka pertanyaan lanjutan tentang hubungan indeks graf dengan bilangan berpembagi banyak.",
+          "minimum_output": "Bukti lemma derajat beserta syarat kesamaannya, rumus $NK$ untuk $n$ bebas kuadrat (dicocokkan dengan kasus $\\mathbb{Z}_{2p}$ dan $\\mathbb{Z}_{6}$ dengan $NK = 6000$), bukti batas bawah $R(n)$ dan limit $R(n) \\to 1$, bukti bahwa $n = 6$ meminimumkan $R(n)$ untuk $n \\le N$ dengan $N$ sebesar yang terjangkau komputasi, serta tabel rekor $\\delta(n)$. Lemma derajat, syarat kesamaannya, dan batas $R(n)$ sudah dicocokkan secara komputasi untuk semua $n \\le 30000$ tanpa pelanggaran.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Brian Curtin dan G. R. Pourgholi (2014), Edge-maximality of power graphs of finite cyclic groups, Journal of Algebraic Combinatorics",
+              "url": "https://doi.org/10.1007/s10801-013-0490-5"
+            },
+            {
+              "title": "Jean-Louis Nicolas (2012), Small values of the Euler function and the Riemann hypothesis, Acta Arithmetica (memuat batas Rosser-Schoenfeld)",
+              "url": "https://arxiv.org/abs/1202.0729"
+            }
+          ]
         },
         {
           "id": "RB-43223-P04",
           "title": "Graf pangkat tanpa titik dominan: keterhubungan, diameter, dan indeks Narumi-Katayama",
-          "proposal": "Titik dominan adalah titik yang bertetangga dengan semua titik lain. Untuk $n$ yang bukan pangkat prima, titik dominan graf pangkat $\\mathbb{Z}_n$ tepat identitas dan $\\varphi(n)$ pembangkit. Hapus titik-titik itu, lalu kaji graf sisanya. Sebagian literatur memakai istilah graf pangkat sejati untuk graf yang hanya kehilangan identitas, sehingga kedua definisi perlu dibedakan dengan jelas. Untuk $n = pq$ dengan $p \\ne q$ prima, graf sisa terdiri atas dua graf lengkap $K_{p-1}$ dan $K_{q-1}$. Akibatnya, indeksnya $(p-2)^{p-1}(q-2)^{q-1}$, dan bernilai nol bila $p = 2$ karena ada titik terasing. Komputasi untuk $n \\le 200$ menunjukkan bahwa untuk $n$ lain yang bukan pangkat prima, graf sisa terhubung dengan diameter tepat 3. Buktikan dugaan ini. Jarak 3 muncul misalnya pada $\\mathbb{Z}_{12}$ antara unsur berorde 4 dan unsur berorde 3, melalui unsur berorde 2 dan 6. Setiap derajat turun sebesar $1 + \\varphi(n)$, sehingga indeksnya $\\prod_{d \\mid n,\\ 1 < d < n} \\bigl(\\deg_d - 1 - \\varphi(n)\\bigr)^{\\varphi(d)}$ dengan $\\deg_d$ dari Arah 2. Graf pangkat diperkuat dari grup siklik adalah graf lengkap, sehingga hanya dipakai sebagai pembanding dengan nilai $(n-1)^n$.",
+          "proposal": "Titik dominan adalah titik yang bertetangga dengan semua titik lain. Untuk $n$ yang bukan pangkat prima, titik dominan graf pangkat $\\mathbb{Z}_n$ tepat identitas dan $\\varphi(n)$ pembangkit. Arah ini mengkaji graf yang tersisa setelah titik-titik itu dihapus. Sebagian literatur memakai istilah graf pangkat sejati untuk graf yang hanya kehilangan identitas, sehingga kedua definisi perlu dibedakan dengan jelas. Untuk $n = pq$ dengan $p \\ne q$ prima, graf sisa terdiri atas dua graf lengkap $K_{p-1}$ dan $K_{q-1}$. Akibatnya, indeksnya $(p-2)^{p-1}(q-2)^{q-1}$, dan bernilai nol bila $p = 2$ karena ada titik terasing. Komputasi untuk $n \\le 200$ menunjukkan bahwa untuk $n$ lain yang bukan pangkat prima, graf sisa terhubung dengan diameter tepat 3. Dugaan ini perlu dibuktikan. Jarak 3 muncul misalnya pada $\\mathbb{Z}_{12}$ antara unsur berorde 4 dan unsur berorde 3, melalui unsur berorde 2 dan 6. Setiap derajat turun sebesar $1 + \\varphi(n)$, sehingga indeksnya $\\prod_{d \\mid n,\\ 1 < d < n} \\bigl(\\deg_d - 1 - \\varphi(n)\\bigr)^{\\varphi(d)}$ dengan $\\deg_d$ dari Arah 2. Graf pangkat diperkuat dari grup siklik adalah graf lengkap, sehingga hanya dipakai sebagai pembanding dengan nilai $(n-1)^n$.",
           "importance": "Titik dominan tidak membawa informasi struktur karena bertetangga dengan semua titik. Setelah titik itu dihapus, graf pangkat memperlihatkan bagaimana subgrup siklik saling terkait, dan pertanyaannya berubah dari menghitung indeks menjadi mengkarakterisasi keterhubungan dan diameter. Bukti diameter memakai faktor persekutuan terbesar dan kelipatan persekutuan terkecil orde unsur, sehingga terjangkau dengan teori bilangan dasar.",
           "minimum_output": "Bukti bahwa graf sisa takterhubung tepat ketika $n = pq$, bukti diameter 3 untuk $n$ lain yang bukan pangkat prima, rumus indeks graf sisa, dan verifikasi komputasi. Karakterisasi keterhubungan dan diameter sudah dicocokkan secara komputasi untuk $n \\le 200$.",
           "references": [
@@ -3774,10 +3788,10 @@
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-43342",
