@@ -760,6 +760,57 @@
       ],
       "created": "2026-12-24",
       "updated": "2026-12-24"
+    },
+    {
+      "id": "S1-0019",
+      "title": "Titik Terkunci yang Menggagalkan Pewarnaan Tiga Warna pada Graf Bipartit",
+      "slug": "titik-terkunci-pewarnaan-tiga-warna",
+      "path": "ideas/S1-0019-titik-terkunci-pewarnaan-tiga-warna.md",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi",
+        "kombinatorika"
+      ],
+      "summary": "Pewarnaan tiga warna pada jaringan berbentuk grid dapat menjadi mustahil diselesaikan karena beberapa titik sudah dikunci warnanya, walaupun setiap dua titik terkunci terpisah paling sedikit tiga langkah. Kapan hal itu terjadi, dan bagaimana memeriksanya dengan cepat?",
+      "object": "Prapewarnaan tiga warna pada graf bipartit, terutama graf grid $P_m \\square P_n$, dengan jarak minimum antartitik terkunci sebagai parameter.",
+      "importance": "Perencanaan jarang dimulai dari keadaan kosong, dan aturan bahwa pilihan yang dikunci harus berjauhan memberi rasa aman yang tidak selalu benar. Masalah perluasan ini sulit secara umum, tetapi pada grid dapat diubah menjadi sistem pertidaksamaan selisih yang diselesaikan dengan algoritma lintasan terpendek.",
+      "potential": "Jarak tiga langkah diduga aman tepat pada grid dua baris, grid tiga baris dengan paling banyak tujuh kolom, serta grid $4 \\times 4$ dan $4 \\times 5$; kegagalan diduga berasal dari dua barisan warna yang naik berlawanan arah.",
+      "applications": [
+        "Pemilihan kanal WiFi",
+        "Versi soal pada kursi ujian",
+        "Rotasi tanaman pada petak lahan",
+        "Penjadwalan ujian dengan slot terkunci",
+        "Penempatan frekuensi pemancar"
+      ],
+      "contribution": "Bukti kriteria fungsi tinggi yang menjamin perluasan pada graf bipartit dan menjadi syarat perlu dan cukup pada grid, pemeriksaan dengan Bellman-Ford sebagai deteksi siklus negatif, karakterisasi grid tempat jarak tiga langkah aman, dan contoh penyangkal pada graf berlubang.",
+      "exploration": [
+        "Graf berlubang: silinder dan torus",
+        "Graf bipartit lain: hiperkubus dan heksagonal",
+        "Peluang gagal pada penguncian acak",
+        "Pelepasan kunci minimum",
+        "Urutan pengisian greedy"
+      ],
+      "related": [
+        "S1-0003",
+        "S1-0004"
+      ],
+      "difficulty": "menengah",
+      "status": "draft",
+      "data": "sintetis",
+      "tags": [
+        "prapewarnaan",
+        "pewarnaan graf",
+        "graf grid",
+        "graf bipartit",
+        "fungsi tinggi",
+        "pertidaksamaan selisih",
+        "Bellman-Ford",
+        "kanal WiFi",
+        "penjadwalan"
+      ],
+      "created": "2026-12-26",
+      "updated": "2026-12-26"
     }
   ]
 }
