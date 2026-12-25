@@ -3081,66 +3081,90 @@
       "extensions": [
         {
           "id": "RB-37747-P01",
-          "title": "Bagaimana standardisasi data memengaruhi urutan parsial multikriteria?",
-          "proposal": "Gunakan indikator sintetis dengan relasi dominasi yang didefinisikan jelas. Bandingkan pengaruh standardisasi terhadap bentuk graf Hasse, kestabilan klaster, dan banyaknya alternatif yang tidak dapat dibandingkan.",
-          "importance": "Urutan parsial bergantung pada skala data. Standardisasi yang berbeda dapat mengubah relasi dominasi dan klaster yang terbentuk.",
-          "minimum_output": "Perbandingan graf Hasse dan klaster untuk beberapa cara standardisasi, beserta banyak pasangan alternatif yang tidak dapat dibandingkan.",
+          "title": "Urutan antarklaster yang tidak bergantung pada skala data",
+          "proposal": "Penelitian asal menyusun graf Hasse pada klaster, bukan pada daerah. Dalam alur tersebut ada tiga lapis yang perlu dibedakan. Lapis pertama adalah dominansi antardaerah: daerah $a$ mendominasi daerah $b$ jika $a_i \\ge b_i$ untuk setiap indikator $i$. Relasi ini tidak berubah oleh transformasi naik tegas pada setiap indikator, termasuk standardisasi skor-$z$, min-max, logaritma, dan peringkat. Lapis kedua adalah klaster. Klaster bergantung pada jarak Euclid, sehingga berubah oleh standardisasi. Pada 300 data sintetis berisi 38 daerah dengan empat indikator berskala berbeda, single linkage lima klaster pada data mentah dan pada skor-$z$ berbeda di semua 300 kasus. Lapis ketiga adalah urutan antarklaster. Urutan centroid, yaitu $\\bar{A} \\ge \\bar{B}$ pada setiap indikator, tidak berubah oleh transformasi afin naik, tetapi dapat berubah oleh transformasi naik lainnya. Sebagai contoh penyangkal, klaster $A = \\{(0,3),(3,0)\\}$ dan $B = \\{(1,1)\\}$ memberi $\\bar{A} = (1.5,1.5) \\ge (1,1)$, padahal tidak ada anggota $A$ yang mendominasi $(1,1)$. Setelah transformasi $x \\mapsto \\sqrt{x}$, centroid $A$ menjadi sekitar $(0.87,0.87)$, sehingga urutannya berbalik. Sebagai pengganti, arah ini memakai urutan stokastik antarklaster. Klaster $A$ berada di atas $B$ dalam urutan stokastik, ditulis $A \\succeq_{st} B$, jika terdapat rencana pemindahan massa dari distribusi seragam pada $B$ ke distribusi seragam pada $A$ yang hanya memasangkan $b$ dengan anggota $a \\ge b$. Menurut teorema Strassen, syarat ini setara dengan $\\frac{1}{|A|}\\sum_{a \\in A} f(a) \\ge \\frac{1}{|B|}\\sum_{b \\in B} f(b)$ untuk setiap fungsi skor $f$ yang naik pada setiap indikator. Karena syarat $a \\ge b$ tidak berubah oleh transformasi naik tegas, urutan stokastik juga tidak berubah. Rantai implikasinya adalah: dominansi penuh (setiap anggota $A$ mendominasi setiap anggota $B$) mengakibatkan $A \\succeq_{st} B$, dan $A \\succeq_{st} B$ mengakibatkan $\\bar{A} \\ge \\bar{B}$. Kedua implikasi tegas. Contoh $A = \\{(2,2),(4,4)\\}$ dan $B = \\{(1,1),(3,3)\\}$ memenuhi urutan stokastik tanpa dominansi penuh. Pemeriksaan urutan stokastik adalah masalah aliran maksimum pada graf bipartit dominansi, dengan kapasitas $|B|$ pada setiap $a$ dan $|A|$ pada setiap $b$. Pertanyaan penelitiannya adalah urutan antarklaster mana yang sah dibaca sebagai urutan antardaerah, dan seberapa jauh graf Hasse centroid pada data Jawa Timur berbeda dari graf Hasse urutan stokastik.",
+          "importance": "Kesimpulan penelitian asal, misalnya klaster 5 berada di lapisan teratas untuk rasio Gini, dibaca sebagai peringkat daerah. Urutan centroid tidak menjamin bacaan itu: centroid dapat lebih tinggi walaupun anggotanya tidak sebanding, dan urutannya dapat berbalik karena perubahan skala. Pada 20000 pasangan klaster acak, urutan centroid berlaku tanpa urutan stokastik pada 3574 pasangan, dan transformasi $x \\mapsto e^{3x}$ mengubah urutan centroid pada 759 pasangan, sedangkan urutan stokastik tidak pernah berubah. Urutan stokastik memberi peringkat antarklaster yang konsisten dengan setiap fungsi skor naik dan setiap perubahan skala yang mempertahankan arah indikator. Kontribusinya berupa rantai implikasi yang dibuktikan, sifat invariansi, dan algoritma pemeriksaan. Arah ini berbeda dari Arah 2 sampai Arah 5, yang bekerja pada urutan antardaerah, karena objeknya adalah hubungan antara klaster dan urutan.",
+          "minimum_output": "Bukti invariansi dominansi antardaerah terhadap transformasi naik tegas dan invariansi urutan centroid terhadap transformasi afin naik, beserta contoh penyangkal dengan transformasi akar. Bukti rantai implikasi dan bukti bahwa urutan stokastik merupakan urutan parsial pada klaster yang saling lepas: transitif melalui penggabungan dua rencana pemindahan, dan antisimetris melalui titik maksimal gabungan kedua klaster. Program aliran maksimum yang diuji pada contoh di atas. Graf Hasse centroid dan graf Hasse urutan stokastik untuk klaster single dan complete linkage pada data Jawa Timur mentah dan terstandardisasi, beserta daftar pasangan klaster yang urutannya berbeda.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Strassen, V. (1965). The existence of probability measures with given marginals. Annals of Mathematical Statistics, 36, 423-439.",
+              "url": "https://doi.org/10.1214/aoms/1177700153"
+            },
+            {
+              "title": "Kamae, T., Krengel, U., & O'Brien, G. L. (1977). Stochastic inequalities on partially ordered spaces. Annals of Probability, 5(6), 899-912.",
+              "url": "https://doi.org/10.1214/aop/1176995659"
+            },
+            {
+              "title": "Brüggemann, R., & Patil, G. P. (2011). Ranking and Prioritization for Multi-indicator Systems: Introduction to Partial Order Applications. Springer.",
+              "url": "https://doi.org/10.1007/978-1-4419-8477-7"
+            },
+            {
+              "title": "Sabara, I. M., Rozi, F., & Jauhari, M. N. (2023). Agglomerative Hierarchical Clustering Analysis Based on Partially-Ordered Hasse Graph of Poverty Indicators in East Java. Proceedings of the 12th International Conference on Green Technology (ICGT 2022), Atlantis Press.",
+              "url": "https://doi.org/10.2991/978-94-6463-148-7_46"
+            }
+          ]
         },
         {
           "id": "RB-37747-P02",
           "title": "Peringkat rata-rata dari perluasan linear urutan parsial",
-          "proposal": "Diagram Hasse tidak memberi peringkat tunggal karena banyak daerah tidak sebanding. Setiap perluasan linear adalah urutan total yang konsisten dengan urutan parsial. Hitung atau perkirakan banyak perluasan linear, lalu hitung peringkat rata-rata dan peluang setiap daerah berada di atas daerah lain atas semua perluasan linear.",
+          "proposal": "Diagram Hasse tidak memberi peringkat tunggal karena banyak daerah tidak sebanding. Setiap perluasan linear adalah urutan total yang konsisten dengan urutan parsial. Besaran yang dicari adalah banyak perluasan linear, secara eksak atau dengan perkiraan, serta peringkat rata-rata dan peluang setiap daerah berada di atas daerah lain atas semua perluasan linear.",
           "importance": "Peringkat rata-rata atas perluasan linear memberi urutan prioritas tanpa memilih bobot kriteria secara sembarang. Arah ini memakai kombinatorika urutan parsial secara langsung dan memberi hasil yang dapat dipakai pemerintah daerah.",
           "minimum_output": "Banyak perluasan linear secara eksak atau dengan perkiraan sampel, tabel peringkat rata-rata setiap daerah, dan matriks peluang dominansi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-37747-P03",
           "title": "Indikator mana yang menyebabkan ketidaksebandingan",
-          "proposal": "Ukur tinggi dan lebar urutan parsial serta banyak pasangan yang tidak sebanding. Hapus satu indikator setiap kali, lalu catat perubahan ukuran-ukuran tersebut. Indikator yang penghapusannya paling mengurangi ketidaksebandingan adalah indikator yang paling bertentangan dengan indikator lain.",
+          "proposal": "Besaran yang diukur adalah tinggi dan lebar urutan parsial serta banyak pasangan yang tidak sebanding. Indikator dihapus satu per satu, lalu perubahan besaran tersebut dicatat. Indikator yang penghapusannya paling mengurangi ketidaksebandingan adalah indikator yang paling bertentangan dengan indikator lain.",
           "importance": "Ketidaksebandingan menunjukkan konflik antarindikator, misalnya daerah dengan rasio Gini tinggi tetapi pengangguran rendah. Mengetahui sumber konflik membantu memahami struktur kemiskinan di Jawa Timur dan memilih indikator kebijakan.",
           "minimum_output": "Tabel tinggi, lebar, dan banyak pasangan tidak sebanding untuk urutan parsial lengkap dan setiap penghapusan indikator, beserta tafsirannya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-37747-P04",
-          "title": "Dominansi dengan toleransi",
-          "proposal": "Selisih kecil antarindikator, misalnya angka harapan hidup yang berbeda $0{,}1$ tahun, mungkin tidak bermakna. Definisikan dominansi-$\\varepsilon$: daerah $A$ mendominasi $B$ jika $A$ tidak lebih buruk dari $B$ lebih dari $\\varepsilon$ pada setiap indikator. Relasi ini tidak selalu transitif. Selidiki sifat-sifat relasi tersebut dan petakan banyak pasangan sebanding serta pelanggaran transitivitas terhadap $\\varepsilon$.",
-          "importance": "Arah ini mengeksplorasi parameter dengan isi matematis yang jelas: relasi yang secara praktis masuk akal ternyata tidak selalu memenuhi sifat urutan. Hasilnya memberi batas $\\varepsilon$ yang masih aman dipakai.",
-          "minimum_output": "Definisi dan sifat-sifat dominansi-$\\varepsilon$ beserta contoh penyangkal transitivitas, serta grafik banyak pasangan sebanding dan pelanggaran transitivitas terhadap $\\varepsilon$.",
+          "title": "Dominansi dengan toleransi dan urutan semi",
+          "proposal": "Selisih kecil antarindikator, misalnya angka harapan hidup yang berbeda 0.1 tahun, mungkin tidak bermakna. Ada dua cara memasukkan toleransi $\\varepsilon > 0$ pada indikator yang sudah distandardisasi. Relasi longgar $a \\, R_\\varepsilon \\, b$ berarti $a_i \\ge b_i - \\varepsilon$ untuk setiap indikator $i$, yaitu $a$ tidak lebih buruk dari $b$ lebih dari $\\varepsilon$. Relasi ini refleksif tetapi tidak transitif. Pada 300 data acak berisi 15 titik dengan tiga indikator, transitivitas gagal pada 232 kasus. Kegagalannya terkendali: dari $a \\, R_\\varepsilon \\, b$ dan $b \\, R_\\varepsilon \\, c$ diperoleh $a \\, R_{2\\varepsilon} \\, c$. Relasi tegas $a \\, P_\\varepsilon \\, b$ berarti $a_i \\ge b_i + \\varepsilon$ untuk setiap $i$, yaitu $a$ jelas lebih baik pada semua indikator. Relasi ini takrefleksif dan transitif, sehingga merupakan urutan parsial tegas yang graf Hassenya dapat digambar. Untuk satu indikator, $P_\\varepsilon$ merupakan urutan semi (semiorder) dalam arti Luce, yaitu tidak memuat pola $\\mathbf{2}+\\mathbf{2}$ maupun $\\mathbf{3}+\\mathbf{1}$. Teorema Scott-Suppes menyatakan kebalikannya: setiap urutan semi berhingga dapat dinyatakan dengan satu skor dan satu ambang. Untuk $k$ indikator, $P_\\varepsilon$ adalah irisan $k$ urutan semi dan umumnya bukan lagi urutan semi. Sebagai contoh penyangkal dengan $\\varepsilon = 0.5$, titik $(1,3)$, $(0,2)$, $(3,1)$, dan $(2,0)$ membentuk pola $\\mathbf{2}+\\mathbf{2}$: hanya $(1,3) \\, P_\\varepsilon \\, (0,2)$ dan $(3,1) \\, P_\\varepsilon \\, (2,0)$ yang berlaku. Pada 200 data acak berisi 12 titik, pola $\\mathbf{2}+\\mathbf{2}$ muncul pada 132 kasus untuk $k = 2$ dan 40 kasus untuk $k = 4$, sedangkan untuk $k = 1$ tidak pernah muncul. Pertanyaannya adalah bagaimana banyak pasangan sebanding, tinggi, dan bentuk graf Hasse $P_\\varepsilon$ berubah terhadap $\\varepsilon$, dan pada toleransi berapa urutan data Jawa Timur kehilangan informasi dominansi yang penting. Semua sifat di atas tetap berlaku bila toleransi berbeda untuk setiap indikator, misalnya sebesar galat ukur masing-masing.",
+          "importance": "Relasi yang paling wajar secara praktis, yaitu relasi longgar, ternyata tidak memenuhi sifat urutan, sehingga graf Hassenya tidak terdefinisi. Relasi tegas memenuhi sifat urutan dan terhubung dengan teori klasik urutan semi tentang ambang beda yang dapat dirasakan. Hasilnya memberi pilihan relasi yang sah untuk menggambar graf Hasse dengan toleransi, beserta batas $R_{2\\varepsilon}$ yang mengukur seberapa jauh relasi longgar menyimpang dari transitivitas. Struktur urutan semi pada satu indikator dan kegagalannya pada beberapa indikator merupakan hasil yang dapat dibuktikan, bukan sekadar hasil simulasi.",
+          "minimum_output": "Bukti sifat $R_\\varepsilon$: refleksif, tidak transitif, dan $R_\\varepsilon \\circ R_\\varepsilon \\subseteq R_{2\\varepsilon}$. Bukti bahwa $P_\\varepsilon$ merupakan urutan parsial tegas dan, untuk satu indikator, tidak memuat pola $\\mathbf{2}+\\mathbf{2}$ maupun $\\mathbf{3}+\\mathbf{1}$. Contoh penyangkal $\\mathbf{2}+\\mathbf{2}$ untuk dua indikator. Grafik banyak pasangan sebanding dan tinggi $P_\\varepsilon$ terhadap $\\varepsilon$ pada data Jawa Timur yang distandardisasi, beserta graf Hasse untuk beberapa nilai $\\varepsilon$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Luce, R. D. (1956). Semiorders and a theory of utility discrimination. Econometrica, 24(2), 178-191.",
+              "url": "https://www.jstor.org/stable/1905751"
+            }
+          ]
         },
         {
           "id": "RB-37747-P05",
           "title": "Dimensi urutan parsial: berapa peringkat yang cukup untuk menyatakan dominansi",
-          "proposal": "Dimensi suatu urutan parsial adalah banyak minimum urutan linear yang irisannya sama dengan urutan parsial itu. Urutan dominansi pada $k$ indikator adalah irisan $k$ urutan menurut setiap indikator, sehingga dimensinya paling besar $k$. Dimensi sebenarnya dapat lebih kecil. Tentukan dimensi urutan parsial kabupaten/kota di Jawa Timur. Batas atas diperoleh dari realisator yang ditemukan, misalnya dengan pemecah SAT. Batas bawah diperoleh dari contoh baku $S_t$ yang termuat di dalamnya, karena $\\dim S_t = t$ dan dimensi tidak naik pada urutan bagian. Untuk dimensi 2, gunakan teorema Dushnik–Miller: $\\dim P \\le 2$ jika dan hanya jika graf ketaksebandingan $P$ adalah graf keterbandingan. Lengkapi dengan simulasi data sintetis yang mengubah banyak indikator $k$ dan korelasinya $\\rho$, lalu rumuskan dugaan tentang pola dimensinya.",
-          "importance": "Dimensi menjawab pertanyaan yang tajam: berapa banyak peringkat tunggal yang diperlukan agar tidak ada informasi dominansi yang hilang. Jika dimensinya 2, seluruh struktur dominansi dapat digambar sebagai titik pada bidang, meskipun data memuat empat indikator. Simulasi awal dengan 38 titik acak menunjukkan dimensi dapat lebih kecil daripada $k$ dan tidak monoton terhadap korelasi. Untuk $k = 5$, indikator yang saling bebas umumnya menghasilkan dimensi 3, sedangkan korelasi $\\rho = 0{,}6$ menghasilkan dimensi 4. Penjelasan awalnya teoretis: untuk indikator kontinu yang saling bebas, peluang dua daerah sebanding adalah $2^{1-k}$, sehingga urutan mendekati antirantai yang berdimensi 2. Arah ini berbeda dari tinggi dan lebar pada Arah 3 karena dimensi mengukur kerumitan struktur urutan, bukan ukurannya.",
+          "proposal": "Dimensi suatu urutan parsial adalah banyak minimum urutan linear yang irisannya sama dengan urutan parsial itu. Urutan dominansi pada $k$ indikator adalah irisan $k$ urutan menurut setiap indikator, sehingga dimensinya paling besar $k$. Dimensi sebenarnya dapat lebih kecil. Yang dicari adalah dimensi urutan parsial kabupaten/kota di Jawa Timur. Batas atas diperoleh dari realisator yang ditemukan, misalnya dengan pemecah SAT. Batas bawah diperoleh dari contoh baku $S_t$ yang termuat di dalamnya, karena $\\dim S_t = t$ dan dimensi tidak naik pada urutan bagian. Untuk dimensi 2, teorema Dushnik–Miller memberi uji langsung: $\\dim P \\le 2$ jika dan hanya jika graf ketaksebandingan $P$ adalah graf keterbandingan. Pelengkapnya adalah simulasi data sintetis yang mengubah banyak indikator $k$ dan korelasinya $\\rho$, yang hasilnya dipakai untuk merumuskan dugaan tentang pola dimensinya.",
+          "importance": "Dimensi menjawab pertanyaan yang tajam: berapa banyak peringkat tunggal yang diperlukan agar tidak ada informasi dominansi yang hilang. Jika dimensinya 2, seluruh struktur dominansi dapat digambar sebagai titik pada bidang, meskipun data memuat empat indikator. Simulasi awal dengan 38 titik acak menunjukkan dimensi dapat lebih kecil daripada $k$ dan tidak monoton terhadap korelasi. Untuk $k = 5$, indikator yang saling bebas umumnya menghasilkan dimensi 3, sedangkan korelasi $\\rho = 0.6$ menghasilkan dimensi 4. Penjelasan awalnya teoretis: untuk indikator kontinu yang saling bebas, peluang dua daerah sebanding adalah $2^{1-k}$, sehingga urutan mendekati antirantai yang berdimensi 2. Arah ini berbeda dari tinggi dan lebar pada Arah 3 karena dimensi mengukur kerumitan struktur urutan, bukan ukurannya.",
           "minimum_output": "Bukti bahwa dimensi urutan dominansi paling besar $k$ dan bukti peluang keterbandingan $2^{1-k}$, program penentu dimensi yang diuji pada contoh baku $S_t$, dimensi urutan parsial data Jawa Timur beserta realisator dan contoh baku sebagai sertifikatnya, serta tabel dimensi data sintetis menurut $k$ dan $\\rho$ dengan dugaan yang dirumuskan dari tabel tersebut.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-37380",
