@@ -627,54 +627,64 @@
       "extensions": [
         {
           "id": "RB-76304-P01",
-          "title": "Lebih baik mana: penguapan feromon tetap atau adaptif?",
-          "proposal": "Bandingkan rho yang tetap dengan rho yang berubah seiring iterasi pada TSP sintetis, dengan parameter lain dan jumlah perhitungan yang sama. Periksa apakah perbaikannya konsisten pada beberapa kelas graf.",
-          "importance": "Hubungan $\\rho$ tetap dengan kualitas rute ternyata lemah. Penguapan yang berubah seiring iterasi sering dipakai dalam praktik, jadi layak diuji apakah memberi perbaikan yang konsisten.",
-          "minimum_output": "Perbandingan rho tetap dan adaptif pada beberapa kelas graf, dengan jumlah perhitungan yang sama dan uji statistik.",
+          "title": "Laju penguapan sebagai ukuran langkah: titik tetap dinamika harapan tidak bergantung pada $\\rho$",
+          "proposal": "Pada Ant System, feromon diperbarui dengan $\\tau_{t+1} = (1-\\rho)\\tau_t + \\Delta_t$. Besaran $\\Delta_t$ adalah jumlah setoran $Q/L_k$ dari setiap semut pada sisi rutenya. Peluang transisi $\\tau_{ij}^{\\alpha}\\eta_{ij}^{\\beta} / \\sum_{l} \\tau_{il}^{\\alpha}\\eta_{il}^{\\beta}$ tidak berubah bila semua feromon dikalikan konstanta positif. Akibatnya, setoran harapan $F(\\tau) = E[\\Delta_t \\mid \\tau_t = \\tau]$ memenuhi $F(c\\tau) = F(\\tau)$ untuk setiap $c > 0$. Dengan peubah $u = \\rho\\tau$, dinamika harapan menjadi $u_{t+1} = (1-\\rho)u_t + \\rho F(u_t)$. Bentuk ini adalah iterasi titik tetap teredam dengan ukuran langkah $\\rho$. Dari bentuk itu diturunkan tiga lemma. Pertama, himpunan titik tetap $u^* = F(u^*)$ sama untuk semua $\\rho \\in (0,1]$. Kedua, matriks Jacobi di titik tetap adalah $I + \\rho(J - I)$, dengan $J$ matriks Jacobi $F$ di $u^*$ yang memenuhi $J u^* = 0$ (teorema Euler untuk fungsi homogen berderajat nol). Setiap nilai eigen $\\mu$ dari $J$ menjadi $1 + \\rho(\\mu - 1)$. Untuk $\\mu$ real dengan $\\mu \\ge -1$, titik tetap stabil tepat ketika $\\mu < 1$, apa pun nilai $\\rho \\in (0,1]$. Nilai $\\rho$ hanya menentukan laju kontraksi $1 - \\rho(1 - \\mu)$. Ketiga, pada sistem acak dengan $m$ semut, $\\rho$ berperan sebagai ukuran langkah aproksimasi stokastik. Fluktuasi feromon ternormalisasi membesar kira-kira sebanding dengan $\\rho/m$, dan pada $\\rho$ besar koloni terkunci pada satu rute (stagnasi). Kasus batas $\\rho = 1$ menghapus seluruh ingatan. Aturan transisi menjadi tidak terdefinisi bila semut tiba di kota yang semua sisi sisanya tidak menerima setoran pada iterasi sebelumnya. Langkah pertama adalah menghitung $F$ secara eksak pada graf lengkap 5 atau 6 titik dengan enumerasi semua urutan kunjungan beserta peluangnya, lalu memeriksa ketiga lemma dan membandingkannya dengan simulasi ACO. Penguapan adaptif $\\rho_t$ yang semula diusulkan pada arah ini menjadi pertanyaan lanjutan: apakah jadwal dengan $\\sum_t \\rho_t = \\infty$ dan $\\sum_t \\rho_t^2 < \\infty$ meredam fluktuasi tanpa menghentikan pergerakan menuju titik tetap?",
+          "importance": "Penelitian asal menemukan korelasi lemah antara $\\rho$ dan panjang rute. Arah ini memberi penjelasan struktural: $\\rho$ tidak mengubah ke mana dinamika harapan menuju, tetapi mengubah kecepatan, besar fluktuasi, dan peluang stagnasi. Perhitungan awal mendukung ketiga lemma. Pada 60 graf acak 5 titik dengan $\\alpha \\in \\{1, 2, 3\\}$ dan $\\rho \\in \\{0.1, 0.5, 1\\}$, dinamika harapan dari titik awal yang sama selalu menuju titik tetap yang sama (180 kasus). Selisih $J u^*$ terhadap nol hanya galat numerik, dan bagian real nilai eigen $J$ tidak kurang dari $-0.02$, sehingga $\\rho = 1$ pun stabil. Himpunan titik tetap memang sama, tetapi titik tetap yang dicapai dapat berbeda: dari 160 titik awal acak dengan $\\alpha \\in \\{2, 3\\}$, rute tempat dinamika terkunci berubah dengan $\\rho \\in \\{0.05, 0.3, 0.6, 1\\}$ pada 7 kasus. Pada simulasi acak graf 5 titik yang titik tetapnya tidak terkunci pada satu rute, rata-rata feromon ternormalisasi berada dalam 0.01 dari titik tetap selama tidak terjadi stagnasi. Variansinya naik dengan $\\rho$ dan turun dengan $m$: $m = 20$ pada $\\rho = 0.2$ memberi variansi setara $m = 5$ pada $\\rho = 0.05$. Stagnasi dalam 3000 iterasi muncul mulai $\\rho = 0.2$ untuk $m = 5$ (3 dari 4 percobaan) dan mulai $\\rho = 0.5$ untuk $m = 20$ (3 dari 4). Untuk $\\rho = 1$ tanpa batas bawah feromon, aturan transisi tidak terdefinisi pada 300 dari 300 graf acak 13 titik dengan 13 semut, paling lambat pada iterasi kedua. Inilah alasan batas bawah feromon pada MAX-MIN Ant System. Model deterministik berbasis perilaku harapan sudah dikenal (Merkle dan Middendorf) dan dipakai sebagai bekal. Kontribusinya adalah lemma ukuran langkah untuk $\\rho$ yang dapat dibuktikan dengan kalkulus dan aljabar linear.",
+          "minimum_output": "Bukti lemma invariansi skala dan lemma himpunan titik tetap; bukti $J u^* = 0$ dan rumus nilai eigen $1 + \\rho(\\mu - 1)$; perhitungan eksak $F$ serta titik tetap pada beberapa graf 5 titik untuk beberapa $\\rho$ dan $\\alpha$; simulasi yang memperlihatkan variansi feromon dan waktu stagnasi sebagai fungsi $\\rho$ dan $m$; serta tafsiran ulang hasil 13 toko berdasarkan ketiga lemma.",
+          "references": [
+            {
+              "title": "Merkle, D. dan Middendorf, M. (2002). Modeling the Dynamics of Ant Colony Optimization. Evolutionary Computation, 10, 235-262.",
+              "url": "https://doi.org/10.1162/106365602760234090"
+            },
+            {
+              "title": "Stützle, T. dan Hoos, H. H. (2000). MAX-MIN Ant System. Future Generation Computer Systems (versi pracetak).",
+              "url": "https://www.cs.ubc.ca/~hoos/Publ/fgcs00.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-76304-P02",
           "title": "Waktu paruh feromon menjelaskan korelasi yang lemah",
-          "proposal": "Tanpa penguatan, feromon awal tersisa $(1-\\rho)^k$ setelah $k$ iterasi, sehingga waktu paruhnya $k_{1/2} = \\ln 2 / \\bigl(-\\ln(1-\\rho)\\bigr)$. Untuk $\\rho = 0{,}1$, sekitar $25\\%$ feromon awal masih tersisa setelah 13 iterasi. Hitung waktu paruh untuk setiap $\\rho$ yang diuji, lalu ulangi eksperimen dengan banyak iterasi yang setara dengan beberapa kali waktu paruh.",
+          "proposal": "Tanpa penguatan, feromon awal tersisa $(1-\\rho)^k$ setelah $k$ iterasi, sehingga waktu paruhnya $k_{1/2} = \\ln 2 / \\bigl(-\\ln(1-\\rho)\\bigr)$. Untuk $\\rho = 0.1$, waktu paruhnya sekitar 6.6 iterasi dan sekitar $25\\%$ feromon awal masih tersisa setelah 13 iterasi. Karena peluang transisi hanya bergantung pada perbandingan feromon (Arah 1), yang menentukan adalah perbandingan sisa feromon awal $(1-\\rho)^k \\tau_0$ terhadap setoran yang terkumpul, bukan nilai $\\tau_0$ itu sendiri. Waktu paruh dihitung untuk setiap $\\rho$ yang diuji, lalu eksperimen diulang dengan banyak iterasi yang setara dengan beberapa kali waktu paruh.",
           "importance": "Korelasi yang lemah antara $\\rho$ dan panjang rute mungkin terjadi karena 13 iterasi terlalu sedikit bagi nilai $\\rho$ kecil untuk berpengaruh. Penurunan sederhana ini mengubah rancangan eksperimen dan dapat membalik kesimpulan penelitian asal.",
           "minimum_output": "Tabel waktu paruh untuk setiap $\\rho$, hasil eksperimen ulang dengan banyak iterasi yang disesuaikan, dan perbandingan korelasi Spearman sebelum dan sesudah penyesuaian.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-76304-P03",
           "title": "Kapasitas kendaraan dan beberapa rute: dari TSP ke CVRP",
-          "proposal": "Distribusi susu ke 13 toko pada kenyataannya dibatasi kapasitas kendaraan dan permintaan setiap toko. Rumuskan sebagai Capacitated Vehicle Routing Problem, sesuaikan ACO agar semut kembali ke gudang ketika muatan habis, lalu bandingkan total jarak dan banyak rute dengan solusi TSP yang mengabaikan kapasitas.",
+          "proposal": "Distribusi susu ke 13 toko pada kenyataannya dibatasi kapasitas kendaraan dan permintaan setiap toko. Masalah ini dirumuskan sebagai Capacitated Vehicle Routing Problem. ACO disesuaikan agar semut kembali ke gudang ketika muatan habis, lalu total jarak dan banyak rute dibandingkan dengan solusi TSP yang mengabaikan kapasitas.",
           "importance": "Model TSP mengasumsikan satu kendaraan membawa semua pesanan. Mengganti asumsi itu mengubah struktur masalah dan menghasilkan rekomendasi yang dapat langsung dipakai, misalnya berapa kendaraan yang diperlukan.",
           "minimum_output": "Model CVRP dengan data permintaan dan kapasitas yang jelas, implementasi ACO untuk CVRP, dan perbandingan dengan solusi TSP.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-76304-P04",
           "title": "Optimum eksak 13 toko dan frekuensi pencapaiannya",
-          "proposal": "Dengan 13 toko, rute optimum dapat dihitung tepat dengan pemrograman dinamis Held-Karp dalam waktu singkat. Hitung optimum itu, lalu untuk setiap $\\rho$ catat berapa persen percobaan ACO yang mencapainya dan berapa selisih rata-ratanya.",
+          "proposal": "Dengan 13 toko, rute optimum dapat dihitung tepat dengan pemrograman dinamis Held-Karp dalam waktu singkat. Setelah optimum itu diketahui, untuk setiap $\\rho$ dicatat persentase percobaan ACO yang mencapainya dan selisih rata-ratanya terhadap optimum.",
           "importance": "Pada ukuran ini, pertanyaannya bergeser dari mencari rute terbaik menjadi menilai keandalan ACO. Frekuensi pencapaian optimum adalah ukuran yang lebih jelas daripada korelasi dengan panjang rute.",
           "minimum_output": "Implementasi Held-Karp, rute optimum, dan tabel frekuensi pencapaian optimum serta selisih rata-rata untuk setiap $\\rho$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-76803",
