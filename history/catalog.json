@@ -3967,7 +3967,7 @@
         {
           "id": "RB-43046-P01",
           "title": "Klasifikasi himpunan pembangkit dua unsur dan pembangkit yang meminimumkan indeks",
-          "proposal": "Setiap automorfisme $\\varphi$ dari grup $G$ memetakan $\\operatorname{Cay}(G,S)$ secara isomorf ke $\\operatorname{Cay}(G,\\varphi(S))$. Automorfisme $D_{2n}$ berbentuk $r \\mapsto r^u$, $s \\mapsto sr^v$ dengan $\\gcd(u,n) = 1$. Buktikan bahwa untuk $n \\ge 3$ setiap himpunan pembangkit dua unsur berbentuk $\\{r^a, sr^b\\}$ dengan $\\gcd(a,n) = 1$ atau $\\{sr^a, sr^b\\}$ dengan $\\gcd(a-b,n) = 1$. Akibatnya hanya ada dua digraf Cayley dua pembangkit sampai isomorfisme: $\\operatorname{Cay}(D_{2n},\\{r,s\\})$ dari penelitian asal dan siklus $C_{2n}$ dari dua refleksi. Siklus $C_{2n}$ memiliki $e = n$ dan $D = n^2$ di setiap titik, sehingga indeksnya $2n^4$, sedangkan rumus asal bernilai sekitar $n^4/2$. Lanjutkan ke himpunan pembangkit tiga unsur: enumerasi kelas automorfismenya untuk $n$ kecil, tentukan pembangkit yang meminimumkan $e(1)\\,D(1)$, lalu rumuskan dugaan untuk subkeluarga $\\{s, r, r^a\\}$. Komputasi awal untuk $3 \\le n \\le 12$ menunjukkan tepat dua kelas dua unsur dengan $\\{r,s\\}$ sebagai peminimum. Banyak kelas tiga unsur berturut-turut 3, 6, 5, 14, 8, 15, 12, 21, 12, 31, dan peminimumnya berganti menurut $n$.",
+          "proposal": "Setiap automorfisme $\\varphi$ dari grup $G$ memetakan $\\operatorname{Cay}(G,S)$ secara isomorf ke $\\operatorname{Cay}(G,\\varphi(S))$. Automorfisme $D_{2n}$ berbentuk $r \\mapsto r^u$, $s \\mapsto sr^v$ dengan $\\gcd(u,n) = 1$. Untuk $n \\ge 3$ dapat dibuktikan bahwa setiap himpunan pembangkit dua unsur berbentuk $\\{r^a, sr^b\\}$ dengan $\\gcd(a,n) = 1$ atau $\\{sr^a, sr^b\\}$ dengan $\\gcd(a-b,n) = 1$. Akibatnya hanya ada dua digraf Cayley dua pembangkit sampai isomorfisme: $\\operatorname{Cay}(D_{2n},\\{r,s\\})$ dari penelitian asal dan siklus $C_{2n}$ dari dua refleksi. Siklus $C_{2n}$ memiliki $e = n$ dan $D = n^2$ di setiap titik, sehingga indeksnya $2n^4$, sedangkan rumus asal bernilai sekitar $n^4/2$. Tahap berikutnya adalah himpunan pembangkit tiga unsur: kelas automorfismenya dienumerasi untuk $n$ kecil, pembangkit yang meminimumkan $e(1)\\,D(1)$ ditentukan, lalu dugaan dirumuskan untuk subkeluarga $\\{s, r, r^a\\}$. Komputasi awal untuk $3 \\le n \\le 12$ menunjukkan tepat dua kelas dua unsur dengan $\\{r,s\\}$ sebagai peminimum. Banyak kelas tiga unsur berturut-turut 3, 6, 5, 14, 8, 15, 12, 21, 12, 31, dan peminimumnya berganti menurut $n$.",
           "importance": "Rumus penelitian asal hanya berlaku untuk satu pilihan pembangkit. Klasifikasi ini menjawab apakah pilihan itu kebetulan atau optimal: di antara pembangkit dua unsur, $\\{r,s\\}$ memberi indeks terkecil. Siklus $C_{2n}$ memberi diameter $n$, yang menurut András dkk. sama dengan diameter Cayley berarah terbesar $D_{2n}$ setidaknya untuk $3 \\le n \\le 21$. Pertanyaan pembangkit tiga unsur mengubah soal dari perhitungan satu graf menjadi optimasi atas satu keluarga digraf.",
           "minimum_output": "Bukti klasifikasi dua kelas beserta indeks kedua digrafnya, tabel kelas automorfisme pembangkit tiga unsur dan nilai minimum $e(1)\\,D(1)$ untuk $3 \\le n \\le 12$, serta satu dugaan yang didukung data.",
           "references": [
@@ -3980,12 +3980,12 @@
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-23"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-43046-P02",
           "title": "Ketransitifan titik digraf Cayley menyederhanakan perhitungan",
-          "proposal": "Setiap digraf Cayley bersifat transitif titik karena perkalian kiri dengan unsur grup adalah automorfisme. Akibatnya semua titik memiliki eksentrisitas dan jumlah jarak yang sama, sehingga indeks jumlah jarak eksentrik sama dengan $|G| \\cdot e(1) \\cdot D(1)$. Untuk $S = \\{r, s\\}$, buktikan $d(1, r^k) = \\min(k,\\, n+2-k)$ untuk $1 \\le k \\le n-1$ dan $d(1, r^k s) = \\min(k,\\, n-k) + 1$ untuk $0 \\le k \\le n-1$. Jalan yang lebih pendek ke $r^k$ memakai identitas $s r^j s = r^{-j}$. Bagian yang perlu dibuktikan dengan cermat adalah batas bawahnya: tidak ada kata yang lebih pendek. Akibatnya $e(1) = \\lfloor n/2 \\rfloor + 1$, sedangkan $D(1) = (n+5)(n-1)/2$ untuk $n$ ganjil dan $D(1) = (n^2+4n-4)/2$ untuk $n$ genap. Hasil kali $2n\\,e(1)\\,D(1)$ tepat memberi kedua rumus penelitian asal. Rumus jarak dan kedua rumus indeks sudah dicocokkan dengan perhitungan langsung untuk $3 \\le n \\le 15$.",
+          "proposal": "Setiap digraf Cayley bersifat transitif titik karena perkalian kiri dengan unsur grup adalah automorfisme. Akibatnya semua titik memiliki eksentrisitas dan jumlah jarak yang sama, sehingga indeks jumlah jarak eksentrik sama dengan $|G| \\cdot e(1) \\cdot D(1)$. Untuk $S = \\{r, s\\}$, bagian intinya adalah bukti $d(1, r^k) = \\min(k,\\, n+2-k)$ untuk $1 \\le k \\le n-1$ dan $d(1, r^k s) = \\min(k,\\, n-k) + 1$ untuk $0 \\le k \\le n-1$. Jalan yang lebih pendek ke $r^k$ memakai identitas $s r^j s = r^{-j}$. Bagian yang perlu dibuktikan dengan cermat adalah batas bawahnya: tidak ada kata yang lebih pendek. Akibatnya $e(1) = \\lfloor n/2 \\rfloor + 1$, sedangkan $D(1) = (n+5)(n-1)/2$ untuk $n$ ganjil dan $D(1) = (n^2+4n-4)/2$ untuk $n$ genap. Hasil kali $2n\\,e(1)\\,D(1)$ tepat memberi kedua rumus penelitian asal. Rumus jarak dan kedua rumus indeks sudah dicocokkan dengan perhitungan langsung untuk $3 \\le n \\le 15$.",
           "importance": "Perhitungan untuk semua titik direduksi menjadi perhitungan dari identitas saja, dan rumus asal yang terbagi menurut paritas $n$ diturunkan ulang dari dua rumus jarak yang sederhana. Pendekatan ini berlaku untuk semua indeks jarak pada semua digraf Cayley, sehingga menjadi bekal bagi Arah 1, Arah 3, dan Arah 4.",
           "minimum_output": "Bukti ketransitifan titik dan akibatnya pada indeks, bukti kedua rumus jarak dari identitas termasuk batas bawahnya, rumus $e(1)$ dan $D(1)$, serta penurunan ulang rumus penelitian asal.",
           "references": [
@@ -3998,34 +3998,40 @@
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-43046-P03",
           "title": "Jarak tidak simetris pada digraf Cayley dan perbandingannya dengan graf prisma",
-          "proposal": "Pada digraf Cayley berlaku $d(x,y) = d(1, x^{-1}y)$, sehingga jarak tidak simetris tepat ketika $d(1,g) \\ne d(1,g^{-1})$ dengan $g = x^{-1}y$. Refleksi adalah involusi, sehingga ketaksimetrisan hanya dapat muncul pada rotasi. Dengan rumus jarak pada Arah 2, buktikan bahwa $d(x,y) \\ne d(y,x)$ tepat ketika $x^{-1}y$ adalah rotasi selain $1$ dan $r^{n/2}$, sehingga banyak pasangan terurut yang tidak simetris adalah $4n\\lfloor (n-1)/2 \\rfloor$. Bandingkan dengan graf Cayley tak berarah $\\operatorname{Cay}(D_{2n},\\{r, r^{-1}, s\\})$, yaitu graf prisma $C_n \\square K_2$. Eksentrisitas keduanya sama, yaitu $\\lfloor n/2 \\rfloor + 1$. Jumlah jarak graf prisma adalah $2\\lfloor n^2/4 \\rfloor + n$, tepat $n-2$ lebih kecil daripada digrafnya. Akibatnya selisih indeks jumlah jarak eksentrik keduanya adalah $2n(\\lfloor n/2 \\rfloor + 1)(n-2)$. Semua klaim ini sudah dicocokkan secara komputasional untuk $3 \\le n \\le 15$.",
+          "proposal": "Pada digraf Cayley berlaku $d(x,y) = d(1, x^{-1}y)$, sehingga jarak tidak simetris tepat ketika $d(1,g) \\ne d(1,g^{-1})$ dengan $g = x^{-1}y$. Refleksi adalah involusi, sehingga ketaksimetrisan hanya dapat muncul pada rotasi. Dengan rumus jarak pada Arah 2 dapat dibuktikan bahwa $d(x,y) \\ne d(y,x)$ tepat ketika $x^{-1}y$ adalah rotasi selain $1$ dan $r^{n/2}$, sehingga banyak pasangan terurut yang tidak simetris adalah $4n\\lfloor (n-1)/2 \\rfloor$. Pembandingnya adalah graf Cayley tak berarah $\\operatorname{Cay}(D_{2n},\\{r, r^{-1}, s\\})$, yaitu graf prisma $C_n \\square K_2$. Eksentrisitas keduanya sama, yaitu $\\lfloor n/2 \\rfloor + 1$. Jumlah jarak graf prisma adalah $2\\lfloor n^2/4 \\rfloor + n$, tepat $n-2$ lebih kecil daripada digrafnya. Akibatnya selisih indeks jumlah jarak eksentrik keduanya adalah $2n(\\lfloor n/2 \\rfloor + 1)(n-2)$. Semua klaim ini sudah dicocokkan secara komputasional untuk $3 \\le n \\le 15$.",
           "importance": "Arah sisi adalah ciri utama digraf, tetapi sering diabaikan ketika indeks dihitung. Hasil ini memisahkan sumbangan arah sisi dari sumbangan struktur grup: seluruh selisih indeks berasal dari $n-2$ satuan jarak pada rotasi. Hasilnya juga memberi contoh lengkap digraf dengan jarak tidak simetris yang dapat dihitung tangan, dan tekniknya berlaku untuk digraf Cayley lain dengan pembangkit yang tidak tertutup terhadap invers.",
           "minimum_output": "Bukti karakterisasi pasangan tidak simetris beserta banyaknya, rumus jumlah jarak dan indeks graf prisma $C_n \\square K_2$, rumus selisih indeks, dan verifikasi komputasional.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-43046-P04",
-          "title": "Keluarga grup metasiklik $\\mathbb{Z}_n \\rtimes \\mathbb{Z}_m$",
-          "proposal": "Grup dihedral adalah kasus $m = 2$ dari grup metasiklik $\\mathbb{Z}_n \\rtimes \\mathbb{Z}_m$. Gunakan himpunan pembangkit berupa satu rotasi dan satu unsur dari faktor $\\mathbb{Z}_m$, hitung sebaran panjang kata dari identitas, lalu turunkan indeks jumlah jarak eksentrik sebagai fungsi $n$ dan $m$.",
-          "importance": "Parameter $m$ memperluas hasil penelitian asal ke keluarga grup dua parameter dengan metode yang sama. Pola yang muncul terhadap $m$ dapat menghasilkan dugaan dan teorema baru.",
-          "minimum_output": "Sebaran panjang kata untuk beberapa pasangan $(n, m)$, rumus indeks untuk kasus-kasus yang polanya jelas, dan verifikasi komputasional.",
+          "title": "Reduksi ke digraf Cayley siklis pada grup metasiklik $\\mathbb{Z}_n \\rtimes_t \\mathbb{Z}_m$",
+          "proposal": "Grup metasiklik $G = \\mathbb{Z}_n \\rtimes_t \\mathbb{Z}_m$ dibangun oleh $r$ dan $s$ dengan $r^n = s^m = 1$ dan $srs^{-1} = r^t$, dengan syarat $t^m \\equiv 1 \\pmod{n}$. Grup dihedral adalah kasus $m = 2$, $t = -1$. Digraf yang dikaji adalah $\\operatorname{Cay}(G,\\{r,s\\})$. Langkah pertama adalah lema bentuk normal. Dari $s r^a = r^{ta} s$, setiap kata dengan $J$ huruf $s$ bernilai $r^{a_0 + t a_1 + \\dots + t^J a_J} s^J$. Akibatnya $d(1, r^k s^j) = j + \\min\\bigl(c_j(k),\\, m + c_\\infty(k)\\bigr)$ untuk $0 \\le j \\le m-1$. Di sini $c_j(k)$ adalah jarak dari $0$ ke $k$ pada digraf Cayley $\\operatorname{Cay}(\\mathbb{Z}_n, \\{1, t, \\dots, t^j\\})$, dan $c_\\infty$ memakai seluruh himpunan $T = \\{t^i \\bmod n\\}$. Jadi soal jarak pada grup tak komutatif direduksi menjadi soal jarak pada digraf Cayley grup siklis. Kasus $t = 1$ memberi grup abelian dengan $d = j + k$, sehingga $e(1) = n + m - 2$ dan $D(1) = nm(n+m-2)/2$. Kasus $t = -1$ dengan $m$ genap memberi $d(1, r^k) = \\min(k,\\, n+m-k)$ dan $d(1, r^k s^j) = j + \\min(k, n-k)$ untuk $j \\ge 1$. Untuk kasus ini dapat dibuktikan bahwa $e(1) = m - 1 + \\lfloor n/2 \\rfloor$ dan $D(1) = \\dfrac{n(n-1)}{2} + \\dfrac{nm(m-1)}{2} + (m-1)\\left\\lfloor \\dfrac{n^2}{4} \\right\\rfloor - \\left\\lfloor \\dfrac{(n-m-1)_+^2}{4} \\right\\rfloor$, dengan $x_+ = \\max(x, 0)$. Indeksnya adalah $\\xi^{ds} = nm\\,e(1)\\,D(1)$. Suku terakhir memperlihatkan ambang $m \\ge n-1$: pada ambang itu jalan pintas melalui $s^m$ tidak lagi memperpendek jarak ke rotasi. Untuk $m = 2$ rumus ini memberi kembali kedua rumus penelitian asal. Pertanyaan lanjutan adalah kasus $n = p$ prima dan $t$ berorde $m > 2$. Di sini $T$ adalah subgrup berorde $m$ di $\\mathbb{Z}_p^*$. Diameter $\\operatorname{Cay}(\\mathbb{Z}_p, T)$ sama dengan bilangan Waring modulo $p$ untuk pangkat ke-$(p-1)/m$ (Podestá dan Videla). Eksentrisitas $e(1)$ tidak selalu sama dengan $m - 1$ ditambah diameter itu, karena himpunan koin $\\{1, \\dots, t^j\\}$ yang terbatas untuk $j$ kecil dapat mendominasi. Contoh penyangkalnya adalah $p = 41$, $m = 4$: diameternya 4, tetapi $e(1) = 9 > 7$. Lema bentuk normal sudah dicocokkan dengan BFS untuk 950 tripel $(n, m, t)$ dengan $n \\le 30$ dan $m \\le 12$. Rumus kasus $t = -1$ sudah dicocokkan untuk 380 pasangan $(n, m)$ dengan $n \\le 40$ dan $m \\le 20$ genap.",
+          "importance": "Lema bentuk normal mengubah perhitungan pada keluarga grup dua parameter menjadi soal koin pada $\\mathbb{Z}_n$, sehingga satu teknik mencakup grup dihedral, grup abelian $\\mathbb{Z}_n \\times \\mathbb{Z}_m$, dan grup metasiklik lain. Rumus kasus $t = -1$ memuat fenomena yang tidak terlihat pada grup dihedral, yaitu ambang $m \\ge n-1$. Kasus $t$ berorde lebih tinggi menghubungkan indeks jarak digraf Cayley dengan bilangan Waring modulo $p$, sehingga muncul pertanyaan terbuka yang terukur.",
+          "minimum_output": "Bukti lema bentuk normal dan rumus jarak tereduksi, bukti rumus $e(1)$, $D(1)$, dan $\\xi^{ds}$ untuk kasus $t = 1$ dan $t = -1$ beserta penurunan ulang rumus penelitian asal, serta tabel $e(1)$, $D(1)$, dan diameter $\\operatorname{Cay}(\\mathbb{Z}_p, T)$ untuk $m = 3, 4, 6$ dan $p < 110$.",
+          "references": [
+            {
+              "title": "R. A. Podestá dan D. E. Videla (2019), A reduction formula for Waring numbers through generalized Paley graphs, arXiv:1911.12761",
+              "url": "https://arxiv.org/abs/1911.12761"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-36928",
