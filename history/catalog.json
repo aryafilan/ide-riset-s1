@@ -2086,7 +2086,7 @@
       "summary": "Apakah C-Means dan Fuzzy C-Means memberi pengelompokan puskesmas yang sama jika didasarkan pada faktor risiko stunting?",
       "object": "26 puskesmas dengan tujuh indikator: cakupan pelayanan kesehatan ibu, jumlah BBLR, ASI eksklusif, imunisasi dasar lengkap, serta persentase balita gizi kurang, stunting, dan wasting.",
       "method": "C-Means (pengelompokan tegas, nonhierarki) dibandingkan dengan Fuzzy C-Means yang berbasis derajat keanggotaan.",
-      "result": "C-Means menghasilkan 8 puskesmas kerentanan tinggi, 14 sedang, dan 4 rendah. Fuzzy C-Means menghasilkan 15 rendah dan 11 tinggi, sementara satu klaster kosong karena derajat keanggotaannya di bawah ambang 0,5.",
+      "result": "C-Means menghasilkan 8 puskesmas kerentanan tinggi, 14 sedang, dan 4 rendah. Fuzzy C-Means menghasilkan 15 rendah dan 11 tinggi, sementara satu klaster kosong karena derajat keanggotaannya di bawah ambang 0.5.",
       "tags": [
         "c-means",
         "fuzzy c-means",
@@ -2100,27 +2100,39 @@
       "extensions": [
         {
           "id": "RB-69895-P01",
-          "title": "Bagaimana ambang keanggotaan memengaruhi cara membaca klaster fuzzy?",
-          "proposal": "Coba beberapa aturan untuk menetapkan label tegas, misalnya keanggotaan terbesar dan ambang tertentu, pada data sintetis. Amati objek yang ambigu, klaster yang kosong, dan bagaimana tafsiran klasternya berubah.",
-          "importance": "Pada penelitian asal, ambang 0,5 membuat satu klaster kosong. Aturan pelabelan menentukan kesimpulan yang ditarik, jadi pengaruhnya perlu dipahami.",
-          "minimum_output": "Perbandingan beberapa aturan pelabelan pada data sintetis, dengan catatan objek ambigu, klaster kosong, dan perubahan tafsiran.",
+          "title": "Label tegas dari keanggotaan Fuzzy C-Means: daerah berlabel, objek ambigu, dan klaster kosong",
+          "proposal": "Pada Fuzzy C-Means dengan pangkat fuzzy $m > 1$, keanggotaan objek $x_k$ pada klaster $i$ adalah $u_{ik} = 1 \\big/ \\sum_{j=1}^{c} (d_{ik}/d_{jk})^{2/(m-1)}$, dengan $d_{ik}$ jarak $x_k$ ke pusat $v_i$. Keanggotaan ini menurun terhadap $d_{ik}$. Akibatnya, aturan keanggotaan terbesar memberi label yang sama dengan aturan pusat terdekat untuk setiap $m$, yaitu partisi Voronoi dari pusat Fuzzy C-Means. Dengan aturan ini, selisih label antara C-Means dan Fuzzy C-Means hanya berasal dari letak pusat. Aturan ambang berbeda: objek $x_k$ berlabel $i$ jika $u_{ik} \\ge \\alpha$, yaitu jika dan hanya jika $\\sum_{j \\ne i} (d_{ik}/d_{jk})^{2/(m-1)} \\le (1-\\alpha)/\\alpha$. Misalkan $\\rho_k = d_{ik} / \\min_{j \\ne i} d_{jk}$. Syarat $\\rho_k \\le \\bigl((1-\\alpha)/(\\alpha(c-1))\\bigr)^{(m-1)/2}$ menjamin label $i$, sedangkan label $i$ mengharuskan $\\rho_k \\le \\bigl((1-\\alpha)/\\alpha\\bigr)^{(m-1)/2}$. Untuk $c = 2$ dan $\\alpha > 1/2$, daerah berlabel 1 tepat berupa bola Apollonius $\\{x : \\lVert x - v_1 \\rVert \\le r \\lVert x - v_2 \\rVert\\}$ dengan $r = \\bigl((1-\\alpha)/\\alpha\\bigr)^{(m-1)/2}$, berpusat di $(v_1 - r^2 v_2)/(1 - r^2)$ dan berjari-jari $r \\lVert v_1 - v_2 \\rVert / (1 - r^2)$. Untuk $c = 2$ dan $\\alpha = 1/2$, aturan ambang sama dengan aturan keanggotaan terbesar. Untuk $c \\ge 3$ dan $\\alpha = 1/2$, objek di sekitar batas Voronoi tidak berlabel, dan suatu klaster menjadi kosong bila tidak ada objek yang cukup dekat ke pusatnya. Jika pusat tetap, keanggotaan terbesar setiap objek turun ketika $m$ naik, sehingga daerah berlabel menyusut. Sifat-sifat ini dibuktikan, lalu selisih hasil C-Means dan Fuzzy C-Means pada penelitian asal diuraikan menjadi dua bagian: pengaruh letak pusat (C-Means terhadap Voronoi pusat Fuzzy C-Means) dan pengaruh aturan label (Voronoi terhadap ambang 0.5). Pada 300 data sintetis berukuran 26 objek dengan tujuh indikator baku, $c = 3$, dan $m = 2$, tidak satu pun dari 3000 jalannya menghasilkan sel Voronoi kosong. Sebaliknya, 170 jalannya menghasilkan klaster kosong pada ambang 0.5, termasuk solusi terbaik pada 17 data. Dalam rangkaian percobaan kedua, partisi Voronoi Fuzzy C-Means sama persis dengan partisi C-Means pada 166 dari 300 data, dan rata-rata 3.5 dari 26 objek tidak berlabel pada ambang 0.5. Pertanyaan lanjutan yang terbuka adalah apakah titik tetap Fuzzy C-Means yang stabil dapat memiliki sel Voronoi kosong.",
+          "importance": "Pada penelitian asal, Fuzzy C-Means menghasilkan 15 puskesmas rendah, 11 tinggi, dan satu klaster kosong karena tidak ada keanggotaan yang mencapai 0.5. Hasil di atas menunjukkan bahwa klaster kosong itu ditentukan oleh aturan label, bukan oleh data. Dengan aturan keanggotaan terbesar, setiap pusat yang terpisah tetap memiliki sel Voronoi, dan pada semua percobaan sel itu berisi objek. Kedua batas untuk $\\rho_k$ mengubah pengamatan tentang objek ambigu menjadi daerah geometris yang dapat dihitung, sehingga puskesmas yang tidak berlabel dapat dijelaskan dari jaraknya ke dua pusat terdekat. Penguraian selisih menjadi pengaruh pusat dan pengaruh aturan label menjawab pertanyaan penelitian asal dengan lebih tepat: apakah C-Means dan Fuzzy C-Means memang memberi pengelompokan berbeda, atau hanya dibaca dengan aturan berbeda. Buktinya hanya memerlukan aljabar jarak dan sifat fungsi pangkat, sehingga terjangkau pada tingkat S1.",
+          "minimum_output": "Bukti empat sifat: kesamaan aturan keanggotaan terbesar dengan aturan pusat terdekat, batas cukup dan batas perlu untuk label ambang, bola Apollonius untuk $c = 2$, dan penyusutan daerah berlabel terhadap $m$ pada pusat tetap. Tabel penguraian selisih label C-Means dan Fuzzy C-Means pada data puskesmas (atau data indikator stunting terbuka berukuran sama) menjadi pengaruh pusat dan pengaruh aturan label. Daftar objek tidak berlabel beserta nilai $\\rho_k$, dan verifikasi komputasi. Keempat sifat sudah dicocokkan pada 2000 konfigurasi acak dengan $c$ dari 2 sampai 5, dimensi 1 sampai 4, dan $m$ dari 1.1 sampai 4 (100000 pemeriksaan objek, tanpa pelanggaran), serta pada 1000 konfigurasi untuk penyusutan terhadap $m$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "James C. Bezdek, Robert Ehrlich, dan William Full (1984), FCM: The fuzzy c-means clustering algorithm, Computers & Geosciences 10(2), 191-203",
+              "url": "https://doi.org/10.1016/0098-3004(84)90020-7"
+            }
+          ]
         },
         {
           "id": "RB-69895-P02",
           "title": "Indikator yang saling berkorelasi dan jarak Mahalanobis",
-          "proposal": "Ketujuh indikator kemungkinan saling berkorelasi, misalnya persentase gizi kurang dan stunting, sehingga jarak Euclid menghitung informasi yang sama lebih dari sekali. Hitung matriks korelasi indikator, lalu bandingkan klaster C-Means dan Fuzzy C-Means dengan jarak Euclid pada data standar, jarak Mahalanobis, dan komponen utama.",
+          "proposal": "Ketujuh indikator kemungkinan saling berkorelasi, misalnya persentase gizi kurang dan stunting, sehingga jarak Euclid menghitung informasi yang sama lebih dari sekali. Tiga fakta perlu dipegang sebelum membandingkan. Pertama, rotasi ke komponen utama mempertahankan jarak Euclid, sehingga C-Means dan Fuzzy C-Means pada semua komponen utama memberi hasil yang sama persis dengan data baku; perbedaan hanya muncul bila komponen dipotong. Kedua, jarak Mahalanobis dengan matriks kovarians gabungan sama dengan jarak Euclid pada skor komponen utama yang dibagi akar nilai eigennya, dan tidak berubah oleh pembakuan data. Ketiga, kovarians gabungan juga memuat keragaman antarklaster, sehingga pemutihan dapat memperkecil arah yang justru memisahkan klaster. Ketiga fakta itu sudah dicocokkan secara komputasi pada 200 data acak berukuran $26 \\times 7$ (selisih jarak paling besar sekitar $10^{-14}$). Karena itu, pilihan yang dibandingkan adalah jarak Euclid pada data baku, jarak Mahalanobis gabungan, komponen utama yang dipotong menurut proporsi keragaman, dan kovarians dalam klaster seperti pada metode Gustafson-Kessel. Matriks korelasi indikator dihitung lebih dahulu untuk melihat besar tumpang-tindih informasinya.",
           "importance": "Pilihan jarak sering tidak dipertanyakan padahal menentukan klaster. Jika hasil berubah besar, kesimpulan penelitian asal tentang puskesmas berisiko tinggi perlu ditinjau. Arah ini juga menunjukkan hubungan antara statistik multivariat dan klasterisasi fuzzy.",
-          "minimum_output": "Matriks korelasi indikator, hasil klaster untuk ketiga pilihan jarak, dan ukuran kesesuaian antarhasil, misalnya indeks Rand yang disesuaikan.",
+          "minimum_output": "Matriks korelasi indikator, bukti singkat ketiga fakta di atas, hasil klaster untuk keempat pilihan jarak, dan ukuran kesesuaian antarhasil, misalnya indeks Rand yang disesuaikan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "James C. Bezdek, Robert Ehrlich, dan William Full (1984), FCM: The fuzzy c-means clustering algorithm, Computers & Geosciences 10(2), 191-203",
+              "url": "https://doi.org/10.1016/0098-3004(84)90020-7"
+            }
+          ]
         },
         {
           "id": "RB-69895-P03",
@@ -2147,7 +2159,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-71351",
