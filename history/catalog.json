@@ -6067,32 +6067,38 @@
       "extensions": [
         {
           "id": "RB-24734-P01",
-          "title": "Indeks Randić graf unit pada ring dengan pembagi nol",
-          "proposal": "Bentuk graf unit $\\mathbb{Z}_{pq}$ atau $\\mathbb{Z}_{p^2}$ untuk beberapa nilai kecil, tentukan kelas-kelas derajat titik, lalu turunkan indeks Randić dan reciprocal Randić. Bandingkan dengan kasus $\\mathbb{Z}_p$ yang strukturnya hampir teratur.",
-          "importance": "Pada $\\mathbb{Z}_p$ hampir semua titik berderajat sama, sehingga indeks Randić kurang informatif. Ring dengan pembagi nol memberi variasi derajat yang membuat indeks ini lebih bermakna.",
-          "minimum_output": "Klasifikasi derajat, rumus kedua indeks beserta bukti, dan verifikasi komputasi.",
+          "title": "Indeks Randić graf unit ring komutatif berhingga dan kapan indeks itu membedakan ring",
+          "proposal": "Arah 4 menurunkan indeks Randić graf unit untuk semua $\\mathbb{Z}_n$, sehingga kasus $\\mathbb{Z}_{pq}$ dan $\\mathbb{Z}_{p^2}$ sudah tercakup. Arah ini memperluas objeknya ke semua ring komutatif berhingga $R$ dan menanyakan kapan indeks Randić membedakan dua ring berorde sama. Bekal pertamanya adalah lemma pengembangan. Misalkan $R \\cong R_1 \\times \\dots \\times R_t$ dengan $R_i$ ring lokal, $q_i$ ukuran lapangan residunya, dan $M = |J(R)|$ ukuran radikal Jacobson. Unsur $x + y$ adalah unit tepat bila bayangannya di $R/J(R) \\cong \\mathbb{F}_{q_1} \\times \\dots \\times \\mathbb{F}_{q_t}$ adalah unit. Akibatnya graf unit $G(R)$ adalah graf residu pada $\\mathbb{F}_{q_1} \\times \\dots \\times \\mathbb{F}_{q_t}$ yang setiap titiknya diganti $M$ salinan kembar, sehingga $G(R)$ hanya ditentukan oleh multihimpunan $\\{q_i\\}$ dan bilangan $M$. Contohnya, $\\mathbb{Z}_9$ dan $\\mathbb{Z}_3[x]/(x^2)$ memiliki graf unit yang sama, demikian pula $\\mathbb{Z}_2 \\times \\mathbb{Z}_8$ dan $\\mathbb{Z}_4 \\times \\mathbb{Z}_4$, sedangkan keduanya tidak isomorfik dengan graf unit $\\mathbb{Z}_{16}$. Bila suatu $q_i$ genap, $2x$ tidak pernah unit, sehingga $G(R)$ reguler berderajat $\\varphi(R) = |U(R)|$ dan indeks Randić-nya selalu $|R|/2$. Bila semua $q_i$ ganjil, unit berderajat $\\varphi - 1$ dan nonunit berderajat $\\varphi$, dengan $\\varphi = M \\prod_i (q_i - 1)$ dan $\\psi = M \\prod_i (q_i - 2)$ banyak unit $x$ yang membuat $x + 1$ juga unit. Ketiga rumus banyak sisi pada Arah 4 tetap berlaku dengan $N = |R|$, $\\varphi$, dan $\\psi$ ini. Rumus tersebut cocok dengan perhitungan langsung pada semua 151 susunan ring lokal berorde paling besar 60. Hasil utama yang dapat dibuktikan adalah teorema pembeda. Menurut identitas selisih pada Arah 4, $\\tfrac{N}{2} - R = (\\varphi - \\psi)\\left(\\tfrac{2\\varphi - 1}{2(\\varphi - 1)} - \\sqrt{\\tfrac{\\varphi}{\\varphi - 1}}\\right)$. Karena $\\varphi(\\varphi - 1)$ tidak pernah kuadrat sempurna untuk $\\varphi \\ge 2$, bagian akar ini irasional. Kebebasan linear $1$, $\\sqrt{s}$, dan $\\sqrt{s'}$ atas $\\mathbb{Q}$ untuk bilangan bebas kuadrat $s \\ne s'$, bersama identitas $(2\\varphi - 1)^2 = 4\\varphi(\\varphi - 1) + 1$, menghasilkan kesimpulan berikut: dua ring berorde sama dengan semua lapangan residu berukuran ganjil memiliki indeks Randić sama tepat bila $\\varphi$ dan $\\psi$-nya sama. Ring dengan lapangan residu genap selalu memberi $N/2$, sehingga tidak tertukar dengan ring yang semua lapangan residunya ganjil. Sebagai ilustrasi, ketiga ring berorde 9 memberi nilai berbeda: $\\mathbb{Z}_3 \\times \\mathbb{Z}_3$ sekitar 4.4641, $\\mathbb{Z}_9$ sekitar 4.4863, dan $\\mathbb{F}_9$ sekitar 4.4976. Pertanyaan terbukanya adalah apakah $(N, \\varphi, \\psi)$ menentukan multihimpunan $\\{q_i\\}$ dan $M$. Untuk $M$ dan banyak faktor $t$ yang sama dengan $t \\le 3$, jawabannya ya: polinom $\\prod_i (x - q_i)$ dari dua multihimpunan berselisih polinom berderajat paling besar $t - 1$ yang bernilai nol di $x = 0, 1, 2$. Perbandingan eksak dengan presisi 60 digit pada semua 180757 susunan lapangan residu ganjil dan nilai $M$ dengan $N \\le 200000$ tidak menemukan dua susunan berbeda berorde sama dengan indeks Randić sama.",
+          "importance": "Penelitian sejenis biasanya menghitung indeks untuk satu keluarga $\\mathbb{Z}_n$ tanpa menanyakan apakah indeks itu memuat informasi tentang ring. Arah ini menunjukkan bahwa satu rumus berlaku untuk semua ring komutatif berhingga dan bahwa graf unit hanya melihat lapangan residu serta ukuran radikal Jacobson. Hasilnya berupa karakterisasi yang jarang diperoleh pada kajian indeks: indeks Randić sama sekali tidak membedakan ring yang memiliki lapangan residu genap, tetapi membedakan ring dengan lapangan residu ganjil sampai pada pasangan $(\\varphi, \\psi)$. Buktinya memakai aljabar komutatif dasar, teorema sisa Cina, dan sifat irasionalitas akar kuadrat. Arah ini berbeda dari Arah 2 dan Arah 4, yang menurunkan rumus, dan dari Arah 3, yang membahas spektrum.",
+          "minimum_output": "Bukti lemma pengembangan dan rumus derajat untuk ring komutatif berhingga sembarang, rumus indeks Randić dan reciprocal Randić dalam $N$, $\\varphi$, dan $\\psi$, bukti teorema pembeda untuk ring berorde sama, bukti kasus $t \\le 3$ dengan $M$ sama, serta tabel nilai untuk semua ring lokal dan hasil kali ring lokal berorde kecil beserta verifikasi komputasi.",
+          "references": [
+            {
+              "title": "Akbari, S., Estaji, E., & Khorsandi, M. R. (2011). On the unit graph of a non-commutative ring. arXiv:1108.2863.",
+              "url": "https://arxiv.org/abs/1108.2863"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-24734-P02",
           "title": "Indeks Randić umum $R_\\alpha$ graf unit $\\mathbb{Z}_p$",
-          "proposal": "Graf unit $\\mathbb{Z}_p$ memiliki satu titik berderajat $p - 1$ dan $p - 1$ titik berderajat $p - 2$, sehingga $R_\\alpha = \\sum_{uv \\in E} (d_u d_v)^{\\alpha}$ memiliki bentuk tertutup untuk semua $\\alpha$. Turunkan bentuk tersebut. Indeks Randić ($\\alpha = -\\tfrac12$), reciprocal Randić ($\\alpha = \\tfrac12$), dan Zagreb kedua ($\\alpha = 1$) menjadi kasus khusus. Kaji juga kemonotonan dan tingkah laku $R_\\alpha$ terhadap $\\alpha$.",
+          "proposal": "Graf unit $\\mathbb{Z}_p$ memiliki satu titik berderajat $p - 1$ dan $p - 1$ titik berderajat $p - 2$, sehingga $R_\\alpha = \\sum_{uv \\in E} (d_u d_v)^{\\alpha}$ memiliki bentuk tertutup untuk semua $\\alpha$. Bentuk itu diturunkan langsung dari dua kelas derajat. Indeks Randić ($\\alpha = -\\tfrac12$), reciprocal Randić ($\\alpha = \\tfrac12$), dan Zagreb kedua ($\\alpha = 1$) menjadi kasus khusus. Pertanyaan berikutnya adalah kemonotonan dan tingkah laku $R_\\alpha$ terhadap $\\alpha$.",
           "importance": "Satu rumus dengan parameter $\\alpha$ menggabungkan beberapa indeks dan memungkinkan pemeriksaan rumus yang tidak terbaca pada abstrak penelitian asal.",
           "minimum_output": "Rumus $R_\\alpha$ untuk semua $\\alpha$ beserta bukti, kasus-kasus khusus, dan pembahasan tingkah lakunya terhadap $\\alpha$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-24734-P03",
           "title": "Energi Randić graf unit $\\mathbb{Z}_n$ dan kaitannya dengan graf Cayley uniter",
-          "proposal": "Matriks Randić memiliki entri $1/\\sqrt{d_u d_v}$ untuk setiap sisi $uv$, dan energi Randić adalah jumlah nilai mutlak nilai eigennya. Untuk $n = p$ prima, graf unit merupakan join satu titik dengan graf pesta koktail. Partisi ekuitabel menghasilkan nilai eigen $1$, $-\\tfrac{1}{p-2}$, $0$ (multiplisitas $\\tfrac{p-1}{2}$), dan $-\\tfrac{2}{p-2}$ (multiplisitas $\\tfrac{p-3}{2}$). Dengan demikian energi Randić graf unit $\\mathbb{Z}_p$ selalu sama dengan 2, berapa pun $p$. Untuk $n$ genap, graf unit $\\mathbb{Z}_n$ isomorfik dengan graf Cayley uniter $X_n$ dan bersifat $\\varphi(n)$-reguler. Karena energi $X_n$ adalah $2^{\\omega(n)}\\varphi(n)$, dengan $\\omega(n)$ banyak faktor prima berbeda dari $n$, energi Randić-nya tepat $2^{\\omega(n)}$. Pertanyaan utamanya adalah kasus $n$ ganjil komposit. Di sana graf tidak reguler, dan matriksnya merupakan matriks sirkulan kiri dikurangi matriks diagonal pada titik unit. Komputasi untuk $n < 260$ menunjukkan energi Randić selalu sedikit di atas $2^{\\omega(n)}$, misalnya 4.0714 untuk $n = 15$ dan 2.8 untuk $n = 9$. Buktikan pola ini, mulai dari $n = p^2$ dan $n = pq$, atau temukan contoh penyangkalnya.",
+          "proposal": "Matriks Randić memiliki entri $1/\\sqrt{d_u d_v}$ untuk setiap sisi $uv$, dan energi Randić adalah jumlah nilai mutlak nilai eigennya. Untuk $n = p$ prima, graf unit merupakan join satu titik dengan graf pesta koktail. Partisi ekuitabel menghasilkan nilai eigen $1$, $-\\tfrac{1}{p-2}$, $0$ (multiplisitas $\\tfrac{p-1}{2}$), dan $-\\tfrac{2}{p-2}$ (multiplisitas $\\tfrac{p-3}{2}$). Dengan demikian energi Randić graf unit $\\mathbb{Z}_p$ selalu sama dengan 2, berapa pun $p$. Untuk $n$ genap, graf unit $\\mathbb{Z}_n$ isomorfik dengan graf Cayley uniter $X_n$ dan bersifat $\\varphi(n)$-reguler. Karena energi $X_n$ adalah $2^{\\omega(n)}\\varphi(n)$, dengan $\\omega(n)$ banyak faktor prima berbeda dari $n$, energi Randić-nya tepat $2^{\\omega(n)}$. Pertanyaan utamanya adalah kasus $n$ ganjil komposit. Di sana graf tidak reguler, dan matriksnya merupakan matriks sirkulan kiri dikurangi matriks diagonal pada titik unit. Komputasi untuk $n < 260$ menunjukkan energi Randić selalu sedikit di atas $2^{\\omega(n)}$, misalnya 4.0714 untuk $n = 15$ dan 2.8 untuk $n = 9$. Pertanyaannya adalah membuktikan pola ini, mulai dari $n = p^2$ dan $n = pq$, atau menemukan contoh penyangkalnya.",
           "importance": "Indeks Randić hanya merupakan setengah jumlah entri matriks Randić, sedangkan spektrumnya terkait dengan Laplacian ternormalisasi dan jalan acak pada graf. Hasil untuk $n$ prima dan $n$ genap sudah dapat diturunkan dengan alat aljabar linear dasar, sehingga menjadi bekal yang kokoh. Kasus $n$ ganjil komposit mengubah pertanyaan dari menghitung rumus menjadi membuktikan batas, karena gangguan diagonal merusak keteraturan.",
           "minimum_output": "Bukti spektrum matriks Randić dan energi Randić sama dengan 2 untuk $n$ prima, bukti energi Randić $2^{\\omega(n)}$ untuk $n$ genap, tabel numerik untuk $n$ ganjil, serta bukti atau dugaan yang teruji untuk satu keluarga $n$ ganjil komposit.",
           "references": [
@@ -6113,12 +6119,12 @@
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-24734-P04",
           "title": "Indeks Randić graf unit $\\mathbb{Z}_n$ untuk semua $n$",
-          "proposal": "Graf unit $\\mathbb{Z}_n$ dikenal juga sebagai graf Cayley penjumlahan uniter. Graf ini bersifat $\\varphi(n)$-reguler untuk $n$ genap, sehingga indeks Randić-nya langsung bernilai $n/2$. Untuk $n$ ganjil, titik unit berderajat $\\varphi(n) - 1$ dan titik nonunit berderajat $\\varphi(n)$. Misalkan $\\psi(n) = n \\prod_{p \\mid n} (1 - 2/p)$, yaitu banyak unit $x$ yang membuat $x + 1$ juga unit. Buktikan dengan teorema sisa Cina bahwa banyak sisi unit-unit adalah $\\tfrac12 \\varphi(n)(\\psi(n) - 1)$, banyak sisi unit-nonunit adalah $\\varphi(n)(\\varphi(n) - \\psi(n))$, dan banyak sisi nonunit-nonunit adalah $\\tfrac12 \\varphi(n)(n - 2\\varphi(n) + \\psi(n))$. Dari ketiga bilangan ini turunkan rumus tertutup indeks Randić dan reciprocal Randić untuk semua $n$. Tunjukkan pula bahwa $\\tfrac{n}{2} - R = \\tfrac12 \\sum_{uv \\in E} (1/\\sqrt{d_u} - 1/\\sqrt{d_v})^2$, sehingga selisih ini hanya ditentukan oleh sisi unit-nonunit. Selisih tersebut terbesar pada $n = 3$, yaitu $\\tfrac{3 - 2\\sqrt{2}}{2}$, dan menuju nol ketika $n$ membesar.",
+          "proposal": "Graf unit $\\mathbb{Z}_n$ dikenal juga sebagai graf Cayley penjumlahan uniter. Graf ini bersifat $\\varphi(n)$-reguler untuk $n$ genap, sehingga indeks Randić-nya langsung bernilai $n/2$. Untuk $n$ ganjil, titik unit berderajat $\\varphi(n) - 1$ dan titik nonunit berderajat $\\varphi(n)$. Misalkan $\\psi(n) = n \\prod_{p \\mid n} (1 - 2/p)$, yaitu banyak unit $x$ yang membuat $x + 1$ juga unit. Menurut teorema sisa Cina, banyak sisi unit-unit adalah $\\tfrac12 \\varphi(n)(\\psi(n) - 1)$, banyak sisi unit-nonunit adalah $\\varphi(n)(\\varphi(n) - \\psi(n))$, dan banyak sisi nonunit-nonunit adalah $\\tfrac12 \\varphi(n)(n - 2\\varphi(n) + \\psi(n))$. Ketiga bilangan ini menghasilkan rumus tertutup indeks Randić dan reciprocal Randić untuk semua $n$. Selain itu, $\\tfrac{n}{2} - R = \\tfrac12 \\sum_{uv \\in E} (1/\\sqrt{d_u} - 1/\\sqrt{d_v})^2$, sehingga selisih ini hanya ditentukan oleh sisi unit-nonunit. Selisih tersebut terbesar pada $n = 3$, yaitu $\\tfrac{3 - 2\\sqrt{2}}{2}$, dan menuju nol ketika $n$ membesar.",
           "importance": "Rumus untuk semua $n$ mencakup kasus prima pada penelitian asal dan semua ring dengan pembagi nol sekaligus. Identitas selisih menunjukkan bahwa indeks Randić graf unit hampir tidak berbeda dari $n/2$, sehingga indeks ini kurang membedakan ring. Pertanyaan lanjutannya adalah apakah reciprocal Randić lebih mampu membedakan ring. Temuan ini memberi alasan matematis untuk memilih indeks yang tepat pada penelitian sejenis.",
           "minimum_output": "Bukti sebaran derajat dan ketiga rumus banyak sisi, rumus kedua indeks untuk semua $n$, bukti identitas selisih beserta batasnya, dan verifikasi komputasional untuk $n$ hingga beberapa ratus.",
           "references": [
@@ -6135,10 +6141,10 @@
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-25"
     }
   ]
 }
