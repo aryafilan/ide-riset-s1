@@ -2481,59 +2481,79 @@
         {
           "id": "RB-58048-P01",
           "title": "Struktur ring berorde sama dan kepadatan graf Jacobson",
-          "proposal": "Graf Jacobson suatu ring hingga hanya ditentukan oleh ring faktor $R/J(R)$ dan ukuran radikal $|J(R)|$. Fakta ini adalah teorema isomorfisma yang sudah dikenal dan dipakai sebagai bekal. Akibatnya, $\\mathbb{Z}_{p^2}$ dan $\\mathbb{Z}_p[x]/(x^2)$ memiliki graf Jacobson yang isomorfik. Pertanyaannya adalah struktur ring mana yang memberi F-index dan banyak sisi terbesar serta terkecil di antara semua ring komutatif berorde sama. Untuk orde $p^2$ hanya ada tiga graf, yaitu dari lapangan $\\mathbb{F}_{p^2}$, dari $\\mathbb{Z}_p \\times \\mathbb{Z}_p$, dan dari ring lokal dengan lapangan residu $\\mathbb{Z}_p$. Ketiganya memiliki rumus tertutup, misalnya F-index graf dari $\\mathbb{F}_{p^2}$ adalah $p^2 - 3$ untuk $p$ ganjil. Komputasi untuk $p = 3, 5, 7$ memberi urutan $\\mathbb{Z}_p \\times \\mathbb{Z}_p$, lalu ring lokal, lalu $\\mathbb{F}_{p^2}$; untuk $p = 5$ nilainya 9816, 1890, dan 22. Untuk orde $p^3$ terdapat lima kemungkinan pasangan $(R/J(R), |J(R)|)$. Komputasi untuk $p = 2, 3, 5$ memberi urutan yang sama untuk F-index dan banyak sisi: $\\mathbb{Z}_p^3$, lalu $\\mathbb{Z}_{p^2} \\times \\mathbb{Z}_p$, lalu $\\mathbb{F}_{p^2} \\times \\mathbb{Z}_p$, lalu ring lokal dengan lapangan residu $\\mathbb{Z}_p$, dan terakhir $\\mathbb{F}_{p^3}$. Buktikan urutan untuk orde $p^2$, lalu uji dan sedapat mungkin buktikan urutan untuk orde $p^3$.",
+          "proposal": "Graf Jacobson suatu ring hingga hanya ditentukan oleh ring faktor $R/J(R)$ dan ukuran radikal $|J(R)|$. Fakta ini adalah teorema isomorfisma yang sudah dikenal dan dipakai sebagai bekal. Akibatnya, $\\mathbb{Z}_{p^2}$ dan $\\mathbb{Z}_p[x]/(x^2)$ memiliki graf Jacobson yang isomorfik. Pertanyaannya adalah struktur ring mana yang memberi F-index dan banyak sisi terbesar serta terkecil di antara semua ring komutatif berorde sama. Untuk orde $p^2$ hanya ada tiga graf, yaitu dari lapangan $\\mathbb{F}_{p^2}$, dari $\\mathbb{Z}_p \\times \\mathbb{Z}_p$, dan dari ring lokal dengan lapangan residu $\\mathbb{Z}_p$. Ketiganya memiliki rumus tertutup, misalnya F-index graf dari $\\mathbb{F}_{p^2}$ adalah $p^2 - 3$ untuk $p$ ganjil. Komputasi untuk $p = 3, 5, 7$ memberi urutan $\\mathbb{Z}_p \\times \\mathbb{Z}_p$, lalu ring lokal, lalu $\\mathbb{F}_{p^2}$; untuk $p = 5$ nilainya 9816, 1890, dan 22. Untuk orde $p^3$ terdapat lima kemungkinan pasangan $(R/J(R), |J(R)|)$. Komputasi untuk $p = 2, 3, 5$ memberi urutan yang sama untuk F-index dan banyak sisi: $\\mathbb{Z}_p^3$, lalu $\\mathbb{Z}_{p^2} \\times \\mathbb{Z}_p$, lalu $\\mathbb{F}_{p^2} \\times \\mathbb{Z}_p$, lalu ring lokal dengan lapangan residu $\\mathbb{Z}_p$, dan terakhir $\\mathbb{F}_{p^3}$. Langkah pertamanya adalah membuktikan urutan untuk orde $p^2$. Urutan untuk orde $p^3$ kemudian diuji lebih jauh dan sedapat mungkin dibuktikan.",
           "importance": "Penelitian asal menghitung satu indeks untuk satu ring. Arah ini mengubah pertanyaan menjadi masalah ekstremal: bagaimana banyaknya faktor lapangan dan ukuran radikal menentukan kepadatan graf. Penjelasan awalnya sederhana: unit $x$ pada $\\mathbb{F}_{q_1} \\times \\cdots \\times \\mathbb{F}_{q_k}$ bertetangga dengan kira-kira proporsi $1 - \\prod_i (1 - 1/q_i)$ dari semua unsur, sehingga pemecahan menjadi banyak faktor kecil membuat graf lebih padat. Data mengarah pada dugaan bahwa $\\mathbb{Z}_p^k$ memaksimumkan dan $\\mathbb{F}_{p^k}$ meminimumkan F-index di antara ring komutatif berorde $p^k$.",
           "minimum_output": "Rumus F-index dan banyak sisi untuk ketiga graf berorde $p^2$ beserta bukti urutannya untuk $p \\ge 3$ (untuk $p = 2$ ring lokal dan lapangan memberi nilai sama), tabel komputasi untuk kelima struktur berorde $p^3$, dan dugaan urutan umum yang didukung data.",
-          "origin": "agent",
-          "status": "open",
-          "idea_id": null,
-          "created": "2026-12-20",
-          "updated": "2026-12-23",
           "references": [
             {
               "title": "A. Azimi, A. Erfanian, M. Farrokhi D. G. (2014). Isomorphisms between Jacobson graphs. Rendiconti del Circolo Matematico di Palermo 63(2), 277–286.",
               "url": "https://arxiv.org/abs/1401.6579"
             }
-          ]
+          ],
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-20",
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-58048-P02",
           "title": "Derajat graf Jacobson $\\mathbb{Z}_n$ dari teorema sisa Cina",
-          "proposal": "Untuk $n$ bebas kuadrat, radikal Jacobson $\\mathbb{Z}_n$ adalah nol, dan $1 - xy$ bukan unit jika dan hanya jika $xy \\equiv 1 \\pmod q$ untuk suatu prima $q$ yang membagi $n$. Dengan teorema sisa Cina, banyak unsur yang tidak bertetangga dengan $x$ dapat dihitung per faktor prima. Hasilnya adalah rumus $d(x) = n - \\prod_{q \\mid n} (q - \\varepsilon_q(x)) - \\delta(x)$. Di sini $\\varepsilon_q(x) = 1$ bila $q \\nmid x$ dan $\\varepsilon_q(x) = 0$ bila $q \\mid x$. Bilangan $\\delta(x)$ bernilai 1 bila $x^2 \\equiv 1 \\pmod q$ untuk suatu $q \\mid n$, dan 0 jika tidak. Rumus ini cocok dengan derajat hasil komputasi untuk dua belas nilai $n$ bebas kuadrat hingga 210. Buktikan rumus tersebut, kelompokkan titik menurut himpunan prima yang membagi $x$ dan menurut syarat $x^2 \\equiv 1$, lalu hitung F-index untuk semua $n$ bebas kuadrat. Kasus $n = 3p$ dari penelitian asal dan kasus $n = pq$ menjadi pemeriksaan pertama.",
+          "proposal": "Untuk $n$ bebas kuadrat, radikal Jacobson $\\mathbb{Z}_n$ adalah nol, dan $1 - xy$ bukan unit jika dan hanya jika $xy \\equiv 1 \\pmod q$ untuk suatu prima $q$ yang membagi $n$. Dengan teorema sisa Cina, banyak unsur yang tidak bertetangga dengan $x$ dapat dihitung per faktor prima. Hasilnya adalah rumus $d(x) = n - \\prod_{q \\mid n} (q - \\varepsilon_q(x)) - \\delta(x)$. Di sini $\\varepsilon_q(x) = 1$ bila $q \\nmid x$ dan $\\varepsilon_q(x) = 0$ bila $q \\mid x$. Bilangan $\\delta(x)$ bernilai 1 bila $x^2 \\equiv 1 \\pmod q$ untuk suatu $q \\mid n$, dan 0 jika tidak. Rumus ini cocok dengan derajat hasil komputasi untuk dua belas nilai $n$ bebas kuadrat hingga 210. Rumus derajat ini adalah kasus khusus rumus derajat graf Jacobson ring komutatif hingga yang sudah dikenal (Azimi dan Farrokhi, Lemma 2.4), sehingga dipakai sebagai bekal. Kontribusi arah ini adalah pengelompokan titik menurut himpunan prima yang membagi $x$ dan menurut syarat $x^2 \\equiv 1$, lalu perhitungan sebaran derajat dan F-index untuk semua $n$ bebas kuadrat. Kasus $n = 3p$ dari penelitian asal dan kasus $n = pq$ menjadi pemeriksaan pertama.",
           "importance": "Penelitian asal menangani $\\mathbb{Z}_{3p}$ secara khusus. Pendekatan teorema sisa Cina menjelaskan dari mana pola derajatnya berasal dan memberi rumus untuk semua $n$ bebas kuadrat, termasuk $n$ dengan tiga faktor prima atau lebih.",
-          "minimum_output": "Bukti rumus derajat di atas, sebaran derajat dan rumus F-index untuk $n$ bebas kuadrat (sekurang-kurangnya untuk dua dan tiga faktor prima), serta verifikasi komputasi yang memuat kembali hasil $\\mathbb{Z}_{3p}$.",
+          "minimum_output": "Penurunan rumus derajat di atas untuk $\\mathbb{Z}_n$ dengan teorema sisa Cina, sebaran derajat dan rumus F-index untuk $n$ bebas kuadrat (sekurang-kurangnya untuk dua dan tiga faktor prima), serta verifikasi komputasi yang memuat kembali hasil $\\mathbb{Z}_{3p}$.",
+          "references": [
+            {
+              "title": "A. Azimi, M. Farrokhi D. G. (2014). Cycles and paths in Jacobson graphs. arXiv:1401.6618.",
+              "url": "https://arxiv.org/abs/1401.6618"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-58048-P03",
           "title": "Momen derajat $\\sum_v d(v)^k$ untuk semua $k$",
-          "proposal": "F-index adalah jumlah pangkat tiga derajat, sedangkan indeks Zagreb pertama adalah jumlah kuadratnya. Karena graf Jacobson $\\mathbb{Z}_{3p}$ hanya memiliki sedikit nilai derajat, momen $\\sum_v d(v)^k$ memiliki bentuk tertutup untuk semua $k$. Turunkan rumus umum tersebut, lalu periksa perilakunya ketika $k$ membesar, yaitu momen mana yang didominasi titik berderajat terbesar.",
+          "proposal": "F-index adalah jumlah pangkat tiga derajat, sedangkan indeks Zagreb pertama adalah jumlah kuadratnya. Karena graf Jacobson $\\mathbb{Z}_{3p}$ hanya memiliki sedikit nilai derajat, momen $\\sum_v d(v)^k$ memiliki bentuk tertutup untuk semua $k$. Arah ini menurunkan rumus umum tersebut dan memeriksa perilakunya ketika $k$ membesar, yaitu momen mana yang didominasi titik berderajat terbesar.",
           "importance": "Satu rumus dengan parameter $k$ menggantikan serangkaian indeks berbasis derajat yang biasanya diteliti satu per satu. Pendekatan ini juga menunjukkan bahwa semua indeks tersebut ditentukan oleh sebaran derajat yang sama.",
           "minimum_output": "Sebaran derajat graf Jacobson $\\mathbb{Z}_{3p}$, rumus $\\sum_v d(v)^k$ untuk semua $k$, dan pemeriksaan kasus $k = 2$ dan $k = 3$ terhadap hasil yang sudah ada.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-58048-P04",
-          "title": "Graf Jacobson hasil kali ring",
-          "proposal": "Untuk $R = R_1 \\times R_2$, unsur $1 - xy$ bukan unit jika dan hanya jika salah satu komponennya bukan unit. Artinya, ketetanggaan graf Jacobson hasil kali adalah gabungan (operasi atau) dua relasi pada faktor-faktornya. Rumuskan konstruksi hasil kali ini secara tepat, turunkan derajat titik graf hasil kali dari data faktor-faktornya, lalu terapkan pada $\\mathbb{Z}_3 \\times \\mathbb{Z}_p$ dan $\\mathbb{Z}_2 \\times \\mathbb{Z}_3 \\times \\mathbb{Z}_p$.",
-          "importance": "Pandangan hasil kali memberi metode umum untuk semua ring yang dapat diuraikan, bukan hanya $\\mathbb{Z}_{3p}$. Kontribusinya berupa teorema konstruksi yang dapat dipakai untuk banyak indeks sekaligus.",
-          "minimum_output": "Definisi relasi pada faktor dan teorema konstruksi hasil kali, rumus derajat graf Jacobson hasil kali, serta penerapannya pada dua atau tiga faktor.",
+          "title": "Graf Jacobson hasil kali ring dan banyak segitiga",
+          "proposal": "Untuk ring komutatif hingga $R$, didefinisikan matriks $M_R$ berindeks $R \\times R$ dengan $(M_R)_{xy} = 1$ bila $1 - xy$ unit dan $(M_R)_{xy} = 0$ jika tidak. Unsur $R_1 \\times R_2$ adalah unit tepat bila kedua komponennya unit. Akibatnya $M_{R_1 \\times R_2} = M_{R_1} \\otimes M_{R_2}$, yaitu hasil kali Kronecker. Untuk ring lokal dengan lapangan residu $\\mathbb{F}_q$ dan ideal maksimal berukuran $m$, berlaku $M_R = M_{\\mathbb{F}_q} \\otimes J_m$ setelah unsur dinomori ulang menurut kelas sisanya; di sini $J_m$ adalah matriks semua satu. Setiap ring komutatif hingga adalah hasil kali ring lokal. Jadi setiap besaran yang dibangun dari $M_R$ ditentukan oleh daftar pasangan $(q_i, m_i)$, sejalan dengan teorema isomorfisma pada Arah 1. Komplemen graf Jacobson pada seluruh $R$ adalah graf $\\overline{\\Gamma}$ dengan $x \\ne y$ bertetangga bila $1 - xy$ unit. Matriks ketetanggaannya adalah $M_R - \\mathrm{diag}(M_R)$. Karena jejak hasil kali Kronecker adalah hasil kali jejak, banyak segitiganya memenuhi $6T(\\overline{\\Gamma}) = \\prod_i a_i - 3\\prod_i b_i + 2\\prod_i t_i$. Di sini $a_i = \\mathrm{tr}(M_i^3)$, $b_i = \\sum_x (M_i)_{xx}(M_i^2)_{xx}$, dan $t_i = \\mathrm{tr}(M_i)$. Untuk faktor lokal $(q, m)$ diperoleh $a = m^3(q^3 - 3q^2 + 6q - 3 - s)$, $b = m^2(q + (q - 1 - s)(q - 1))$, dan $t = m(q - s)$, dengan $s = 2$ untuk $q$ ganjil dan $s = 1$ untuk $q$ genap. Banyak segitiga graf Jacobson $\\Gamma$ sendiri diperoleh dari identitas Goodman $T(\\Gamma) + T(\\overline{\\Gamma}) = \\binom{N}{3} - \\frac{1}{2}\\sum_v d(v)(N - 1 - d(v))$ dengan $N = |R|$. Unsur radikal menjadi titik terisolasi dan tidak mengubah hitungan. Hasilnya antara lain $T = \\frac{(p + 1)(p^2 - 4p + 6)}{3}$ untuk $\\mathbb{Z}_{3p}$, $T = \\binom{p}{3}$ untuk $\\mathbb{Z}_{2p}$, dan $T = \\frac{(p + q - 2)(2p^2 + pq + 2q^2 - 11p - 11q + 27)}{6}$ untuk $\\mathbb{Z}_{pq}$ dengan $p, q$ prima ganjil berbeda. Pada $\\mathbb{Z}_{2p}$ semua segitiga terletak di dalam klik $\\{(1, a) : a \\in \\mathbb{Z}_p\\}$, dan graf Jacobson lapangan tidak memiliki segitiga karena berupa pasangan $\\{x, x^{-1}\\}$. Rumus umum cocok dengan hitungan langsung untuk semua $\\mathbb{Z}_n$ dengan $2 \\le n \\le 120$ dan untuk tujuh ring yang bukan $\\mathbb{Z}_n$, misalnya $\\mathbb{F}_4 \\times \\mathbb{Z}_5$, $\\mathbb{F}_4 \\times \\mathbb{F}_4$, dan $\\mathbb{Z}_2[x]/(x^2) \\times \\mathbb{Z}_3 \\times \\mathbb{Z}_3$. Pertanyaan lanjutannya adalah apakah cara yang sama memberi rumus tertutup untuk banyak siklus $C_4$ dan banyak jalan tertutup $\\mathrm{tr}(A^k)$.",
+          "importance": "Penelitian asal, Arah 2, dan Arah 3 hanya memakai derajat titik. Banyak segitiga bukan indeks berbasis derajat, sehingga arah ini menuntut struktur ketetanggaan yang sebenarnya. Hasil kali Kronecker mengubah perhitungan pada ring sembarang menjadi perhitungan pada lapangan dan ring lokal, lalu identitas Goodman memindahkan hasilnya ke graf Jacobson. Rumus derajat dan banyak sisi graf Jacobson sudah dikenal (Azimi dan Farrokhi), sedangkan rumus banyak segitiga tidak dijumpai pada makalah yang diperiksa. Banyak segitiga juga menentukan koefisien pengelompokan graf.",
+          "minimum_output": "Bukti lemma $M_{R_1 \\times R_2} = M_{R_1} \\otimes M_{R_2}$ dan bentuk $M_{\\mathbb{F}_q} \\otimes J_m$ untuk ring lokal, bukti rumus $T(\\overline{\\Gamma})$ melalui hasil kali jejak, rumus banyak segitiga graf Jacobson $\\mathbb{Z}_{2p}$, $\\mathbb{Z}_{3p}$, dan $\\mathbb{Z}_{pq}$, serta verifikasi komputasi untuk $n$ kecil.",
+          "references": [
+            {
+              "title": "A. Azimi, M. Farrokhi D. G. (2014). Cycles and paths in Jacobson graphs. arXiv:1401.6618.",
+              "url": "https://arxiv.org/abs/1401.6618"
+            },
+            {
+              "title": "A. Azimi, A. Erfanian, M. Farrokhi D. G. (2013). The Jacobson graph of commutative rings. Journal of Algebra and its Applications 12(3), 1250179.",
+              "url": "https://profdoc.um.ac.ir/paper-abstract-1032691.html"
+            },
+            {
+              "title": "A. W. Goodman (1959). On sets of acquaintances and strangers at any party. The American Mathematical Monthly 66(9), 778–783.",
+              "url": "https://doi.org/10.1080/00029890.1959.11989408"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-56152",
