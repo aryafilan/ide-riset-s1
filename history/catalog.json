@@ -2831,39 +2831,61 @@
       "extensions": [
         {
           "id": "RB-51972-P01",
-          "title": "Seberapa peka peringkat terhadap urutan kriteria pada ROC?",
-          "proposal": "Untuk jumlah kriteria yang sedikit, coba semua kemungkinan urutan dengan matriks keputusan yang tetap. Hitung seberapa sering tiap alternatif menempati peringkat pertama dan seberapa peka posisinya, lalu bandingkan dengan satu cara pembobotan lain.",
-          "importance": "Pada ROC, bobot ditentukan oleh urutan kepentingan kriteria. Penelitian asal sudah memakai 24 urutan; analisis yang lebih rinci menunjukkan alternatif mana yang benar-benar stabil di peringkat atas.",
-          "minimum_output": "Frekuensi peringkat pertama dan ukuran sensitivitas setiap alternatif untuk semua urutan, serta perbandingan dengan satu cara pembobotan lain.",
+          "title": "Dominansi ordinal: kapan urutan kriteria saja sudah memastikan prioritas",
+          "proposal": "Bobot ROC hanya satu titik di daerah bobot terurut $D_\\sigma = \\{w : w_{\\sigma(1)} \\ge w_{\\sigma(2)} \\ge \\dots \\ge w_{\\sigma(n)} \\ge 0,\\ \\sum_j w_j = 1\\}$. Daerah ini adalah simpleks dengan titik sudut $v_1, \\dots, v_n$. Titik $v_k$ memberi bobot $1/k$ pada $k$ kriteria terpenting dan nol pada kriteria lainnya. Skor SAW linear dalam $w$, sehingga nilai terkecilnya pada $D_\\sigma$ dicapai di salah satu titik sudut. Akibatnya, alternatif $a$ tidak kalah dari $b$ untuk setiap $w \\in D_\\sigma$ jika dan hanya jika $\\sum_{i=1}^{k} (x_{a\\sigma(i)} - x_{b\\sigma(i)}) \\ge 0$ untuk $k = 1, \\dots, n$. Lemma jumlah parsial ini sudah dikenal dalam literatur informasi bobot parsial, sehingga kedudukannya adalah bekal. Dari lemma itu, $a$ menjadi prioritas untuk setiap bobot yang sesuai dengan urutan (prioritas pasti) jika dan hanya jika $a$ unggul pada $n$ titik sudut. Alternatif yang menjadi prioritas untuk sekurang-kurangnya satu bobot di $D_\\sigma$ (prioritas mungkin) ditentukan oleh program linear dalam koefisien $\\lambda_1, \\dots, \\lambda_n$ dari $w = \\sum_k \\lambda_k v_k$. Pada FSAW dengan bobot tegas dan bilangan fuzzy segitiga, skor yang didefuzzifikasi dengan titik berat tetap linear dalam $w$, sehingga lemma ini tetap berlaku. Pemeriksaan pada 300 matriks acak dengan 5 sampai 15 alternatif dan empat kriteria memberi dua pola. Pertama, pemenang ROC bukan prioritas pasti pada 6019 dari 7200 pasangan matriks dan urutan. Kedua, pada 266 dari 300 matriks, banyak pemenang berbeda dari 24 urutan ROC lebih kecil daripada banyak prioritas mungkin pada seluruh simpleks bobot (rata-rata 3.2 lawan 5.3). Selain itu, $w_k - w_{k+1} = 1/(nk)$ pada bobot ROC. Karena itu, menukar kriteria pada posisi $k$ dan $k+1$ mengubah skor suatu alternatif sebesar $(x_{\\sigma(k+1)} - x_{\\sigma(k)})/(nk)$. Rumus ini menentukan tepat kapan dua alternatif bertukar peringkat akibat satu penukaran. Langkah pertama adalah membuktikan lemma jumlah parsial melalui titik sudut $v_k$.",
+          "importance": "Penelitian asal menghitung berapa kali suatu kabupaten menjadi prioritas pada 24 titik bobot. Lemma dominansi menjawab pertanyaan yang lebih kuat: kabupaten mana yang pasti menjadi prioritas bila hanya urutan kepentingan kriteria yang disepakati, dan kabupaten mana yang tidak pernah menjadi prioritas untuk bobot apa pun. Hasilnya berupa karakterisasi yang dapat diperiksa tangan untuk empat kriteria, bukan sekadar hitungan frekuensi. Pola pada data acak menunjukkan bahwa pemenang ROC jarang merupakan prioritas pasti, sehingga perbedaan ini bermakna bagi penyaluran bantuan.",
+          "minimum_output": "Bukti lemma jumlah parsial dan kriteria prioritas pasti melalui $n$ titik sudut, rumus perubahan skor akibat penukaran dua kriteria bertetangga, himpunan prioritas pasti dan prioritas mungkin untuk setiap urutan pada data asal, serta perbandingannya dengan 24 hasil ROC.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "C. W. Kirkwood, R. K. Sarin (1985). Ranking with Partial Information: A Method and an Application. Operations Research 33(1), 38–48.",
+              "url": "https://doi.org/10.1287/opre.33.1.38"
+            },
+            {
+              "title": "F. H. Barron, B. E. Barrett (1996). Decision Quality Using Ranked Attribute Weights. Management Science 42(11), 1515–1523.",
+              "url": "https://doi.org/10.1287/mnsc.42.11.1515"
+            }
+          ]
         },
         {
           "id": "RB-51972-P02",
           "title": "Bobot ROC sebagai pusat massa dan peluang menjadi prioritas",
-          "proposal": "Bobot ROC adalah pusat massa daerah bobot $\\{w : w_1 \\ge w_2 \\ge \\dots \\ge w_n \\ge 0,\\ \\sum w_j = 1\\}$. Buktikan sifat ini, lalu ganti enumerasi 24 urutan dengan pendekatan peluang: ambil bobot secara acak dari daerah yang sesuai dengan urutan kriteria, atau dari seluruh simpleks bila urutan tidak pasti, dan hitung peluang setiap kabupaten menempati peringkat pertama atau berada di lima teratas.",
-          "importance": "Enumerasi urutan hanya menghitung berapa kali suatu kabupaten menjadi prioritas, tanpa memperhitungkan bahwa setiap urutan mewakili himpunan bobot yang berbeda. Pendekatan peluang memberi ukuran ketahanan peringkat yang memiliki dasar geometris yang jelas.",
-          "minimum_output": "Bukti bahwa ROC adalah pusat massa daerah bobot terurut, peluang peringkat untuk setiap kabupaten, dan perbandingan dengan hasil 24 urutan.",
+          "proposal": "Bobot ROC adalah pusat massa daerah bobot $\\{w : w_1 \\ge w_2 \\ge \\dots \\ge w_n \\ge 0,\\ \\sum w_j = 1\\}$. Daerah ini adalah simpleks dengan titik sudut $v_k = (1/k, \\dots, 1/k, 0, \\dots, 0)$, $k = 1, \\dots, n$ (lihat Arah 1). Pusat massa simpleks sama dengan rata-rata titik sudutnya, dan komponen ke-$j$ rata-rata itu adalah $\\frac{1}{n}\\sum_{k=j}^{n} \\frac{1}{k}$, yaitu bobot ROC. Bobot acak berdistribusi seragam pada daerah ini diperoleh dari $w = \\sum_k \\lambda_k v_k$ dengan $\\lambda$ berdistribusi Dirichlet$(1, \\dots, 1)$, sebab peta linear yang injektif mempertahankan keseragaman pada simpleks. Untuk $n = 4$, rata-rata dan variansi $2 \\times 10^5$ sampel cara ini sesuai dengan cara mengurutkan sampel seragam dari seluruh simpleks. Enumerasi 24 urutan diganti dengan pendekatan peluang: bobot diambil secara acak dari daerah yang sesuai dengan urutan kriteria, atau dari seluruh simpleks bila urutan tidak pasti, lalu dihitung peluang setiap kabupaten menempati peringkat pertama atau berada di lima teratas. Seluruh simpleks terbagi menjadi $n!$ daerah terurut yang kongruen, sehingga 24 urutan ROC sama dengan menilai pusat massa setiap daerah. Frekuensi pada pusat massa tidak selalu sejalan dengan peluang. Pada 4 dari 300 matriks acak, alternatif yang paling sering menjadi prioritas ROC berbeda dari alternatif dengan peluang terbesar. Salah satu contohnya: alternatif pertama unggul pada 8 dari 24 urutan dengan peluang 0.27, sedangkan alternatif kedua unggul pada 7 urutan dengan peluang 0.33.",
+          "importance": "Enumerasi urutan hanya menghitung berapa kali suatu kabupaten menjadi prioritas, tanpa memperhitungkan bahwa setiap urutan mewakili himpunan bobot yang berbeda. Pendekatan peluang memberi ukuran ketahanan peringkat yang memiliki dasar geometris yang jelas. Contoh penyangkal di atas menunjukkan bahwa kedua ukuran dapat memilih kabupaten yang berbeda.",
+          "minimum_output": "Bukti bahwa ROC adalah pusat massa daerah bobot terurut, bukti bahwa cara sampling melalui titik sudut menghasilkan distribusi seragam, peluang peringkat untuk setiap kabupaten, dan perbandingan dengan hasil 24 urutan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "F. H. Barron, B. E. Barrett (1996). Decision Quality Using Ranked Attribute Weights. Management Science 42(11), 1515–1523.",
+              "url": "https://doi.org/10.1287/mnsc.42.11.1515"
+            }
+          ]
         },
         {
           "id": "RB-51972-P03",
           "title": "Kriteria yang saling memengaruhi: integral Choquet",
-          "proposal": "SAW mengasumsikan sumbangan setiap kriteria saling bebas, padahal angka harapan hidup dan angka melek huruf saling berkaitan. Ganti agregasi aditif dengan integral Choquet terhadap ukuran fuzzy yang memodelkan interaksi antarkriteria. Tetapkan ukuran fuzzy dari beberapa skenario interaksi, lalu bandingkan peringkatnya dengan FSAW.",
-          "importance": "Interaksi antarkriteria adalah asumsi yang paling sering dilanggar dalam metode skor. Integral Choquet adalah perluasan matematis yang wajar dan masih dapat dihitung tangan untuk empat kriteria.",
-          "minimum_output": "Definisi ukuran fuzzy untuk setiap skenario, peringkat dengan integral Choquet, dan perbandingan dengan FSAW beserta tafsirannya.",
+          "proposal": "SAW mengasumsikan sumbangan setiap kriteria saling bebas, padahal angka harapan hidup dan angka melek huruf saling berkaitan. Agregasi aditif diganti dengan integral Choquet $C_\\mu$ terhadap ukuran fuzzy $\\mu$ yang memodelkan interaksi antarkriteria. Untuk empat kriteria, ukuran fuzzy umum memiliki $2^4 - 2 = 14$ parameter bebas. Ukuran 2-aditif hanya memerlukan 10 parameter, yaitu nilai Shapley $\\phi_i$ dan indeks interaksi $I_{ij}$. Untuk ukuran ini berlaku $C_\\mu(x) = \\sum_i \\phi_i x_i - \\frac{1}{2}\\sum_{i<j} I_{ij}\\,|x_i - x_j|$ dengan $\\sum_i \\phi_i = 1$. Syarat kemonotonannya adalah $\\phi_i - \\frac{1}{2}\\sum_{j \\ne i} I_{ij} + \\sum_{j \\in K} I_{ij} \\ge 0$ untuk setiap $i$ dan setiap $K \\subseteq N \\setminus \\{i\\}$. Rumus dan syarat ini sudah dikenal (Grabisch, 1997) dan menjadi bekal; keduanya cocok dengan definisi integral Choquet pada 2500 vektor untuk 500 ukuran acak. Dari rumus itu, $I_{ij} > 0$ membuat pasangan kriteria dinilai mendekati $\\min(x_i, x_j)$, sedangkan $I_{ij} < 0$ (redundansi, misalnya dua kriteria yang berkorelasi) membuatnya mendekati $\\max(x_i, x_j)$. Bila semua $I_{ij} = 0$, integral Choquet kembali menjadi SAW berbobot $\\phi$, sehingga bobot ROC dapat dipakai sebagai nilai Shapley. Selisih terhadap FSAW-ROC tepat sama dengan suku interaksi, sehingga dapat ditentukan kabupaten mana yang berpindah peringkat dan mengapa. Langkah pertama adalah menurunkan rumus 2-aditif dari representasi Möbius, lalu menetapkan beberapa skenario interaksi yang memenuhi syarat kemonotonan.",
+          "importance": "Interaksi antarkriteria adalah asumsi yang paling sering dilanggar dalam metode skor. Integral Choquet 2-aditif adalah perluasan matematis yang wajar: parameternya dapat ditafsirkan, syarat kemonotonannya eksplisit, dan perhitungannya masih dapat dikerjakan tangan untuk empat kriteria. Rumus tertutup selisihnya terhadap SAW menjelaskan perubahan peringkat secara matematis, bukan hanya melaporkannya.",
+          "minimum_output": "Penurunan rumus 2-aditif dan syarat kemonotonannya, sekurang-kurangnya dua skenario interaksi yang sah dengan nilai Shapley sama dengan bobot ROC, peringkat dengan integral Choquet, dan perbandingan dengan FSAW melalui suku interaksi beserta tafsirannya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "M. Grabisch (1997). k-order additive discrete fuzzy measures and their representation. Fuzzy Sets and Systems 92(2), 167–189.",
+              "url": "https://doi.org/10.1016/S0165-0114(97)00168-1"
+            }
+          ]
         },
         {
           "id": "RB-51972-P04",
@@ -2878,7 +2900,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-59272",
