@@ -2643,7 +2643,7 @@
       "summary": "Bagaimana Fuzzy Multi-Criteria Decision Making berbasis Simple Additive Weighting dapat membantu memilih penerima beasiswa secara lebih tepat?",
       "object": "Pelamar beasiswa Bank Indonesia dengan sebelas kriteria, antara lain IPK, prestasi dari tingkat internasional sampai kabupaten/kota, pekerjaan ayah, penghasilan ibu, jumlah tanggungan, luas rumah, PBB, dan tagihan listrik.",
       "method": "FMCDM dengan SAW: fungsi keanggotaan fuzzy, tabel rating kecocokan, matriks keputusan, normalisasi, dan agregasi.",
-      "result": "Hasil perangkingan dibagi ke empat kelompok (lolos mutlak, lolos bersyarat, tidak lolos tetapi dipertimbangkan, dan gagal mutlak), lalu disederhanakan menjadi lolos atau tidak lolos dengan kecocokan 85,45% terhadap hasil seleksi bagian kemahasiswaan.",
+      "result": "Hasil perangkingan dibagi ke empat kelompok (lolos mutlak, lolos bersyarat, tidak lolos tetapi dipertimbangkan, dan gagal mutlak), lalu disederhanakan menjadi lolos atau tidak lolos dengan kecocokan 85.45% terhadap hasil seleksi bagian kemahasiswaan.",
       "tags": [
         "fuzzy SAW",
         "FMCDM",
@@ -2657,54 +2657,60 @@
       "extensions": [
         {
           "id": "RB-59456-P01",
-          "title": "Seberapa besar pengaruh bobot dan aturan kategori pada Fuzzy SAW?",
-          "proposal": "Gunakan alternatif sintetis dengan kriteria umum. Ubah bobot dan ambang kategori secara terkendali, lalu ukur seberapa sering peringkat bergeser dan seberapa konsisten kategorinya. Jangan menggunakan data pelamar asli.",
-          "importance": "Keputusan beasiswa berdampak pada orang. Perlu diketahui seberapa besar keputusan berubah hanya karena bobot atau ambang kategori diubah sedikit.",
-          "minimum_output": "Tabel perubahan peringkat dan kategori untuk berbagai bobot dan ambang pada data sintetis, serta kesimpulan tentang kestabilan keputusan.",
+          "title": "Keputusan yang berubah karena pelamar lain ikut mendaftar: normalisasi maksimum dan pembalikan peringkat",
+          "proposal": "Pada SAW, nilai pelamar $i$ pada kriteria manfaat $j$ dinormalisasi menjadi $r_{ij} = x_{ij}/M_j$ dengan $M_j = \\max_k x_{kj}$. Pada kriteria biaya, nilainya menjadi $r_{ij} = m_j/x_{ij}$ dengan $m_j = \\min_k x_{kj}$. Skor pelamar adalah $S_i = \\sum_j w_j r_{ij}$. Akibatnya skor seorang pelamar bergantung pada pelamar lain. Arah ini mengkaji kapan masuknya atau mundurnya satu pelamar mengubah peringkat dan keputusan pelamar lain. Pertanyaan ini menggantikan pengubahan bobot secara terkendali, yang sudah tercakup oleh ukuran garis batas pada Arah 4. Tiga lemma menjadi tulang punggungnya. Lemma bobot efektif: setelah pelamar baru masuk, skor pelamar lama sama dengan skor SAW dengan bobot $w_j c_j$, dengan $c_j = M_j/M_j'$ untuk kriteria manfaat dan $c_j = m_j'/m_j$ untuk kriteria biaya, sehingga $0 < c_j \\le 1$. Akibatnya skor semua pelamar lama tidak pernah naik, dan kategori yang ditentukan oleh ambang skor tetap hanya dapat turun. Lemma pembalikan: pasangan $a, b$ dengan $r_{aj} \\ge r_{bj}$ untuk semua $j$ tidak pernah berbalik, dan pembalikan hanya mungkin bila $|S_a - S_b| \\le \\sum_j w_j (1 - c_j) |r_{aj} - r_{bj}|$. Lemma skala tetap: bila setiap kolom dibagi dengan rating tertinggi yang mungkin, bukan yang teramati, skor pelamar lama tidak berubah, tetapi skor tidak lagi bernilai 1 untuk pelamar terbaik pada kriteria itu. Pertanyaan utamanya adalah seberapa sering gejala ini muncul pada tabel rating dan kriteria mana penyebabnya. Pemeriksaan awal memakai 2000 data sintetis dengan 55 pelamar, 11 kriteria, dan satu pelamar tambahan. Pada data kontinu, skala berubah pada 343 percobaan, peringkat berbalik pada 227, dan keputusan kuota 20 pelamar berubah pada 13 di luar akibat langsung pelamar baru. Bobot efektif cocok dengan skor yang dihitung ulang, dan syarat perlu pembalikan tidak pernah dilanggar. Pada rating empat tingkat yang tersebar merata, skala tidak pernah berubah karena tingkat tertinggi selalu sudah muncul. Gejala muncul bila tingkat tertinggi suatu kriteria jarang, misalnya prestasi internasional. Dengan peluang tingkat tertinggi 0.02 pada satu kriteria, 3000 percobaan memberi 18 perubahan skala. Kedelapan belas perubahan itu memuat pembalikan peringkat, 13 mengubah keputusan kuota, dan 12 menurunkan pelamar melewati ambang skor 0.75. Pembalikan peringkat pada SAW sudah dikenal dan menjadi bekal. Isi arah ini adalah lemma bobot efektif, syarat perlu pembalikan, dan pemetaan kapan gejala itu terjadi pada tabel rating. Karena perubahan skala setara dengan perubahan bobot, ukuran garis batas pada Arah 4 dapat dipakai untuk meramalkan pelamar yang terdampak.",
+          "importance": "Seleksi yang adil seharusnya tidak membuat urutan dua pelamar bergantung pada ikut atau tidaknya pelamar ketiga. Arah ini mengubah pertanyaan dari seberapa cocok hasil SAW menjadi apakah keputusannya konsisten terhadap susunan pelamar. Hasilnya memberi aturan praktis yang dapat dibuktikan: kriteria dengan tingkat tertinggi yang jarang adalah sumber ketidakstabilan, dan normalisasi skala tetap menghilangkannya.",
+          "minimum_output": "Bukti ketiga lemma, contoh kecil dengan tiga atau empat pelamar yang memperlihatkan pembalikan, tabel frekuensi perubahan skala, pembalikan, dan perubahan keputusan menurut sebaran rating, serta perbandingan keputusan normalisasi maksimum dan skala tetap pada data sintetis yang menyerupai sebelas kriteria penelitian asal.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-26",
+          "references": [
+            {
+              "title": "Y.-M. Wang dan Y. Luo (2009), On rank reversal in decision analysis, Mathematical and Computer Modelling 49(5): 1221–1229",
+              "url": "https://search.isc.ac/inventory/10/1596160.htm"
+            }
+          ]
         },
         {
           "id": "RB-59456-P02",
           "title": "Menyimpulkan bobot dari keputusan panitia",
-          "proposal": "Balik arah masalahnya: cari bobot kriteria yang membuat Fuzzy SAW paling sesuai dengan keputusan panitia beasiswa. Rumuskan sebagai pemrograman linear yang memaksimalkan selisih minimum antara skor pelamar yang lolos dan yang tidak lolos, dengan variabel slack untuk pelamar yang tidak dapat dipisahkan. Bandingkan bobot hasil dengan bobot yang dipakai penelitian asal.",
-          "importance": "Kecocokan $85{,}45\\%$ menunjukkan ada perbedaan antara bobot yang diasumsikan dan bobot yang sebenarnya dipakai panitia. Masalah balikan ini mengungkap prioritas panitia secara kuantitatif dan merupakan aplikasi pemrograman linear yang elegan.",
+          "proposal": "Masalah balikannya adalah mencari bobot kriteria yang membuat Fuzzy SAW paling sesuai dengan keputusan panitia beasiswa. Masalah ini dirumuskan sebagai pemrograman linear yang memaksimalkan selisih minimum antara skor pelamar yang lolos dan yang tidak lolos, dengan variabel slack untuk pelamar yang tidak dapat dipisahkan. Bobot hasilnya dibandingkan dengan bobot yang dipakai penelitian asal.",
+          "importance": "Kecocokan 85.45% menunjukkan ada perbedaan antara bobot yang diasumsikan dan bobot yang sebenarnya dipakai panitia. Masalah balikan ini mengungkap prioritas panitia secara kuantitatif dan merupakan aplikasi pemrograman linear yang elegan.",
           "minimum_output": "Formulasi pemrograman linear, bobot hasil beserta tingkat kecocokannya, dan daftar pelamar yang tetap tidak dapat dipisahkan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-59456-P03",
           "title": "Kompensasi antarkriteria dan syarat minimum",
-          "proposal": "Pada SAW, IPK yang sangat tinggi dapat menutupi kondisi ekonomi yang tidak memenuhi syarat beasiswa. Bandingkan SAW dengan aturan nonkompensatori: syarat minimum per kriteria, urutan leksikografis, dan model campuran berupa SAW setelah penyaringan syarat minimum. Identifikasi pelamar yang keputusannya berubah dan alasannya.",
+          "proposal": "Pada SAW, IPK yang sangat tinggi dapat menutupi kondisi ekonomi yang tidak memenuhi syarat beasiswa. SAW dibandingkan dengan aturan nonkompensatori: syarat minimum per kriteria, urutan leksikografis, dan model campuran berupa SAW setelah penyaringan syarat minimum. Pelamar yang keputusannya berubah diidentifikasi beserta alasannya.",
           "importance": "Beasiswa berbasis kebutuhan seharusnya tidak dapat dimenangkan hanya dengan prestasi akademik. Perbedaan model kompensatori dan nonkompensatori merupakan isu dasar pengambilan keputusan multikriteria yang berdampak langsung pada keadilan seleksi.",
           "minimum_output": "Perumusan ketiga aturan nonkompensatori, tabel keputusan untuk setiap aturan, dan pembahasan pelamar yang keputusannya berubah.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-59456-P04",
           "title": "Pelamar di garis batas: perubahan bobot terkecil yang membalik keputusan",
-          "proposal": "Untuk setiap pelamar, hitung perubahan bobot terkecil yang membuat keputusannya berbalik dari lolos menjadi tidak lolos atau sebaliknya. Masalah ini dapat dirumuskan sebagai optimasi kecil dengan kendala urutan skor. Pelamar dengan nilai kecil berada di garis batas dan keputusannya sangat bergantung pada bobot.",
+          "proposal": "Untuk setiap pelamar dicari perubahan bobot terkecil yang membuat keputusannya berbalik dari lolos menjadi tidak lolos atau sebaliknya. Kasus satu bobot memiliki rumus tertutup. Bila $w_j$ diganti dengan $w_j + \\delta$ lalu semua bobot dinormalisasi ulang, skor baru adalah $S_i' = (S_i + \\delta r_{ij})/(1 + \\delta)$. Akibatnya urutan pelamar $a$ dan $b$ berbalik tepat ketika $\\delta$ melewati $\\delta^{*} = (S_b - S_a)/(r_{aj} - r_{bj})$, asalkan $r_{aj} \\ne r_{bj}$ dan $\\delta^{*} \\ge -w_j$ (cocok dengan perhitungan ulang pada 9903 kasus acak). Untuk perubahan seluruh vektor bobot, jarak terkecil dalam norma $\\ell_1$ dirumuskan sebagai pemrograman linear dengan kendala urutan skor. Pelamar dengan nilai kecil berada di garis batas dan keputusannya sangat bergantung pada bobot.",
           "importance": "Seleksi yang adil memerlukan perhatian khusus pada pelamar di garis batas. Ukuran ini memberi daftar pelamar yang perlu ditinjau manual dan menjadi alat audit yang dapat dipakai pada setiap seleksi berbasis skor.",
-          "minimum_output": "Formulasi masalah perubahan bobot terkecil, nilai tersebut untuk setiap pelamar, dan daftar pelamar di garis batas.",
+          "minimum_output": "Bukti rumus $\\delta^{*}$, formulasi pemrograman linear untuk perubahan seluruh bobot, nilai keduanya untuk setiap pelamar, dan daftar pelamar di garis batas.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-59216",
