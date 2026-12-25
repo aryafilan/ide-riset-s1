@@ -4482,41 +4482,55 @@
         {
           "id": "RB-32847-P02",
           "title": "Graf tidak komutatif $Q_{4n}$ adalah graf multipartit lengkap",
-          "proposal": "Pada grup yang semua sentralisator unsur nonsentralnya abelian (grup AC), graf tidak komutatif adalah graf multipartit lengkap dengan partisi berupa sentralisator dikurangi pusat. Pemeriksaan komputasional mengonfirmasi bahwa $\\Gamma(Q_{4n}) = K_{2n-2,\\,2,\\,\\dots,\\,2}$ dengan $n$ bagian berukuran dua. Buktikan struktur ini, lalu turunkan sekaligus bilangan dominasi total, bilangan kromatik, bilangan independensi, dan sifat Hamilton.",
+          "proposal": "Pada grup yang semua sentralisator unsur nonsentralnya abelian (grup AC), graf tidak komutatif adalah graf multipartit lengkap dengan partisi berupa sentralisator dikurangi pusat. Pemeriksaan komputasional mengonfirmasi bahwa $\\Gamma(Q_{4n}) = K_{2n-2,\\,2,\\,\\dots,\\,2}$ dengan $n$ bagian berukuran dua. Dari struktur ini bilangan dominasi total, bilangan kromatik, bilangan independensi, dan sifat Hamilton diturunkan sekaligus.",
           "importance": "Bilangan dominasi total $2$ langsung mengikuti dari struktur multipartit lengkap. Teorema struktur ini memberi banyak hasil sekaligus dan berlaku juga untuk grup dihedral serta grup AC lain.",
           "minimum_output": "Bukti bahwa $Q_{4n}$ grup AC dan bentuk multipartit lengkap grafnya, beserta rumus beberapa parameter graf yang diturunkan darinya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-32847-P03",
           "title": "Syarat sentralisator untuk $\\gamma_t = 2$ dan dominasi total pada hasil kali langsung",
-          "proposal": "Himpunan $\\{x, y\\}$ mendominasi total graf tidak komutatif jika dan hanya jika $C_G(x) \\cap C_G(y) = Z(G)$. Karakterisasi ini adalah kasus dua unsur dari kesetaraan pada Arah 1. Akibatnya, setiap grup tak abelian yang dibangun oleh dua unsur memiliki $\\gamma_t = 2$, misalnya $S_n$ dan $A_n$ untuk $n \\ge 4$, $D_{2n}$, dan $Q_{4n}$. Pertanyaan yang tersisa menyangkut grup yang memerlukan lebih dari dua pembangkit. Untuk itu buktikan rumus hasil kali langsung: untuk grup tak abelian $G$ dan $H$ berlaku $\\gamma_t(\\Gamma(G \\times H)) = \\max\\{\\gamma_t(\\Gamma(G)), \\gamma_t(\\Gamma(H))\\}$, dan untuk grup abelian $A$ berlaku $\\gamma_t(\\Gamma(G \\times A)) = \\gamma_t(\\Gamma(G))$. Batas atas diperoleh dengan memasangkan himpunan dominasi kedua faktor. Batas bawah diperoleh dengan memproyeksikan himpunan dominasi ke masing-masing faktor. Sebagai contoh, $D_8 \\times D_8$ memerlukan empat pembangkit, tetapi $\\gamma_t = 2$. Pencarian lengkap mengonfirmasi rumus ini pada $S_3 \\times D_8$, $A_4 \\times S_3$, dan hasil kali grup ekstraspesial berorde 27 dengan $D_8$ (semuanya bernilai 2), serta pada hasil kali grup ekstraspesial berorde 32 dengan $S_3$ (bernilai 4).",
+          "proposal": "Himpunan $\\{x, y\\}$ mendominasi total graf tidak komutatif jika dan hanya jika $C_G(x) \\cap C_G(y) = Z(G)$. Karakterisasi ini adalah kasus dua unsur dari kesetaraan pada Arah 1. Akibatnya, setiap grup tak abelian yang dibangun oleh dua unsur memiliki $\\gamma_t = 2$, misalnya $S_n$ dan $A_n$ untuk $n \\ge 4$, $D_{2n}$, dan $Q_{4n}$. Pertanyaan yang tersisa menyangkut grup yang memerlukan lebih dari dua pembangkit. Untuk itu diperlukan rumus hasil kali langsung: untuk grup tak abelian $G$ dan $H$ berlaku $\\gamma_t(\\Gamma(G \\times H)) = \\max\\{\\gamma_t(\\Gamma(G)), \\gamma_t(\\Gamma(H))\\}$, dan untuk grup abelian $A$ berlaku $\\gamma_t(\\Gamma(G \\times A)) = \\gamma_t(\\Gamma(G))$. Batas atas diperoleh dengan memasangkan himpunan dominasi kedua faktor. Batas bawah diperoleh dengan memproyeksikan himpunan dominasi ke masing-masing faktor. Sebagai contoh, $D_8 \\times D_8$ memerlukan empat pembangkit, tetapi $\\gamma_t = 2$. Pencarian lengkap mengonfirmasi rumus ini pada $S_3 \\times D_8$, $A_4 \\times S_3$, dan hasil kali grup ekstraspesial berorde 27 dengan $D_8$ (semuanya bernilai 2), serta pada hasil kali grup ekstraspesial berorde 32 dengan $S_3$ (bernilai 4).",
           "importance": "Karakterisasi melalui sentralisator mengubah pertanyaan graf menjadi pertanyaan teori grup yang tepat. Rumus hasil kali langsung menghasilkan keluarga baru dari keluarga yang sudah diketahui. Contoh $D_8 \\times D_8$ juga menunjukkan bahwa batas atas $d(G)$ pada Arah 1 dapat jauh dari nilai sebenarnya.",
           "minimum_output": "Bukti karakterisasi dua unsur beserta akibatnya untuk grup yang dibangun dua unsur, bukti rumus hasil kali langsung, dan verifikasi komputasional pada beberapa hasil kali grup kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-32847-P04",
-          "title": "Banyak himpunan dominasi total minimum dan polinomial dominasi",
-          "proposal": "Pada graf multipartit lengkap, himpunan dua titik mendominasi total jika dan hanya jika kedua titik berasal dari bagian yang berbeda. Hitung banyak himpunan dominasi total minimum untuk $Q_{4n}$ dan $D_{2n}$, lalu turunkan polinomial dominasi total graf multipartit lengkap sebagai fungsi ukuran bagian-bagiannya.",
-          "importance": "Polinomial dominasi merangkum banyak himpunan dominasi untuk setiap ukuran dan merupakan objek kombinatorika yang kaya. Struktur multipartit lengkap membuat rumus tertutup dapat diperoleh.",
-          "minimum_output": "Rumus banyak himpunan dominasi total minimum untuk kedua keluarga grup, polinomial dominasi total graf multipartit lengkap, dan verifikasi untuk $n$ kecil.",
+          "title": "Peluang dua unsur acak mendominasi total graf tidak komutatif",
+          "proposal": "Arah 3 menunjukkan bahwa $\\{x, y\\}$ mendominasi total $\\Gamma(G)$ jika dan hanya jika $C_G(x) \\cap C_G(y) = Z(G)$. Arah ini menghitung banyaknya pasangan seperti itu, bukan sekadar keberadaannya. Pasangan berurutan $(x, y)$ disebut pasangan pendominasi bila $C_G(x) \\cap C_G(y) = Z(G)$. Peluang dominasi $P_d(G)$ adalah banyak pasangan pendominasi dibagi $|G|^2$. Bila $\\gamma_t(\\Gamma(G)) = 2$, banyak himpunan dominasi total minimum sama dengan $|G|^2 P_d(G)/2$, dan $P_d(G) = 0$ tepat ketika $\\gamma_t(\\Gamma(G)) \\ge 3$. Pasangan pendominasi selalu tidak komutatif, karena bila $xy = yx$ maka $x$ dan $y$ termuat dalam $C_G(x) \\cap C_G(y)$, sehingga irisan itu memuat unsur nonsentral atau sama dengan $G$. Akibatnya $P_d(G) \\le 1 - \\Pr(G)$, dengan $\\Pr(G) = k(G)/|G|$ peluang dua unsur acak komutatif dan $k(G)$ banyak kelas konjugasi. Teorema utamanya: kesamaan $P_d(G) = 1 - \\Pr(G)$ berlaku jika dan hanya jika $G$ grup AC, yaitu setiap sentralisator unsur nonsentral abelian. Bila $G$ grup AC dan $x, y$ tidak komutatif, unsur nonsentral $z$ yang komutatif dengan keduanya membuat $x$ dan $y$ termuat dalam $C_G(z)$ yang abelian, suatu kontradiksi. Sebaliknya, bila $C_G(z)$ tak abelian untuk suatu $z$ nonsentral, dua unsur tak komutatif di $C_G(z)$ membentuk pasangan tak komutatif yang bukan pendominasi. Grup $D_{2n}$ dan $Q_{4n}$ merupakan grup AC, sehingga rumus tertutup cukup diturunkan dari banyak kelas konjugasi. Banyak himpunan dominasi total minimum $\\Gamma(Q_{4n})$ adalah $6n^2 - 6n$, sedangkan untuk $D_{2n}$ nilainya $(3n^2 - 3n)/2$ bila $n$ ganjil dan $(3n^2 - 6n)/2$ bila $n$ genap; keduanya sama dengan banyak sisi graf tidak komutatif. Sebagai pemanasan, polinomial dominasi total graf multipartit lengkap dengan $N$ titik dan bagian berukuran $n_1, \\dots, n_k$ adalah $(1+x)^N - 1 - \\sum_{i=1}^{k} \\left((1+x)^{n_i} - 1\\right)$, karena suatu himpunan mendominasi total tepat bila menyentuh sedikitnya dua bagian. Sifat kedua adalah multiplikatif: $P_d(G \\times H) = P_d(G)\\,P_d(H)$, karena sentralisator di hasil kali langsung adalah hasil kali sentralisator; grup abelian memberi faktor 1. Sebagai contoh, $P_d(D_8^k) = (3/8)^k$ menuju nol walaupun menurut Arah 3 nilai $\\gamma_t$ tetap 2. Sifat ketiga: setiap pasangan pembangkit grup tak abelian adalah pasangan pendominasi, karena $C_G(G) = Z(G)$. Dengan demikian $P_2(G) \\le P_d(G)$, dengan $P_2(G)$ peluang dua unsur acak membangun $G$. Pada $D_{2n}$ kesamaan berlaku tepat ketika $n$ prima atau $n = 4$, dan pada $Q_{4n}$ tepat ketika $n$ prima, sebab setiap rotasi nonsentral harus membangun subgrup rotasi. Pada $S_n$ dengan $n \\ge 4$, pasangan yang membangun $A_n$ atau $S_n$ juga pendominasi, karena sentralisator $A_n$ di $S_n$ trivial. Teorema Dixon menyatakan bahwa peluang pasangan seperti itu menuju 1, sehingga $P_d(S_n) \\to 1$. Perhitungan langsung memberi $P_d(S_4) = 2/3$, $P_d(S_5) = 13/15$, dan $P_d(S_6) = 211/240$, masing-masing lebih kecil dari $1 - \\Pr$ yaitu $19/24$, $113/120$, dan $709/720$. Pertanyaan terbukanya adalah rumus $P_d$ untuk keluarga grup yang bukan AC, misalnya $S_n$ dan hasil kali grup kecil, serta ciri umum grup dengan $P_2(G) = P_d(G)$.",
+          "importance": "Bilangan dominasi total hanya menyatakan ada atau tidaknya dua unsur yang cukup. Peluang dominasi mengukur seberapa mudah himpunan seperti itu diperoleh, dan dapat menuju nol walaupun bilangan dominasi totalnya tetap. Teorema kesamaan memberi ciri grup AC melalui graf tidak komutatif. Peluang dominasi juga terjepit di antara dua besaran yang sudah mapan, yaitu peluang membangun dan peluang komutatif. Rumus pada keluarga skripsi asal cukup diturunkan dari persamaan kelas, sehingga hasilnya memakai teori grup dasar secara substansial.",
+          "minimum_output": "Bukti teorema kesamaan $P_d(G) = 1 - \\Pr(G)$ tepat untuk grup AC, rumus banyak himpunan dominasi total minimum untuk $D_{2n}$ dan $Q_{4n}$ beserta polinomial dominasi total graf multipartit lengkap, bukti sifat multiplikatif dan batas $P_2(G) \\le P_d(G)$ dengan karakterisasi kesamaannya pada $D_{2n}$, serta tabel $P_2$, $P_d$, dan $1 - \\Pr$ untuk beberapa grup kecil yang bukan AC.",
+          "references": [
+            {
+              "title": "Nath, R. K. (2010). Commutativity degree, its generalizations, and classification of finite groups. Tesis. arXiv:1009.5526",
+              "url": "https://arxiv.org/abs/1009.5526"
+            },
+            {
+              "title": "Dixon, J. D. (1969). The probability of generating the symmetric group. Mathematische Zeitschrift, 110, 199–205",
+              "url": "https://doi.org/10.1007/BF01110210"
+            },
+            {
+              "title": "Eberhard, S. dan Virchow, S.-C. (2016). The probability of generating the symmetric group. arXiv:1611.02501",
+              "url": "https://arxiv.org/abs/1611.02501"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-32660",
