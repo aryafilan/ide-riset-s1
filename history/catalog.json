@@ -1104,39 +1104,55 @@
       "extensions": [
         {
           "id": "RB-76006-P01",
-          "title": "Seberapa efisien algoritma Johnson pada graf berarah berbobot negatif?",
-          "proposal": "Bangkitkan graf tanpa siklus negatif secara terkontrol, lalu bandingkan Johnson, Bellman–Ford yang diulang, dan Floyd–Warshall pada data yang sama. Pastikan semua jarak cocok, termasuk pasangan titik yang tidak terhubung.",
-          "importance": "Pembobotan ulang Johnson terbukti benar pada dua graf. Langkah berikutnya adalah memahami kapan metode ini lebih efisien daripada alternatifnya.",
-          "minimum_output": "Perbandingan ketiga algoritma pada graf dengan ukuran dan kepadatan berbeda, dengan verifikasi kesamaan jarak dan pengukuran waktu.",
+          "title": "Memperbarui potensial saat sisi bertambah tanpa mengulang Bellman-Ford",
+          "proposal": "Dalam praktik, graf jarang tetap: ruas baru dibuka atau bobot suatu ruas turun. Mengulang Bellman-Ford setiap kali memerlukan waktu $O(nm)$. Misalkan $h$ potensial layak, yaitu $h(y) \\le h(x) + w(x,y)$ untuk setiap sisi, dan sisi baru $(u,v)$ berbobot $w$ memiliki bobot tereduksi $c = w + h(u) - h(v)$. Bila $c \\ge 0$, potensial lama tetap layak. Bila $c < 0$, jalankan Dijkstra dari $v$ pada bobot tereduksi lama dan peroleh jarak $d'(v,x)$. Buktikan dua pernyataan. Pertama, sisi baru menimbulkan siklus negatif jika dan hanya jika $c + d'(v,u) < 0$. Kedua, bila tidak, $h'(x) = h(x) + \\min(0,\\, c + d'(v,x))$ adalah potensial layak bagi graf baru. Titik yang nilainya berubah disebut titik terdampak; Dijkstra cukup berhenti ketika $c + d'(v,x) \\ge 0$, sehingga kerja pembaruan sebanding dengan banyak titik terdampak, bukan dengan ukuran graf. Penurunan bobot sisi lama diperlakukan sama, sedangkan kenaikan bobot dan penghapusan sisi tidak pernah merusak kelayakan. Pertanyaan utamanya adalah kapan pembaruan tetap lokal: ukur banyak titik terdampak pada barisan penyisipan sisi acak sebagai fungsi kepadatan graf dan proporsi bobot negatif, dan bandingkan dengan ambang munculnya siklus negatif pada Arah 3.",
+          "importance": "Penelitian asal menghitung pembobotan ulang sekali untuk graf yang tetap. Arah ini mengubah pertanyaannya menjadi masalah dinamis yang muncul pada penjadwalan dengan batasan waktu, perubahan nilai tukar, dan jaringan jalan yang diperbarui. Teorema pembaruannya sudah dikenal (Ramalingam dkk., 1999) dan menjadi bekal, bukan temuan; kontribusinya adalah bukti lengkap yang terjangkau, implementasi, serta pola banyak titik terdampak yang dapat dijelaskan. Uji komputasi pada 300 graf acak dengan 15913 penyisipan sisi menunjukkan bahwa keputusan siklus negatif selalu sama dengan Bellman-Ford dan potensial hasil pembaruan selalu layak. Pada graf 200 titik dengan proporsi bobot negatif 0.2, rata-rata titik terdampak per penyisipan sekitar 0.2 pada graf jarang, sekitar 0.8 di sekitar ambang Arah 3, dan sekitar 1.6 di atasnya, dengan maksimum 101 titik. Siklus negatif pertama muncul pada median rata-rata derajat keluar 1.22 kali ambang tersebut (40 barisan). Pembaruan biasanya sangat lokal, tetapi membesar tajam menjelang ambang.",
+          "minimum_output": "Bukti kedua pernyataan di atas, termasuk kasus penurunan bobot, program pembaruan potensial yang diperiksa terhadap Bellman-Ford, dan grafik rata-rata serta maksimum titik terdampak terhadap kepadatan graf untuk beberapa proporsi bobot negatif, dengan contoh numerik pada graf 31 titik seperti penelitian asal.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Ramalingam, G., Song, J., Joskowicz, L., & Miller, R. E. (1999). Solving Systems of Difference Constraints Incrementally. Algorithmica, 23, 261–275.",
+              "url": "https://doi.org/10.1007/PL00009261"
+            },
+            {
+              "title": "Johnson, D. B. (1977). Efficient Algorithms for Shortest Paths in Sparse Networks. Journal of the ACM, 24(1), 1–13.",
+              "url": "https://doi.org/10.1145/321992.321993"
+            }
+          ]
         },
         {
           "id": "RB-76006-P02",
           "title": "Potensial layak dan sistem kendala selisih",
-          "proposal": "Pembobotan ulang Johnson memakai fungsi potensial $h$ dengan bobot baru $w'(u,v) = w(u,v) + h(u) - h(v)$. Buktikan bahwa panjang setiap lintasan dari $s$ ke $t$ bergeser sebesar $h(s) - h(t)$, sehingga lintasan terpendek tidak berubah. Tunjukkan bahwa setiap $h$ yang memenuhi $h(v) \\le h(u) + w(u,v)$ untuk semua sisi dapat dipakai, bukan hanya jarak hasil Bellman-Ford. Himpunan semua potensial layak itu adalah himpunan penyelesaian sistem kendala selisih, yang tidak memiliki penyelesaian tepat ketika graf memuat siklus negatif.",
+          "proposal": "Pembobotan ulang Johnson memakai fungsi potensial $h$ dengan bobot baru $w'(u,v) = w(u,v) + h(u) - h(v)$. Buktikan bahwa panjang setiap lintasan dari $s$ ke $t$ bergeser sebesar $h(s) - h(t)$, sehingga lintasan terpendek tidak berubah. Tunjukkan bahwa setiap $h$ yang memenuhi $h(v) \\le h(u) + w(u,v)$ untuk semua sisi dapat dipakai, bukan hanya jarak hasil Bellman-Ford. Himpunan semua potensial layak itu adalah himpunan penyelesaian sistem kendala selisih, yang tidak memiliki penyelesaian tepat ketika graf memuat siklus negatif. Fakta dasar ini sudah baku (Johnson, 1977; bab sistem kendala selisih pada buku ajar algoritma) dan menjadi bekal. Kontribusinya adalah struktur himpunan potensial layak. Buktikan bahwa himpunan itu tertutup terhadap maksimum dan minimum titik demi titik, sehingga membentuk lattice. Buktikan pula bahwa potensial dari Bellman-Ford dengan sumber tambahan, $h(v) = \\min(0, \\min_u \\delta(u,v))$, adalah potensial layak terbesar di antara potensial dengan $h \\le 0$. Terakhir, tunjukkan bahwa sisi pada pohon lintasan terpendek berbobot tereduksi nol, sehingga pohon itu tetap terbaca setelah pembobotan ulang.",
           "importance": "Penelitian asal memakai pembobotan ulang sebagai prosedur. Arah ini menjelaskan mengapa prosedur itu benar dan menghubungkannya dengan sistem pertidaksamaan linear, yang juga dipakai dalam penjadwalan dengan batasan waktu. Hasilnya adalah kajian teoretis yang utuh dan tetap terjangkau.",
-          "minimum_output": "Bukti invariansi lintasan terpendek, karakterisasi potensial layak sebagai penyelesaian sistem kendala selisih, bukti kaitannya dengan siklus negatif, dan contoh numerik pada graf penelitian asal.",
+          "minimum_output": "Bukti invariansi lintasan terpendek, karakterisasi potensial layak sebagai penyelesaian sistem kendala selisih beserta sifat lattice dan potensial terbesarnya, bukti kaitannya dengan siklus negatif, dan contoh numerik pada graf penelitian asal.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "Johnson, D. B. (1977). Efficient Algorithms for Shortest Paths in Sparse Networks. Journal of the ACM, 24(1), 1–13.",
+              "url": "https://doi.org/10.1145/321992.321993"
+            }
+          ]
         },
         {
           "id": "RB-76006-P03",
           "title": "Transisi fase munculnya siklus negatif pada graf acak",
-          "proposal": "Pada graf berarah acak Erdős–Rényi dengan peluang sisi $p$ dan proporsi bobot negatif $q$, siklus negatif dapat muncul sehingga lintasan terpendek tidak terdefinisi. Bangkitkan banyak graf untuk berbagai pasangan $(p, q)$, catat proporsi graf yang memuat siklus negatif, lalu petakan daerah $(p, q)$ tempat proporsi itu berubah tajam dari hampir nol ke hampir satu. Jelaskan pola tersebut dengan perhitungan peluang untuk siklus pendek.",
-          "importance": "Arah ini mengeksplorasi parameter secara sistematis dan menghasilkan pertanyaan matematis yang jelas: kapan algoritma Johnson masih dapat dipakai pada graf acak. Peta transisi fase juga memberi pedoman pembangkitan data uji yang bermakna.",
-          "minimum_output": "Peta proporsi graf bersiklus negatif pada bidang $(p, q)$, perkiraan letak transisi untuk beberapa ukuran graf, dan perhitungan peluang siklus panjang dua dan tiga sebagai penjelas.",
+          "proposal": "Pada graf berarah acak dengan $n$ titik, setiap sisi berarah muncul dengan peluang $p$. Bobotnya bernilai $-U$ dengan peluang $q$ dan $+U$ dengan peluang $1-q$, dengan $U$ seragam pada $[0,1]$. Siklus negatif membuat lintasan terpendek tidak terdefinisi. Besaran yang menentukan ternyata bukan $p$ saja, melainkan rata-rata derajat keluar $d = (n-1)p$ bersama $q$. Banyak harapan siklus negatif sepanjang $k$ kira-kira $\\frac{d^k}{k} s_k$, dengan $s_k$ peluang jumlah $k$ bobot acak bernilai negatif. Batas Chernoff memberi $q^k \\le s_k \\le \\rho(q)^k$, dengan $\\rho(q) = \\inf_{t>0} \\mathbb{E}[e^{-tX}] = \\inf_{t>0} \\left( q\\frac{e^t-1}{t} + (1-q)\\frac{1-e^{-t}}{t} \\right)$. Argumen momen pertama ini menghasilkan dugaan ambang $d \\, \\rho(q) = 1$, dengan $\\rho(q) = 1$ bila $q \\ge 1/2$. Buktikan batas Chernoff untuk $s_k$, turunkan ambang dugaan, lalu uji dengan simulasi untuk beberapa $n$. Di bawah ambang, bandingkan proporsi graf bersiklus negatif dengan taksiran $1 - e^{-\\mu}$, dengan $\\mu = \\sum_k \\frac{(n)_k}{(n-1)^k} \\frac{d^k}{k} s_k$.",
+          "importance": "Arah ini mengubah eksplorasi parameter menjadi dugaan yang dapat diuji: kapan algoritma Johnson masih dapat dipakai pada graf acak. Simulasi awal mendukung dugaan itu. Nilai $\\rho$ adalah 0.696, 0.849, dan 0.937 untuk $q$ = 0.1, 0.2, dan 0.3. Pada $q = 0.2$, proporsi graf bersiklus negatif di $d = 1/\\rho$ sekitar 0.31 sampai 0.34 untuk $n$ = 31, 100, dan 300. Pada $d$ sebesar 1.4 kali ambang, proporsinya naik menjadi 0.50, 0.75, dan 0.93; pada 0.6 kali ambang, proporsinya hanya 0.06 sampai 0.10. Transisi makin tajam ketika $n$ membesar. Di bawah ambang, taksiran $1 - e^{-\\mu}$ sesuai dengan simulasi, misalnya 0.18 terhadap 0.15 pada $n = 300$, $q = 0.2$, dan $d$ sebesar 0.8 kali ambang. Peta ini juga memberi pedoman membangkitkan data uji yang bermakna.",
+          "minimum_output": "Penurunan batas Chernoff dan ambang dugaan $d\\,\\rho(q) = 1$, peta proporsi graf bersiklus negatif pada bidang $(d, q)$ untuk sedikitnya tiga ukuran graf, perbandingan dengan taksiran momen pertama di bawah ambang, dan pembahasan mengapa transisi menajam ketika $n$ bertambah.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-76006-P04",
@@ -1163,7 +1179,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-76847",
