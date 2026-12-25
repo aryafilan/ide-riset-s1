@@ -1598,54 +1598,74 @@
       "extensions": [
         {
           "id": "RB-71220-P01",
-          "title": "Seberapa stabil FPCM terhadap banyak klaster dan pencilan?",
-          "proposal": "Gunakan data sintetis berlabel dengan pencilan yang dikendalikan. Bandingkan FCM dan FPCM dengan inisialisasi berulang dan beberapa pilihan banyak klaster, menggunakan MPC dan ukuran seberapa baik klaster aslinya ditemukan kembali.",
-          "importance": "FPCM dirancang agar lebih tahan terhadap pencilan daripada FCM. Pengujian dengan data yang klaster aslinya diketahui menunjukkan apakah klaim itu terbukti.",
-          "minimum_output": "Perbandingan FCM dan FPCM pada data sintetis berlabel, dengan MPC dan ukuran pemulihan klaster untuk beberapa tingkat pencilan.",
+          "title": "Kapan FPCM benar-benar berbeda dari FCM: bobot tipikalitas pada data berukuran besar",
+          "proposal": "Pada FPCM, pusat klaster $v_i$ adalah rata-rata berbobot data dengan bobot $u_{ik}^m + t_{ik}^{\\eta}$. Derajat keanggotaan $u_{ik}$ berjumlah satu atas klaster, sedangkan tipikalitas $t_{ik}$ berjumlah satu atas seluruh $n$ data untuk setiap klaster. Akibatnya, bobot tipikalitas mengecil ketika $n$ membesar. Misalkan $a_i = \\sum_k u_{ik}^m$ dan $b_i = \\sum_k t_{ik}^{\\eta}$. Untuk pusat yang sama, langkah perbaikan FPCM dan FCM berselisih paling banyak $\\frac{b_i}{a_i + b_i} R_i$, dengan $R_i$ jarak terjauh data dari pusat hasil langkah FCM. Buktinya pendek: pusat FPCM adalah kombinasi konveks pusat FCM dan rata-rata berbobot tipikalitas dengan koefisien $b_i/(a_i + b_i)$. Karena $0 \\le t_{ik} \\le 1$ dan $\\eta > 1$, berlaku $b_i \\le 1$. Karena $\\sum_i u_{ik}^m \\ge c^{1-m}$ untuk setiap data, berlaku $\\sum_i a_i \\ge n c^{1-m}$. Dengan demikian, total bobot tipikalitas paling banyak $c^m/n$ kali total bobot keanggotaan. Untuk $c = 3$, $m = 2$, dan seluruh 514 kabupaten/kota, batas ini sekitar 1.75%. Pertanyaan penelitiannya adalah apakah titik tetap FPCM mendekati titik tetap FCM ketika $n$ membesar, berapa laju pendekatannya, dan pada ukuran data berapa tipikalitas masih mengubah pusat secara berarti. Possibilistic Fuzzy C-Means (PFCM), yang menghapus kendala jumlah tipikalitas atas data, menjadi pembanding.",
+          "importance": "Penelitian asal memilih FPCM karena dianggap lebih tahan pencilan daripada FCM. Lemma di atas menunjukkan bahwa pada data berukuran ratusan daerah FPCM hampir sama dengan FCM, sehingga keunggulan itu perlu diperiksa, bukan diasumsikan. Lemahnya tipikalitas pada data besar sudah dikenal sebagai alasan lahirnya PFCM (Pal dkk. 2005), sehingga fakta kualitatifnya menjadi bekal. Kontribusinya adalah batas kuantitatif $c^m/n$, laju pendekatan titik tetap, dan pengujian pada data penelitian asal. Pemeriksaan awal mendukung arah ini. Pada 2000 konfigurasi acak, batas selisih langkah perbaikan tidak pernah dilanggar (rasio terbesar 0.98), dan rasio total bobot mencapai 0.90 kali batas $c^m/n$. Pada tiga kelompok Gaussian di bidang dengan $m = \\eta = 2$, rata-rata selisih pusat titik tetap FPCM dan FCM turun dari 0.016 ($n = 30$) ke 0.00012 ($n = 514$) dan 0.00001 ($n = 3000$), lebih cepat daripada $1/n$. Selisih MPC kedua metode di bawah $10^{-5}$ untuk $n \\ge 300$.",
+          "minimum_output": "Bukti lemma selisih langkah perbaikan dan batas $c^m/n$; tabel selisih pusat dan MPC antara FPCM dan FCM untuk beberapa $n$ pada data sintetis dan data penelitian asal; dugaan laju pendekatan yang didukung komputasi, dengan bukti untuk kasus satu klaster ($c = 1$); serta perbandingan dengan PFCM.",
+          "references": [
+            {
+              "title": "Pal, N. R., Pal, K., & Bezdek, J. C. (1997). A mixed c-means clustering model. Proceedings of the 6th IEEE International Conference on Fuzzy Systems, 1, 11–21",
+              "url": "https://doi.org/10.1109/FUZZY.1997.616338"
+            },
+            {
+              "title": "Pal, N. R., Pal, K., Keller, J. M., & Bezdek, J. C. (2005). A possibilistic fuzzy c-means clustering algorithm. IEEE Transactions on Fuzzy Systems, 13(4), 517–530",
+              "url": "https://doi.org/10.1109/TFUZZ.2004.840099"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-71220-P02",
           "title": "Tipikalitas rendah sebagai penanda daerah yang berbeda dari semua klaster",
-          "proposal": "FPCM menghasilkan dua nilai untuk setiap daerah: derajat keanggotaan $u_{ik}$ yang jumlahnya satu, dan tipikalitas $t_{ik}$ yang tidak harus berjumlah satu. Daerah dengan tipikalitas rendah terhadap semua klaster tidak mirip dengan klaster mana pun. Identifikasi daerah-daerah tersebut, jelaskan karakteristiknya, dan bandingkan dengan pencilan menurut jarak Mahalanobis.",
-          "importance": "Penelitian asal hanya memakai keanggotaan untuk membentuk tiga klaster. Tipikalitas adalah keunggulan khas FPCM dan dapat menunjukkan daerah dengan pola stunting yang tidak lazim, yang memerlukan perhatian khusus.",
-          "minimum_output": "Daftar daerah dengan tipikalitas rendah beserta profil indikatornya, perbandingan dengan pencilan Mahalanobis, dan tafsiran kebijakannya.",
+          "proposal": "FPCM menghasilkan dua nilai untuk setiap daerah: derajat keanggotaan $u_{ik}$ yang berjumlah satu atas klaster, dan tipikalitas $t_{ik}$ yang berjumlah satu atas seluruh $n$ daerah untuk setiap klaster. Rata-rata tipikalitas setiap klaster karena itu tepat $1/n$, sehingga ambang tetap seperti 0.1 tidak bermakna dan yang dibandingkan adalah $n t_{ik}$. Dari rumus perbaikan, $t_{ik} = (r_i / d_{ik})^{p}$ dengan $p = 2/(\\eta - 1)$, $d_{ik}$ jarak daerah $k$ ke pusat $i$, dan $r_i = \\left(\\sum_j d_{ij}^{-p}\\right)^{-1/p}$ sebagai jari-jari skala klaster $i$. Dengan demikian, mengurutkan daerah menurut tipikalitas terbesarnya sama dengan mengurutkan menurut jarak terskala $\\min_i d_{ik}/r_i$. Jari-jari $r_i$ tidak melebihi jarak daerah terdekat ke pusat, sehingga $t_{ik} \\le (\\min_j d_{ij}/d_{ik})^{p}$. Akibatnya, satu daerah yang sangat dekat ke pusat membuat tipikalitas semua daerah lain terhadap klaster itu runtuh. Kajian ini membuktikan kesetaraan dan batas tersebut, menyusun skor keanehan yang tidak bergantung pada $n$ dan tahan terhadap daerah yang berimpit dengan pusat (misalnya $r_i$ diganti median jarak ke pusat), lalu membandingkan daerah yang terdeteksi dengan pencilan menurut jarak Mahalanobis.",
+          "importance": "Uraian awal arah ini menganggap tipikalitas tidak harus berjumlah satu. Anggapan itu keliru untuk FPCM, dan kekeliruannya menentukan cara menetapkan ambang. Pada tiga kelompok Gaussian dengan 514 titik, median tipikalitas sekitar 0.0002, sedangkan tipikalitas terbesar 0.09 sampai 0.20. Menambahkan satu titik berjarak 0.001 dari pusat menurunkan median tipikalitas klaster itu dari 0.00021 menjadi $1.5 \\times 10^{-7}$. Arah ini mengubah tipikalitas dari angka yang sulit ditafsirkan menjadi jarak terskala yang maknanya jelas, beserta kelemahan yang dapat dibuktikan dan diperbaiki. Daerah dengan pola stunting yang tidak lazim tetap menjadi sasaran penerapannya.",
+          "minimum_output": "Bukti kesetaraan urutan tipikalitas dengan jarak terskala serta batas $t_{ik} \\le (\\min_j d_{ij}/d_{ik})^{p}$, contoh kepekaan terhadap satu daerah di dekat pusat, skor keanehan yang diusulkan beserta sifatnya, dan daftar daerah atipikal pada data penelitian asal yang dibandingkan dengan pencilan Mahalanobis.",
+          "references": [
+            {
+              "title": "Pal, N. R., Pal, K., & Bezdek, J. C. (1997). A mixed c-means clustering model. Proceedings of the 6th IEEE International Conference on Fuzzy Systems, 1, 11–21",
+              "url": "https://doi.org/10.1109/FUZZY.1997.616338"
+            },
+            {
+              "title": "Pal, N. R., Pal, K., Keller, J. M., & Bezdek, J. C. (2005). A possibilistic fuzzy c-means clustering algorithm. IEEE Transactions on Fuzzy Systems, 13(4), 517–530",
+              "url": "https://doi.org/10.1109/TFUZZ.2004.840099"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-71220-P03",
           "title": "Klasterisasi yang memperhitungkan kedekatan wilayah",
-          "proposal": "Kabupaten yang bertetangga cenderung memiliki prevalensi stunting serupa. Ukur autokorelasi spasial hasil klaster dengan indeks Moran, lalu tambahkan suku spasial pada fungsi objektif, misalnya penalti bila daerah bertetangga berada di klaster berbeda. Bandingkan klaster spasial dengan klaster asal dari sisi kekompakan wilayah dan nilai MPC.",
+          "proposal": "Kabupaten yang bertetangga cenderung memiliki prevalensi stunting serupa. Autokorelasi spasial hasil klaster diukur dengan indeks Moran. Fungsi objektif kemudian diberi suku spasial, misalnya penalti bila daerah bertetangga berada di klaster berbeda. Klaster spasial dibandingkan dengan klaster asal dari sisi kekompakan wilayah dan nilai MPC.",
           "importance": "Asumsi bahwa setiap daerah saling bebas diganti dengan struktur ketetanggaan wilayah. Klaster yang kompak secara wilayah lebih mudah dijadikan dasar program intervensi lintas kabupaten.",
           "minimum_output": "Nilai indeks Moran untuk klaster asal, fungsi objektif dengan suku spasial, dan peta perbandingan klaster asal dan klaster spasial.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-71220-P04",
           "title": "Peta MPC terhadap pangkat fuzzy dan tingkah laku batasnya",
-          "proposal": "Hitung MPC untuk kisi nilai pangkat fuzzy $m$ dan banyak klaster $c$. Buktikan dua tingkah laku batas: ketika $m \\to 1$ keanggotaan menjadi tegas sehingga MPC mendekati satu, dan ketika $m \\to \\infty$ semua keanggotaan mendekati $1/c$ sehingga MPC mendekati nol. Gunakan hasil ini untuk menilai apakah nilai MPC $0{,}70261$ mencerminkan struktur data atau terutama pilihan $m$.",
+          "proposal": "MPC dihitung untuk kisi nilai pangkat fuzzy $m$ dan banyak klaster $c$. Dua tingkah laku batas dibuktikan. Ketika $m \\to 1$ dan tidak ada daerah yang berjarak sama ke dua pusat, keanggotaan menjadi tegas sehingga MPC mendekati satu. Ketika $m \\to \\infty$, semua keanggotaan mendekati $1/c$ sehingga MPC mendekati nol. Pada data dengan banyak indikator, nilai nol dapat tercapai pada $m$ berhingga karena semua pusat menyatu (lihat Usulan Topik tentang pangkat fuzzy kritis). Sebagai contoh, pada 400 titik dengan 10 indikator yang terdiri atas dua kelompok berjarak tiga simpangan baku, FCM dan FPCM dengan $m = 2$ sama-sama menghasilkan MPC 0, sedangkan $m = 1.5$ memberi MPC 0.31. Hasil ini dipakai untuk menilai apakah nilai MPC 0.70261 pada penelitian asal mencerminkan struktur data atau terutama pilihan $m$.",
           "importance": "Ukuran validitas yang sangat bergantung pada parameter tidak dapat dipakai untuk membandingkan klaster begitu saja. Arah ini memadukan eksplorasi parameter dengan pembuktian sederhana dan memberi cara membaca MPC yang lebih hati-hati.",
-          "minimum_output": "Bukti kedua tingkah laku batas MPC, peta MPC pada kisi $(m, c)$, dan pembahasan kesimpulan penelitian asal berdasarkan peta tersebut.",
+          "minimum_output": "Bukti kedua tingkah laku batas MPC, peta MPC pada kisi $(m, c)$, pemeriksaan apakah $m$ yang dipakai berada di bawah nilai penyatuan pusat, dan pembahasan kesimpulan penelitian asal berdasarkan peta tersebut.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-70679",
