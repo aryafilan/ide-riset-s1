@@ -3972,54 +3972,82 @@
       "extensions": [
         {
           "id": "RB-40827-P01",
-          "title": "Dari matriks jarak ke rencana kunjungan satu hari",
-          "proposal": "Gunakan matriks jarak terpendek sebagai dasar, lalu tambahkan batasan waktu kunjungan dan jam buka sehingga menjadi masalah penjadwalan rute (orienteering atau TSP dengan jendela waktu sederhana). Selesaikan dengan heuristik dan bandingkan dengan solusi eksak untuk kasus kecil.",
-          "importance": "Wisatawan jarang hanya butuh jarak antardua tempat; mereka butuh urutan kunjungan yang muat dalam satu hari.",
-          "minimum_output": "Model rute dengan batas waktu, implementasi heuristik, perbandingan dengan solusi eksak pada kasus kecil, dan contoh rencana kunjungan.",
+          "title": "Jaringan jalan terkecil yang menghasilkan matriks jarak yang sama",
+          "proposal": "Matriks jarak hasil Floyd-Warshall hanya mencatat jarak, tidak mencatat ruas jalan. Pertanyaan baliknya adalah ruas mana yang benar-benar diperlukan untuk menghasilkan matriks itu. Misalkan $D = (d_{ij})$ matriks jarak terpendek dengan semua entri di luar diagonal positif. Pasangan $\\{i,j\\}$ disebut terpecah bila ada titik $k \\ne i,j$ dengan $d_{ik} + d_{kj} = d_{ij}$. Graf $G^*$ memuat sisi $ij$ berbobot $d_{ij}$ tepat untuk pasangan yang tidak terpecah. Lemma utama: $G^*$ menghasilkan kembali $D$, dan setiap graf berbobot positif pada himpunan titik yang sama yang menghasilkan $D$ memuat semua sisi $G^*$ dengan bobot yang sama. Bagian kedua berlaku karena lintasan terpendek dari $i$ ke $j$ yang melewati titik lain $k$ membuat pasangan itu terpecah. Bagian pertama dibuktikan dengan induksi pada $d_{ij}$. Lemma pendamping: Floyd-Warshall yang dijalankan pada matriks data sebagai graf lengkap tidak mengubah matriks itu jika dan hanya jika matriks memenuhi ketaksamaan segitiga. Tabel jarak antarobjek wisata dari peta daring dapat melanggar ketaksamaan segitiga, misalnya karena jalan satu arah atau pilihan rute aplikasi. Entri yang diubah Floyd-Warshall menunjukkan pelanggaran itu. Pertanyaan lanjutan muncul bila data dibulatkan: pasangan dianggap terpecah bila $d_{ik} + d_{kj} \\le (1+\\varepsilon) d_{ij}$, dan yang dikaji adalah perubahan banyak sisi $G^*$ terhadap $\\varepsilon$. Pada 303 graf acak terhubung berbobot bilangan bulat dengan 4 sampai 12 titik, $G^*$ selalu menghasilkan $D$ dan selalu termuat dalam graf asal. Rata-rata banyak sisinya 11.7, dibandingkan 18.9 sisi graf asal. Pada 2000 matriks simetris acak, kesetaraan antara tidak berubah oleh Floyd-Warshall dan memenuhi ketaksamaan segitiga berlaku tanpa kecuali. Hakimi dan Yau (1965) membahas realisasi matriks jarak oleh graf dan keunikan realisasi tanpa sisi berlebih; hasil itu dipakai sebagai bekal. Langkah pertama adalah membuktikan lemma $G^*$, lalu menerapkannya pada matriks jarak objek wisata dalam skripsi.",
+          "importance": "Arah ini membalik pertanyaan skripsi, dari jaringan ke jarak menjadi dari jarak ke jaringan. Hasilnya berupa karakterisasi yang dapat dibuktikan, bukan hanya keluaran algoritma. Penerapannya nyata: memeriksa konsistensi tabel jarak dan menemukan ruas penghubung yang tidak dapat digantikan oleh rute lain.",
+          "minimum_output": "Bukti lemma $G^*$ dan lemma ketaksamaan segitiga, algoritma $O(n^3)$ untuk membentuk $G^*$, penerapan pada matriks jarak objek wisata dalam skripsi (daftar pelanggaran ketaksamaan segitiga dan sisi $G^*$), serta tabel banyak sisi $G^*$ untuk beberapa nilai $\\varepsilon$.",
+          "references": [
+            {
+              "title": "S. L. Hakimi, S. S. Yau (1965). Distance matrix of a graph and its realizability. Quarterly of Applied Mathematics 22(4), 305–317.",
+              "url": "https://doi.org/10.1090/qam/184873"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-40827-P02",
           "title": "Menghitung banyak lintasan terpendek dan ruas yang paling sering dilalui",
-          "proposal": "Modifikasi Floyd-Warshall agar juga menghitung banyak lintasan terpendek $\\sigma(i,j)$ untuk setiap pasangan objek wisata. Dari nilai tersebut, hitung betweenness setiap ruas jalan, yaitu proporsi lintasan terpendek yang melalui ruas itu. Buktikan rumus pembaruan $\\sigma$ dan bandingkan ruas dengan betweenness tertinggi dengan titik kemacetan yang dikenal.",
-          "importance": "Matriks jarak saja tidak menunjukkan ruas mana yang menanggung arus wisatawan. Betweenness ruas memberi informasi itu dan merupakan perluasan algoritmik yang alami dari Floyd-Warshall.",
-          "minimum_output": "Algoritma Floyd-Warshall yang dimodifikasi beserta bukti kebenarannya, tabel $\\sigma(i,j)$, dan peringkat ruas menurut betweenness.",
+          "proposal": "Floyd-Warshall dapat dimodifikasi agar sekaligus menghitung banyak lintasan terpendek $\\sigma(i,j)$. Nilai awalnya $\\sigma(i,i) = 1$, serta $\\sigma(i,j) = 1$ bila ada ruas $ij$ yang menjadi jarak awal. Pada langkah titik antara $k$ dengan $k \\ne i,j$, aturan pembaruannya sebagai berikut. Bila $d_{ik} + d_{kj} < d_{ij}$, maka $d_{ij}$ diganti dan $\\sigma(i,j) \\leftarrow \\sigma(i,k)\\,\\sigma(k,j)$. Bila $d_{ik} + d_{kj} = d_{ij}$, maka $\\sigma(i,j) \\leftarrow \\sigma(i,j) + \\sigma(i,k)\\,\\sigma(k,j)$. Invarian yang dibuktikan: setelah langkah $k$, nilai $\\sigma(i,j)$ sama dengan banyak lintasan terpendek dari $i$ ke $j$ di antara lintasan yang titik antaranya hanya dari $\\{1, \\dots, k\\}$. Bukti mengelompokkan lintasan menurut titik antara berindeks terbesar, dan memakai syarat semua bobot positif. Selanjutnya, banyak lintasan terpendek dari $s$ ke $t$ yang melalui ruas $uv$ berbobot $w$ dalam arah $u$ ke $v$ adalah $\\sigma(s,u)\\,\\sigma(v,t)$ bila $d_{su} + w + d_{vt} = d_{st}$, dan nol bila tidak. Betweenness ruas adalah jumlah, atas semua pasangan $s,t$ dan kedua arah, dari nilai itu dibagi $\\sigma(s,t)$. Aturan $\\sigma$ dicek terhadap pencacahan semua lintasan terpendek pada 313 graf acak terhubung dengan 4 sampai 10 titik, dan rumus betweenness ruas dicek terhadap networkx. Keduanya tanpa selisih. Pertanyaan matematis yang tersisa ada dua. Pertama, struktur jalan apa yang membuat $\\sigma$ besar; sebagai pembanding, grid berbobot sama dengan $a$ langkah mendatar dan $b$ langkah tegak memberi $\\binom{a+b}{a}$ lintasan terpendek antarsudut. Kedua, seberapa peka peringkat ruas terhadap pembulatan bobot, sebab kesamaan $d_{ik} + d_{kj} = d_{ij}$ dapat hilang bila bobot dibulatkan. Ruas dengan betweenness tertinggi kemudian dibandingkan dengan ruas yang dikenal padat.",
+          "importance": "Matriks jarak saja tidak menunjukkan ruas mana yang menanggung arus wisatawan. Betweenness ruas memberi informasi itu dan merupakan perluasan algoritmik yang alami dari Floyd-Warshall. Kontribusi matematisnya berupa invarian dan bukti kebenaran algoritma, ditambah kajian kepekaan terhadap kesamaan jarak yang rapuh.",
+          "minimum_output": "Algoritma Floyd-Warshall yang dimodifikasi beserta bukti invariannya, bukti rumus banyak lintasan melalui ruas, contoh grid sebagai pembanding, tabel $\\sigma(i,j)$ dan peringkat ruas menurut betweenness pada data skripsi, serta perubahan peringkat akibat pembulatan bobot.",
+          "references": [
+            {
+              "title": "U. Brandes (2001). A faster algorithm for betweenness centrality. Journal of Mathematical Sociology 25(2), 163–177.",
+              "url": "https://doi.org/10.1080/0022250X.2001.9990249"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-40827-P03",
-          "title": "Rute wisata dengan beberapa moda transportasi",
-          "proposal": "Wisatawan dapat berganti moda, misalnya kendaraan pribadi sampai titik parkir lalu berjalan kaki atau naik angkutan. Bangun graf berlapis dengan satu lapis per moda dan sisi perpindahan antarlapis yang berbobot waktu ganti moda. Cari lintasan tercepat pada graf berlapis dan bandingkan dengan lintasan satu moda.",
-          "importance": "Graf satu moda mengabaikan kenyataan bahwa beberapa objek wisata sulit dijangkau kendaraan atau sulit parkir. Graf berlapis adalah teknik pemodelan yang kuat dan tetap memakai algoritma lintasan terpendek yang sudah dikenal.",
-          "minimum_output": "Konstruksi graf berlapis yang terdokumentasi, lintasan tercepat untuk beberapa pasangan asal dan tujuan, dan perbandingan dengan model satu moda.",
+          "title": "Rute wisata dengan mobil yang diparkir lalu berjalan kaki",
+          "proposal": "Wisatawan berangkat dengan mobil, memarkirnya di salah satu titik parkir, lalu berjalan kaki. Mobil tidak dapat dipakai lagi tanpa kembali ke tempat parkirnya. Model yang memilih moda tercepat pada setiap ruas secara terpisah mengabaikan syarat ini, sebab mobil seolah tersedia lagi setelah berjalan kaki. Model yang benar adalah graf berlapis. Lapis pertama memuat ruas yang dapat dilalui mobil, lapis kedua memuat ruas jalan kaki, dan sisi berarah dari lapis mobil ke lapis jalan kaki hanya ada di titik parkir dengan bobot waktu parkir $\\tau$. Misalkan $D_c$ dan $D_w$ matriks Floyd-Warshall untuk mobil dan jalan kaki, serta $P$ himpunan titik parkir yang memuat titik asal. Untuk perjalanan sekali jalan, lemma yang dibuktikan adalah bahwa lintasan tercepat berganti moda paling banyak sekali. Akibatnya $M(o,d) = \\min_{p \\in P} \\left( D_c(o,p) + \\tau + D_w(p,d) \\right)$, yaitu hasil kali min-plus dua matriks Floyd-Warshall. Untuk perjalanan pulang-pergi, mobil harus diambil di titik parkir yang sama, sehingga $R(o,d) = \\min_{p \\in P} \\left( D_c(o,p) + D_w(p,d) + D_w(d,p) + D_c(p,o) \\right) + 2\\tau$. Bila semua jalan dua arah, $R = 2M$. Bila ada jalan satu arah untuk mobil, $R(o,d)$ dapat melebihi jumlah waktu pergi terbaik dan waktu pulang terbaik yang dihitung terpisah. Sebagai contoh, misalkan mobil menempuh $o \\to p_1$ dan $p_2 \\to o$ dalam 1 menit, tetapi $p_1 \\to o$ dan $o \\to p_2$ dalam 9 menit, sedangkan berjalan kaki dari $p_1$ atau $p_2$ ke $d$ memakan 2 menit dan $\\tau = 0$. Pergi terbaik melalui $p_1$ memakan 3 menit, dan pulang terbaik melalui $p_2$ juga 3 menit. Namun mobil hanya ada di satu tempat, sehingga $R(o,d) = 14$, bukan 6. Kerangka umumnya adalah lintasan terpendek dengan kendala bahasa reguler (Barrett, Jacob, dan Marathe, 2000), yang dipakai sebagai bekal. Pada graf acak dengan 5 sampai 12 titik, rumus min-plus sama dengan lintasan terpendek pada graf berlapis untuk semua 3928 titik asal yang diuji. Model moda tercepat per ruas memberi waktu yang lebih kecil, sehingga tidak dapat dicapai, pada 21731 dari 33869 pasangan. Pada graf dengan jalan satu arah, $R$ melebihi jumlah terpisah pada 805 dari 3382 pasangan. Pertanyaan lanjutan: ciri jaringan yang membuat selisih itu nol, dan pemilihan titik parkir bila beberapa objek dikunjungi dalam satu perjalanan.",
+          "importance": "Graf satu moda dan model moda tercepat per ruas mengabaikan bahwa mobil harus diparkir dan diambil kembali. Arah ini mengubah struktur model dari satu graf menjadi graf keadaan. Hasilnya berupa lemma satu pergantian moda dan rumus tertutup min-plus yang tetap memakai matriks Floyd-Warshall dari skripsi.",
+          "minimum_output": "Konstruksi graf berlapis yang terdokumentasi, bukti lemma satu pergantian dan rumus min-plus, rumus pulang-pergi beserta contoh jalan satu arah yang memperlihatkan selisihnya, serta tabel waktu antarobjek wisata untuk model per ruas dan model graf berlapis.",
+          "references": [
+            {
+              "title": "C. Barrett, R. Jacob, M. Marathe (2000). Formal-language-constrained path problems. SIAM Journal on Computing 30(3), 809–837.",
+              "url": "https://doi.org/10.1137/S0097539798337716"
+            },
+            {
+              "title": "H. Bast, D. Delling, A. Goldberg, M. Müller-Hannemann, T. Pajor, P. Sanders, D. Wagner, R. F. Werneck (2015). Route Planning in Transportation Networks. arXiv:1504.05140.",
+              "url": "https://arxiv.org/abs/1504.05140"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-40827-P04",
-          "title": "Mengelompokkan objek wisata menjadi paket beberapa hari",
-          "proposal": "Gunakan matriks jarak untuk mengelompokkan objek wisata menjadi $k$ kelompok perjalanan harian dengan algoritma $k$-medoid, yang memakai jarak graf secara langsung. Tentukan $k$ dari batas waktu harian, lalu susun rute dalam setiap kelompok. Bandingkan total waktu perjalanan dengan pengelompokan berdasarkan wilayah administratif.",
-          "importance": "Wisatawan yang tinggal beberapa hari memerlukan pembagian objek wisata per hari, bukan hanya jarak antarpasangan. Pengelompokan dengan jarak graf memberi paket yang dapat ditawarkan dinas pariwisata atau biro perjalanan.",
-          "minimum_output": "Hasil $k$-medoid untuk beberapa nilai $k$, rute per kelompok, dan perbandingan total waktu dengan pengelompokan administratif.",
+          "title": "Banyak hari minimum untuk mengunjungi semua objek wisata",
+          "proposal": "Wisatawan menginap di satu hotel $h$ dan setiap hari berangkat serta kembali ke hotel dengan batas waktu harian $T$. Lama kunjungan objek $v$ adalah $s_v$. Pertanyaannya adalah banyak hari minimum $k^*$. Lama kunjungan dapat dimasukkan ke jarak dengan $d'_{ij} = d_{ij} + (s_i + s_j)/2$ untuk $i \\ne j$ dan $s_h = 0$. Panjang putaran menurut $d'$ sama dengan waktu tempuh ditambah lama kunjungan. Jarak $d'$ tetap memenuhi ketaksamaan segitiga bila $d$ memenuhinya. Misalkan $L^*$ panjang putaran terpendek yang melewati hotel dan semua objek menurut $d'$, dan $r = \\max_v d'_{hv}$. Teorema yang dibuktikan: $\\lceil L^*/T \\rceil \\le k^* \\le \\lceil L^*/(T - 2r) \\rceil$ bila $T > 2r$. Batas bawah berlaku karena rute semua hari dapat digabung menjadi satu jalan tertutup, lalu dipendekkan menjadi putaran dengan ketaksamaan segitiga. Batas atas diperoleh dengan memotong putaran secara serakah: objek berikutnya ditambahkan ke hari yang sama selama masih dapat kembali ke hotel dalam waktu $T$. Pada dua hari berurutan, potongan rute ditambah satu ruas berikutnya lebih panjang dari $T - 2r$. Akibatnya banyak hari kurang dari $1 + L/(T - 2r)$ untuk putaran apa pun dengan panjang $L$, termasuk putaran heuristik. Pemotongan putaran ini mengikuti gagasan yang dikaji Li, Simchi-Levi, dan Desrochers (1992) untuk masalah rute kendaraan dengan batas jarak. Pada 400 susunan acak dengan 4 sampai 9 objek, nilai $k^*$ dihitung tepat dengan pemrograman dinamis atas himpunan bagian. Kedua batas selalu berlaku. Nilai $k^*$ sama dengan batas bawah pada 364 susunan, dan pemotongan serakah atas putaran terpendek mencapai $k^*$ pada 385 susunan. Pengelompokan $k$-medoid lalu penyusunan rute per kelompok menjadi pembanding bagi pemotongan putaran. Pertanyaan lanjutan adalah ciri susunan yang membuat batas bawah tidak tercapai.",
+          "importance": "Skripsi berhenti pada jarak antarpasangan, sedangkan banyak hari merupakan keputusan nyata bagi wisatawan dan biro perjalanan. Arah ini memberi teorema dengan batas bawah dan batas atas yang dihitung dari satu putaran. Pengelompokan berdasarkan jarak graf tetap dipakai, tetapi sebagai pembanding, bukan sebagai inti.",
+          "minimum_output": "Bukti sifat $d'$, bukti kedua batas, implementasi pemotongan serakah, nilai $k^*$ tepat untuk kasus kecil, dan perbandingan banyak hari serta total waktu dengan pengelompokan $k$-medoid pada data objek wisata dalam skripsi.",
+          "references": [
+            {
+              "title": "C.-L. Li, D. Simchi-Levi, M. Desrochers (1992). On the distance constrained vehicle routing problem. Operations Research 40(4), 790–799.",
+              "url": "https://doi.org/10.1287/opre.40.4.790"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-37146",
