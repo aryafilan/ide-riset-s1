@@ -3639,56 +3639,61 @@
         {
           "id": "RB-43094-P01",
           "title": "Sebaran derajat graf unit untuk keluarga modulus lain",
-          "proposal": "Setelah memeriksa literatur, pilih satu keluarga lain, misalnya $\\mathbb{Z}_{pq}$, dan tentukan kelas-kelas derajatnya. Bandingkan Gini derajat dan proporsi setiap kelas, baik secara eksak maupun komputasi.",
+          "proposal": "Arah ini memilih satu keluarga lain, misalnya $\\mathbb{Z}_{pq}$, lalu menentukan kelas-kelas derajatnya. Indeks Gini derajat dan proporsi setiap kelas dibandingkan, baik secara eksak maupun komputasi.",
           "importance": "Indeks Gini derajat mengukur ketimpangan derajat. Keluarga modulus lain dengan pola derajat yang lebih beragam membuat indeks ini lebih informatif.",
           "minimum_output": "Klasifikasi derajat untuk keluarga yang dipilih, rumus indeks Gini derajat beserta bukti, dan verifikasi komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-43094-P02",
           "title": "Ring komutatif hingga dengan ketimpangan derajat graf unit terbesar dan terkecil",
-          "proposal": "Sebaran derajat graf unit mudah diturunkan dan menjadi bekal, bukan temuan. Titik $x$ bertetangga dengan $y \\ne x$ tepat ketika $x + y$ unit. Dengan demikian $d(x) = |U(R)| - 1$ bila $2x$ unit dan $d(x) = |U(R)|$ bila tidak, dengan $U(R)$ himpunan unit. Akibatnya, indeks Gini derajat hanya bergantung pada $|R|$ dan $|U(R)|$. Nilainya $0$ bila $|R|$ genap, dan $\\frac{|R| - |U(R)|}{|R|(|R| - 1)}$ bila $|R|$ ganjil. Untuk $\\mathbb{Z}_n$ dengan $n$ ganjil, nilainya $\\frac{n - \\varphi(n)}{n(n-1)}$, misalnya $\\frac{1}{24}$ untuk $n = 9$ dan $\\frac{p+2}{3p(3p-1)}$ untuk $\\mathbb{Z}_{3p}$, sesuai hasil penelitian asal. Pertanyaan utamanya: di antara semua ring komutatif hingga berorde $N$ ganjil, ring mana yang paling timpang dan mana yang paling merata? Gunakan penguraian ring komutatif hingga menjadi hasil kali ring lokal, dengan $|U(R_i)| = |R_i|(1 - 1/q_i)$ dan $q_i$ ukuran lapangan residunya. Perhitungan pada beberapa ring berorde 9, 25, dan 45 menunjukkan bahwa nilai terbesar dicapai hasil kali lapangan prima, misalnya $\\mathbb{Z}_3 \\times \\mathbb{Z}_3$ dengan $\\frac{5}{72}$. Nilai terkecil dicapai hasil kali lapangan $\\mathbb{F}_{p^a}$, misalnya $\\mathbb{F}_9$ dengan $\\frac{1}{72}$, sedangkan $\\mathbb{Z}_9$ berada di antaranya dengan $\\frac{1}{24}$. Buktikan pola ini beserta ketunggalan ring ekstremnya, lalu turunkan akibatnya: $\\mathbb{Z}_N$ paling timpang tepat ketika $N$ bebas kuadrat. Periksa juga bahwa ring yang tidak isomorfik dengan banyak unit sama, misalnya $\\mathbb{Z}_9$ dan $\\mathbb{Z}_3[x]/(x^2)$, selalu memberi nilai yang sama.",
+          "proposal": "Sebaran derajat graf unit mudah diturunkan dan menjadi bekal, bukan temuan. Titik $x$ bertetangga dengan $y \\ne x$ tepat ketika $x + y$ unit. Dengan demikian $d(x) = |U(R)| - 1$ bila $2x$ unit dan $d(x) = |U(R)|$ bila tidak, dengan $U(R)$ himpunan unit. Akibatnya, indeks Gini derajat hanya bergantung pada $|R|$ dan $|U(R)|$. Nilainya $0$ bila $|R|$ genap, dan $\\frac{|R| - |U(R)|}{|R|(|R| - 1)}$ bila $|R|$ ganjil. Untuk $\\mathbb{Z}_n$ dengan $n$ ganjil, nilainya $\\frac{n - \\varphi(n)}{n(n-1)}$, misalnya $\\frac{1}{24}$ untuk $n = 9$ dan $\\frac{p+2}{3p(3p-1)}$ untuk $\\mathbb{Z}_{3p}$, sesuai hasil penelitian asal. Pertanyaan utamanya: di antara semua ring komutatif hingga berorde $N$ ganjil, ring mana yang paling timpang dan mana yang paling merata? Alat utamanya adalah penguraian ring komutatif hingga menjadi hasil kali ring lokal, dengan $|U(R_i)| = |R_i|(1 - 1/q_i)$ dan $q_i$ ukuran lapangan residunya. Perhitungan pada beberapa ring berorde 9, 25, dan 45 menunjukkan bahwa nilai terbesar dicapai hasil kali lapangan prima, misalnya $\\mathbb{Z}_3 \\times \\mathbb{Z}_3$ dengan $\\frac{5}{72}$. Nilai terkecil dicapai hasil kali lapangan $\\mathbb{F}_{p^a}$, misalnya $\\mathbb{F}_9$ dengan $\\frac{1}{72}$, sedangkan $\\mathbb{Z}_9$ berada di antaranya dengan $\\frac{1}{24}$. Yang hendak dibuktikan adalah pola ini beserta ketunggalan ring ekstremnya, dengan akibat $\\mathbb{Z}_N$ paling timpang tepat ketika $N$ bebas kuadrat. Akibat lain yang perlu diperiksa adalah bahwa ring yang tidak isomorfik dengan banyak unit sama, misalnya $\\mathbb{Z}_9$ dan $\\mathbb{Z}_3[x]/(x^2)$, selalu memberi nilai yang sama.",
           "importance": "Penelitian asal menghitung satu keluarga modulus. Rumus tertutup di atas menuntaskan semua $\\mathbb{Z}_n$ sekaligus, sehingga pertanyaannya bergeser dari menghitung menjadi membandingkan struktur ring. Hasilnya berupa karakterisasi ring ekstrem untuk setiap orde, yaitu teorema dengan bukti yang memakai teorema struktur ring komutatif hingga. Arah ini juga memperlihatkan batas kemampuan indeks Gini derajat: indeks ini hanya melihat banyaknya unit, bukan struktur ring.",
           "minimum_output": "Bukti sebaran derajat dan rumus indeks Gini derajat untuk ring komutatif hingga, teorema ring berorde $N$ ganjil dengan nilai terbesar dan terkecil beserta ketunggalannya, serta verifikasi komputasi pada semua ring berorde 9, 25, 27, dan 45 yang dapat dibangun dari ring lokal kecil.",
-          "origin": "agent",
-          "status": "open",
-          "idea_id": null,
-          "created": "2026-12-22",
-          "updated": "2026-12-23",
           "references": [
             {
               "title": "Domicolo, C. dan Mahmoud, H. (2020). Degree-Based Gini Index for Graphs. Probability in the Engineering and Informational Sciences, 34(2), 157-171.",
               "url": "https://doi.org/10.1017/S0269964819000044"
             }
-          ]
-        },
-        {
-          "id": "RB-43094-P03",
-          "title": "Ketimpangan derajat pada berbagai graf ring",
-          "proposal": "Hitung indeks Gini derajat untuk graf unit, graf pembagi nol, graf annihilator, graf total, dan graf pangkat $\\mathbb{Z}_n$ dengan $n \\le 1000$. Petakan nilainya terhadap $n$, buktikan tingkah laku asimtotiknya untuk keluarga yang sederhana, dan tentukan $n$ yang ekstrem pada setiap keluarga. Graf unit sudah tertangani oleh rumus tertutup pada Arah 2, yang memberi nilai kurang dari $\\frac{1}{n-1}$ sehingga menuju nol. Tantangan utamanya ada pada graf pembagi nol, graf total, dan graf pangkat.",
-          "importance": "Indeks Gini dirancang untuk membandingkan ketimpangan. Perbandingan antarjenis graf ring menunjukkan konstruksi mana yang menghasilkan graf paling tidak merata dan mengapa, sehingga indeks ini dipakai sesuai tujuannya.",
-          "minimum_output": "Peta indeks Gini terhadap $n$ untuk lima jenis graf, bukti tingkah laku asimtotik untuk keluarga yang sederhana, dan daftar $n$ ekstrem.",
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
+        },
+        {
+          "id": "RB-43094-P03",
+          "title": "Ketimpangan derajat graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ yang mendekati satu",
+          "proposal": "Berbeda dengan graf unit, graf pembagi nol $\\Gamma(\\mathbb{Z}_n)$ memiliki banyak nilai derajat. Titiknya adalah pembagi nol taknol, dan $x$ bertetangga dengan $y \\ne x$ bila $xy \\equiv 0 \\pmod n$. Struktur berikut sudah dikenal dan menjadi bekal. Titik dikelompokkan menurut $d = \\gcd(x, n)$ dengan $1 < d < n$. Kelas $A_d$ berisi $\\varphi(n/d)$ titik, dan titik di $A_d$ bertetangga dengan titik di $A_{d'}$ tepat ketika $n \\mid dd'$. Akibatnya, setiap titik di $A_d$ berderajat $d - 1 - [n \\mid d^2]$, dengan $[n \\mid d^2]$ bernilai $1$ bila $n$ membagi $d^2$ dan $0$ bila tidak. Indeks Gini derajat menjadi jumlah berhingga atas pasangan pembagi $n$, dan rumus ini cocok dengan perhitungan langsung untuk semua $n < 400$. Beberapa keluarga memberi bentuk tertutup. Pada $\\mathbb{Z}_{p^2}$ grafnya lengkap, sehingga nilainya $0$. Pada $\\mathbb{Z}_{2p}$ grafnya bintang dengan nilai $\\frac{p-2}{2p}$. Pada $\\mathbb{Z}_{pq}$ dengan $p < q$ grafnya $K_{p-1,q-1}$ dengan nilai $\\frac{q-p}{2(p+q-2)}$. Pada $\\mathbb{Z}_{p^3}$ nilainya $\\frac{p(p^2-p-1)}{(p+1)(2p^2-p-2)}$. Pertanyaan utamanya adalah tingkah laku limit. Alat kuncinya adalah lemma berikut, yang berlaku untuk sebaran derajat apa pun. Misalkan bagian $1 - \\varepsilon$ dari titik berderajat minimum $a$ dan rata-rata derajatnya $\\mu$. Indeks Gini derajat terletak di antara $(1-\\varepsilon)(1 - a/\\mu)$ dan $(1-\\varepsilon)(1 - a/\\mu) + \\varepsilon$. Lemma ini tidak dilanggar pada 20000 sebaran acak. Tinjau $n = p\\,q_1 \\cdots q_k$ dengan $p$ prima tetap dan $q_i$ prima berbeda yang membesar. Hampir semua titik berada di $A_p$ dengan derajat $p - 1$, sehingga lemma memberi limit $1 - \\frac{p-1}{(2p-1)2^k - 2p}$. Nilainya $\\frac{1}{2}$ untuk $k = 1$, $\\frac{7}{8}$ untuk $\\mathbb{Z}_{2qr}$, dan $\\frac{6}{7}$ untuk $\\mathbb{Z}_{3qr}$. Pada $\\mathbb{Z}_{p^k}$ dengan $k$ tetap dan $p$ membesar, limitnya $\\frac{k-2}{k-1}$. Kedua limit cocok dengan perhitungan eksak sampai lima angka desimal pada prima sekitar $10^6$. Bila limit pertama terbukti, supremum indeks Gini derajat $\\Gamma(\\mathbb{Z}_n)$ sama dengan $1$, sedangkan pada graf unit nilainya selalu kurang dari $\\frac{1}{n-1}$. Untuk $p$ tetap dan pangkat yang membesar, perhitungan pada $\\mathbb{Z}_{2^k}$ dan $\\mathbb{Z}_{3^k}$ memberi nilai yang naik sampai 0.85 dan 0.89 pada $k = 15$. Apakah limitnya $1$ masih merupakan pertanyaan terbuka. Sebagai pembanding, graf total $\\mathbb{Z}_n$ untuk $n$ ganjil kembali bersebaran dua nilai dengan indeks Gini derajat $\\frac{\\varphi(n)}{n(n-1)}$, sehingga tertangani dengan cara Arah 2.",
+          "importance": "Indeks Gini derajat dirancang untuk membedakan sebaran yang merata dari yang sangat timpang. Pada graf unit dan graf total, nilainya selalu mendekati nol sehingga daya pembedanya hilang. Graf pembagi nol memperlihatkan rentang penuh: dari graf lengkap yang merata sampai graf yang hampir semua titiknya berderajat kecil, sementara sedikit titik memegang hampir semua sisi. Hasilnya bukan rumus untuk satu keluarga, tetapi teorema limit yang hanya bergantung pada pola faktorisasi $n$. Buktinya bertumpu pada satu lemma umum tentang indeks Gini yang juga berguna untuk graf lain.",
+          "minimum_output": "Bukti rumus indeks Gini derajat $\\Gamma(\\mathbb{Z}_n)$ melalui kelas pembagi, bentuk tertutup untuk $\\mathbb{Z}_{2p}$, $\\mathbb{Z}_{pq}$, dan $\\mathbb{Z}_{p^3}$, bukti lemma batas, bukti limit untuk $n = p\\,q_1 \\cdots q_k$ (cukup $k \\le 2$) dan untuk $\\mathbb{Z}_{p^k}$, serta tabel pembanding dengan graf unit dan graf total untuk $n \\le 1000$.",
+          "references": [
+            {
+              "title": "Chattopadhyay, S., Patra, K. L., dan Sahoo, B. K. (2019). Laplacian eigenvalues of the zero divisor graph of the ring $\\mathbb{Z}_n$. Linear Algebra and its Applications (memuat kelas $A_d$, ukurannya, dan aturan ketetanggaan $n \\mid d_i d_j$).",
+              "url": "https://doi.org/10.1016/j.laa.2019.08.015"
+            },
+            {
+              "title": "Domicolo, C. dan Mahmoud, H. (2020). Degree-Based Gini Index for Graphs. Probability in the Engineering and Informational Sciences, 34(2), 157-171.",
+              "url": "https://doi.org/10.1017/S0269964819000044"
+            }
+          ],
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-43094-P04",
           "title": "Indeks Gini, variansi, dan ketakteraturan pada graf dengan dua nilai derajat",
-          "proposal": "Tinjau graf berorde $N$ yang derajatnya hanya $a$ atau $a + 1$, dengan $m$ titik berderajat $a$ dan rata-rata derajat $\\mu$. Untuk sebaran seperti ini, variansi derajat (indeks Bell) sama dengan $\\frac{m(N-m)}{N^2}$, indeks Gini derajat sama dengan variansi dibagi $\\mu$, dan ketakteraturan total $\\mathrm{irr}_t = \\frac{1}{2}\\sum_{u,v} |d(u) - d(v)|$ sama dengan $N^2$ kali variansi. Ketiganya ditentukan oleh $N$, $m$, dan $\\mu$, tetapi tidak selalu mengurutkan graf dengan cara yang sama. Pada graf unit, $\\mathbb{Z}_5$ memiliki indeks Gini lebih besar daripada $\\mathbb{Z}_9$, sedangkan variansinya lebih kecil. Ketakteraturan Albertson, yaitu $\\sum_{uv \\in E} |d(u) - d(v)|$, berbeda jenis karena menghitung sisi yang menghubungkan kedua kelas derajat, sehingga tidak ditentukan oleh sebaran derajat saja. Untuk graf unit $\\mathbb{Z}_n$ dengan $n = \\prod p^{k}$ ganjil, nilainya adalah banyaknya pasangan unit dan nonunit yang jumlahnya unit, yaitu $\\varphi(n)^2 - \\prod p^{2k-2}(p-1)(p-2)$. Rumus ini diperoleh dari hitungan Sander tentang banyaknya cara menulis unit sebagai jumlah dua unit, dan sudah diperiksa untuk semua $n$ ganjil di bawah 80. Buktikan identitas-identitas tersebut, turunkan rumus Albertson melalui teorema sisa Cina, lalu tentukan pasangan ukuran mana yang selalu sepakat dalam mengurutkan graf unit $\\mathbb{Z}_n$ setelah dinormalkan.",
+          "proposal": "Tinjau graf berorde $N$ yang derajatnya hanya $a$ atau $a + 1$, dengan $m$ titik berderajat $a$ dan rata-rata derajat $\\mu$. Untuk sebaran seperti ini, variansi derajat (indeks Bell) sama dengan $\\frac{m(N-m)}{N^2}$, indeks Gini derajat sama dengan variansi dibagi $\\mu$, dan ketakteraturan total $\\mathrm{irr}_t = \\frac{1}{2}\\sum_{u,v} |d(u) - d(v)|$ sama dengan $N^2$ kali variansi. Ketiganya ditentukan oleh $N$, $m$, dan $\\mu$, tetapi tidak selalu mengurutkan graf dengan cara yang sama. Pada graf unit, $\\mathbb{Z}_5$ memiliki indeks Gini lebih besar daripada $\\mathbb{Z}_9$, sedangkan variansinya lebih kecil. Ketakteraturan Albertson, yaitu $\\sum_{uv \\in E} |d(u) - d(v)|$, berbeda jenis karena menghitung sisi yang menghubungkan kedua kelas derajat, sehingga tidak ditentukan oleh sebaran derajat saja. Untuk graf unit $\\mathbb{Z}_n$ dengan $n = \\prod p^{k}$ ganjil, nilainya adalah banyaknya pasangan unit dan nonunit yang jumlahnya unit, yaitu $\\varphi(n)^2 - \\prod p^{2k-2}(p-1)(p-2)$. Rumus ini diperoleh dari hitungan Sander tentang banyaknya cara menulis unit sebagai jumlah dua unit, dan sudah diperiksa untuk semua $n$ ganjil di bawah 120. Pekerjaannya adalah membuktikan identitas-identitas tersebut, menurunkan rumus Albertson melalui teorema sisa Cina, lalu menentukan pasangan ukuran mana yang selalu sepakat dalam mengurutkan graf unit $\\mathbb{Z}_n$ setelah dinormalkan.",
           "importance": "Banyak ukuran ketakteraturan diusulkan tanpa kejelasan hubungannya. Pada sebaran dua nilai, hubungan itu dapat dinyatakan secara tepat. Arah ini memisahkan ukuran yang hanya bergantung pada sebaran derajat dari ukuran yang bergantung pada letak sisi, dan memberi rumus Albertson yang menghubungkan graf unit dengan teori bilangan.",
           "minimum_output": "Bukti identitas antara variansi, indeks Gini, dan ketakteraturan total untuk sebaran dua nilai, rumus ketakteraturan Albertson graf unit $\\mathbb{Z}_n$ untuk $n$ ganjil beserta bukti, dan tabel urutan graf unit $\\mathbb{Z}_n$ untuk $n$ ganjil sampai 100 yang memuat contoh pasangan dengan urutan berbeda.",
-          "origin": "agent",
-          "status": "open",
-          "idea_id": null,
-          "created": "2026-12-22",
-          "updated": "2026-12-23",
           "references": [
             {
               "title": "Abdo, H., Brandt, S., dan Dimitrov, D. (2014). The total irregularity of a graph. Discrete Mathematics and Theoretical Computer Science, 16(1).",
@@ -3698,10 +3703,15 @@
               "title": "Sander, J. W. dan Sander, T. (2012). Adding generators in cyclic groups. arXiv:1211.4673 (memuat hitungan Sander, Journal of Number Theory 129 (2009), tentang jumlah dua unit modulo $n$).",
               "url": "https://arxiv.org/abs/1211.4673"
             }
-          ]
+          ],
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-22",
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-43223",
