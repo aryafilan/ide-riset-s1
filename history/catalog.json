@@ -203,53 +203,63 @@
         {
           "id": "RB-85511-P01",
           "title": "Apakah rasio lebah terbaik tetap sama untuk jenis TSP yang berbeda?",
-          "proposal": "Jaga total koloni dan jumlah evaluasi tetap, lalu bandingkan beberapa rasio lebah pada TSP dengan ukuran dan sebaran koordinat yang berbeda. Nilai dari panjang rute dan variasi hasilnya.",
+          "proposal": "Total koloni dan banyak evaluasi dijaga tetap. Beberapa rasio lebah kemudian dibandingkan pada TSP dengan ukuran dan sebaran koordinat yang berbeda, misalnya titik acak seragam, titik mengelompok, dan bobot acak tanpa koordinat. Mutu dinilai dari panjang rute dan variasi hasilnya.",
           "importance": "Rasio 1:9 terbaik pada graf acak berbobot. Belum diketahui apakah rasio yang sama tetap unggul untuk sebaran titik yang berbeda, misalnya titik yang mengelompok.",
           "minimum_output": "Tabel panjang rute dan variasi hasil untuk beberapa rasio pada beberapa jenis TSP, serta kesimpulan tentang kestabilan rasio terbaik.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-85511-P02",
-          "title": "Tekanan seleksi onlooker bee sebagai penjelas rasio terbaik",
-          "proposal": "Onlooker bee memilih sumber makanan dengan peluang sebanding dengan nilai kebugarannya. Turunkan banyak kunjungan harapan ke setiap sumber sebagai fungsi rasio employed terhadap onlooker dan sebaran kebugaran populasi. Hitung ukuran tekanan seleksi, misalnya proporsi kunjungan yang jatuh pada sumber terbaik, untuk kelima rasio. Hubungkan ukuran itu dengan panjang rute yang diperoleh.",
-          "importance": "Penelitian asal menyimpulkan bahwa rasio $1:9$ terbaik karena eksploitasi lebih kuat, tetapi belum mengukur eksploitasi itu. Penurunan peluang kunjungan memberi penjelasan kuantitatif dan dapat memprediksi kapan rasio tersebut berhenti menguntungkan, misalnya ketika kebugaran semua sumber hampir sama.",
-          "minimum_output": "Rumus banyak kunjungan harapan, nilai tekanan seleksi untuk setiap rasio dan ukuran graf, serta grafik hubungannya dengan panjang rute akhir.",
+          "title": "Pengaruh rasio lebah: banyak percobaan per sumber atau preferensi pada sumber baik",
+          "proposal": "Misalkan koloni berukuran $N$ terdiri atas $S$ employed bee, yaitu satu lebah per sumber makanan, dan $O = N - S$ onlooker bee. Onlooker memilih sumber $i$ dengan peluang $p_i = f_i / \\sum_j f_j$, dengan kebugaran misalnya $f_i = 1/(1+L_i)$ untuk panjang rute $L_i$. Banyak kunjungan onlooker ke sumber $i$ dalam satu siklus berdistribusi binomial dengan harapan $O p_i$. Dengan demikian pengaruh rasio terpecah menjadi dua mekanisme. Mekanisme pertama adalah banyak percobaan rata-rata per sumber, yaitu tepat $N/S$ per siklus, yang tidak bergantung pada mutu sumber. Mekanisme kedua adalah preferensi, yaitu kelebihan kunjungan $O(p_i - 1/S)$ pada sumber yang lebih baik. Lemma pertama membatasi preferensi itu. Untuk $\\rho = (1+L_{\\max})/(1+L_{\\min})$ berlaku $1/\\rho \\le S p_i \\le \\rho$, dan peluang sumber terbaik memenuhi $p_{\\mathrm{terbaik}} \\le \\rho/(\\rho + S - 1)$. Batas ini tercapai ketika semua sumber lain sama buruknya. Lemma kedua menyangkut parameter limit $\\ell$. Sumber yang tidak dapat diperbaiki lagi oleh tetangganya gagal pada setiap percobaan. Di bawah pemilihan seragam, sumber itu mencapai $\\ell + 1$ kegagalan paling lambat pada siklus $c$ dengan peluang $P(c + B_c \\ge \\ell + 1)$, dengan $B_c \\sim \\mathrm{Bin}(cO, 1/S)$. Menurut identitas Wald, harapan banyak siklusnya paling sedikit $(\\ell+1)S/N$. Rasio $1:9$ dengan demikian juga memperpendek umur sumber yang macet sekitar sembilan kali dibandingkan rasio $9:1$ bila diukur dalam siklus. Uji terkontrol kemudian memisahkan percobaan per sumber, preferensi, dan umur sumber: pemilihan roulette dibandingkan dengan pemilihan seragam pada rasio yang sama, dan limit disesuaikan agar umur sumber yang macet dalam satuan siklus sama untuk semua rasio.",
+          "importance": "Penelitian asal menjelaskan keunggulan rasio $1:9$ dengan eksploitasi yang lebih kuat, tetapi tidak memisahkan asal eksploitasi itu. Lemma pertama menunjukkan bahwa preferensi roulette dibatasi oleh perbandingan panjang rute terburuk dan terbaik, bukan oleh rasio lebah. Lemma kedua menunjukkan bahwa rasio dan limit saling terkait, sehingga membandingkan rasio pada limit yang sama juga mengubah umur sumber. Percobaan awal memakai graf lengkap acak dengan bobot bulat 1 sampai 100, $n = 50$ dan $n = 100$, $N = 50$, 300 siklus, limit 50, dan 30 sampai 40 ulangan. Pada percobaan itu $S p_{\\max} \\le 2.4$ di semua siklus, sehingga sumber terbaik menerima paling banyak sekitar 2.4 kali bagian rata-rata. Meskipun demikian, mematikan preferensi tidak netral. Pada rasio $1:9$ dengan $n = 50$, rata-rata rute terbaik turun dari 824 menjadi 739 (Mann-Whitney $p = 0.001$). Pada rasio $1:1$ dengan $n = 100$, rata-rata itu justru naik dari 1487 menjadi 1542 ($p = 0.002$). Arah pengaruh preferensi bergantung pada pengaturan, sehingga penjelasan penelitian asal perlu diuji, bukan diasumsikan. Lemma pertama telah diperiksa pada 200000 susunan panjang rute acak tanpa pelanggaran, dan rumus umur sumber cocok dengan 20000 simulasi pada empat pengaturan (selisih fungsi distribusi di bawah 0.007).",
+          "minimum_output": "Bukti kedua lemma beserta contoh yang mencapai batas, rumus peluang dan harapan umur sumber yang macet sebagai fungsi $S$, $N$, dan $\\ell$ yang dicocokkan dengan simulasi, serta tabel percobaan $2 \\times 2$ (roulette atau seragam, limit tetap atau disesuaikan) untuk kelima rasio pada ketiga ukuran graf penelitian asal.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26",
+          "references": [
+            {
+              "title": "Karaboga, D. dan Basturk, B. (2007). A powerful and efficient algorithm for numerical function optimization: artificial bee colony (ABC) algorithm. Journal of Global Optimization, 39, 459-471.",
+              "url": "https://doi.org/10.1007/s10898-007-9149-x"
+            },
+            {
+              "title": "Kumar, A., Kumar, D., dan Jarial, S. K. (2016). A comparative analysis of selection schemes in the artificial bee colony algorithm. Computación y Sistemas, 20(1), 55-66.",
+              "url": "https://doi.org/10.13053/CyS-20-1-2228"
+            }
+          ]
         },
         {
           "id": "RB-85511-P03",
           "title": "Rasio yang berubah selama pencarian",
-          "proposal": "Penelitian asal memakai rasio tetap sepanjang pencarian. Rancang rasio adaptif yang dimulai dengan lebih banyak employed bee untuk eksplorasi dan bergeser ke lebih banyak onlooker bee untuk eksploitasi, misalnya secara linear terhadap iterasi atau berdasarkan stagnasi solusi terbaik. Bandingkan dengan rasio tetap terbaik pada anggaran evaluasi yang sama.",
+          "proposal": "Penelitian asal memakai rasio tetap sepanjang pencarian. Rasio adaptif dirancang agar dimulai dengan lebih banyak employed bee untuk eksplorasi dan bergeser ke lebih banyak onlooker bee untuk eksploitasi, misalnya secara linear terhadap siklus atau berdasarkan stagnasi solusi terbaik. Karena banyak employed bee sama dengan banyak sumber, menurunkan rasio berarti membuang sebagian sumber. Aturan pembuangan perlu ditetapkan, misalnya mempertahankan sumber terbaik, dan aturan itu sendiri merupakan seleksi pemotongan yang menambah tekanan seleksi. Skema adaptif kemudian dibandingkan dengan rasio tetap terbaik pada anggaran evaluasi yang sama.",
           "importance": "Kebutuhan eksplorasi dan eksploitasi berbeda di awal dan akhir pencarian. Jika rasio adaptif mengungguli rasio tetap terbaik, pertanyaan tentang rasio optimal berubah menjadi pertanyaan tentang jadwal rasio, yang lebih umum dan dapat diterapkan pada metaheuristik berbasis populasi lain.",
           "minimum_output": "Definisi dua atau tiga skema rasio adaptif, tabel panjang rute dibandingkan dengan rasio tetap pada ketiga ukuran graf, dan uji statistik yang sesuai.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-85511-P04",
           "title": "Signifikan secara statistik, tetapi seberapa besar dalam praktik",
-          "proposal": "ANOVA pada penelitian asal menunjukkan perbedaan signifikan, tetapi tidak menunjukkan besarnya. Hitung ukuran efek seperti $\\eta^2$ dan selisih rata-rata panjang rute antarrasio dalam persen. Untuk graf berukuran kecil, hitung optimum dengan pemrograman dinamis Held-Karp, dan untuk graf yang lebih besar gunakan batas bawah 1-tree. Nyatakan seberapa jauh setiap rasio dari optimum atau batas bawah.",
-          "importance": "Dengan 20 percobaan per rasio, selisih kecil sudah dapat signifikan. Pembuat keputusan perlu tahu apakah memilih rasio yang tepat menghemat $0{,}5\\%$ atau $20\\%$ panjang rute. Arah ini menghubungkan statistik inferensial dengan ukuran mutu optimasi yang mutlak.",
+          "proposal": "ANOVA pada penelitian asal menunjukkan perbedaan signifikan, tetapi tidak menunjukkan besarnya. Ukuran efek seperti $\\eta^2$ dan selisih rata-rata panjang rute antarrasio dalam persen dihitung sebagai pelengkap. Pemrograman dinamis Held-Karp memerlukan waktu sebanding dengan $n^2 2^n$, sehingga tidak terjangkau untuk $n = 50$. Untuk ukuran graf penelitian asal, optimum tepat diperoleh dari program bilangan bulat dengan pemotongan subtur yang ditambahkan bertahap. Pada empat graf lengkap acak berbobot bulat 1 sampai 100 dengan $n = 200$, cara ini selesai dalam kurang dari 10 detik dengan pemecah CBC. Batas bawah 1-tree Held-Karp tetap berguna sebagai pembanding cepat. Hasilnya adalah jarak setiap rasio terhadap optimum.",
+          "importance": "Dengan 20 percobaan per rasio, selisih kecil sudah dapat signifikan. Pembuat keputusan perlu tahu apakah memilih rasio yang tepat menghemat $0.5\\%$ atau $20\\%$ panjang rute. Arah ini menghubungkan statistik inferensial dengan ukuran mutu optimasi yang mutlak.",
           "minimum_output": "Tabel ukuran efek, optimum atau batas bawah untuk setiap graf, dan selisih persentase setiap rasio terhadap nilai acuan tersebut.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-86976",
