@@ -962,53 +962,59 @@
         {
           "id": "RB-76126-P01",
           "title": "Seberapa stabil peringkat Fuzzy Weighted Product saat ketidakpastian berubah?",
-          "proposal": "Susun data keputusan sintetis dengan lebar dan kemiringan TFN yang dikendalikan. Biarkan normalisasi dan bobot tetap, lalu ukur perubahan peringkat teratas dan korelasi peringkat ketika representasi atau metode defuzzifikasi diganti.",
+          "proposal": "Data keputusan sintetis disusun dengan lebar dan kemiringan TFN yang dikendalikan. Normalisasi dan bobot dibiarkan tetap. Yang diukur adalah perubahan peringkat teratas dan korelasi peringkat ketika representasi atau metode defuzzifikasi diganti.",
           "importance": "Pendekatan TFN memberi keluaran yang lebih bervariasi. Perlu diketahui seberapa peka peringkatnya ketika tingkat ketidakpastian atau cara defuzzifikasi diubah.",
           "minimum_output": "Data sintetis yang terkendali, ukuran perubahan peringkat teratas dan korelasi peringkat, serta interpretasi kapan peringkat tetap stabil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-76126-P02",
           "title": "Pilihan metode pemeringkatan bilangan fuzzy mengubah prioritas",
-          "proposal": "Pendekatan TFN memerlukan cara mengurutkan bilangan fuzzy, misalnya centroid, rata-rata berbobot (graded mean), atau perbandingan potongan-$\\alpha$. Terapkan beberapa metode pada hasil Fuzzy Weight Product, ukur kesesuaian peringkat dengan korelasi Kendall, dan buktikan syarat agar dua metode memberi urutan yang sama untuk dua TFN, misalnya ketika keduanya tidak saling tumpang-tindih.",
+          "proposal": "Pendekatan TFN memerlukan cara mengurutkan bilangan fuzzy, misalnya centroid, rata-rata berbobot (graded mean), atau perbandingan potongan-$\\alpha$. Beberapa metode diterapkan pada hasil Fuzzy Weight Product, dan kesesuaian peringkatnya diukur dengan korelasi Kendall. Kontribusi matematisnya adalah syarat agar dua metode memberi urutan yang sama untuk dua TFN, misalnya ketika keduanya tidak saling tumpang-tindih.",
           "importance": "Kesimpulan bahwa pendekatan TFN lebih mampu membedakan prioritas mungkin bergantung pada metode pemeringkatan yang dipakai. Syarat kesamaan urutan memberi hasil matematis kecil yang menjelaskan kapan pilihan metode tidak berpengaruh.",
           "minimum_output": "Tabel peringkat 165 objek pajak menurut beberapa metode, korelasi Kendall antarmetode, dan teorema syarat kesamaan urutan beserta buktinya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-76126-P03",
-          "title": "Pembalikan peringkat saat objek pajak bertambah atau berkurang",
-          "proposal": "Pada Weighted Product tegas, nilai preferensi setiap alternatif tidak bergantung pada alternatif lain kecuali melalui faktor normalisasi yang sama untuk semua, sehingga urutan tidak berubah ketika alternatif ditambah atau dihapus. Buktikan sifat ini, lalu periksa apakah tetap berlaku pada versi fuzzy, terutama setelah normalisasi dan pemeringkatan bilangan fuzzy. Uji dengan menghapus atau menambah objek pajak secara acak.",
-          "importance": "Daftar prioritas penagihan yang berubah hanya karena satu objek pajak baru terdaftar sulit dipertanggungjawabkan. Pembuktian sifat bebas pembalikan peringkat memberi jaminan matematis yang penting bagi pengguna metode ini.",
-          "minimum_output": "Bukti sifat bebas pembalikan peringkat pada versi tegas, hasil pemeriksaan versi fuzzy berupa bukti atau contoh penyangkal, dan hasil uji penambahan dan penghapusan objek.",
+          "title": "Pembalikan peringkat saat objek pajak bertambah atau berkurang: tahap yang menghilangkan jaminan Weighted Product",
+          "proposal": "Pada Weighted Product tegas, nilai alternatif $i$ adalah $S_i = \\prod_j r_{ij}^{w_j}$. Normalisasi rasio $r_{ij} = x_{ij}/M_j$ untuk kriteria manfaat dan $r_{ij} = m_j/x_{ij}$ untuk kriteria biaya, dengan $M_j$ maksimum dan $m_j$ minimum kolom, hanya mengalikan setiap $S_i$ dengan faktor $\\prod_j c_j^{w_j}$ yang sama untuk semua alternatif. Vektor preferensi $V_i = S_i / \\sum_k S_k$ juga membagi semua $S_i$ dengan bilangan yang sama. Akibatnya, menambah atau menghapus satu objek pajak tidak pernah mengubah urutan objek lain. Sifat ini tidak dimiliki SAW dengan normalisasi yang sama, karena perubahan $M_j$ hanya menskalakan satu suku penjumlahan (lihat RB-59456). Pada versi fuzzy, jaminan ini dapat hilang melalui dua jalan. Jalan pertama adalah tahap vektor preferensi. Dengan $S_i = (l_i, m_i, u_i)$ dan pembagian TFN baku, $V_i = (l_i/U, m_i/M, u_i/L)$ dengan $L = \\sum_k l_k$, $M = \\sum_k m_k$, dan $U = \\sum_k u_k$. Centroid $V_i$ sebanding dengan $l_i/U + m_i/M + u_i/L$, yaitu kombinasi linear yang koefisiennya ditentukan oleh seluruh himpunan alternatif. Contoh penyangkal dengan satu kriteria manfaat berbobot 1: untuk $A = (1, 1, 5)$ dan $B = (2, 3, 3)$, besaran tersebut menempatkan $A$ di atas $B$ dengan selisih $1/24$. Setelah $C = (1, 1, 1)$ masuk, $B$ berada di atas $A$ dengan selisih $1/90$. Jalan kedua adalah bobot fuzzy $W_j = (w_j^l, w_j^m, w_j^u)$. Untuk $r \\le 1$, aturan interval memberi komponen $(r_l^{w^u}, r_m^{w^m}, r_u^{w^l})$, sehingga perubahan $M_j$ dengan faktor $c$ mengalikan ketiga komponen $S_i$ dengan $c^{w^u}$, $c^{w^m}$, dan $c^{w^l}$ yang berbeda. Urutan centroid lalu dapat berubah walaupun peringkat dihitung langsung dari $S_i$. Contoh penyangkal: dengan bobot $(1/2, 1, 2)$, $A = (1, 2, 3)$, dan $B = (2, 2, 2)$, objek $B$ berada di atas $A$. Masuknya $C = (1, 1, 5)$ mengubah maksimum dari 3 menjadi 5, dan $A$ menjadi di atas $B$. Sebaliknya, bila bobot tegas dan $S_i$ diperingkat dengan fungsi yang homogen positif, seperti centroid atau graded mean, normalisasi rasio hanya mengalikan semua $S_i$ dengan skalar yang sama, sehingga urutan tetap. Pada kedua jalan, pasangan dengan dominasi per komponen ($l_a \\ge l_b$, $m_a \\ge m_b$, $u_a \\ge u_b$) tidak pernah berbalik, karena faktor pengali setiap komponen sama untuk semua alternatif. Jadi pembalikan hanya terjadi pada TFN yang bersilangan. Uji hapus-satu pada 2000 data sintetis berukuran $13 \\times 4$ (TFN acak, sebagian kriteria biaya) memberi hasil berikut. Bobot tegas dengan peringkat dari $S_i$ tidak pernah berbalik. Bobot tegas dengan peringkat dari $V_i$ berbalik pada 95 data (centroid) dan 83 data (graded mean). Bobot fuzzy dengan peringkat dari $S_i$ berbalik pada 49 data dengan aturan interval dan 55 data dengan aturan per komponen. SAW tegas pada nilai tengah berbalik pada 224 data. Tidak ada pasangan dengan dominasi per komponen yang berbalik. Langkah pertama adalah menuliskan tahapan penelitian asal dalam notasi ini, lalu menentukan dari tahap mana peringkat 165 objek pajak diambil.",
+          "importance": "Weighted Product sering dipilih karena kebal terhadap pembalikan peringkat, dan daftar prioritas penagihan yang berubah hanya karena satu objek baru terdaftar sulit dipertanggungjawabkan. Arah ini menunjukkan bahwa jaminan tersebut bergantung pada tahap perhitungan, bukan pada metodenya. Hasilnya berupa teorema bersyarat, dua contoh penyangkal yang menunjuk tahap penyebabnya, dan karakterisasi pasangan yang dapat berbalik. Hasil ini juga memberi rekomendasi yang dapat diperiksa: peringkat diambil dari $S_i$ dengan bobot tegas, atau bobot fuzzy didefuzzifikasi sebelum dipakai sebagai pangkat.",
+          "minimum_output": "Bukti sifat bebas pembalikan peringkat untuk Weighted Product tegas dan untuk versi fuzzy dengan bobot tegas yang diperingkat dari $S_i$ dengan fungsi homogen positif. Dua contoh penyangkal (tahap vektor preferensi dan bobot fuzzy) beserta lemma bahwa pasangan dengan dominasi per komponen tidak berbalik. Syarat pembalikan pada tahap vektor preferensi, yaitu berubahnya tanda $\\Delta l/U + \\Delta m/M + \\Delta u/L$ dengan $\\Delta = S_a - S_b$. Uji hapus-satu pada data 165 objek pajak atau data sintetis serupa yang melaporkan banyak pasangan berbalik untuk setiap tahap.",
+          "references": [
+            {
+              "title": "Triantaphyllou, E. (2001). Two new cases of rank reversals when the AHP and some of its additive variants are used that do not occur with the multiplicative AHP. Journal of Multi-Criteria Decision Analysis, 10(1), 11–25",
+              "url": "https://doi.org/10.1002/mcda.284"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-76126-P04",
           "title": "Validasi dengan perilaku pembayaran tahun berikutnya",
-          "proposal": "Gunakan data 2020–2023 untuk menyusun peringkat prioritas, lalu periksa apakah objek berprioritas tinggi memang masih menunggak pada 2024. Bandingkan daya prediksi pendekatan TFN dan pendekatan derajat keanggotaan dengan ukuran seperti presisi pada $k$ objek teratas.",
+          "proposal": "Data 2020–2023 dipakai untuk menyusun peringkat prioritas. Objek berprioritas tinggi kemudian diperiksa apakah memang masih menunggak pada 2024. Daya prediksi pendekatan TFN dan pendekatan derajat keanggotaan dibandingkan dengan ukuran seperti presisi pada $k$ objek teratas.",
           "importance": "Penelitian asal menilai kedua pendekatan dari keragaman keluarannya, bukan dari ketepatannya. Validasi dengan data masa depan menunjukkan pendekatan mana yang benar-benar membantu dinas pajak memilih objek yang perlu ditagih.",
           "minimum_output": "Peringkat dari data 2020–2023, tabel presisi pada $k$ teratas terhadap status tunggakan 2024 untuk kedua pendekatan, dan pembahasan objek yang salah diprioritaskan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-74995",
