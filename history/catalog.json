@@ -1304,39 +1304,65 @@
       "extensions": [
         {
           "id": "RB-65184-P01",
-          "title": "Dapatkah centrality meramalkan pasangan titik awal CIH yang baik?",
-          "proposal": "Perluas pengujian ke graf sintetis atau benchmark dengan ukuran yang dikendalikan. Bandingkan peringkat pasangan titik berdasarkan centrality dengan hasil semua pasangan titik awal, lalu ukur korelasinya, selisih panjang rute, dan biaya memilihnya.",
-          "importance": "Jika centrality benar-benar dapat meramalkan titik awal yang baik, pencarian atas semua pasangan titik awal tidak lagi diperlukan. Hal ini perlu diuji di luar satu kasus bus sekolah.",
-          "minimum_output": "Korelasi antara peringkat centrality dan kualitas rute pada beberapa graf, serta perbandingan biaya memilih titik awal dengan dan tanpa centrality.",
+          "title": "Jaminan mutu Cheapest Insertion yang bergantung pada pasangan titik awal",
+          "proposal": "Cheapest Insertion yang dimulai dari satu titik $i$ terbukti menghasilkan rute paling panjang dua kali rute optimum bila jarak memenuhi ketaksamaan segitiga (Rosenkrantz, Stearns, dan Lewis). Langkah pertamanya membentuk subrute $i$–$r$–$i$ dengan $r$ titik terdekat ke $i$. Dengan demikian, versi baku sama dengan memulai dari pasangan $(i, r)$, dan sisi $ir$ selalu termuat dalam suatu pohon merentang minimum. Skripsi asal memilih pasangan titik awal secara bebas, sehingga jaminan tersebut tidak lagi berlaku secara langsung. Misalkan $M$ adalah bobot pohon merentang minimum, $d_{ij}$ jarak pasangan awal, dan $b_{ij}$ sisi terberat pada lintasan antara $i$ dan $j$ di pohon itu. Bukti Rosenkrantz dan kawan-kawan dapat diulang dengan himpunan awal $\\{i, j\\}$. Setiap penyisipan berbiaya paling banyak $2\\delta(S)$, dengan $\\delta(S)$ jarak terpendek dari subrute $S$ ke titik di luarnya. Jumlah semua $\\delta(S)$ paling banyak bobot pohon merentang minimum setelah $i$ dan $j$ dilebur, yaitu $M - b_{ij}$. Hasilnya adalah $L(i,j) \\le 2(d_{ij} + M - b_{ij})$. Akibatnya, $L(i,j) \\le 2\\,\\mathrm{OPT}$ bila $ij$ sisi pohon merentang minimum, dan $L(i,j) \\le 3\\,\\mathrm{OPT}$ untuk sembarang pasangan karena $d_{ij} \\le \\mathrm{OPT}/2$. Pertanyaan utamanya adalah apakah faktor 2 tetap berlaku untuk semua pasangan titik awal, atau terdapat keluarga contoh yang rasionya melampaui 2. Pemeriksaan komputasional pada 400 susunan acak (Euclid dan metrik graf, 6 sampai 9 titik, 10024 pasangan) tidak menemukan pelanggaran batas di atas, dengan rasio terbesar 1.36. Pencarian adversarial dengan simulated annealing untuk 7 sampai 10 titik memberi rasio terbesar 1.78 untuk pasangan bebas dan 1.69 untuk pasangan sisi pohon merentang minimum. Langkah pertama adalah menuliskan ulang bukti faktor 2 dengan himpunan awal dua titik. Setelah itu, aturan \"mulai dari sisi pohon merentang minimum\" dibandingkan dengan pemilihan berbasis eigenvector centrality pada data bus sekolah.",
+          "importance": "Arah ini mengganti pertanyaan empiris tentang titik awal dengan pertanyaan tentang jaminan. Aturan titik awal yang berlandaskan teorema memberi kepastian mutu terburuk yang tidak dapat diberikan oleh korelasi dengan centrality. Celah antara batas terbukti 3 dan rasio teramati di bawah 2 merupakan pertanyaan matematis yang jelas: membuktikan batas yang lebih tajam atau membangun contoh penyangkal.",
+          "minimum_output": "Bukti batas $L(i,j) \\le 2(d_{ij} + M - b_{ij})$ beserta kedua akibatnya, tabel rasio terhadap optimum (Held-Karp) untuk semua pasangan pada susunan kecil, dan perbandingan aturan sisi pohon merentang minimum dengan aturan centrality pada data skripsi asal.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "D. J. Rosenkrantz, R. E. Stearns, P. M. Lewis (2009, terbit awal 1977). An Analysis of Several Heuristics for the Traveling Salesman Problem. Dalam S. S. Ravi dan S. K. Shukla (ed.), Fundamental Problems in Computing, Springer.",
+              "url": "https://doi.org/10.1007/978-1-4020-9688-4_3"
+            }
+          ]
         },
         {
           "id": "RB-65184-P02",
           "title": "Titik awal dari selubung cembung dan teorema urutannya",
-          "proposal": "Untuk TSP Euclid, rute optimum mengunjungi titik-titik pada selubung cembung dengan urutan yang sama seperti urutan pada selubung tersebut. Bandingkan CIH yang dimulai dari selubung cembung, dari pasangan titik terjauh, dan dari pasangan berdasarkan centrality. Uraikan bukti teorema urutan selubung dan periksa seberapa baik teorema itu berlaku pada jarak jalan yang tidak sepenuhnya Euclid.",
-          "importance": "Pemilihan titik awal berdasarkan centrality bersifat empiris, sedangkan aturan selubung cembung memiliki dasar teorema. Perbandingan keduanya memberi kontribusi matematis sekaligus aturan praktis pemilihan titik awal.",
-          "minimum_output": "Uraian bukti teorema urutan selubung cembung, implementasi tiga aturan titik awal, dan tabel panjang rute untuk setiap aturan.",
+          "proposal": "Pada TSP Euclid dengan titik yang tidak segaris, rute optimum tidak memotong dirinya sendiri (Flood, 1956). Akibatnya, rute optimum berupa poligon sederhana dan mengunjungi titik-titik selubung cembung dengan urutan siklis yang sama seperti pada selubung. Rantai alasan ini memberi dua sertifikat ketidakoptimalan yang dapat diperiksa langsung, yaitu perpotongan sisi dan pelanggaran urutan selubung. Pelanggaran urutan selalu disertai perpotongan, tetapi tidak sebaliknya. Cheapest Insertion yang dimulai dari seluruh selubung cembung mempertahankan urutan selubung secara otomatis, sebab penyisipan tidak pernah menukar urutan titik yang sudah ada. Sebaliknya, Cheapest Insertion dari pasangan titik dapat menghasilkan rute yang memotong dirinya. Pada 300 susunan acak berisi 10 titik di persegi satuan (13500 pasangan titik awal), 867 rute dari pasangan titik memuat perpotongan dan 629 di antaranya melanggar urutan selubung. Tidak ada rute optimum yang tertandai, dan tidak ada pelanggaran urutan tanpa perpotongan. Rata-rata selisih terhadap optimum adalah 4.25% untuk pasangan titik, 0.15% untuk pasangan terbaik dari 45 percobaan, dan 0.20% untuk awal selubung dengan satu kali jalan. Awal selubung tidak lebih buruk daripada rata-rata pasangan titik pada 294 dari 300 susunan. Pertanyaannya adalah seberapa jauh jaminan ini bertahan pada jarak jalan yang tidak Euclid. Pada jarak jalan, selubung dihitung dari koordinat, sedangkan panjang rute dihitung dari matriks jarak jalan.",
+          "importance": "Pemilihan titik awal berdasarkan centrality bersifat empiris, sedangkan aturan selubung cembung berlandaskan teorema. Sertifikat perpotongan juga langsung menunjukkan perbaikan 2-opt yang memperpendek rute. Perbandingan pada data Euclid dan jarak jalan memperlihatkan batas berlakunya teorema dalam kasus nyata.",
+          "minimum_output": "Bukti lemma tanpa perpotongan dan akibatnya pada urutan selubung, bukti bahwa Cheapest Insertion dari selubung mempertahankan urutan, tabel frekuensi perpotongan dan selisih terhadap optimum untuk tiga aturan titik awal, serta pengujian ulang dengan matriks jarak jalan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "M. M. Flood (1956). The Traveling-Salesman Problem. Operations Research 4(1), 61–75.",
+              "url": "https://doi.org/10.1287/opre.4.1.61"
+            },
+            {
+              "title": "V. G. Deineko, R. van Dal, G. Rote (1994). The Convex-Hull-and-Line Traveling Salesman Problem: A Solvable Case. Information Processing Letters 51, 141–148.",
+              "url": "https://page.mi.fu-berlin.de/rote/Papers/pdf/The+convex-hull-and-line+traveling+salesman+problem:+A+solvable+case.pdf"
+            },
+            {
+              "title": "B. Golden, L. Bodin, T. Doyle, W. Stewart (1980). Approximate Traveling Salesman Algorithms. Operations Research 28(3), 694–711.",
+              "url": "https://doi.org/10.1287/opre.28.3.694"
+            }
+          ]
         },
         {
           "id": "RB-65184-P03",
           "title": "Rute terbuka: bus tidak kembali ke titik awal",
-          "proposal": "Bus sekolah biasanya berangkat dari pool, menjemput atau mengantar, lalu berakhir di sekolah tujuan tanpa kembali. Rumuskan masalah sebagai lintasan Hamilton terpendek dengan titik awal dan akhir tertentu, sesuaikan CIH untuk lintasan terbuka, lalu bandingkan dengan rute tertutup yang dipotong satu sisinya.",
-          "importance": "Model rute tertutup dapat menghasilkan urutan kunjungan yang tidak optimal untuk rute terbuka. Perubahan asumsi ini kecil tetapi mengubah masalah optimasinya dan lebih sesuai dengan operasi bus sekolah.",
-          "minimum_output": "Formulasi lintasan terbuka, adaptasi CIH, dan perbandingan panjang rute serta urutan kunjungan dengan pendekatan rute tertutup.",
+          "proposal": "Bus sekolah biasanya berangkat dari pool, menjemput atau mengantar, lalu berakhir di sekolah tujuan tanpa kembali. Masalah dirumuskan sebagai lintasan Hamilton terpendek dengan titik awal $s$ dan titik akhir $t$ tertentu. Cheapest Insertion disesuaikan dengan memulai dari lintasan $s$–$t$ dan hanya menyisipkan titik di antara dua titik yang berurutan. Argumen pada Arah 1 berlaku dengan sedikit perubahan dan memberi $L \\le d_{st} + 2(M - b_{st})$. Karena lintasan optimum $\\mathrm{OPT}_{st}$ sendiri merupakan pohon merentang dan $d_{st} \\le \\mathrm{OPT}_{st}$, diperoleh $L \\le 3\\,\\mathrm{OPT}_{st}$. Hubungan dengan rute tertutup hanya berlaku satu arah, yaitu $\\mathrm{OPT}_{\\text{tutup}} \\le \\mathrm{OPT}_{st} + d_{st}$. Lintasan terbuka dengan ujung tetap dapat lebih panjang daripada rute tertutup optimum. Pada 5098 pasangan $(s, t)$ dari 200 susunan acak, rasio $\\mathrm{OPT}_{st}/\\mathrm{OPT}_{\\text{tutup}}$ mencapai 1.04. Karena itu, memotong satu sisi rute tertutup bukan pengganti model lintasan. Kedua pendekatan dibandingkan pada data bus sekolah, termasuk urutan kunjungannya.",
+          "importance": "Model rute tertutup dapat menghasilkan urutan kunjungan yang tidak optimal untuk rute terbuka. Perubahan asumsi ini mengubah masalah optimasinya, memberi jaminan mutu yang berbeda, dan lebih sesuai dengan operasi bus sekolah.",
+          "minimum_output": "Formulasi lintasan dengan ujung tetap, bukti batas $L \\le d_{st} + 2(M - b_{st})$ untuk Cheapest Insertion versi lintasan, contoh susunan dengan $\\mathrm{OPT}_{st} > \\mathrm{OPT}_{\\text{tutup}}$, serta perbandingan panjang rute dan urutan kunjungan dengan pendekatan rute tertutup yang dipotong.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25",
+          "references": [
+            {
+              "title": "D. J. Rosenkrantz, R. E. Stearns, P. M. Lewis (2009, terbit awal 1977). An Analysis of Several Heuristics for the Traveling Salesman Problem. Dalam S. S. Ravi dan S. K. Shukla (ed.), Fundamental Problems in Computing, Springer.",
+              "url": "https://doi.org/10.1007/978-1-4020-9688-4_3"
+            }
+          ]
         },
         {
           "id": "RB-65184-P04",
@@ -1351,7 +1377,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-70673",
