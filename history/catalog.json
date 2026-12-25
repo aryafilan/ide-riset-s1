@@ -4701,39 +4701,45 @@
       "extensions": [
         {
           "id": "RB-28335-P01",
-          "title": "Indeks Ediz pada graf Jacobson $\\mathbb{Z}_{3p}$",
-          "proposal": "Bentuk graf Jacobson $\\mathbb{Z}_{3p}$ untuk beberapa prima kecil, tentukan kelas titik menurut derajat dan eksentrisitas, lalu turunkan indeks Ediz secara umum. Bandingkan pola kelas titiknya dengan $\\mathbb{Z}_{2p}$.",
-          "importance": "Indeks Ediz bergantung pada jumlah derajat tetangga dan eksentrisitas, dua besaran yang sangat dipengaruhi struktur radikal Jacobson. $\\mathbb{Z}_{3p}$ memberi struktur yang cukup berbeda untuk diamati.",
-          "minimum_output": "Klasifikasi titik untuk $\\mathbb{Z}_{3p}$, rumus indeks beserta bukti, dan verifikasi komputasi.",
+          "title": "Dimensi metrik graf Jacobson $\\mathbb{Z}_n$: sedikit pengamat atau hampir semua titik",
+          "proposal": "Indeks Ediz pada penelitian asal memakai eksentrisitas, yaitu jarak terjauh dari suatu titik. Arah ini memakai jarak untuk pertanyaan lain: berapa banyak titik pengamat paling sedikit agar setiap titik dikenali secara tunggal dari daftar jaraknya ke para pengamat. Himpunan pengamat seperti itu disebut himpunan pembeda, dan ukuran terkecilnya disebut dimensi metrik. Pada graf Jacobson $\\mathbb{Z}_n$, titiknya adalah unsur di luar radikal Jacobson, dan $x$ bertetangga dengan $y \\ne x$ bila $1 - xy$ bukan unit. Perhitungan eksak dengan pemrograman bilangan bulat memperlihatkan dua perilaku yang sangat berbeda. Kasus pertama adalah $n$ yang tidak bebas kuadrat. Misalkan $r$ hasil kali faktor prima berbeda dari $n$ dan $m = n/r \\ge 2$. Menurut lemma ledakan pada Arah 3, titik terbagi menjadi $r - 1$ kelas residu modulo $r$, dan setiap kelas berisi $m$ titik kembar. Titik kembar berjarak sama ke semua titik lain, sehingga setiap himpunan pembeda memuat semua titik suatu kelas kecuali paling banyak satu. Fakta ini sudah dikenal dan menjadi bekal (Hernando dkk., Akibat 2.4). Sebaliknya, himpunan yang memuat semua titik kecuali satu dari setiap kelas sudah membeda, asalkan graf Jacobson $\\mathbb{Z}_r$ tidak memiliki pasangan titik kembar. Sifat bebas kembar ini berlaku pada semua 533 nilai $r \\le 1200$ yang bebas kuadrat dengan sedikitnya dua faktor prima. Langkah pertama buktinya adalah teorema sisa Cina: bila $x$ dan $y$ berbeda residu modulo prima $p$ dan residu $x$ tak nol, unsur $z$ dengan $z \\equiv x^{-1} \\pmod p$ dan $z \\equiv 0$ modulo prima lain bertetangga dengan $x$ tetapi tidak dengan $y$. Dugaannya, dimensi metrik sama dengan $(m-1)(r-1)$ untuk setiap $n$ tak bebas kuadrat selain pangkat prima ganjil, yang grafnya tak terhubung. Rumus ini cocok dengan perhitungan eksak untuk 33 nilai $n \\le 100$, dan himpunan pembeda yang diusulkan lolos pemeriksaan untuk 107 nilai $n \\le 300$. Kasus kedua adalah $n = pq$ dengan $p < q$ prima. Setiap unsur ditulis sebagai pasangan residu $(a, b)$ modulo $p$ dan modulo $q$. Tinjau baris yang berisi $q$ titik dengan $a = 1$. Pengamat dengan $a = 1$ bertetangga dengan seluruh baris itu selain dirinya. Pengamat lain bertetangga dengan paling banyak satu titik baris itu dan berjarak sama ke titik sisanya. Akibatnya, setiap pengamat hanya memisahkan paling banyak satu titik baris dari titik lainnya, sehingga dibutuhkan sedikitnya $q - 1$ pengamat. Sifat baris ini lolos pemeriksaan pada 100 pasangan prima terurut dengan $pq \\le 400$. Untuk keluarga penelitian asal, $n = 2p$, batas ini tercapai: unsur ganjil selain $p$ membentuk himpunan pembeda berukuran $p - 1$. Dengan demikian, dimensi metrik graf Jacobson $\\mathbb{Z}_{2p}$ sama dengan $p - 1$, dan himpunan itu telah diperiksa untuk semua prima $3 \\le p < 200$. Untuk $p$ ganjil, perhitungan eksak pada 14 nilai $pq \\le 95$ juga memberi tepat $q - 1$. Akan tetapi, himpunan pembeda optimumnya tidak berpola sederhana, dan susunan dengan tepat satu pengamat pada setiap residu tak nol modulo $q$ umumnya gagal. Konstruksi umum berukuran $q - 1$ menjadi pertanyaan utama yang masih terbuka. Data awal untuk tiga faktor prima, $n = pqr$ dengan $p < q < r$, memberi $q + r - 1$ pada tujuh nilai $n \\le 110$.",
+          "importance": "Dimensi metrik memodelkan penempatan sensor yang paling hemat: setiap lokasi dikenali dari jaraknya ke sensor. Pada graf Jacobson, jawabannya memperlihatkan dikotomi yang tegas. Untuk $n = pq$ cukup sekitar $q$ pengamat, jauh lebih sedikit daripada $pq - 1$ titik. Untuk $n$ tak bebas kuadrat dibutuhkan hampir semua titik, sedikitnya separuhnya, karena radikal Jacobson menciptakan kelas titik kembar. Hasilnya adalah teorema yang menghubungkan faktorisasi $n$ dengan suatu parameter jarak, bukan rumus untuk satu keluarga. Arah ini juga berbeda jenis dari Arah 2 sampai Arah 4: yang dicari adalah himpunan optimum beserta bukti optimalitasnya, bukan nilai suatu indeks. Rumus indeks Ediz untuk $\\mathbb{Z}_{3p}$ tidak lagi diperlakukan sebagai arah tersendiri karena termasuk dalam kasus $n = pq$ pada Arah 4.",
+          "minimum_output": "Bukti bahwa graf Jacobson $\\mathbb{Z}_r$ dengan $r$ bebas kuadrat tidak memiliki titik kembar, bukti rumus $(m-1)(r-1)$ untuk $n$ tak bebas kuadrat, bukti dimensi metrik $p - 1$ untuk $\\mathbb{Z}_{2p}$ beserta himpunan pembedanya, bukti batas bawah $q - 1$ untuk $\\mathbb{Z}_{pq}$, serta tabel dimensi metrik eksak untuk $n \\le 100$ dari pemrograman bilangan bulat. Konstruksi umum untuk $\\mathbb{Z}_{pq}$ dengan $p$ ganjil merupakan sasaran tambahan.",
+          "references": [
+            {
+              "title": "Hernando, C., Mora, M., Pelayo, I. M., Seara, C., dan Wood, D. R. (2010). Extremal graph theory for metric dimension and diameter. The Electronic Journal of Combinatorics, 17(1), #R30 (Akibat 2.4: setiap himpunan pembeda memuat salah satu dari dua titik kembar).",
+              "url": "https://doi.org/10.37236/302"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-28335-P02",
           "title": "Struktur eksplisit graf Jacobson $\\mathbb{Z}_{2p}$",
-          "proposal": "Unsur ganjil $\\mathbb{Z}_{2p}$ saling bertetangga karena $1 - xy$ genap, sehingga membentuk klik berukuran $p$, seperti yang dikonfirmasi secara komputasional. Sisi lainnya berasal dari pasangan dengan $xy \\equiv 1 \\pmod p$. Uraikan graf menjadi klik ini dan sisi-sisi tambahan yang ditentukan oleh invers modulo $p$, tentukan derajat dan eksentrisitas setiap titik, lalu turunkan ulang indeks Ediz.",
+          "proposal": "Unsur ganjil $\\mathbb{Z}_{2p}$ saling bertetangga karena $1 - xy$ genap, sehingga membentuk klik berukuran $p$, seperti yang dikonfirmasi secara komputasional. Sisi lainnya berasal dari pasangan dengan $xy \\equiv 1 \\pmod p$. Penguraian graf menjadi klik ini dan sisi-sisi tambahan yang ditentukan oleh invers modulo $p$ memberi derajat dan eksentrisitas setiap titik. Dari situ indeks Ediz diturunkan ulang sebagai akibat struktur.",
           "importance": "Deskripsi struktur yang eksplisit membuat semua indeks graf ini dapat diturunkan dengan cepat dan diperiksa secara mandiri. Rumus penelitian asal menjadi akibat dari struktur, bukan hasil perhitungan kasus demi kasus.",
           "minimum_output": "Teorema struktur graf Jacobson $\\mathbb{Z}_{2p}$, tabel derajat dan eksentrisitas per kelas titik, dan penurunan ulang indeks Ediz.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-28335-P03",
           "title": "Graf Jacobson ring tak tereduksi sebagai ledakan",
-          "proposal": "Jika $J(R) \\ne 0$, ketetanggaan $x$ dan $y$ pada graf Jacobson hanya bergantung pada kelas $x$ dan $y$ modulo $J(R)$. Akibatnya, graf Jacobson $R$ adalah ledakan (blow-up) graf Jacobson $R/J(R)$: setiap titik $\\bar{x}$ diganti $|J(R)|$ titik kembar. Titik-titik kembar itu membentuk klik bila $1 - \\bar{x}^2$ bukan unit di $R/J(R)$ dan membentuk himpunan bebas bila $1 - \\bar{x}^2$ unit. Komputasi untuk $\\mathbb{Z}_{4p}$ terhadap $\\mathbb{Z}_{2p}$ dengan $p = 3, 5, 7$ sesuai dengan deskripsi ini. Lemma ini sejalan dengan teorema isomorfisma yang sudah dikenal: graf Jacobson ring hingga ditentukan oleh $R/J(R)$ dan $|J(R)|$. Buktikan lemma ledakan, turunkan rumus perubahan indeks Ediz di bawah ledakan, lalu terapkan pada $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$.",
+          "proposal": "Jika $J(R) \\ne 0$, ketetanggaan $x$ dan $y$ pada graf Jacobson hanya bergantung pada kelas $x$ dan $y$ modulo $J(R)$. Akibatnya, graf Jacobson $R$ adalah ledakan (blow-up) graf Jacobson $R/J(R)$: setiap titik $\\bar{x}$ diganti $|J(R)|$ titik kembar. Titik-titik kembar itu membentuk klik bila $1 - \\bar{x}^2$ bukan unit di $R/J(R)$ dan membentuk himpunan bebas bila $1 - \\bar{x}^2$ unit. Komputasi untuk $\\mathbb{Z}_{4p}$ terhadap $\\mathbb{Z}_{2p}$ dengan $p = 3, 5, 7$ sesuai dengan deskripsi ini. Lemma ini sejalan dengan teorema isomorfisma yang sudah dikenal: graf Jacobson ring hingga ditentukan oleh $R/J(R)$ dan $|J(R)|$. Yang dicari adalah bukti lemma ledakan, rumus perubahan indeks Ediz di bawah ledakan, dan penerapannya pada $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$.",
           "importance": "Satu lemma ledakan mengubah hasil untuk ring tereduksi menjadi hasil untuk banyak ring tak tereduksi sekaligus. Teknik ini juga dapat dipakai untuk indeks lain dan graf aljabar lain yang bergantung pada kelas modulo suatu ideal.",
           "minimum_output": "Bukti lemma ledakan, rumus indeks Ediz untuk graf hasil ledakan, dan penerapannya pada $\\mathbb{Z}_{4p}$ dan $\\mathbb{Z}_{2p^2}$ beserta verifikasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23",
+          "updated": "2026-12-25",
           "references": [
             {
               "title": "A. Azimi, A. Erfanian, M. Farrokhi D. G. (2014). Isomorphisms between Jacobson graphs. Rendiconti del Circolo Matematico di Palermo 63(2), 277–286.",
@@ -4744,17 +4750,17 @@
         {
           "id": "RB-28335-P04",
           "title": "Eksentrisitas graf Jacobson untuk $n$ bebas kuadrat",
-          "proposal": "Pemeriksaan komputasional untuk $n$ bebas kuadrat hingga 1155 menunjukkan bahwa graf Jacobson $\\mathbb{Z}_n$ terhubung dengan diameter tiga. Untuk $n$ ganjil, titik berkesentrisitas tiga tepat unsur yang residunya tak nol pada tepat satu faktor prima. Banyaknya $\\sum_{q \\mid n} (q - 1)$. Untuk $n$ genap, pola yang sama berlaku kecuali titik $x = n/2$, yang berkesentrisitas dua. Buktikan karakterisasi ini melalui residu modulo setiap faktor prima. Gabungkan dengan derajat titik, yang juga dapat dihitung per faktor prima, untuk menurunkan indeks Ediz bagi $n = pq$ dan, bila memungkinkan, bagi semua $n$ bebas kuadrat. Hasil penelitian asal untuk $\\mathbb{Z}_{2p}$ menjadi pemeriksaan pertama.",
+          "proposal": "Pemeriksaan komputasional untuk $n$ bebas kuadrat hingga 1155 menunjukkan bahwa graf Jacobson $\\mathbb{Z}_n$ terhubung dengan diameter tiga. Untuk $n$ ganjil, titik berkesentrisitas tiga tepat unsur yang residunya tak nol pada tepat satu faktor prima. Banyaknya $\\sum_{q \\mid n} (q - 1)$. Untuk $n$ genap, pola yang sama berlaku kecuali titik $x = n/2$, yang berkesentrisitas dua. Karakterisasi ini dibuktikan melalui residu modulo setiap faktor prima. Bersama derajat titik, yang juga dapat dihitung per faktor prima, karakterisasi itu memberi indeks Ediz bagi $n = pq$ dan, bila memungkinkan, bagi semua $n$ bebas kuadrat. Hasil penelitian asal untuk $\\mathbb{Z}_{2p}$ menjadi pemeriksaan pertama.",
           "importance": "Diameter tiga membuat indeks berbasis eksentrisitas benar-benar informatif, berbeda dari banyak graf aljabar berdiameter dua. Karakterisasi melalui residu menghubungkan graf dengan teori bilangan dasar.",
           "minimum_output": "Bukti karakterisasi titik berkesentrisitas tiga untuk $n$ bebas kuadrat, rumus indeks Ediz untuk $n = pq$ dengan $p$ dan $q$ prima berbeda, dan verifikasi komputasi yang memuat kembali hasil $\\mathbb{Z}_{2p}$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-28991",
