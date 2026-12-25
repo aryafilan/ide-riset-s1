@@ -4105,27 +4105,39 @@
         },
         {
           "id": "RB-37146-P02",
-          "title": "Batas bawah dari beban dosen dan kapan greedy optimal",
-          "proposal": "Semua ujian yang melibatkan dosen yang sama saling bentrok, sehingga membentuk klik. Akibatnya, banyak ujian terbanyak yang diikuti seorang dosen adalah batas bawah banyak slot. Hitung batas bawah itu dari data, hitung bilangan kromatik secara eksak, dan bandingkan dengan hasil greedy. Identifikasi struktur graf bentrok, misalnya graf hasil gabungan klik-klik dosen, dan periksa kapan urutan pewarnaan tertentu menjamin hasil optimal.",
-          "importance": "Penelitian asal menghasilkan jadwal tanpa bentrok, tetapi tidak diketahui apakah banyak slotnya minimum. Batas bawah dari beban dosen mudah dihitung dan dijelaskan kepada pengelola program studi.",
-          "minimum_output": "Graf bentrok dari data nyata, batas bawah beban dosen, bilangan kromatik eksak, dan perbandingan dengan hasil greedy untuk beberapa urutan titik.",
+          "title": "Batas bawah banyak slot dan susunan dewan yang menjamin greedy optimal",
+          "proposal": "Semua ujian yang melibatkan dosen yang sama saling bentrok, sehingga graf bentrok merupakan gabungan klik-klik dosen. Misalkan $m$ adalah banyak ujian, $L$ banyak dosen, $\\Delta$ banyak ujian terbanyak yang diikuti seorang dosen, $\\omega$ ukuran klik terbesar graf bentrok, dan $\\chi$ banyak slot minimum. Ada tiga batas bawah. Pertama, $\\chi \\ge \\omega \\ge \\Delta$. Kedua, ujian dalam satu slot memiliki dewan yang saling lepas, sehingga satu slot memuat paling banyak $\\lfloor L/4 \\rfloor$ ujian dan $\\chi \\ge \\lceil m / \\lfloor L/4 \\rfloor \\rceil$. Setiap batas dapat lebih baik daripada yang lain. Sebagai contoh, lima ujian dengan sepuluh dosen yang berperan sebagai sisi graf lengkap $K_5$ memberi $\\Delta = 2$ tetapi $\\omega = \\chi = 5$. Lima ujian melingkar dengan sepuluh dosen, dua ujian berurutan berbagi dua dosen, memberi $\\Delta = \\omega = 2$ tetapi $\\chi = 3 = \\lceil 5/2 \\rceil$; hanya batas kapasitas yang menjelaskannya. Pertanyaan kedua adalah kapan $\\chi = \\Delta$. Syarat cukup yang dapat dibuktikan: jika graf kejadian dosen-ujian tidak memuat siklus (susunan dewan berbentuk hutan), maka greedy dengan urutan penelusuran melebar (BFS) dari dosen ke ujian memakai tepat $\\Delta$ slot. Alasannya, ketika suatu ujian diwarnai, ujian bentrok yang sudah berwarna hanya ujian lain dari dosen induknya, paling banyak $\\Delta - 1$. Buktikan ketiga batas dan teorema hutan, lalu telaah susunan dengan sedikit siklus, misalnya satu siklus ganjil seperti contoh lima ujian melingkar.",
+          "importance": "Penelitian asal menghasilkan jadwal tanpa bentrok, tetapi tidak diketahui apakah banyak slotnya minimum. Batas bawah memberi sertifikat optimalitas yang mudah dijelaskan kepada pengelola program studi, dan contoh di atas menunjukkan bahwa beban dosen saja tidak selalu cukup. Teorema hutan memberi aturan urutan yang menjamin optimal pada kelas susunan yang jelas, sehingga pertanyaan kapan greedy optimal menjadi pernyataan yang dapat dibuktikan. Uji awal pada 300 data acak (7 sampai 18 dosen, 8 sampai 22 ujian) memberi $\\omega > \\Delta$ pada 143 data, $\\chi = \\Delta$ hanya pada 117 data, dan $\\chi$ melebihi ketiga batas pada 6 data. Pada 300 susunan berbentuk hutan acak, urutan BFS selalu memakai $\\Delta = \\chi$ slot, sedangkan urutan acak melebihi $\\Delta$ pada 111 susunan (paling banyak dua slot).",
+          "minimum_output": "Bukti ketiga batas bawah beserta contoh ketika masing-masing tajam, bukti teorema hutan, dan tabel $\\Delta$, $\\omega$, batas kapasitas, $\\chi$ eksak, serta hasil greedy untuk beberapa urutan pada data nyata tanpa identitas atau data sintetis.",
+          "references": [
+            {
+              "title": "Welsh, D. J. A., & Powell, M. B. (1967). An upper bound for the chromatic number of a graph and its application to timetabling problems. The Computer Journal, 10(1), 85-86.",
+              "url": "https://doi.org/10.1093/comjnl/10.1.85"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-37146-P03",
-          "title": "Batas harian ujian per dosen",
-          "proposal": "Jadwal tanpa bentrok masih dapat memberatkan dosen yang menguji banyak ujian pada hari yang sama. Tambahkan kendala bahwa setiap dosen menguji paling banyak $k$ ujian per hari, lalu modifikasi algoritma greedy atau rumuskan sebagai pemrograman bilangan bulat. Petakan banyak hari yang diperlukan terhadap $k$.",
-          "importance": "Kendala ini mengubah masalah dari pewarnaan biasa menjadi pewarnaan dengan batasan per kelompok warna. Hasilnya lebih manusiawi bagi dosen dan menunjukkan biaya tambahan dari batasan tersebut.",
-          "minimum_output": "Formulasi dengan batas harian, algoritma yang dimodifikasi, dan tabel banyak hari terhadap $k$.",
+          "title": "Banyak hari ujian dengan batas harian per dosen",
+          "proposal": "Jadwal tanpa bentrok masih dapat memberatkan dosen yang menguji banyak ujian pada hari yang sama. Misalkan setiap hari memuat $p$ slot dan setiap dosen menguji paling banyak $k$ ujian per hari, dengan $k \\le p$. Misalkan pula $D^*$ adalah banyak hari minimum, dan $\\Delta$, $\\chi$, $m$, $L$ seperti pada Arah 2. Batas bawahnya adalah $D^* \\ge \\lceil \\Delta / k \\rceil$ dan $D^* \\ge \\lceil m / (p \\lfloor L/4 \\rfloor) \\rceil$. Mengelompokkan setiap $k$ slot dari pewarnaan optimal menjadi satu hari memberi $D^* \\le \\lceil \\chi / k \\rceil$, dengan kesamaan bila $p = k$, karena $D^*$ hari dengan $k$ slot merupakan pewarnaan dengan $kD^*$ warna. Untuk greedy yang menempatkan setiap ujian pada pasangan hari dan slot paling awal yang layak, banyak hari paling banyak $\\lfloor 4(\\Delta - 1)/k \\rfloor + 1$ untuk urutan apa pun. Buktinya menghitung pasangan (dosen, ujian lain) yang jumlahnya paling banyak $4(\\Delta - 1)$: suatu hari tertutup bagi ujian baru hanya bila seorang dosennya sudah menguji $k$ ujian atau semua $p$ slot memuat ujian dosennya, dan keduanya menghabiskan sedikitnya $k$ pasangan. Untuk $k = 1$ batas ini kembali menjadi $4\\Delta - 3$ pada Arah 5, dan untuk $p = k$ ketiga konfigurasi Arah 5 mencapainya. Pertanyaannya adalah kapan $D^*$ mencapai $\\lceil \\Delta / k \\rceil$ dan seberapa besar penghematan hari dari slot tambahan ($p > k$) dibandingkan dengan $\\lceil \\chi / k \\rceil$.",
+          "importance": "Kendala ini mengubah masalah dari pewarnaan biasa menjadi penjadwalan dua tingkat, hari dan slot, dengan kapasitas per dosen. Lema pengelompokan dan batas greedy memberi jaminan yang berlaku untuk data apa pun, sehingga biaya tambahan dari batas harian dapat dinyatakan dalam $\\Delta$ dan $k$. Uji awal mendukung pernyataan di atas. Pada 400 data acak, 24000 kali menjalankan greedy dengan urutan acak tidak pernah melebihi batas atas. Pada 200 data kecil, $D^*$ eksak (dihitung dengan SAT) tidak pernah di bawah batas bawah dan sama dengannya pada 159 data, sedangkan rata-rata batas atas 10.3 hari jauh di atas rata-rata $D^*$ 3.3 hari. Pada 13360 data kecil dengan $p > k$, $D^* \\le \\lceil \\chi / k \\rceil$ selalu berlaku dan tegas pada 6565 data, sehingga slot tambahan memang menghemat hari.",
+          "minimum_output": "Formulasi dengan $p$ slot per hari dan batas $k$, bukti batas bawah, lema pengelompokan, dan batas greedy, verifikasi kesamaan pada ketiga konfigurasi Arah 5, serta tabel $D^*$ eksak, hasil greedy, dan kedua batas terhadap $k$ dan $p$ pada data sintetis.",
+          "references": [
+            {
+              "title": "Chaplin, C., Gai, S., Gutekunst, S. C., Miyake, T., Serra, T., Snyder, L., Tran, V., & Waddell, L. (2025). Final Exam Scheduling at Bucknell University: A Case Study and Open-Source Tool. arXiv:2509.11031.",
+              "url": "https://arxiv.org/abs/2509.11031"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-37146-P04",
@@ -4152,7 +4164,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-33679",
