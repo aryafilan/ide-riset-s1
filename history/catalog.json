@@ -4217,21 +4217,29 @@
       "extensions": [
         {
           "id": "RB-33679-P01",
-          "title": "Jenis dominasi lain pada graf pembagi nol $\\mathbb{Z}_{4p}$",
-          "proposal": "Gunakan struktur graf yang sudah diketahui untuk menentukan bilangan dominasi total, dominasi terhubung, atau dominasi lokasi pada $\\Gamma(\\mathbb{Z}_{4p})$. Bandingkan dengan bilangan dominasi biasa dan jelaskan kapan nilainya sama atau berbeda.",
-          "importance": "Variasi dominasi mengukur syarat yang lebih ketat, misalnya himpunan pendominasi harus terhubung atau dapat membedakan setiap titik. Hasilnya memberi gambaran struktur yang lebih rinci.",
-          "minimum_output": "Nilai dua jenis dominasi beserta bukti (batas bawah dan konstruksi), dan perbandingan dengan bilangan dominasi biasa.",
+          "title": "Dominasi bebas dan rantai dominasi graf pembagi nol",
+          "proposal": "Dominasi total dan dominasi terhubung ternyata tidak memberi nilai baru. Himpunan $\\{n/q : q \\text{ prima}, q \\mid n\\}$ dari Arah 2 berupa klik, sebab $(n/q)(n/q') = n \\cdot \\frac{n}{qq'}$ habis dibagi $n$ untuk prima $q \\ne q'$. Akibatnya $\\gamma_t = \\gamma_c = \\gamma$ bila $n$ memiliki sedikitnya dua faktor prima berbeda dan $n \\ne 2p$. Pada $n = p^k$ dan $n = 2p$ berlaku $\\gamma = \\gamma_c = 1$ dan $\\gamma_t = 2$. Nilai ini sudah tercatat untuk beberapa keluarga (Alikhani dan Aghaei, 2024) dan berkedudukan sebagai bekal. Pertanyaan yang lebih tajam adalah dominasi bebas, yaitu himpunan pendominasi yang titik-titiknya tidak saling bertetangga. Bilangan dominasi bebas $i(\\Gamma(\\mathbb{Z}_n))$ dapat jauh lebih besar daripada $\\gamma$. Sebagai contoh, $\\Gamma(\\mathbb{Z}_{pq})$ dengan $p < q$ berupa $K_{p-1,q-1}$, sehingga $i = p - 1$ sedangkan $\\gamma = 2$. Alat utamanya adalah kelas $\\gcd$. Kelas $\\gcd(x, n) = d$ berukuran $\\varphi(n/d)$. Kelas itu berupa klik bila $n \\mid d^2$ dan berupa himpunan bebas bila tidak. Himpunan dominasi bebas memuat paling banyak satu titik dari kelas klik. Dari kelas bebas, himpunan itu memuat semua titik atau tidak satu pun, sebab titik yang tertinggal hanya dapat didominasi oleh tetangga titik yang terpilih. Dengan demikian $i(\\Gamma(\\mathbb{Z}_n))$ sama dengan bobot minimum himpunan dominasi bebas pada graf kelas pembagi, dengan bobot 1 untuk kelas klik dan $\\varphi(n/d)$ untuk kelas bebas. Reduksi ini cocok dengan program bilangan bulat untuk semua $n \\le 150$. Untuk $\\mathbb{Z}_{4p}$ dengan $p > 2$ diperoleh $i = 3$, satu lebih besar daripada $\\gamma = 2$. Himpunan optimalnya adalah $\\{p, 3p, 2p\\}$, yaitu seluruh kelas $\\gcd = p$ ditambah titik $2p$. Pola umum yang teramati adalah $i(\\Gamma(\\mathbb{Z}_{p^a q})) = \\min(p^{a-1}(p-1)+1,\\ p^{a-1}(q-1))$ untuk $a \\ge 2$ (239 pasangan $(p, q)$ dengan $a \\le 5$) dan $i(\\Gamma(\\mathbb{Z}_{pqr})) = (p-1)(q+r-1)$ untuk $p < q < r$ (84 tripel). Kasus $a = 2$ dan $n = pqr$ sesuai dengan suku berpangkat terkecil polinomial dominasi bebas dari Gürsoy, Ülker, dan Gürsoy (2022), sehingga kedudukannya juga bekal. Hal yang dikerjakan adalah bukti reduksi kelas, rumus untuk $p^a q$ dengan $a \\ge 3$, dan karakterisasi kapan $i = \\gamma$. Perhitungan untuk 1552 nilai $n \\le 2000$ menunjukkan $i = \\gamma$ tepat ketika $n$ pangkat prima, $n = 2p$, atau $n = 3q$. Langkah pertama adalah membuktikan lemma semua-atau-tidak-sama-sekali untuk kelas bebas.",
+          "importance": "Dominasi bebas memodelkan penempatan pemantau yang tidak boleh saling mengganggu, sehingga syaratnya mengubah struktur masalah, bukan sekadar ukuran. Pada graf pembagi nol, selisih $i - \\gamma$ tidak terbatas: untuk $n = pq$ dengan $p < q$ selisihnya $p - 3$. Reduksi ke graf kelas pembagi berbobot mengubah masalah pada graf besar menjadi masalah berhingga yang hanya bergantung pada pola pangkat $n$. Hasilnya berupa rumus tertutup dan karakterisasi, bukan sekadar tabel nilai.",
+          "minimum_output": "Lemma $\\gamma_t = \\gamma_c = \\gamma$ beserta pengecualiannya, lemma reduksi kelas untuk dominasi bebas beserta bukti, rumus $i(\\Gamma(\\mathbb{Z}_{4p})) = 3$ dan $i(\\Gamma(\\mathbb{Z}_{p^a q}))$ untuk $a \\ge 2$, bukti karakterisasi $i = \\gamma$ sekurang-kurangnya untuk $n$ dengan dua faktor prima berbeda, serta tabel verifikasi komputasional untuk $n \\le 150$.",
           "references": [
             {
-              "title": "Domination and Total Domination Numbers in Zero-divisor Graphs of Commutative Rings (arXiv:2506.02953)",
-              "url": "https://arxiv.org/abs/2506.02953"
+              "title": "S. Alikhani, F. Aghaei (2024). Domination polynomial and total domination polynomial of zero-divisor graphs of commutative rings. arXiv:2404.13539.",
+              "url": "https://arxiv.org/abs/2404.13539"
+            },
+            {
+              "title": "N. Kırcalı Gürsoy, A. Ülker, A. Gürsoy (2022). Independent domination polynomial of zero-divisor graphs of commutative rings. Soft Computing 26, 6989–6997.",
+              "url": "https://doi.org/10.1007/s00500-022-07217-2"
+            },
+            {
+              "title": "B. A. Rather (2024). A note on the independent domination polynomial of zero divisor graph of rings. arXiv:2401.02559.",
+              "url": "https://arxiv.org/abs/2401.02559"
             }
           ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         },
         {
           "id": "RB-33679-P02",
@@ -4272,17 +4280,17 @@
         {
           "id": "RB-33679-P04",
           "title": "Titik kembar dan himpunan dominasi-lokasi",
-          "proposal": "Dua titik disebut kembar bila lingkungan terbukanya sama (kembar terbuka) atau lingkungan tertutupnya sama (kembar tertutup). Pada graf pembagi nol, semua titik dengan $\\gcd(x, n) = d$ adalah kembar. Kelas tersebut berupa kembar tertutup bila $n \\mid d^2$ dan kembar terbuka bila tidak. Sebagai contoh, titik 6 dan 30 pada $\\Gamma(\\mathbb{Z}_{36})$ saling bertetangga sehingga merupakan kembar tertutup. Pada kedua jenis kembar, himpunan dominasi-lokasi harus memuat semua kecuali paling banyak satu titik dari setiap kelas. Akibatnya, $\\gamma_L(\\Gamma(\\mathbb{Z}_n)) \\ge \\sum_{d} (\\varphi(n/d) - 1)$, dengan $d$ menjalani pembagi sejati $n$ yang lebih dari satu. Untuk $\\mathbb{Z}_{4p}$ batas ini bernilai $2p - 3$. Perhitungan program bilangan bulat untuk $p \\le 17$ memberi $\\gamma_L(\\Gamma(\\mathbb{Z}_{4p})) = 2p - 2$, tepat satu di atas batas kembar. Buktikan nilai ini, dengan bagian utama berupa alasan mengapa satu titik tambahan selalu diperlukan, lalu kaji keluarga lain seperti $n = pq$.",
+          "proposal": "Dua titik disebut kembar bila lingkungan terbukanya sama (kembar terbuka) atau lingkungan tertutupnya sama (kembar tertutup). Pada graf pembagi nol, semua titik dengan $\\gcd(x, n) = d$ adalah kembar. Kelas tersebut berupa kembar tertutup bila $n \\mid d^2$ dan kembar terbuka bila tidak. Sebagai contoh, titik 6 dan 30 pada $\\Gamma(\\mathbb{Z}_{36})$ saling bertetangga sehingga merupakan kembar tertutup. Pada kedua jenis kembar, himpunan dominasi-lokasi harus memuat semua kecuali paling banyak satu titik dari setiap kelas. Akibatnya, $\\gamma_L(\\Gamma(\\mathbb{Z}_n)) \\ge \\sum_{d} (\\varphi(n/d) - 1)$, dengan $d$ menjalani pembagi sejati $n$ yang lebih dari satu. Untuk $\\mathbb{Z}_{4p}$ batas ini bernilai $2p - 3$. Perhitungan program bilangan bulat untuk $p \\le 17$ memberi $\\gamma_L(\\Gamma(\\mathbb{Z}_{4p})) = 2p - 2$, tepat satu di atas batas kembar. Pertanyaan utamanya adalah bukti nilai ini, terutama alasan mengapa satu titik tambahan selalu diperlukan. Keluarga lain seperti $n = pq$ menjadi kasus berikutnya.",
           "importance": "Dominasi-lokasi menuntut setiap titik di luar himpunan dikenali dari tetangganya di dalam himpunan, sehingga jauh lebih sulit daripada dominasi biasa. Struktur kembar membuat masalah ini dapat diselesaikan pada graf pembagi nol. Selisih antara batas kembar dan nilai sebenarnya merupakan pertanyaan matematis yang jelas dan berkaitan dengan aplikasi deteksi lokasi.",
           "minimum_output": "Lemma kelas kembar (terbuka dan tertutup) beserta batas bawahnya, bukti $\\gamma_L(\\Gamma(\\mathbb{Z}_{4p})) = 2p - 2$ dengan konstruksi himpunan optimal, dan tabel nilai untuk $n$ kecil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-25"
     },
     {
       "id": "RB-32847",
