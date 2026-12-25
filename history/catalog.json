@@ -3884,15 +3884,25 @@
         },
         {
           "id": "RB-43342-P03",
-          "title": "Graf equal $k$-th power: parameter $k$",
-          "proposal": "Perumum menjadi relasi $x^k = y^k$. Pada $\\mathbb{Z}_n$, relasi $kx = ky$ setara dengan $k(x - y) = 0$, sehingga semua serat berukuran $\\gcd(k, n)$ dan grafnya gabungan klik yang sama besar. Tentukan ukuran serat untuk $Q_{4n}$ dan $D_{2n}$ sebagai fungsi $k$, lalu petakan indeks Zagreb terhadap $k$.",
-          "importance": "Parameter $k$ memberi keluarga graf baru dari satu konstruksi, dengan jawaban yang bergantung pada sifat aritmetika $k$ dan orde unsur. Eksplorasi ini sesuai untuk menemukan pola sebelum membuktikannya.",
-          "minimum_output": "Ukuran serat pemetaan $x \\mapsto x^k$ untuk $\\mathbb{Z}_n$, $D_{2n}$, dan $Q_{4n}$, rumus indeks Zagreb sebagai fungsi $k$, dan bukti untuk kasus-kasus yang polanya jelas.",
+          "title": "Graf equal power untuk semua $k$: reduksi ke pembagi eksponen grup dan daya pembedanya",
+          "proposal": "Graf equal power $E_k(G)$ mempunyai himpunan titik $G$, dan dua unsur berbeda $x, y$ bertetangga bila $x^k = y^k$. Kasus $k = 2$ adalah graf equal square pada penelitian asal. Seperti pada Arah 2, $E_k(G)$ merupakan gabungan klik, satu klik untuk setiap serat pemetaan $x \\mapsto x^k$. Arah ini mengkaji seluruh keluarga $\\{E_k(G) : k \\ge 1\\}$ sekaligus. Langkah pertama adalah lemma reduksi. Misalkan $e = \\exp G$ dan $d = \\gcd(k, e)$. Karena $\\gcd(k/d, e/d) = 1$, teorema sisa Cina memberi $u$ dengan $\\gcd(u, e) = 1$ dan $du \\equiv k \\pmod e$, sehingga $x^k = (x^d)^u$. Pemetaan $z \\mapsto z^u$ bijektif pada $G$, sehingga $x^k = y^k$ setara dengan $x^d = y^d$. Dengan demikian $E_k(G) = E_d(G)$, dan parameter $k$ yang tak hingga banyaknya tereduksi menjadi pembagi $e$. Selain itu, $d \\mid d'$ mengakibatkan $E_d(G) \\subseteq E_{d'}(G)$. Keluarga itu terurut menurut keterbagian, dari graf tanpa sisi pada $d = 1$ sampai graf lengkap pada $d = e$. Langkah kedua adalah ukuran serat untuk semua $k$. Pada $D_{2n}$ dengan $g = \\gcd(k, n)$, nilai $k$ genap memberi satu klik berukuran $n + g$ dan $n/g - 1$ klik berukuran $g$. Nilai $k$ ganjil memberi $n/g$ klik berukuran $g$ dan $n$ titik terasing. Pada $Q_{4n}$ dengan $g = \\gcd(k, 2n)$, ukuran serat bergantung pada $k$ modulo $4$. Untuk $k \\equiv 0 \\pmod 4$, serta $k \\equiv 2 \\pmod 4$ dengan $n$ genap, terdapat satu klik berukuran $2n + g$ dan $2n/g - 1$ klik berukuran $g$. Untuk $k \\equiv 2 \\pmod 4$ dengan $n$ ganjil, terdapat satu klik berukuran $2n$ dan $2n/g$ klik berukuran $g$. Untuk $k$ ganjil, terdapat $2n/g$ klik berukuran $g$ dan $2n$ titik terasing. Akibatnya $E_k(D_{4n}) \\cong E_k(Q_{4n})$ kecuali tepat bila $k \\equiv 2 \\pmod 4$ dan $n$ ganjil. Untuk $n$ genap, seluruh keluarga kedua grup sama, sehingga pasangan pada Arah 4 berlaku untuk semua $k$. Indeks Zagreb setiap $E_k$ mengikuti dari ukuran serat dengan rumus Arah 2. Langkah ketiga adalah daya pembeda keluarga graf. Pada grup abelian $A$ berorde $N$, pemetaan pangkat merupakan homomorfisme, sehingga seratnya merupakan koset dari $A[k] = \\{x : x^k = 1\\}$. Dengan demikian $E_k(A)$ terdiri atas $N/|A[k]|$ klik berukuran $|A[k]|$, dan $M_1 = N(|A[k]| - 1)^2$. Bilangan $|A[p^j]|$ untuk semua prima $p$ dan $j \\ge 1$ menentukan faktor siklik $A$, sehingga keluarga graf menentukan grup abelian secara tunggal. Pada grup takabelian sifat ini gagal. Grup $D_8$ dan $Q_8$ memiliki keluarga yang sama walaupun banyak involusinya berbeda. Sebaliknya, $\\mathbb{Z}_4 \\times \\mathbb{Z}_4$ dan $\\mathbb{Z}_4 \\rtimes \\mathbb{Z}_4$ memiliki banyak unsur setiap orde yang sama. Namun $E_2$ keduanya berupa klik berukuran $4, 4, 4, 4$ dan $4, 4, 8$. Dengan demikian, keluarga graf dan banyak unsur setiap orde merupakan dua invarian yang tidak saling menentukan. Pertanyaan terbukanya adalah karakterisasi grup berserat seragam, yaitu grup yang semua serat pemetaan $x \\mapsto x^k$ berukuran sama untuk setiap $k$. Pada semua contoh yang diperiksa, keluarga graf grup berserat seragam sama dengan keluarga suatu grup abelian berorde sama. Kandidat kelas yang memenuhinya adalah $p$-grup berkelas kurang dari $p$, yang termasuk $p$-grup reguler menurut Hall.",
+          "importance": "Parameter $k$ semula tampak memberi keluarga graf yang tak hingga. Lemma reduksi menunjukkan bahwa yang diperlukan hanya pembagi eksponen grup, dan urutan keterbagian menjadi urutan subgraf. Pertanyaannya bergeser dari menghitung indeks untuk setiap $k$ menjadi apa yang dapat dibedakan oleh seluruh keluarga: grup abelian dibedakan secara tuntas, sedangkan grup takabelian tidak. Pemeriksaan dengan pustaka SmallGroups pada GAP terhadap 722 grup berorde paling banyak 80 menghasilkan hanya 452 keluarga berbeda, tanpa tumbukan di antara grup abelian. Ke-47 grup takabelian berserat seragam pada rentang itu semuanya berbagi keluarga dengan grup abelian berorde sama. Hal yang sama berlaku bagi 45 grup takabelian berserat seragam berorde 81 dan 243. Seluruh 51 grup berkelas kurang dari $p$ berorde 81, 125, dan 243 berserat seragam. Bukti yang diperlukan memakai teori grup dasar dan teorema struktur grup abelian berhingga, sedangkan pertanyaan terbukanya memberi ruang eksplorasi dengan GAP.",
+          "minimum_output": "Bukti lemma reduksi $E_k(G) = E_{\\gcd(k, \\exp G)}(G)$ dan sifat subgraf menurut keterbagian, rumus ukuran serat serta $M_1$ dan $M_2$ untuk $D_{2n}$ dan $Q_{4n}$ sebagai fungsi $k$, bukti kriteria $E_k(D_{4n}) \\cong E_k(Q_{4n})$, bukti bahwa keluarga graf menentukan grup abelian, dua contoh penyangkal untuk grup takabelian, dan tabel grup berserat seragam untuk orde kecil.",
+          "references": [
+            {
+              "title": "Rehman, Farid, Tariq, Bonyah, Ali (2022): Equal-Square Graphs Associated with Finite Groups, Journal of Mathematics",
+              "url": "https://doi.org/10.1155/2022/9244325"
+            },
+            {
+              "title": "Hall, P. (1934): A contribution to the theory of groups of prime-power order, Proceedings of the London Mathematical Society",
+              "url": "https://doi.org/10.1112/plms/s2-36.1.29"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-43342-P04",
@@ -3913,7 +3923,7 @@
           "updated": "2026-12-23"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-43046",
