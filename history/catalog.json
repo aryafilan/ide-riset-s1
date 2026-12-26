@@ -561,53 +561,65 @@
         {
           "id": "RB-75675-P01",
           "title": "Bagaimana bentuk graf dan parameter Ant System saling memengaruhi?",
-          "proposal": "Rancang eksperimen terkontrol untuk melihat interaksi alpha dan beta pada graf dengan kepadatan atau sebaran bobot yang berbeda. Laporkan besar pengaruh dan kestabilan hasilnya, bukan hanya signifikan atau tidak.",
+          "proposal": "Eksperimen terkontrol disusun untuk melihat interaksi $\\alpha$ dan $\\beta$ pada graf dengan kepadatan atau sebaran bobot yang berbeda. Yang dilaporkan adalah besar pengaruh dan kestabilan hasil, bukan hanya signifikan atau tidak.",
           "importance": "Penelitian asal tidak menemukan pengaruh signifikan. Mungkin pengaruh parameter baru terlihat pada graf dengan karakter tertentu, sehingga interaksinya dengan bentuk graf perlu diuji.",
           "minimum_output": "Rancangan eksperimen terkontrol, tabel besar pengaruh untuk setiap kombinasi parameter dan jenis graf, serta interpretasinya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-75675-P02",
           "title": "Tidak signifikan karena terlalu mudah: efek langit-langit",
-          "proposal": "Graf yang kecil memungkinkan hampir semua kombinasi parameter menemukan rute optimum, sehingga perbedaan tidak terlihat. Hitung optimum setiap graf, lalu ukur proporsi percobaan yang mencapai optimum untuk setiap kombinasi parameter. Perbesar graf secara bertahap dan tentukan ukuran saat parameter mulai berpengaruh signifikan.",
+          "proposal": "Graf yang kecil memungkinkan hampir semua kombinasi parameter menemukan rute optimum, sehingga perbedaan tidak terlihat. Optimum setiap graf dihitung lebih dahulu. Selanjutnya diukur proporsi percobaan yang mencapai optimum untuk setiap kombinasi parameter. Ukuran graf kemudian diperbesar secara bertahap untuk menentukan ukuran saat parameter mulai berpengaruh signifikan.",
           "importance": "Kesimpulan bahwa ACO tahan terhadap perubahan parameter dapat keliru jika masalahnya terlalu mudah. Arah ini menguji penafsiran itu secara langsung dan menghasilkan temuan yang lebih kuat: batas ukuran masalah tempat parameter mulai penting.",
           "minimum_output": "Optimum setiap graf, tabel proporsi pencapaian optimum per kombinasi parameter, dan grafik signifikansi pengaruh parameter terhadap ukuran graf.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-75675-P03",
-          "title": "Rasio $\\beta/\\alpha$ sebagai parameter yang sebenarnya",
-          "proposal": "Peluang memilih sisi sebanding dengan $\\tau^{\\alpha}\\eta^{\\beta} = \\left(\\tau\\,\\eta^{\\beta/\\alpha}\\right)^{\\alpha}$. Bentuk ini menunjukkan bahwa $\\alpha$ berperan sebagai penajam pilihan, sedangkan $\\beta/\\alpha$ menentukan bobot relatif visibilitas terhadap feromon. Ulangi eksperimen dengan parameterisasi $(\\alpha, \\beta/\\alpha)$ dan uji dengan ANOVA dua arah yang memuat interaksi.",
-          "importance": "Memvariasikan $\\alpha$ dan $\\beta$ secara terpisah dapat menyembunyikan pengaruh yang sebenarnya, karena dua kombinasi dengan rasio sama memberi perilaku yang mirip. Parameterisasi ulang ini adalah kontribusi matematis kecil yang mengubah rancangan eksperimen dan cara membaca hasilnya.",
-          "minimum_output": "Penurunan parameterisasi ulang, eksperimen faktorial dalam $(\\alpha, \\beta/\\alpha)$, dan tabel ANOVA dua arah dengan interaksi beserta tafsirannya.",
+          "title": "Lintasan yang dipilih Ant System pada graf lintasan paralel: jebakan visibilitas dan ambang $\\alpha = 1$",
+          "proposal": "Penelitian asal menyimpulkan bahwa $\\alpha$ dan $\\beta$ tidak berpengaruh signifikan. Arah ini menentukan secara matematis kapan parameter itu memang tidak berpengaruh dan kapan parameter itu mengubah lintasan akhir. Objeknya adalah graf lintasan paralel: titik awal $s$ dan tujuan $t$ dihubungkan oleh $k$ lintasan yang tidak berbagi titik dalam. Lintasan ke-$i$ memiliki sisi pertama sepanjang $d_i$ dan panjang total $L_i$. Pada setiap iterasi, $m$ semut memilih lintasan $i$ dengan peluang $p_i \\propto \\tau_i^{\\alpha}\\eta_i^{\\beta}$, dengan visibilitas lokal $\\eta_i = 1/d_i$. Feromon menjadi $(1-\\rho)\\tau_i$ ditambah $1/L_i$ untuk setiap semut yang melewati lintasan itu. Model rata-rata mengganti banyak semut acak dengan nilai harapannya, yaitu $\\tau_i \\leftarrow (1-\\rho)\\tau_i + m p_i/L_i$. Kunci analisisnya adalah lemma rasio. Untuk setiap pasangan $i, j$, rasio baru dari $r = \\tau_i/\\tau_j$ selalu terletak di antara $r$ dan $D(r) = r^{\\alpha}(\\eta_i/\\eta_j)^{\\beta}(L_j/L_i)$. Dengan demikian, setiap rasio bergerak monoton dan tidak bergantung pada lintasan lain. Dari lemma ini diperoleh trikotomi dengan daya tarik $g_i = \\eta_i^{\\beta}/L_i$. Untuk $0 < \\alpha < 1$, terdapat satu kesetimbangan yang menarik semua keadaan awal, yaitu $p_i \\propto (\\eta_i^{\\beta}L_i^{-\\alpha})^{1/(1-\\alpha)}$. Bila visibilitas sama dengan $1/L_i$, rumus ini menjadi $p_i \\propto L_i^{-(\\alpha+\\beta)/(1-\\alpha)}$. Untuk $\\alpha = 1$, semua semut akhirnya memilih lintasan dengan $g_i$ terbesar dari keadaan awal positif mana pun, asalkan nilai terbesar itu tunggal. Untuk $\\alpha > 1$, pemenangnya adalah lintasan dengan $\\tau_i(0)^{\\alpha-1}g_i$ terbesar. Dari feromon awal yang seragam, pemenangnya sama dengan kasus $\\alpha = 1$. Nilai $\\rho$ dan $m$ tidak memengaruhi kesetimbangan maupun pemenang, hanya kecepatannya. Akibatnya, lintasan terpendek tidak selalu menang. Misalkan lintasan $i$ lebih pendek, $L_i < L_j$, tetapi sisi pertamanya lebih panjang, $d_i > d_j$. Lintasan $j$ menjadi jebakan tepat ketika $\\beta > \\beta^{*} = \\ln(L_j/L_i)/\\ln(d_i/d_j)$. Sebagai contoh, $L = (4, 5)$ dan $d = (2, 1)$ memberi $\\beta^{*} \\approx 0.322$. Pada simulasi stokastik dengan $\\alpha = 1$, $\\rho = 0.3$, dan $m = 20$, proporsi run yang berakhir pada lintasan terpendek adalah 1.0 untuk $\\beta = 0$, 0.99 untuk $\\beta = 0.2$, 0.18 untuk $\\beta = 0.35$, dan 0 untuk $\\beta \\ge 0.45$ (300 run per nilai). Model rata-rata tidak menjelaskan semua perilaku stokastik. Untuk $\\alpha > 1$ dengan visibilitas $1/L_i$, model rata-rata selalu memilih lintasan terpendek. Akan tetapi, simulasi dengan $L = (4, 5)$, $m = 10$, dan $\\beta = 0$ memberi peluang berhasil 0.84 pada $\\alpha = 1.5$ dan sekitar 0.7 pada $\\alpha = 3$ sampai 4. Nilai $\\beta = 2$ menaikkan peluang itu menjadi 0.93 sampai 1.0. Untuk $\\alpha < 1$, proses stokastik tetap dapat terkunci pada satu lintasan. Setelah suatu lintasan tidak dipilih, feromonnya meluruh secara geometris sehingga jumlah peluang pemilihannya berhingga. Menurut lemma Borel-Cantelli, peluang lintasan itu tidak pernah dipilih lagi positif. Pada simulasi, $\\alpha = 0.8$ dan $m = 10$ terkunci pada 100 dari 100 run (median 1156 iterasi), $\\alpha \\le 0.5$ tidak terkunci dalam 5000 iterasi, dan $m = 50$ menunda penguncian. Langkah pertamanya adalah membuktikan lemma rasio untuk dua lintasan.",
+          "importance": "Pernyataan bahwa ACO tahan terhadap perubahan parameter menjadi dapat diuji. Parameter tidak mengubah pemenang selama lintasan dengan $g_i$ terbesar adalah lintasan terpendek, dan mengubahnya tepat ketika $\\beta$ melewati $\\beta^{*}$. Versi sebelumnya hanya menulis ulang peluang dalam $(\\alpha, \\beta/\\alpha)$ tanpa menghasilkan sifat yang dapat dibuktikan; arah ini menggantinya dengan teorema tentang lintasan yang dipilih. Ambang $\\alpha = 1$ sejalan dengan hasil yang sudah dikenal pada proses bola dan wadah dengan umpan balik $x^{\\alpha}$, yaitu monopoli untuk $\\alpha > 1$. Hasil itu dipakai sebagai bekal, sedangkan peran penguapan dan visibilitas lokal merupakan bagian yang dikaji. Graf lintasan paralel cukup sederhana untuk dibuktikan, tetapi sudah memuat jebakan visibilitas yang dapat muncul pada graf jalan nyata.",
+          "minimum_output": "Bukti lemma rasio dan trikotomi $\\alpha < 1$, $\\alpha = 1$, $\\alpha > 1$ pada model rata-rata untuk $k$ lintasan, rumus ambang $\\beta^{*}$ beserta contoh jebakan, bukti lemma penguncian dengan Borel-Cantelli, serta simulasi stokastik yang membandingkan proporsi lintasan terpendek dengan prediksi model untuk beberapa nilai $\\alpha$, $\\beta$, dan $m$. Perluasan ke graf dengan lebih dari satu titik percabangan, misalnya ketiga graf penelitian asal, merupakan pertanyaan terbuka yang diuji secara komputasi.",
+          "references": [
+            {
+              "title": "Oliveira, R. I. (2005). The onset of dominance in balls-in-bins processes with feedback. arXiv:math/0510415.",
+              "url": "https://arxiv.org/abs/math/0510415"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-75675-P04",
           "title": "Stagnasi feromon dan batasnya",
-          "proposal": "Pada pembaruan feromon dengan penguapan $\\rho$, nilai feromon pada sisi yang terus diperkuat mendekati batas $\\tau_{\\max} = 1/(\\rho L^{*})$, dengan $L^{*}$ panjang rute terbaik. Buktikan kekonvergenan ini, lalu lacak stagnasi selama pencarian dengan faktor percabangan-$\\lambda$, yaitu rata-rata banyak sisi per titik yang feromonnya masih besar. Bandingkan laju stagnasi pada ketiga graf.",
+          "proposal": "Pada Ant System, setiap dari $m$ semut menambahkan $Q/L$ pada sisi rute yang dilaluinya, lalu feromon menguap dengan laju $\\rho$. Bila semua semut terus memakai rute terbaik sepanjang $L^{*}$, feromon pada sisi rute itu mendekati batas $mQ/(\\rho L^{*})$, sedangkan feromon sisi lain meluruh seperti $(1-\\rho)^{k}$. Batas $1/(\\rho L^{*})$ hanya berlaku bila satu semut saja yang menambahkan feromon dengan $Q = 1$, seperti pada MAX-MIN Ant System. Akibatnya, rasio peluang memilih sisi lain terhadap sisi rute terbaik turun seperti $(1-\\rho)^{\\alpha k}$, sehingga laju stagnasi ditentukan oleh hasil kali $\\alpha$ dan $-\\ln(1-\\rho)$. Kekonvergenan ini dibuktikan lebih dahulu. Stagnasi selama pencarian kemudian dilacak dengan faktor percabangan-$\\lambda$, yaitu rata-rata banyak sisi per titik yang feromonnya masih besar, lalu laju stagnasi dibandingkan pada ketiga graf.",
           "importance": "Stagnasi menjelaskan mengapa hasil akhir tampak tidak bergantung pada parameter: setelah feromon terkonsentrasi, semua semut membangun rute yang sama. Bukti batas feromon dan ukuran stagnasi memberi penjelasan matematis atas temuan penelitian asal.",
-          "minimum_output": "Bukti kekonvergenan feromon ke $\\tau_{\\max}$, grafik faktor percabangan-$\\lambda$ terhadap iterasi untuk beberapa kombinasi parameter, dan kaitannya dengan panjang rute akhir.",
+          "minimum_output": "Bukti kekonvergenan feromon ke $mQ/(\\rho L^{*})$ dan laju peluruhan $(1-\\rho)^{\\alpha k}$, grafik faktor percabangan-$\\lambda$ terhadap iterasi untuk beberapa kombinasi parameter, dan kaitannya dengan panjang rute akhir.",
+          "references": [
+            {
+              "title": "Stützle, T., & Hoos, H. H. (2000). MAX-MIN Ant System. Future Generation Computer Systems, 16(8), 889-914.",
+              "url": "https://doi.org/10.1016/S0167-739X(00)00043-1"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-76304",
