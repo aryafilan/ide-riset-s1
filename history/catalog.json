@@ -1045,53 +1045,63 @@
         {
           "id": "RB-74995-P01",
           "title": "Operator lingkungan mana yang paling cocok untuk Tabu Search setelah CIH?",
-          "proposal": "Bandingkan dua operator lingkungan, misalnya 2-opt dan swap, dari solusi awal CIH yang sama dan dengan jumlah evaluasi yang sama. Ukur selisih dari solusi optimal pada kasus kecil, serta kualitas dan waktu pada kasus yang lebih besar.",
+          "proposal": "Dua operator lingkungan, misalnya 2-opt dan swap, dibandingkan dari solusi awal CIH yang sama dan dengan jumlah evaluasi yang sama. Ukuran yang dipakai adalah selisih dari solusi optimal pada kasus kecil, serta kualitas dan waktu pada kasus yang lebih besar.",
           "importance": "Kinerja Tabu Search sangat bergantung pada cara menyusun tetangga solusi. Perbandingan operator memberi pedoman yang lebih jelas daripada sekadar menyatakan Tabu Search memperbaiki rute.",
           "minimum_output": "Perbandingan dua operator lingkungan dari solusi awal yang sama, dilaporkan dalam selisih dari optimum, panjang rute, dan waktu komputasi.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-74995-P02",
-          "title": "Jaminan faktor dua cheapest insertion dan pengujiannya",
-          "proposal": "Untuk TSP metrik, cheapest insertion terbukti menghasilkan rute paling panjang dua kali optimum. Uraikan bukti jaminan tersebut, lalu ukur rasio rute CIH terhadap optimum atau batas bawahnya pada data retribusi parkir dan pada instans acak metrik. Periksa apakah besar perbaikan Tabu Search berkaitan dengan seberapa jauh CIH dari optimum.",
-          "importance": "Arah ini menambahkan isi teoretis yang kuat pada penelitian yang semula empiris. Jaminan faktor dua juga menjelaskan mengapa CIH layak dijadikan solusi awal, dan pengukuran rasio menunjukkan seberapa jauh jaminan terburuk itu dari perilaku nyata.",
-          "minimum_output": "Uraian bukti jaminan faktor dua, tabel rasio CIH dan CIH dengan Tabu Search terhadap optimum atau batas bawah, serta grafik hubungan rasio awal dan besar perbaikan.",
+          "title": "Jaminan cheapest insertion pada jarak jalan yang tidak simetris",
+          "proposal": "Jaminan faktor dua dari Rosenkrantz, Stearns, dan Lewis berlaku untuk jarak yang simetris dan memenuhi ketaksamaan segitiga. Jarak tempuh dari Google Maps umumnya tidak simetris karena ada jalan satu arah. Jarak itu tetap memenuhi ketaksamaan segitiga berarah $d(u,w) \\le d(u,v) + d(v,w)$, karena merupakan panjang lintasan terpendek. Arah ini menurunkan jaminan CIH untuk keadaan tersebut. Misalkan $c(u,v) = d(u,v) + d(v,u)$ adalah jarak pulang-pergi, yang selalu simetris. Lemma pertama adalah lemma biaya sisip: bila titik $k$ disisipkan tepat sesudah atau tepat sebelum titik $j$ pada rute, tambahan jaraknya paling besar $c(j,k)$. Lemma kedua adalah lemma pohon. Misalkan $T_1 \\subset T_2 \\subset \\cdots \\subset T_{n-1}$ adalah himpunan titik rute pada setiap tahap, dimulai dari satu titik, dan $e_i$ adalah jarak pulang-pergi terkecil antara $T_i$ dan titik di luarnya. Maka $\\sum_i e_i \\le \\mathrm{MST}_c$, yaitu bobot pohon merentang minimum terhadap $c$, apa pun urutan penyisipannya. Buktinya memakai ambang: untuk setiap $x$, setiap $T_i$ dengan $e_i > x$ merupakan gabungan komponen graf yang hanya memuat sisi berbobot paling besar $x$. Akibatnya, banyak tahap dengan $e_i > x$ tidak melebihi banyak sisi pohon minimum yang lebih berat dari $x$. Kedua lemma memberi $\\mathrm{CIH} \\le \\mathrm{MST}_c$. Rute optimum $H^*$ tanpa satu sisinya merupakan pohon merentang, sehingga $\\mathrm{MST}_c \\le d(H^*) + d(\\overleftarrow{H^*})$, dengan $\\overleftarrow{H^*}$ rute optimum yang ditempuh terbalik. Dengan rasio ketaksimetrisan $\\alpha = \\max_{u \\ne v} d(u,v)/d(v,u)$, diperoleh teorema $\\mathrm{CIH} \\le (1+\\alpha)\\,\\mathrm{OPT}$. Untuk $\\alpha = 1$ teorema ini kembali menjadi jaminan faktor dua. Bila CIH dimulai dari subtur awal, misalnya segitiga, batasnya menjadi biaya subtur awal ditambah $\\mathrm{MST}_c$. Bagian kedua adalah ketajaman batas. Tinjau jalan lingkar satu arah: $n$ titik pada lingkaran, perjalanan searah jarum jam berbiaya sepanjang busur, dan perjalanan berlawanan arah berbiaya $a \\ge 1$ kali panjang busur. Pada keluarga ini $\\alpha = a$, dan rute optimum adalah keliling searah jarum jam. CIH cenderung membangun rute yang sebagian besar berlawanan arah, karena setiap penyisipan titik tetangga berbiaya $(1+a)$ kali panjang busurnya. Yang perlu dibuktikan adalah bahwa rasio CIH terhadap optimum mendekati $1 + a$ bila $n$ membesar, dengan panjang busur yang dibuat sedikit berbeda agar tidak ada nilai kembar. Bagian ketiga memakai data penelitian asal: besaran yang dihitung adalah $\\alpha$ dari matriks Google Maps, $\\mathrm{MST}_c$, serta rasio rute CIH dan CIH dengan Tabu Search terhadap optimum.",
+          "importance": "Jaminan faktor dua yang dikenal mengandaikan jarak simetris, padahal data penelitian asal berasal dari jaringan jalan kota. Arah ini mengubah pertanyaan dari menguraikan teorema baku menjadi menurunkan teorema untuk model jarak yang sesuai dengan data. Kedua lemma dan batas $(1+\\alpha)$ dapat dibuktikan dengan alat yang dikenal di S1, yaitu ketaksamaan segitiga dan pohon merentang minimum. Jaminan faktor dua memang gagal pada jarak tidak simetris. Pada jalan lingkar satu arah dengan $n = 80$ dan panjang busur $1 + 0.01i$, CIH dari semua 80 titik awal dengan pemecahan nilai kembar secara acak memberi rasio 2.952 untuk $a = 2$ dan 3.936 untuk $a = 3$, mendekati $1 + a$. Pencarian acak menemukan pula contoh penyangkal dengan 7 titik, $\\alpha \\le 4$, rasio 2.28, dan selisih biaya sisip terbaik dan kedua paling sedikit 0.02 pada setiap tahap. Pemeriksaan pada 2055 matriks acak bergaya jaringan jalan (4 sampai 9 titik, optimum dengan pemrograman dinamis Held-Karp, semua titik awal) dan 1500 matriks lain dengan urutan penyisipan acak serta subtur awal segitiga tidak menemukan pelanggaran terhadap $\\mathrm{CIH} \\le \\mathrm{MST}_c$, lemma pohon, maupun batas $(1+\\alpha)$. Pada data acak itu rasio terbesar hanya 1.53, sehingga perbandingan batas terburuk dengan perilaku pada data nyata tetap menjadi bagian yang menarik. Behrendt dkk. (2021) mengkaji perluasan algoritma pohon ganda dan Christofides ke jarak tidak simetris dengan parameter ketaksimetrisan, tetapi tidak membahas metode penyisipan.",
+          "minimum_output": "Bukti lemma biaya sisip, lemma pohon, dan teorema $\\mathrm{CIH} \\le (1+\\alpha)\\,\\mathrm{OPT}$; perhitungan rasio CIH pada keluarga jalan lingkar satu arah, dengan bukti bahwa rasio mendekati $1 + a$ atau setidaknya melampaui 2 untuk suatu $a$; serta tabel $\\alpha$, $\\mathrm{MST}_c$, dan rasio CIH serta CIH dengan Tabu Search terhadap optimum pada data penelitian asal.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26",
+          "references": [
+            {
+              "title": "Rosenkrantz, D. J., Stearns, R. E., dan Lewis, P. M. (1977). An Analysis of Several Heuristics for the Traveling Salesman Problem. SIAM Journal on Computing, 6(3), 563-581.",
+              "url": "https://doi.org/10.1137/0206041"
+            },
+            {
+              "title": "Behrendt, L., Casel, K., Friedrich, T., Lagodzinski, J. A. G., Löser, A., dan Wilhelm, M. (2021). From Symmetry to Asymmetry: Generalizing TSP Approximations by Parametrization. Fundamentals of Computation Theory, Lecture Notes in Computer Science, 53-66.",
+              "url": "https://doi.org/10.1007/978-3-030-86593-1_4"
+            }
+          ]
         },
         {
           "id": "RB-74995-P03",
           "title": "Beberapa petugas: membagi titik dengan beban seimbang",
-          "proposal": "Pengambilan retribusi biasanya dilakukan lebih dari satu petugas. Rumuskan sebagai masalah $m$-TSP dengan tujuan meminimalkan rute terpanjang di antara $m$ petugas. Bangun solusi awal dengan CIH per kelompok titik, perbaiki dengan Tabu Search yang juga dapat memindahkan titik antarpetugas, lalu bandingkan total jarak dan rute terpanjang untuk beberapa nilai $m$.",
+          "proposal": "Pengambilan retribusi biasanya dilakukan lebih dari satu petugas. Masalah ini dirumuskan sebagai $m$-TSP dengan tujuan meminimalkan rute terpanjang di antara $m$ petugas. Solusi awal dibangun dengan CIH per kelompok titik, lalu diperbaiki dengan Tabu Search yang juga dapat memindahkan titik antarpetugas. Total jarak dan rute terpanjang dibandingkan untuk beberapa nilai $m$.",
           "importance": "Tujuan meminimalkan rute terpanjang menghasilkan pembagian kerja yang adil dan waktu selesai yang lebih singkat. Struktur masalahnya berubah dari satu rute menjadi pembagian dan perutean, sehingga lebih realistis bagi Dinas Perhubungan.",
           "minimum_output": "Formulasi min-max $m$-TSP, adaptasi CIH dan Tabu Search, serta tabel total jarak dan rute terpanjang untuk beberapa nilai $m$.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-74995-P04",
           "title": "Batas bawah 1-tree untuk menilai mutu tanpa optimum",
-          "proposal": "Jika optimum sulit dihitung, kualitas rute dapat dinilai dari batas bawah. Hitung batas bawah 1-tree, yaitu pohon merentang minimum pada semua titik kecuali satu ditambah dua sisi terpendek ke titik tersebut. Perkuat batas itu dengan penalti Lagrange ala Held-Karp, lalu nyatakan hasil CIH dan CIH dengan Tabu Search sebagai selisih terhadap batas bawah.",
+          "proposal": "Jika optimum sulit dihitung, kualitas rute dapat dinilai dari batas bawah. Batas bawah 1-tree adalah pohon merentang minimum pada semua titik kecuali satu, ditambah dua sisi terpendek ke titik tersebut. Batas itu diperkuat dengan penalti Lagrange ala Held-Karp, lalu hasil CIH dan CIH dengan Tabu Search dinyatakan sebagai selisih terhadap batas bawah. Untuk matriks jarak yang tidak simetris, 1-tree dihitung pada $\\min\\{d(u,v), d(v,u)\\}$, karena setiap sisi rute berarah paling murah sebesar nilai itu.",
           "importance": "Uji Wilcoxon hanya menunjukkan bahwa Tabu Search memperbaiki CIH, bukan seberapa dekat hasilnya dengan yang terbaik. Batas bawah 1-tree adalah alat matematis yang klasik dan terjangkau untuk menjawab pertanyaan tersebut.",
           "minimum_output": "Penjelasan dan bukti bahwa 1-tree adalah batas bawah, nilai batas bawah sebelum dan sesudah penalti Lagrange, dan selisih kedua rute terhadap batas tersebut.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-76006",
