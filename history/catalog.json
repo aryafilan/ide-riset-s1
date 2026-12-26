@@ -727,53 +727,63 @@
         {
           "id": "RB-76803-P01",
           "title": "Apakah nilai $\\rho$ terbaik tetap sama jika ukuran masalah bertambah?",
-          "proposal": "Ulangi perbandingan nilai $\\rho$ pada beberapa graf sintetis dengan banyak lokasi yang berbeda (misalnya 10, 30, dan 60 titik), dengan jumlah semut dan iterasi yang sama. Catat panjang rute dan sebaran hasil dari banyak percobaan, bukan hanya rute terbaik.",
-          "importance": "Pada sepuluh lokasi, perbedaan antarnilai $\\rho$ tidak signifikan. Mungkin perbedaan baru muncul saat masalahnya lebih besar, dan itu penting untuk memilih parameter di kasus nyata.",
-          "minimum_output": "Tabel dan grafik panjang rute untuk setiap nilai $\\rho$ dan ukuran graf, uji statistik yang sesuai, serta kesimpulan kapan pilihan $\\rho$ mulai berpengaruh.",
+          "proposal": "Perbandingan nilai $\\rho$ diulang pada beberapa graf sintetis dengan banyak lokasi yang berbeda, misalnya 10, 30, dan 60 titik, dengan jumlah semut dan iterasi yang sama. Yang dicatat adalah panjang rute dan sebaran hasil dari banyak percobaan, bukan hanya rute terbaik. Agar hasil antarukuran dapat dibandingkan, panjang rute dinyatakan pula sebagai skor baku $z = (L - \\mu)/\\sigma$ terhadap rataan dan simpangan baku panjang rute acak. Rumus eksak $\\mu$ dan $\\sigma$ diturunkan pada Arah 2, sehingga skor ini tersedia tanpa enumerasi.",
+          "importance": "Pada sepuluh lokasi, perbedaan antarnilai $\\rho$ tidak signifikan. Perbedaan mungkin baru muncul saat masalahnya lebih besar, dan hal itu penting untuk memilih parameter di kasus nyata. Selisih dalam kilometer tidak dapat dibandingkan antarukuran graf, sedangkan skor baku dapat.",
+          "minimum_output": "Tabel dan grafik panjang rute serta skor $z$ untuk setiap nilai $\\rho$ dan ukuran graf, uji statistik yang sesuai, serta kesimpulan kapan pilihan $\\rho$ mulai berpengaruh.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-76803-P02",
-          "title": "Seluruh ruang solusi sepuluh lokasi dapat dihitung",
-          "proposal": "Dengan sepuluh lokasi pada jarak simetris, terdapat $9!/2 = 181.440$ rute berbeda, sehingga semuanya dapat dienumerasi. Hitung sebaran panjang seluruh rute, tentukan optimum, lalu letakkan rute $177{,}70$ km, $180$ km, dan $183$ km pada sebaran tersebut sebagai persentil.",
-          "importance": "Dengan sebaran lengkap, perbedaan antara $\\rho = 0{,}3$, $0{,}5$, dan $0{,}7$ dapat dibaca secara mutlak, misalnya semuanya termasuk $0{,}1\\%$ rute terbaik. Analisis lanskap seperti ini jarang dilakukan karena biasanya tidak mungkin, padahal pada ukuran ini justru terjangkau.",
-          "minimum_output": "Histogram panjang seluruh rute, nilai optimum, dan persentil rute yang diperoleh untuk setiap nilai $\\rho$.",
+          "title": "Lanskap seluruh rute sepuluh lokasi: momen eksak dan optimum lokal",
+          "proposal": "Dengan sepuluh lokasi pada jarak simetris, terdapat $9!/2 = 181440$ rute berbeda, sehingga semuanya dapat dienumerasi. Arah ini memadukan enumerasi itu dengan dua hasil matematis yang berlaku untuk setiap $n$. Hasil pertama adalah rumus momen. Misalkan rute dipilih secara seragam dari semua $(n-1)!/2$ rute. Lemma peluang sisi menyatakan bahwa satu sisi termuat dalam rute dengan peluang $2/(n-1)$, dua sisi yang berbagi satu titik dengan peluang $2/((n-1)(n-2))$, dan dua sisi yang saling lepas dengan peluang $4/((n-1)(n-2))$. Buktinya berupa pencacahan rute yang memuat sisi tertentu. Misalkan $W$ adalah jumlah semua bobot sisi, $Q$ jumlah kuadrat bobot sisi, dan $R = \\sum_v r_v^2$, dengan $r_v$ jumlah bobot sisi yang bersisian dengan titik $v$. Lemma itu memberi teorema $\\mu = 2W/(n-1)$ dan $$\\sigma^2 = \\frac{2Q}{n-1} + \\frac{2(2W^2 - R)}{(n-1)(n-2)} - \\frac{4W^2}{(n-1)^2}.$$ Dengan rumus ini, mutu suatu rute dinyatakan sebagai skor baku $z = (L - \\mu)/\\sigma$ tanpa enumerasi, sehingga skor itu dapat dipakai pula pada ukuran besar di Arah 1. Hasil kedua adalah identitas Grover (1992), yang disebut sebagai bekal. Untuk lingkungan swap, yaitu penukaran posisi dua lokasi, rata-rata panjang semua tetangga rute $x$ sama dengan $L(x) + \\frac{4}{n}(\\mu - L(x))$. Untuk lingkungan 2-opt, konstanta $\\frac{4}{n}$ diganti dengan $\\frac{2(n-1)}{n(n-3)}$. Akibatnya, setiap optimum lokal kedua lingkungan tidak lebih panjang daripada $\\mu$. Untuk lingkungan swap, buktinya cukup dengan menghitung sisi yang hilang dan yang muncul pada setiap pertukaran. Bagian penerapan memakai matriks jarak penelitian asal. Besaran yang dihitung adalah sebaran panjang seluruh rute, optimum, persentil dan skor $z$ rute 177.70 km, 180 km, dan 183 km, serta banyak optimum lokal 2-opt dan persentil optimum lokal terburuk. Rute ACO untuk setiap $\\rho$ juga diperiksa apakah sudah merupakan optimum lokal 2-opt. Bagian lanjutan menanyakan apakah jaminan Grover bertahan pada jarak tidak simetris, yang menjadi model Arah 4. Matriks jarak diuraikan sebagai $d = s + a$, dengan $s = (d + d^{\\top})/2$ simetris dan $a = (d - d^{\\top})/2$ antisimetris. Panjang rute berarah menjadi $L = L_s + L_a$, dan rataan $L_a$ atas semua rute berarah adalah nol, sehingga $\\mu$ ditentukan oleh $s$ saja. Penguraian lanskap QAP oleh Chicano, Luque, dan Alba (2010) memuat TSP tidak simetris sebagai kasus khusus. Untuk lingkungan swap, penguraian itu memberi rata-rata tetangga $L(x) + \\frac{4}{n}(\\mu - L_s(x)) - \\frac{4}{n-1}L_a(x)$. Akibatnya, setiap optimum lokal swap memenuhi $L(x) \\le \\mu - L_a(x)/(n-1)$. Untuk 2-opt berarah, yang membalik arah tempuh satu segmen, jaminan Grover gagal. Contoh penyangkalnya memakai lima titik $0, 1, 2, 3, 4$ dengan matriks jarak $$d = \\begin{pmatrix} 0 & 1 & 2 & 2 & 2 \\\\ 2 & 0 & 1 & 1 & 1 \\\\ 3 & 4 & 0 & 2 & 1 \\\\ 1 & 2 & 3 & 0 & 3 \\\\ 2 & 3 & 4 & 1 & 0 \\end{pmatrix},$$ yang memenuhi ketaksamaan segitiga berarah. Rute $0 \\to 3 \\to 2 \\to 4 \\to 1 \\to 0$ berpanjang 11, dan kelima tetangga 2-opt-nya berpanjang 12 atau 15, padahal $\\mu = 41/4$ dan optimumnya 5. Pertanyaan terbuka yang tersisa adalah apakah setiap optimum lokal swap pada jarak tidak simetris selalu memenuhi $L(x) \\le \\mu$.",
+          "importance": "Penelitian asal hanya membandingkan tiga angka. Lanskap lengkap dan skor baku memberi skala mutlak: selisih antara 177.70 km dan 183 km dapat dibandingkan dengan simpangan baku seluruh rute, dan persentil menunjukkan apakah ketiga rute sama-sama termasuk bagian kecil rute terbaik. Arah ini mengubah pertanyaan dari nilai $\\rho$ mana yang terbaik menjadi seberapa baik rute ACO dibandingkan seluruh ruang solusi. Lemma peluang sisi, teorema momen, dan identitas Grover untuk lingkungan swap dapat dibuktikan dengan pencacahan yang dikenal di S1. Bagian tidak simetris memberi hasil sendiri, yaitu batas optimum lokal swap, contoh penyangkal untuk 2-opt berarah, dan dugaan yang didukung komputasi. Verifikasi: rumus $\\mu$ dan $\\sigma^2$ sama persis, dalam pecahan eksak, dengan enumerasi untuk $n = 5$ sampai 9. Identitas Grover untuk swap dan 2-opt cocok pada rute acak untuk $n = 5$ sampai 9. Konstanta $4/n$ untuk bagian simetris dan $4/(n-1)$ untuk bagian antisimetris pada lingkungan swap cocok untuk $n = 5$ sampai 10. Batas $L(x) \\le \\mu - L_a(x)/(n-1)$ tidak dilanggar oleh 931 optimum lokal swap pada 336 matriks tidak simetris dengan $n = 5$ sampai 8. Tidak ada optimum lokal swap yang lebih panjang daripada $\\mu$ pada lebih dari 7900 matriks tidak simetris dengan $n = 5$ sampai 8, termasuk 40 pendakian bukit adversarial untuk $n = 6$. Sebaliknya, optimum lokal 2-opt berarah yang tegas dan lebih panjang daripada $\\mu$ muncul pada 93 dari 3000 matriks bulat yang memenuhi ketaksamaan segitiga berarah dengan $n = 5$, dan pada 12 dari 3000 matriks bergaya jaringan jalan.",
+          "minimum_output": "Bukti lemma peluang sisi, teorema $\\mu$ dan $\\sigma^2$, serta identitas Grover untuk lingkungan swap beserta akibatnya; histogram panjang seluruh 181440 rute pada data penelitian asal, optimum, persentil dan skor $z$ rute setiap nilai $\\rho$, serta banyak optimum lokal 2-opt; bukti batas $L(x) \\le \\mu - L_a(x)/(n-1)$ untuk optimum lokal swap pada jarak tidak simetris dan pemeriksaan contoh penyangkal 2-opt berarah. Dugaan $L(x) \\le \\mu$ untuk optimum lokal swap boleh tetap berupa dugaan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26",
+          "references": [
+            {
+              "title": "Grover, L. K. (1992). Local search and the local structure of NP-complete problems. Operations Research Letters, 12(4), 235-243.",
+              "url": "https://doi.org/10.1016/0167-6377(92)90049-9"
+            },
+            {
+              "title": "Chicano, F., Luque, G., dan Alba, E. (2010). Elementary landscape decomposition of the quadratic assignment problem. Proceedings of the 12th Annual Conference on Genetic and Evolutionary Computation (GECCO), 1425-1432.",
+              "url": "https://doi.org/10.1145/1830483.1830745"
+            }
+          ]
         },
         {
           "id": "RB-76803-P03",
           "title": "Berapa banyak percobaan yang diperlukan: kuasa uji",
-          "proposal": "ANOVA penelitian asal tidak signifikan, tetapi tidak diketahui apakah itu karena memang tidak ada perbedaan atau karena percobaan terlalu sedikit. Perkirakan variansi panjang rute dari data, lalu hitung kuasa uji untuk mendeteksi selisih $3$ km dan banyak ulangan yang diperlukan agar kuasanya $0{,}8$. Ulangi eksperimen dengan banyak ulangan tersebut.",
+          "proposal": "ANOVA penelitian asal tidak signifikan, tetapi belum diketahui apakah hal itu karena memang tidak ada perbedaan atau karena percobaan terlalu sedikit. Variansi panjang rute diperkirakan dari data. Dari variansi itu dihitung kuasa uji untuk mendeteksi selisih 3 km dan banyak ulangan yang diperlukan agar kuasanya 0.8. Eksperimen kemudian diulang dengan banyak ulangan tersebut.",
           "importance": "Hasil yang tidak signifikan sering dibaca sebagai bukti tidak ada pengaruh. Analisis kuasa uji menunjukkan apakah kesimpulan itu sah dan memberi pedoman perancangan eksperimen untuk penelitian ACO berikutnya.",
           "minimum_output": "Perhitungan kuasa uji dan ukuran sampel, hasil eksperimen ulang dengan ukuran sampel tersebut, dan kesimpulan yang diperbarui.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-76803-P04",
           "title": "Jalan satu arah: ACO pada jarak asimetris",
-          "proposal": "Jarak antarkantor pos di jalan perkotaan dapat berbeda untuk arah pergi dan pulang karena jalan satu arah. Susun matriks jarak asimetris dari peta, jalankan ACO pada versi asimetris dan versi simetris, lalu bandingkan rute dan panjangnya ketika dievaluasi dengan jarak asimetris yang sebenarnya.",
-          "importance": "ACO dapat menangani jarak asimetris secara alami, sedangkan banyak metode lain tidak. Pengujian ini menunjukkan seberapa besar kesalahan akibat menganggap jarak simetris dan menguatkan alasan memakai ACO.",
-          "minimum_output": "Matriks jarak asimetris, rute dari kedua versi model, dan tabel panjang rute yang dievaluasi dengan jarak sebenarnya.",
+          "proposal": "Jarak antarkantor pos di jalan perkotaan dapat berbeda untuk arah pergi dan pulang karena jalan satu arah. Matriks jarak tidak simetris $d$ disusun dari peta. Matriks itu terurai secara tunggal menjadi bagian simetris $s = (d + d^{\\top})/2$ dan bagian antisimetris $a = (d - d^{\\top})/2$. Panjang rute berarah $x$ menjadi $L_d(x) = L_s(x) + L_a(x)$, sedangkan rute yang sama bila ditempuh terbalik berpanjang $L_s(x) - L_a(x)$. Akibatnya, kesalahan karena menilai rute dengan model simetris $s$ tepat sebesar $L_a(x)$, dan memilih arah tempuh yang lebih baik menghemat tepat $2|L_a(x)|$. ACO dijalankan pada versi tidak simetris dan pada versi simetris $s$. Rute keduanya, termasuk rute versi simetris dengan arah tempuh terbaik, kemudian dievaluasi dengan jarak tidak simetris yang sebenarnya.",
+          "importance": "ACO dapat menangani jarak tidak simetris secara alami, sedangkan banyak metode lain tidak. Penguraian $L_d = L_s + L_a$ memberi ukuran eksak kesalahan akibat menganggap jarak simetris, bukan hanya perbandingan angka. Pengujian ini menunjukkan seberapa besar kesalahan itu pada data nyata dan apakah pemilihan arah tempuh sudah cukup untuk menutupnya.",
+          "minimum_output": "Matriks jarak tidak simetris beserta bagian simetris dan antisimetrisnya, rute dari kedua versi model, nilai $L_a$ setiap rute, dan tabel panjang rute yang dievaluasi dengan jarak sebenarnya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-82297",
