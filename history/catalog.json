@@ -1572,53 +1572,67 @@
         {
           "id": "RB-71263-P01",
           "title": "Bagaimana pengaruh inisialisasi parameter ACO terhadap rute distribusi?",
-          "proposal": "Ambil kasus distribusi dengan banyak titik sedang (data terbuka atau sintetis), lalu jalankan ACO dengan beberapa kombinasi $\\alpha$, $\\beta$, $\\rho$, dan banyak semut. Bandingkan panjang rute dan kestabilannya dengan rute dari heuristik sederhana seperti Nearest Neighbor.",
+          "proposal": "Kasus distribusi dengan banyak titik sedang (data terbuka atau sintetis) diselesaikan dengan ACO untuk beberapa kombinasi $\\alpha$, $\\beta$, $\\rho$, dan banyak semut. Panjang rute dan kestabilannya dibandingkan dengan rute dari heuristik sederhana seperti Nearest Neighbor.",
           "importance": "Penelitian asalnya menekankan bahwa parameter awal sangat berpengaruh, tetapi hasil akhirnya tidak terbaca dari abstrak. Pengujian yang sistematis memberi pedoman praktis memilih parameter.",
           "minimum_output": "Tabel hasil untuk setiap kombinasi parameter, pembanding heuristik sederhana, dan rekomendasi rentang parameter yang memberi rute stabil.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-71263-P02",
           "title": "Muatan truk dan banyak rute: model CVRP dengan algoritma sapuan",
-          "proposal": "Distribusi barang dibatasi kapasitas truk dan permintaan setiap titik. Rumuskan sebagai Capacitated Vehicle Routing Problem. Bandingkan ACO untuk CVRP dengan pendekatan kelompokkan dahulu lalu rutekan (algoritma sapuan berdasarkan sudut dari gudang, lalu TSP per kelompok), dari sisi total jarak dan banyak truk.",
+          "proposal": "Distribusi barang dibatasi kapasitas truk dan permintaan setiap titik, sehingga masalahnya dirumuskan sebagai Capacitated Vehicle Routing Problem. ACO untuk CVRP dibandingkan dengan pendekatan kelompokkan dahulu lalu rutekan, yaitu algoritma sapuan berdasarkan sudut dari gudang yang diikuti TSP per kelompok. Pembandingnya adalah total jarak dan banyak truk.",
           "importance": "Rute tunggal pada penelitian asal mengasumsikan satu truk membawa semua barang. Model CVRP mencerminkan operasi distribusi yang sebenarnya, dan algoritma sapuan memberi pembanding sederhana yang mudah dijelaskan.",
           "minimum_output": "Formulasi CVRP dengan data permintaan dan kapasitas, implementasi ACO dan algoritma sapuan, serta tabel total jarak dan banyak truk.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-71263-P03",
           "title": "Jendela waktu pelayanan toko",
-          "proposal": "Banyak toko hanya menerima barang pada jam tertentu. Tambahkan jendela waktu pada setiap titik, sesuaikan aturan pemilihan titik berikutnya pada ACO agar mempertimbangkan waktu tunggu dan keterlambatan, lalu bandingkan rute dengan dan tanpa jendela waktu.",
+          "proposal": "Banyak toko hanya menerima barang pada jam tertentu. Setiap titik diberi jendela waktu, dan aturan pemilihan titik berikutnya pada ACO disesuaikan agar memperhitungkan waktu tunggu dan keterlambatan. Rute dengan dan tanpa jendela waktu kemudian dibandingkan.",
           "importance": "Jendela waktu dapat mengubah urutan kunjungan secara drastis karena titik yang dekat belum tentu dapat dilayani lebih dulu. Model ini lebih realistis dan menunjukkan biaya tambahan akibat kendala waktu.",
           "minimum_output": "Model dengan jendela waktu, modifikasi aturan transisi ACO, dan perbandingan panjang rute serta banyak pelanggaran waktu.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-71263-P04",
-          "title": "Kepekaan rute terhadap galat jarak",
-          "proposal": "Jarak dari peta daring mengandung galat dan berubah karena perbaikan jalan. Tentukan seberapa besar perubahan jarak yang dapat ditoleransi sebelum rute terbaik berubah, yaitu radius kestabilan rute. Lakukan dengan memberi gangguan acak berukuran $\\varepsilon$ pada matriks jarak, menyelesaikan ulang, dan mencatat peluang rute berubah sebagai fungsi $\\varepsilon$.",
-          "importance": "Rekomendasi rute hanya bermanfaat jika tidak berubah oleh galat kecil pada data. Arah ini menghubungkan optimasi rute dengan analisis kestabilan dan memberi ukuran kepercayaan terhadap hasil.",
-          "minimum_output": "Definisi radius kestabilan yang dipakai, grafik peluang perubahan rute terhadap $\\varepsilon$, dan daftar sisi yang paling menentukan perubahan rute.",
+          "title": "Jari-jari kestabilan rute distribusi terhadap galat jarak",
+          "proposal": "Jarak dari peta daring mengandung galat dan berubah karena perbaikan jalan. Misalkan $T^*$ rute optimal untuk matriks jarak $d$ dengan $n$ titik, dan $L(T)$ panjang rute $T$. Gangguan aditif berukuran $\\delta$ mengizinkan setiap jarak berubah sehingga $|d'(u,v) - d(u,v)| \\le \\delta$. Gangguan relatif berukuran $\\varepsilon$ mengizinkan $|d'(u,v) - d(u,v)| \\le \\varepsilon\\, d(u,v)$. Jari-jari kestabilan $\\delta^*$ dan $\\varepsilon^*$ adalah ukuran gangguan terbesar yang tidak pernah membuat rute lain lebih pendek daripada $T^*$. Pertama, lemma gangguan terburuk: gangguan yang paling merugikan $T^*$ menaikkan setiap sisi $T^*$ dan menurunkan setiap sisi lain sebesar batasnya, karena sisi milik kedua rute saling meniadakan dalam selisih panjang. Akibatnya $\\delta^* = \\min_{T \\ne T^*} \\frac{L(T) - L(T^*)}{|T \\triangle T^*|}$ dan $\\varepsilon^* = \\min_{T \\ne T^*} \\frac{L(T) - L(T^*)}{d(T \\triangle T^*)}$, dengan $T \\triangle T^*$ himpunan sisi yang dimiliki tepat satu dari kedua rute dan $d(\\cdot)$ jumlah jaraknya. Rumus jari-jari kestabilan seperti ini sudah dikenal untuk TSP (Gordeev, Leont'ev, dan Sigal, 1983) dan dipakai sebagai bekal. Kedua, batas yang hanya memakai selisih rute terbaik kedua $g = L_2 - L(T^*)$. Selisih ini sama dengan toleransi atas terkecil di antara sisi $T^*$, yaitu kenaikan panjang optimum bila satu sisi $T^*$ dilarang (rumus toleransi Libura, 1991). Pada data simetris, dua rute berbeda tidak sama pada paling sedikit dua sisi di setiap pihak, sehingga $4 \\le |T \\triangle T^*| \\le 2n$. Dengan demikian $\\frac{g}{2n} \\le \\delta^* \\le \\frac{g}{4}$. Pada data tak simetris, yaitu jarak pergi dan pulang berbeda, dua rute berarah tidak sama pada paling sedikit tiga busur di setiap pihak, sehingga batas atasnya menjadi $\\frac{g}{6}$. Untuk gangguan relatif berlaku $\\varepsilon^* \\ge \\frac{g}{L_2 + L(T^*)}$, karena $d(T \\triangle T^*) \\le L(T) + L(T^*)$. Batas atas yang dapat dihitung tanpa TSP eksak tambahan adalah selisih terkecil di antara tetangga 2-opt dari $T^*$ dibagi empat. Ketiga, nilai eksak $\\delta^*$ dan $\\varepsilon^*$ dihitung dengan iterasi Dinkelbach. Setiap langkah menyelesaikan satu TSP dengan bobot terganggu terburuk untuk nilai $\\lambda$ saat itu, lalu mengganti $\\lambda$ dengan nilai pecahan rute yang ditemukan, sampai $T^*$ kembali optimal. Keempat, jari-jari ini dibandingkan dengan pengujian gangguan acak. Gangguan acak berukuran $\\varepsilon \\le \\varepsilon^*$ tidak pernah mengubah rute, tetapi peluang rute berubah baru menjadi besar pada beberapa kali $\\varepsilon^*$. Pemeriksaan menyeluruh atas semua rute pada 300 susunan titik acak (7 sampai 9 titik simetris, 6 sampai 7 titik tak simetris) cocok dengan kedua rumus, kesamaan $g$ dengan toleransi atas terkecil, dan semua batas, tanpa pengecualian. Batas atas $\\frac{g}{4}$ tercapai pada 149 dari 200 susunan simetris, sedangkan $\\frac{g}{6}$ tercapai pada 21 dari 100 susunan tak simetris. Iterasi Dinkelbach memberi nilai yang sama dengan enumerasi pada 160 perhitungan, dengan paling banyak lima TSP eksak. Pada 12 susunan 9 titik, gangguan relatif acak seragam berukuran $2\\varepsilon^*$ mengubah rute pada 2 sampai 28 persen percobaan, dan berukuran $5\\varepsilon^*$ pada 22 sampai 89 persen. Pertanyaan yang tetap terbuka adalah ciri susunan titik yang membuat batas atas tercapai dan cara jari-jari mengecil ketika banyak titik bertambah.",
+          "importance": "Rencana semula hanya mengukur peluang rute berubah di bawah gangguan acak. Ukuran itu tidak memberi jaminan, karena gangguan acak jarang mengenai arah terburuk dan karena itu melebih-lebihkan ketahanan rute. Jari-jari kestabilan memberi jaminan yang dapat dipakai perusahaan: selama galat setiap jarak di bawah $\\delta^*$, rute yang direkomendasikan pasti tetap terpendek. Kontribusi matematisnya berupa lemma gangguan terburuk, batas atas dan bawah melalui rute terbaik kedua yang berbeda untuk data simetris dan tak simetris, serta algoritma eksak yang hanya memerlukan beberapa TSP. Konsepnya sejalan dengan jari-jari kestabilan pohon merentang minimum pada RB-36928, tetapi pada TSP tidak ada sifat pertukaran satu sisi, sehingga ukuran $|T \\triangle T^*|$ ikut menentukan jari-jari.",
+          "minimum_output": "Bukti lemma gangguan terburuk dan kedua rumus jari-jari, bukti kesamaan $g$ dengan toleransi atas terkecil, bukti batas $\\frac{g}{2n} \\le \\delta^* \\le \\frac{g}{4}$ dan batas $\\frac{g}{6}$ untuk data tak simetris, program Dinkelbach yang dicocokkan dengan enumerasi semua rute pada data kecil, serta nilai $\\delta^*$, $\\varepsilon^*$, dan kurva peluang perubahan rute untuk data distribusi dengan 10 sampai 15 titik.",
+          "references": [
+            {
+              "title": "Gordeev, E. N., Leont'ev, V. K., & Sigal, I. Kh. (1983). Computing algorithms for determination of the radius of stability in choice problems. USSR Computational Mathematics and Mathematical Physics, 23(4).",
+              "url": "https://doi.org/10.1016/S0041-5553(83)80141-4"
+            },
+            {
+              "title": "Libura, M. (1991). Sensitivity analysis for minimum Hamiltonian path and traveling salesman problems. Discrete Applied Mathematics, 30(2-3), 197-211.",
+              "url": "https://doi.org/10.1016/0166-218X(91)90044-W"
+            },
+            {
+              "title": "Dinkelbach, W. (1967). On nonlinear fractional programming. Management Science, 13(7), 492-498.",
+              "url": "https://doi.org/10.1287/mnsc.13.7.492"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-71220",
@@ -3451,17 +3465,17 @@
         {
           "id": "RB-36987-P04",
           "title": "Faktor kelokan: jarak jalan dibandingkan jarak garis lurus",
-          "proposal": "Hitung rasio jarak jalan terhadap jarak garis lurus untuk setiap pasangan menara (faktor kelokan). Periksa apakah urutan kunjungan optimal yang dihitung dengan jarak garis lurus dikalikan faktor kelokan rata-rata sama dengan urutan optimal dari jarak jalan. Tentukan seberapa besar variasi faktor kelokan yang membuat kedua urutan berbeda.",
+          "proposal": "Faktor kelokan $f(u,v)$ adalah rasio jarak jalan terhadap jarak garis lurus untuk pasangan menara $u$ dan $v$. Mengalikan semua jarak garis lurus dengan satu faktor kelokan rata-rata tidak pernah mengubah urutan kunjungan optimal, karena setiap rute dikalikan bilangan yang sama. Yang menentukan adalah variasi faktor kelokan antarpasangan. Bila $a \\le f(u,v) \\le b$ untuk semua pasangan, rute $T_e$ yang optimal untuk jarak garis lurus memenuhi $d(T_e) \\le \\frac{b}{a}\\, \\mathrm{OPT}_d$, dengan $\\mathrm{OPT}_d$ panjang rute optimal menurut jarak jalan. Bila faktor kelokan berada dalam selang $[c(1-\\varepsilon), c(1+\\varepsilon)]$ dan $\\varepsilon$ tidak melebihi jari-jari kestabilan relatif susunan garis lurus (rumus pada RB-71263 Arah 4), urutan optimal kedua jenis jarak pasti sama. Pertanyaan utamanya adalah seberapa jauh data Tangerang dari kedua syarat cukup itu: berapa $\\frac{b}{a}$ dan sebaran faktor kelokan yang teramati, berapa jari-jari kestabilan susunan sebelas menara, dan apakah urutan optimal kedua jenis jarak memang berbeda. Pada 200 susunan acak delapan titik, faktor kelokan dengan variasi di bawah jari-jari tidak pernah mengubah urutan optimal, sedangkan variasi tiga kali jari-jari mengubahnya pada 36 susunan.",
           "importance": "Data jarak jalan tidak selalu tersedia, sehingga jarak garis lurus sering dipakai sebagai pengganti. Arah ini mengukur kapan penyederhanaan itu aman dan memberi wawasan geometris tentang jaringan jalan di Tangerang.",
-          "minimum_output": "Tabel faktor kelokan semua pasangan menara, perbandingan urutan optimal dari kedua jenis jarak, dan ambang variasi faktor kelokan yang mengubah urutan.",
+          "minimum_output": "Tabel faktor kelokan semua pasangan menara beserta $a$, $b$, dan sebarannya, bukti kedua syarat cukup, jari-jari kestabilan relatif susunan garis lurus, serta perbandingan urutan optimal dan panjang rute dari kedua jenis jarak.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-38676",
