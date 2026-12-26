@@ -4992,53 +4992,63 @@
         {
           "id": "RB-25236-P01",
           "title": "Bagaimana fungsi penalti memengaruhi solusi jadwal kuliah?",
-          "proposal": "Gunakan data jadwal sintetis atau yang sudah dianonimkan. Pisahkan pelanggaran kendala wajib dari preferensi yang sifatnya opsional, lalu bandingkan beberapa bobot penalti dan seberapa sering jadwal yang layak berhasil ditemukan.",
+          "proposal": "Data jadwal yang dipakai berupa data sintetis atau data yang sudah dianonimkan. Pelanggaran kendala wajib dipisahkan dari preferensi yang bersifat opsional. Beberapa bobot penalti kemudian dibandingkan dari sisi seberapa sering jadwal yang layak berhasil ditemukan.",
           "importance": "Kualitas jadwal dari algoritma genetika sangat dipengaruhi cara menghitung penalti. Memisahkan kendala wajib dan preferensi membuat hasilnya lebih dapat dipertanggungjawabkan.",
           "minimum_output": "Fungsi penalti yang terdokumentasi, perbandingan beberapa bobot penalti, dan tingkat keberhasilan menemukan jadwal yang layak.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-25236-P02",
-          "title": "Batas bawah banyak slot dari klik graf bentrok",
-          "proposal": "Jadwal kuliah dapat dipandang sebagai pewarnaan graf bentrok: titik adalah kelas, dan dua titik bertetangga jika memakai dosen, ruang, atau kelompok mahasiswa yang sama. Ukuran klik terbesar adalah batas bawah banyak slot. Hitung klik terbesar dan bilangan kromatik secara eksak untuk data satu semester, lalu bandingkan dengan banyak slot yang tersedia dan dengan hasil GA.",
-          "importance": "Sebelum menjalankan GA, perlu diketahui apakah jadwal tanpa bentrok memang mungkin. Batas bawah klik memberi jawaban cepat dan dapat menunjukkan sumber kepadatan, misalnya dosen dengan beban mengajar terbanyak.",
-          "minimum_output": "Graf bentrok dari data nyata, klik terbesar dan bilangan kromatiknya, serta perbandingan dengan slot tersedia dan hasil GA.",
+          "title": "Banyak slot minimum: rumus eksak dan batas keberlakuannya",
+          "proposal": "Bila setiap kelas diampu satu dosen untuk satu rombongan belajar, jadwal adalah pewarnaan sisi multigraf bipartit $B$ dengan bagian dosen dan bagian rombongan. Slot adalah warna dan kelas adalah sisi. Graf bentrok adalah graf garis $L(B)$. Setiap klik di $L(B)$ adalah himpunan kelas pada satu dosen atau satu rombongan, sehingga ukuran klik terbesar sama dengan beban terbesar $\\Delta$. Teorema König memberi $\\chi'(B) = \\Delta$. Dengan $m$ kelas dan $r$ ruang yang setara, banyak slot minimum adalah $t^* = \\max(\\Delta, \\lceil m/r \\rceil)$. Kedua suku itu jelas merupakan batas bawah. Ketercapaiannya dibuktikan dengan lintasan berganti warna. Mula-mula sisi diwarnai dengan $t \\ge \\Delta$ warna. Selama ada warna $a$ dan $b$ dengan $|E_a| \\ge |E_b| + 2$, subgraf berwarna $a$ dan $b$ terdiri atas lintasan dan siklus genap, dan salah satu lintasannya memuat lebih banyak sisi $a$. Penukaran warna pada lintasan itu mengurangi selisih tanpa menimbulkan bentrok. Hasil akhirnya adalah pewarnaan dengan ukuran kelas warna yang berselisih paling banyak satu. Rumus itu gagal pada tiga perluasan yang lazim. Pertama, kelas tim (diampu dua dosen) dan kelas gabungan membuat kelas menjadi sisi-hiper. Tiga kelas tim $\\{A, B\\}$, $\\{B, C\\}$, $\\{A, C\\}$ untuk rombongan berbeda memiliki beban terbesar $2$ tetapi memerlukan $3$ slot. Lima kelas tim melingkar pada lima dosen menghasilkan graf bentrok $C_5$ dengan klik terbesar $2$ dan bilangan kromatik $3$, sehingga batas klik tidak lagi eksak. Kedua, ruang khusus (laboratorium) dengan kapasitas $r_L$ per slot menambah batas $\\lceil m_L/r_L \\rceil$, dengan $m_L$ banyak kelas praktikum. Maksimum ketiga batas itu tidak selalu cukup. Contoh penyangkalnya terdiri atas empat kelas dengan $r = 2$ dan $r_L = 1$: dua kelas praktikum dosen $D_0$ untuk rombongan $R_0$, satu kelas praktikum dosen $D_1$ untuk $R_1$, dan satu kelas teori dosen $D_0$ untuk $R_1$. Ketiga batas bernilai $3$. Dalam $3$ slot, $D_0$ mengajar di setiap slot dan setiap slot memuat tepat satu kelas praktikum, sehingga kelas praktikum $D_1$ harus berada pada slot kelas teori $D_0$, padahal keduanya memakai $R_1$. Ketiga, ketidaktersediaan dosen pada slot tertentu membuat masalah keputusannya NP-lengkap (Even, Itai, dan Shamir). Pada perluasan inilah algoritma genetika benar-benar diperlukan. Pertanyaan terbuka bagi skripsi ini adalah batas bawah tambahan untuk kasus ruang khusus dan seberapa jauh banyak slot minimum dapat melampaui ketiga batas sederhana itu.",
+          "importance": "Dalam model dasar, klik terbesar dan bilangan kromatik graf bentrok sama dengan beban terbesar, dan jadwal optimum diperoleh dengan algoritma polinomial. Artinya, algoritma genetika tidak diperlukan untuk kendala bentrok saja. Nilainya baru muncul pada kelas tim, ruang khusus, dan ketidaktersediaan dosen. Arah ini memisahkan bagian masalah yang memiliki rumus eksak dari bagian yang sulit. Hasilnya memberi pembanding yang tepat untuk jadwal GA dan menunjukkan sumber kepadatan jadwal kepada pengelola program studi, yaitu beban dosen atau rombongan terbesar, atau banyak ruang. Pada data sintetis kecil dengan ruang khusus, selisih banyak slot minimum terhadap ketiga batas sederhana sudah mencapai $2$, sehingga pertanyaan batas bawah tambahan bukan pertanyaan kosong.",
+          "minimum_output": "Bukti $t^* = \\max(\\Delta, \\lceil m/r \\rceil)$ untuk model dasar beserta algoritma lintasan berganti warna, nilai $t^*$ untuk data satu semester dan perbandingannya dengan banyak slot hasil GA, contoh penyangkal untuk kelas tim, batas klik, dan ruang khusus, serta tabel banyak slot minimum (dihitung dengan solver SAT atau pemrograman bilangan bulat) terhadap ketiga batas sederhana pada data sintetis dengan ruang khusus.",
+          "references": [
+            {
+              "title": "Even, S., Itai, A., & Shamir, A. (1976). On the complexity of timetable and multicommodity flow problems. SIAM Journal on Computing, 5(4), 691–703.",
+              "url": "https://doi.org/10.1137/0205048"
+            },
+            {
+              "title": "Schaerf, A. (1995). A survey of automated timetabling. CWI Report CS-R9567, Centrum voor Wiskunde en Informatica.",
+              "url": "https://ir.cwi.nl/pub/4935/4935D.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-25236-P03",
           "title": "Model pemrograman bilangan bulat sebagai pembanding eksak",
-          "proposal": "Rumuskan model Yazdani atau versi sederhananya sebagai pemrograman bilangan bulat, dengan kendala keras berupa larangan bentrok dan kendala lunak berupa preferensi waktu dosen. Selesaikan dengan solver untuk data satu semester, lalu bandingkan nilai penalti dan waktu komputasi dengan GA.",
+          "proposal": "Model Yazdani atau versi sederhananya dirumuskan sebagai pemrograman bilangan bulat, dengan kendala keras berupa larangan bentrok dan kendala lunak berupa preferensi waktu dosen. Model itu diselesaikan dengan solver untuk data satu semester. Nilai penalti dan waktu komputasinya kemudian dibandingkan dengan GA.",
           "importance": "Tanpa pembanding eksak, kualitas jadwal dari GA tidak dapat dinilai. Untuk ukuran program studi, model pemrograman bilangan bulat sering masih dapat diselesaikan, sehingga perbandingan ini terjangkau dan informatif.",
           "minimum_output": "Formulasi pemrograman bilangan bulat yang terdokumentasi, solusi solver, dan tabel perbandingan penalti dan waktu komputasi dengan GA.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         },
         {
           "id": "RB-25236-P04",
           "title": "Penjadwalan ulang dengan perubahan sesedikit mungkin",
-          "proposal": "Setelah jadwal terbit, perubahan sering terjadi, misalnya seorang dosen berhalangan pada hari tertentu. Rumuskan penjadwalan ulang dengan tujuan meminimalkan banyak kelas yang berpindah slot, lalu sesuaikan fungsi kebugaran GA dengan menambahkan suku jarak terhadap jadwal lama.",
+          "proposal": "Setelah jadwal terbit, perubahan sering terjadi, misalnya seorang dosen berhalangan pada hari tertentu. Penjadwalan ulang dirumuskan dengan tujuan meminimalkan banyak kelas yang berpindah slot. Fungsi kebugaran GA disesuaikan dengan menambahkan suku jarak terhadap jadwal lama.",
           "importance": "Jadwal yang optimal tetapi berubah total setiap kali ada gangguan tidak dapat dipakai. Sudut pandang stabilitas ini mengubah tujuan optimasi dan sangat relevan bagi pengelola program studi.",
           "minimum_output": "Formulasi penjadwalan ulang, fungsi kebugaran yang dimodifikasi, dan perbandingan banyak perubahan serta penalti untuk beberapa skenario gangguan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "id": "RB-22530",
