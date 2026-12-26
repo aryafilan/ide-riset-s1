@@ -5457,14 +5457,14 @@
         {
           "id": "RB-18906-P01",
           "title": "Floyd-Warshall dengan operasi lain: rute berkapasitas terbesar dan rute paling andal",
-          "proposal": "Floyd-Warshall hanya memakai dua operasi: menjumlahkan bobot di sepanjang lintasan dan memilih nilai terkecil di antara lintasan. Arah ini mengganti kedua operasi itu, lalu menentukan kapan algoritma tetap benar. Rumus pembaruannya menjadi $d(i,j) \\leftarrow d(i,j) \\oplus \\big(d(i,k) \\otimes d(k,j)\\big)$, dengan diagonal diisi unsur identitas $\\otimes$. Tinjau tiga pasangan operasi. Pasangan kapasitas $(\\max, \\min)$ memakai bobot berupa kapasitas ruas, misalnya lebar jalan atau batas tonase, sehingga hasilnya adalah rute yang dapat dilalui kendaraan terbesar. Pasangan keandalan $(\\max, \\times)$ memakai bobot berupa peluang ruas tidak macet, dengan anggapan kemacetan antarruas saling bebas. Pasangan ketiga adalah $(\\max, T)$ untuk t-norm $T$ sembarang pada bobot di $[0,1]$. Buktikan bahwa algoritma memberi nilai terbaik atas semua lintasan bila $\\oplus$ selalu memilih salah satu dari dua nilai, $\\otimes$ asosiatif dan monoton, serta setiap siklus tidak memperbaiki nilai, yaitu $1 \\oplus c = 1$ untuk setiap bobot siklus $c$. Tunjukkan contoh penyangkal ketika syarat terakhir gagal. Pada lintasan $a, b, c$ dengan dua sisi berbobot 1, pasangan $(\\max, +)$ untuk lintasan terpanjang menghasilkan 14 dengan urutan pemrosesan $a, b, c$, padahal lintasan sederhana terpanjang dari $a$ ke $c$ hanya 2, karena algoritma ikut menjumlahkan jalan yang berulang. Untuk kapasitas, buktikan dua sifat matriks hasil $c$. Pertama, $c(i,j) \\ge \\min\\{c(i,k), c(k,j)\\}$ untuk semua $i, j, k$. Kedua, $c(i,j)$ sama dengan bobot sisi terlemah pada lintasan dari $i$ ke $j$ di pohon merentang maksimum, sehingga matriks itu memuat paling banyak $n-1$ nilai berbeda. Terakhir, bandingkan Floyd-Warshall termodifikasi dengan dua cara lain untuk kapasitas, yaitu Dijkstra yang selalu memilih kapasitas terbesar dan pembacaan langsung dari pohon merentang maksimum. Pemeriksaan komputasi pada 318 graf acak terhubung dengan 3 sampai 8 titik mencocokkan hasil ketiga pasangan dengan enumerasi semua lintasan sederhana, dan tidak menemukan contoh penyangkal bagi kedua sifat kapasitas.",
+          "proposal": "Floyd-Warshall hanya memakai dua operasi: menjumlahkan bobot di sepanjang lintasan dan memilih nilai terkecil di antara lintasan. Arah ini mengganti kedua operasi itu, lalu menentukan kapan algoritma tetap benar. Rumus pembaruannya menjadi $d(i,j) \\leftarrow d(i,j) \\oplus \\big(d(i,k) \\otimes d(k,j)\\big)$, dengan diagonal diisi unsur identitas $\\otimes$. Tinjau tiga pasangan operasi. Pasangan kapasitas $(\\max, \\min)$ memakai bobot berupa kapasitas ruas, misalnya lebar jalan atau batas tonase, sehingga hasilnya adalah rute yang dapat dilalui kendaraan terbesar. Pasangan keandalan $(\\max, \\times)$ memakai bobot berupa peluang ruas tidak macet, dengan anggapan kemacetan antarruas saling bebas. Pasangan ketiga adalah $(\\max, T)$ untuk t-norm $T$ sembarang pada bobot di $[0,1]$. Yang hendak dibuktikan adalah bahwa algoritma memberi nilai terbaik atas semua lintasan bila $\\oplus$ selalu memilih salah satu dari dua nilai, $\\otimes$ asosiatif dan monoton, serta setiap siklus tidak memperbaiki nilai, yaitu $1 \\oplus c = 1$ untuk setiap bobot siklus $c$. Contoh penyangkal diperlukan ketika syarat terakhir gagal. Pada lintasan $a, b, c$ dengan dua sisi berbobot 1, pasangan $(\\max, +)$ untuk lintasan terpanjang menghasilkan 14 dengan urutan pemrosesan $a, b, c$, padahal lintasan sederhana terpanjang dari $a$ ke $c$ hanya 2, karena algoritma ikut menjumlahkan jalan yang berulang. Untuk kapasitas, dua sifat matriks hasil $c$ perlu dibuktikan. Pertama, $c(i,j) \\ge \\min\\{c(i,k), c(k,j)\\}$ untuk semua $i, j, k$. Kedua, $c(i,j)$ sama dengan bobot sisi terlemah pada lintasan dari $i$ ke $j$ di pohon merentang maksimum, sehingga matriks itu memuat paling banyak $n-1$ nilai berbeda. Terakhir, Floyd-Warshall termodifikasi dibandingkan dengan dua cara lain untuk kapasitas, yaitu Dijkstra yang selalu memilih kapasitas terbesar dan pembacaan langsung dari pohon merentang maksimum. Pemeriksaan komputasi pada 318 graf acak terhubung dengan 3 sampai 8 titik mencocokkan hasil ketiga pasangan dengan enumerasi semua lintasan sederhana, dan tidak menemukan contoh penyangkal bagi kedua sifat kapasitas.",
           "importance": "Penulis asal menyarankan perbandingan dengan algoritma lain. Perbandingan waktu antara Floyd-Warshall dan Dijkstra hanya menghasilkan rekomendasi teknis yang sudah dikenal. Arah ini mengubah pertanyaannya menjadi: apa yang sebenarnya membuat Floyd-Warshall benar, dan masalah apa lagi yang dapat diselesaikannya. Jawabannya memberi dua pertanyaan baru yang bermakna bagi wisata Kota Batu: rute mana yang dapat dilalui bus pariwisata besar, dan rute mana yang peluang macetnya paling kecil. Kontribusi matematisnya berupa bukti kebenaran dengan syarat yang jelas, contoh penyangkal, dan karakterisasi matriks kapasitas melalui pohon merentang maksimum. Bila bobot berada di $[0,1]$, matriks kapasitas sama dengan kekuatan keterhubungan pada graf fuzzy, sehingga arah ini sejalan dengan usulan topik S1-0006. Arah ini berbeda dari Arah 2 sampai Arah 4, yang tetap mencari lintasan terpendek menurut jarak atau waktu.",
           "minimum_output": "Bukti kebenaran Floyd-Warshall termodifikasi di bawah syarat yang dinyatakan, contoh penyangkal pasangan $(\\max, +)$, bukti kedua sifat matriks kapasitas, matriks kapasitas dan keandalan untuk graf wisata Kota Batu dengan sumber bobot yang terdokumentasi, serta perbandingan hasil dan waktu dengan Dijkstra kapasitas terbesar dan pohon merentang maksimum.",
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-23",
+          "updated": "2026-12-27",
           "references": [
             {
               "title": "Hu, T. C. (1961). Letter to the Editor: The Maximum Capacity Route Problem. Operations Research, 9(6), 898-900.",
@@ -5479,41 +5479,59 @@
         {
           "id": "RB-18906-P02",
           "title": "Waktu tempuh yang bergantung jam keberangkatan",
-          "proposal": "Pada akhir pekan, waktu tempuh di Kota Batu berubah drastis menurut jam. Modelkan bobot setiap ruas sebagai fungsi jam keberangkatan dan buktikan bahwa jika fungsi itu memenuhi sifat FIFO, yaitu berangkat lebih awal tidak pernah tiba lebih lambat, maka algoritma Dijkstra yang dimodifikasi tetap menemukan lintasan tercepat. Bandingkan rute tercepat untuk beberapa jam keberangkatan.",
+          "proposal": "Pada akhir pekan, waktu tempuh di Kota Batu berubah drastis menurut jam. Bobot setiap ruas dimodelkan sebagai fungsi jam keberangkatan. Yang dibuktikan adalah bahwa jika fungsi itu memenuhi sifat FIFO, yaitu berangkat lebih awal tidak pernah tiba lebih lambat, maka algoritma Dijkstra yang dimodifikasi tetap menemukan lintasan tercepat. Rute tercepat kemudian dibandingkan untuk beberapa jam keberangkatan.",
           "importance": "Rute terpendek menurut jarak belum tentu tercepat pada jam padat. Sifat FIFO adalah syarat matematis yang menentukan apakah masalah tetap mudah diselesaikan, sehingga arah ini menggabungkan pemodelan dan pembuktian.",
           "minimum_output": "Model waktu tempuh per jam untuk ruas utama, bukti bahwa Dijkstra benar di bawah sifat FIFO, dan perbandingan rute tercepat untuk beberapa jam keberangkatan.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-27"
         },
         {
           "id": "RB-18906-P03",
           "title": "Biaya naik dan turun: graf berarah di wilayah perbukitan",
-          "proposal": "Wilayah Batu berbukit sehingga waktu dan bahan bakar untuk menanjak berbeda dari menurun. Gunakan data ketinggian untuk memberi bobot berbeda pada kedua arah setiap ruas, lalu hitung lintasan terpendek pada graf berarah. Bandingkan dengan model simetris dan identifikasi pasangan objek wisata yang rute pergi dan pulangnya berbeda.",
+          "proposal": "Wilayah Batu berbukit sehingga waktu dan bahan bakar untuk menanjak berbeda dari menurun. Data ketinggian dipakai untuk memberi bobot berbeda pada kedua arah setiap ruas, lalu lintasan terpendek dihitung pada graf berarah. Hasilnya dibandingkan dengan model simetris untuk menemukan pasangan objek wisata yang rute pergi dan pulangnya berbeda.",
           "importance": "Asumsi jarak simetris menyembunyikan perbedaan nyata yang dirasakan pengendara. Perubahan ke graf berarah membuat matriks jarak tidak lagi simetris dan menimbulkan pertanyaan baru tentang rute pergi dan pulang.",
           "minimum_output": "Bobot berarah dari data ketinggian, matriks jarak berarah, dan daftar pasangan objek wisata dengan rute pergi dan pulang yang berbeda beserta selisihnya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-27"
         },
         {
           "id": "RB-18906-P04",
-          "title": "Rute alternatif: $k$ lintasan terpendek",
-          "proposal": "Ketika ruas utama macet, wisatawan memerlukan rute cadangan. Terapkan algoritma Yen untuk mencari $k$ lintasan terpendek antara pasangan objek wisata, lalu ukur seberapa berbeda lintasan-lintasan tersebut dengan proporsi ruas yang sama. Tentukan pasangan yang tidak memiliki alternatif yang benar-benar berbeda.",
-          "importance": "Satu lintasan terpendek tidak cukup untuk perencanaan lalu lintas wisata. Pasangan objek tanpa alternatif yang berbeda adalah titik rawan, dan menemukannya memberi informasi yang tidak dapat diperoleh dari Floyd-Warshall saja.",
-          "minimum_output": "Implementasi algoritma Yen, tabel $k$ lintasan terpendek untuk pasangan utama, ukuran tumpang-tindih antarlintasan, dan daftar pasangan rawan.",
+          "title": "Penutupan satu ruas dan biaya sepasang rute terpisah",
+          "proposal": "Ketika satu ruas jalan ditutup, wisatawan memakai rute cadangan, yaitu lintasan terpendek dari $s$ ke $t$ yang tidak melalui ruas itu. Misalkan $P$ adalah lintasan terpendek dari $s$ ke $t$ dengan panjang $d$. Untuk setiap ruas $e$ pada $P$, tambahan jarak $r_e$ adalah panjang rute cadangan saat $e$ ditutup dikurangi $d$. Ruas dengan tambahan jarak terbesar disebut ruas paling vital. Hanya ruas pada $P$ yang perlu diperiksa, karena penutupan ruas lain tidak mengubah $d$. Rute terpendek kedua yang berbeda dari $P$, yang biasa dicari dengan algoritma Yen, panjangnya tepat $d + \\min_e r_e$, sebab rute itu pasti menghindari salah satu ruas $P$. Arah ini mengaitkan tambahan jarak dengan besaran lain, yaitu panjang total terkecil $S$ dari dua rute dari $s$ ke $t$ yang tidak memakai ruas yang sama. Pasangan rute terpisah seperti itu diperlukan bila dua rombongan bus berangkat bersamaan tanpa saling menghambat, atau bila satu rute disiapkan sebagai cadangan penuh. Nilai $S$ dihitung dengan algoritma Suurballe sebagai aliran biaya minimum bernilai dua. Hasil yang ditargetkan adalah ketaksamaan $$2d + \\max_e r_e \\le S \\le 2d + \\sum_e r_e,$$ dengan maksimum dan jumlah diambil atas ruas $e$ pada $P$. Batas bawah mengikuti dari fakta bahwa setiap ruas $P$ dipakai paling banyak oleh satu rute dari pasangan itu. Rute yang lain dengan demikian merupakan rute cadangan untuk ruas tersebut. Kesamaan pada batas bawah berlaku tepat ketika ada pasangan optimal yang memuat lintasan sepanjang $d$ dan rute lainnya sepanjang $d + \\max_e r_e$. Batas atas dibuktikan pada graf sisa algoritma Suurballe dengan biaya tereduksi $w(u,v) + D(u) - D(v) \\ge 0$, dengan $D$ jarak dari $s$. Pada graf sisa, mundur di sepanjang $P$ tidak berbiaya. Rute cadangan untuk ruas ke-$j$ memuat satu potongan di luar $P$ yang melompat dari titik sebelum ruas itu ke titik sesudahnya. Biaya tereduksi potongan itu paling besar $r_j$, karena biaya tereduksi seluruh rute cadangan sama dengan $r_j$ dan setiap sisi berbiaya tereduksi tak negatif. Rangkaian lompatan dari $s$ sampai $t$ memberi lintasan pada graf sisa dengan biaya paling besar $\\sum_e r_e$. Kedua batas tajam. Batas bawah tercapai bila satu jalan pintas menghubungkan $s$ dan $t$ di luar $P$. Batas atas tercapai bila setiap ruas $P$ memiliki jalan pintas sendiri yang tidak saling berbagi ruas. Akibatnya, rasio $S/(d + \\max_e r_e)$ dapat mendekati banyak ruas pada $P$, sehingga biaya pasangan rute tidak ditentukan oleh penutupan satu ruas saja. Pada graf tak berarah, $S$ tak hingga tepat ketika ada ruas $P$ yang merupakan jembatan, sesuai teorema Menger. Pasangan objek wisata seperti itu adalah titik rawan. Bukti di atas juga berlaku untuk graf berarah, sehingga dapat dipakai pada model naik dan turun Arah 3. Pemeriksaan komputasi pada 14126 pasangan titik di graf acak tak berarah dengan 4 sampai 16 titik, serta 13758 pasangan pada graf acak berarah dan tak berarah dengan 3 sampai 13 titik dan bobot 1 sampai 3 yang banyak seri, tidak menemukan pelanggaran kedua batas. Kedua batas tercapai pada data itu, dan rumus rute terpendek kedua cocok dengan algoritma Yen pada 14201 kasus. Pencarian bobot secara bertahap menemukan graf 7 titik dengan $P$ tiga ruas, $d = 3$, $\\max_e r_e = 132$, dan $S = 395$, sehingga rasionya 2.86.",
+          "importance": "Rumusan sebelumnya hanya menerapkan algoritma Yen dan mengukur tumpang-tindih lintasan. Pertanyaan yang lebih berguna bagi pengelola lalu lintas wisata adalah seberapa besar kerugian bila satu ruas ditutup, dan apakah kerugian itu menentukan biaya sepasang rute terpisah. Kontribusi matematisnya adalah dua ketaksamaan tajam beserta buktinya, karakterisasi kesamaan pada batas bawah, dan keluarga contoh yang memperlihatkan bahwa rasio dapat tumbuh sebesar banyak ruas. Ruas paling vital, rute cadangan, dan algoritma Suurballe sudah dikenal dan menjadi bekal, bukan temuan. Bukti hanya memerlukan lintasan terpendek, aliran biaya minimum, dan teorema Menger. Arah ini berbeda dari Arah 1 yang mengganti operasi, Arah 2 yang mengubah bobot menurut waktu, dan Arah 3 yang memakai bobot berarah.",
+          "minimum_output": "Bukti rumus rute terpendek kedua $d + \\min_e r_e$, bukti kedua ketaksamaan beserta kasus kesamaan batas bawah, dua keluarga contoh yang mencapai masing-masing batas, serta tabel tambahan jarak, ruas paling vital, dan $S$ untuk pasangan objek wisata utama Kota Batu pada graf jalan yang sumbernya terdokumentasi, beserta daftar pasangan rawan.",
+          "references": [
+            {
+              "title": "Suurballe, J. W. (1974). Disjoint paths in a network. Networks, 4(2), 125-145.",
+              "url": "https://doi.org/10.1002/net.3230040204"
+            },
+            {
+              "title": "Suurballe, J. W., & Tarjan, R. E. (1984). A quick method for finding shortest pairs of disjoint paths. Networks, 14(2), 325-336.",
+              "url": "https://doi.org/10.1002/net.3230140209"
+            },
+            {
+              "title": "Malik, K., Mittal, A. K., & Gupta, S. K. (1989). The k most vital arcs in the shortest path problem. Operations Research Letters.",
+              "url": "https://doi.org/10.1016/0167-6377(89)90065-5"
+            },
+            {
+              "title": "Hershberger, J., Suri, S., & Bhosle, A. (2003). On the difficulty of some shortest path problems. STACS 2003.",
+              "url": "https://sites.cs.ucsb.edu/~suri/psdir/stacs03.pdf"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-27"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-27"
     },
     {
       "id": "RB-20254",
