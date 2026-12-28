@@ -3443,38 +3443,52 @@
         {
           "id": "RB-36987-P01",
           "title": "Urutan kunjungan optimal, bukan hanya lintasan antarpasangan",
-          "proposal": "Floyd-Warshall memberi jarak terpendek antarpasangan titik, tetapi urutan mengunjungi semua menara adalah masalah TSP. Gunakan matriks jarak Floyd-Warshall sebagai masukan, lalu cari urutan kunjungan dengan heuristik (misalnya Nearest Neighbor dan 2-opt) dan bandingkan dengan solusi eksak untuk sebelas titik.",
+          "proposal": "Floyd-Warshall memberi jarak terpendek antarpasangan titik, tetapi urutan mengunjungi semua menara adalah masalah TSP. Matriks jarak Floyd-Warshall dipakai sebagai masukan. Urutan kunjungan dicari dengan heuristik, misalnya Nearest Neighbor dan 2-opt, lalu dibandingkan dengan solusi eksak untuk sebelas titik.",
           "importance": "Petugas biasanya mengunjungi banyak menara dalam satu perjalanan, jadi urutan kunjungan menentukan total jarak.",
           "minimum_output": "Matriks jarak, rute kunjungan dari dua heuristik, solusi optimal untuk sebelas titik, dan selisih panjang rutenya.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2026-12-29"
         },
         {
           "id": "RB-36987-P02",
           "title": "Kunjungan berprioritas dalam batas jam kerja",
-          "proposal": "Petugas tidak selalu dapat mengunjungi semua menara dalam satu hari. Beri setiap menara skor prioritas, misalnya berdasarkan laporan gangguan, lalu rumuskan masalah orienteering: maksimumkan total skor menara yang dikunjungi dengan total waktu tidak melebihi jam kerja. Selesaikan secara eksak untuk sebelas menara dan bandingkan dengan aturan sederhana, seperti mengunjungi menara berprioritas tertinggi lebih dulu.",
+          "proposal": "Petugas tidak selalu dapat mengunjungi semua menara dalam satu hari. Setiap menara diberi skor prioritas, misalnya berdasarkan laporan gangguan. Masalahnya dirumuskan sebagai masalah orienteering: total skor menara yang dikunjungi dimaksimumkan dengan total waktu tidak melebihi jam kerja. Masalah ini diselesaikan secara eksak untuk sebelas menara dan dibandingkan dengan aturan sederhana, seperti mengunjungi menara berprioritas tertinggi lebih dulu.",
           "importance": "Masalah ini lebih dekat dengan keputusan harian petugas pemeliharaan daripada rute melewati semua menara. Struktur optimasinya berubah dari meminimalkan jarak menjadi memaksimalkan manfaat dengan anggaran waktu.",
           "minimum_output": "Formulasi orienteering, solusi eksak untuk beberapa batas jam kerja, dan perbandingan dengan aturan prioritas sederhana.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-29"
         },
         {
           "id": "RB-36987-P03",
-          "title": "Lokasi basis petugas yang paling efisien",
-          "proposal": "Gunakan matriks jarak untuk menentukan lokasi basis petugas yang meminimalkan total jarak ke semua menara (median graf) dan lokasi yang meminimalkan jarak terjauh (pusat graf). Bandingkan dengan lokasi kantor yang dipakai saat ini dan hitung penghematan jarak tahunan jika setiap menara dikunjungi secara berkala.",
-          "importance": "Jarak perjalanan petugas sangat bergantung pada titik berangkatnya. Pertanyaan lokasi basis memanfaatkan perhitungan yang sudah ada dan memberi rekomendasi bernilai jangka panjang bagi perusahaan.",
-          "minimum_output": "Median dan pusat graf beserta nilai objektifnya, perbandingan dengan lokasi saat ini, dan perkiraan penghematan jarak tahunan.",
+          "title": "Lokasi basis petugas ketika satu perjalanan memuat paling banyak $k$ menara",
+          "proposal": "Rumusan lama arah ini hanya menghitung median dan pusat graf. Median meminimalkan total jarak bila setiap perjalanan hanya mengunjungi satu menara lalu kembali. Dalam praktik, satu perjalanan memuat beberapa menara, dibatasi jam kerja atau muatan suku cadang. Arah ini mengkaji biaya $C_k(b)$, yaitu total panjang minimum semua perjalanan dari basis $b$ bila setiap perjalanan memuat paling banyak $k$ menara. Untuk $k = 1$ berlaku $C_1(b) = 2\\sum_{v} d(b,v)$, sehingga basis optimal adalah median. Untuk $k \\ge n$ berlaku $C_n(b) = \\mathrm{TSP}(V \\cup \\{b\\})$, sehingga setiap menara merupakan basis optimal. Pertanyaannya adalah bagaimana basis optimal berpindah di antara kedua ujung itu. Ada empat hasil yang dapat dibuktikan. Pertama, untuk setiap $k$ selalu ada basis optimal di simpul jaringan, yaitu menara atau persimpangan. Bila $b$ bergerak sepanjang satu ruas, setiap $d(b,v)$ adalah minimum dua fungsi linear. Biaya setiap susunan perjalanan karena itu cekung, dan $C_k$ sebagai minimum fungsi cekung juga cekung. Hasil ini memperluas teorema Hakimi untuk median. Kedua, untuk $k = 2$ berlaku $C_2(b) = 2\\sum_{v} d(b,v) - M(b)$. Di sini $M(b)$ adalah bobot maksimum matching pada graf lengkap menara dengan bobot penghematan $s_b(u,v) = d(b,u) + d(b,v) - d(u,v)$. Jadi $C_2(b)$ dihitung tepat dalam waktu polinomial. Ketiga, pada jaringan berbentuk pohon, biaya terurai menurut cabang di $b$: perjalanan yang memasuki dua cabang dapat dipecah tanpa menambah biaya. Misalkan ruas $bb'$ berpanjang $L$, sisi $b$ memuat $x$ menara, dan sisi $b'$ memuat $y$ menara. Misalkan pula $N_Y$ banyak potongan paling sedikit di antara pembagian optimal sisi $b'$ bila biaya diukur dari $b'$. Maka $C_k(b') - C_k(b) \\ge 2L(\\lceil x/k \\rceil - N_Y)$. Dua potongan yang ukurannya berjumlah paling banyak $k$ dapat digabung tanpa menambah biaya, sehingga $N_Y \\le 1 + \\lfloor (y-1)/\\lceil (k+1)/2 \\rceil \\rfloor$. Untuk $k \\le 2$ batas ini sama dengan $\\lceil y/k \\rceil$. Akibatnya, pada pohon setiap median tetap optimal untuk $k \\le 2$ dan untuk $k \\ge n$. Keempat, hasil itu tajam. Pada pohon berikut, ruas $bb'$ berpanjang $1$. Simpul $b$ terhubung dengan tiga pusat kelompok berjarak $10$, masing-masing memuat tiga menara berjarak $1$. Simpul $b'$ terhubung dengan empat pusat kelompok berjarak $10$, masing-masing memuat dua menara berjarak $1$. Median tunggalnya $b$, dengan total jarak $195$ terhadap $196$ di $b'$. Namun untuk $k = 3$ diperoleh $C_3(b) = 182 > C_3(b') = 180$. Pada jaringan yang bukan pohon, median dapat gagal sejak $k = 2$. Contohnya, simpul $0, 1, 2, 3$ dengan ruas $01$, $03$, $12$, $13$, $23$ berpanjang $5, 2, 5, 4, 3$ dan menara di $0, 1, 2$. Median tunggalnya persimpangan $3$ dengan $C_2(3) = 16$, sedangkan setiap menara memberi $15$. Pertanyaan terbuka adalah banyak menara terkecil pada contoh penyangkal pohon untuk $k = 3$ dan batas atas rasio $C_k(\\text{median})/\\min_b C_k(b)$. Langkah pertama adalah membuktikan rumus $k = 2$ dan menerapkannya pada matriks Floyd-Warshall sebelas menara.",
+          "importance": "Arah ini mengubah pertanyaan dari menghitung median menjadi mencari ambang kapasitas perjalanan yang membuat median tidak lagi tepat. Jawabannya tegas pada pohon: median aman untuk $k \\le 2$ dan dapat gagal sejak $k = 3$. Kontribusinya berupa teorema simpul optimal untuk semua $k$, rumus tepat untuk $k = 2$, lemma penguraian cabang dengan ketaksamaan ruas, dan contoh penyangkal yang menunjukkan ketajaman hasil. Teorema Hakimi tentang median di simpul dan algoritma median pada pohon dari Goldman dipakai sebagai bekal. Masalah rute berkapasitas pada pohon sudah banyak dikaji dari sisi algoritma aproksimasi, tetapi di sini yang dipertanyakan adalah letak basis. Komputasi mendukung semua klaim. Rumus matching cocok dengan pemrograman dinamis eksak pada 5165 pasangan jaringan dan basis. Titik di tengah ruas tidak pernah lebih baik daripada ujung ruasnya. Pada lebih dari 4100 kasus pohon acak dengan paling banyak sembilan menara, median selalu optimal untuk semua $k$, sehingga contoh penyangkal memerlukan struktur khusus. Pada 40000 jaringan acak kecil dengan $k = 2$, median tidak optimal pada 512 kasus, dengan rasio terbesar $1{,}15$. Contoh tujuh belas menara diperiksa dengan pemrograman bilangan bulat atas semua himpunan perjalanan.",
+          "minimum_output": "Bukti teorema simpul optimal untuk semua $k$, bukti rumus matching untuk $k = 2$, bukti lemma penguraian cabang dan ketaksamaan ruas pada pohon, serta bukti bahwa median optimal pada pohon untuk $k \\le 2$ dan $k \\ge n$. Luaran juga memuat verifikasi kedua contoh penyangkal dan tabel basis optimal untuk $k = 1, \\ldots, 11$ pada data sebelas menara, dibandingkan dengan median, pusat graf, dan lokasi kantor saat ini.",
+          "references": [
+            {
+              "title": "Hakimi, S. L. (1964). Optimum locations of switching centers and the absolute centers and medians of a graph. Operations Research, 12(3), 450-459.",
+              "url": "https://doi.org/10.1287/opre.12.3.450"
+            },
+            {
+              "title": "Goldman, A. J. (1971). Optimal center location in simple networks. Transportation Science, 5(2), 212-221.",
+              "url": "https://doi.org/10.1287/trsc.5.2.212"
+            },
+            {
+              "title": "Mathieu, C. dan Zhou, H. (2022). A PTAS for capacitated vehicle routing on trees. ICALP 2022; arXiv:2111.03735.",
+              "url": "https://arxiv.org/abs/2111.03735"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-29"
         },
         {
           "id": "RB-36987-P04",
@@ -3489,7 +3503,7 @@
           "updated": "2026-12-26"
         }
       ],
-      "updated": "2026-12-26"
+      "updated": "2026-12-29"
     },
     {
       "id": "RB-38676",
