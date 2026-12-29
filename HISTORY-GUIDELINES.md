@@ -116,4 +116,6 @@ Setiap penelitian ditampilkan selengkap kartu ide baru: Gagasan Penelitian (`sum
 
 `extensions` dapat kosong. `idea_id` bernilai null sampai diarahkan ke entri S1 yang ada di katalog. `references` opsional (larik tidak kosong berisi `title` dan `url` `https`); `closed_reason` wajib untuk arah tertutup; `result_record_id` opsional menunjuk penelitian lanjutan dalam riwayat. Gunakan tanggal ISO zona Asia/Jakarta. Jangan mengunggah data sumber nonpublik atau identitas mahasiswa selain nama penulis bibliografis yang memang menjadi bagian karya ilmiah publik.
 
-Pemeriksaan: `python scripts/validate_history.py` dan `python scripts/validate_catalog.py`. Validator memeriksa struktur dan hubungan ID, bukan membuktikan hasil abstrak atau kebaruan ide.
+Setiap perubahan isi pada arah pengembangan juga dicatat pada `riwayat.json` menurut AGENTS.md bagian 11.
+
+Pemeriksaan: `python scripts/validate_history.py`, `python scripts/validate_catalog.py`, dan `python scripts/validate_timeline.py`. Validator memeriksa struktur dan hubungan ID, bukan membuktikan hasil abstrak atau kebaruan ide.

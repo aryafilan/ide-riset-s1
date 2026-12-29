@@ -7,6 +7,8 @@ on:
       - 'scripts/validate_catalog.py'
       - 'history/**'
       - 'scripts/validate_history.py'
+      - 'riwayat.json'
+      - 'scripts/validate_timeline.py'
       - '.github/workflows/validate.yml'
   pull_request:
     paths:
@@ -15,6 +17,8 @@ on:
       - 'scripts/validate_catalog.py'
       - 'history/**'
       - 'scripts/validate_history.py'
+      - 'riwayat.json'
+      - 'scripts/validate_timeline.py'
       - '.github/workflows/validate.yml'
 permissions:
   contents: read
@@ -27,3 +31,5 @@ jobs:
         run: python3 scripts/validate_catalog.py
       - name: Validate research history
         run: python3 scripts/validate_history.py
+      - name: Validate card timelines
+        run: python3 scripts/validate_timeline.py

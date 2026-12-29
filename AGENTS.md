@@ -31,7 +31,7 @@ Kebaruan penelitian bukan gerbang penerimaan ide. Jangan mengarang gap, mengklai
 4. Pilih ID baru sesuai prosedur [CONTRIBUTING.md](CONTRIBUTING.md); tulis berkas Markdown lengkap berdasarkan [templates/IDEA.md](templates/IDEA.md).
 5. Tambah satu entri atau perbarui entri yang sama pada `catalog.json`. Sinkronkan seluruh metadata. Jangan membuat kartu HTML manual; situs membaca katalog.
 6. Pemeriksaan kelayakan awal (internal, tidak ditulis sebagai bagian): pastikan masalah, objek, usulan rumusan masalah, metode, data, dan evaluasi saling berkaitan; turunkan lingkup jika perlu. Gunakan status `draft` bila masih ada hambatan inti. Status `ready` berarti siap didiskusikan dengan pembimbing, bukan disetujui atau terbukti.
-7. Jalankan `python scripts/validate_catalog.py` bila lingkungan memungkinkan. Jika tidak, periksa JSON, ID, path, metadata, tautan, dan format secara manual serta laporkan tes yang tidak dijalankan.
+7. Tambahkan catatan pada `riwayat.json` menurut bagian 11. Jalankan `python scripts/validate_catalog.py` dan `python scripts/validate_timeline.py` bila lingkungan memungkinkan. Jika tidak, periksa JSON, ID, path, metadata, tautan, dan format secara manual serta laporkan tes yang tidak dijalankan.
 8. Simpan perubahan konsisten dalam satu commit bila didukung. Jangan timpa perubahan agent lain; baca ulang HEAD dan data terbaru sebelum memperbarui branch. Jangan force-push. Verifikasi hasil baca ulang dari GitHub.
 9. Laporkan ID, judul, status, tautan ide, dan poin yang masih perlu keputusan pemilik. Jangan mengklaim pekerjaan yang belum dikerjakan.
 
@@ -64,7 +64,7 @@ Publik dapat mengusulkan ide melalui issue berlabel `usulan-ide` (form di `.gith
 
 Baca [HISTORY-GUIDELINES.md](HISTORY-GUIDELINES.md). Excel sumber impor perdana hanya arsip referensi, bukan sumber data yang harus dipelihara. GitHub menjadi sumber utama: tambahkan atau koreksi karya terdahulu langsung di `history/catalog.json`, dan buat ide baru sebagai `ideas/*.md` bersama `catalog.json`. Riwayat penelitian terdahulu tersimpan terpisah pada `history/catalog.json` tetapi **tampil bersama ide baru di halaman utama `index.html`** (tautan lama `history.html` tetap tersedia). Catat hanya karya bimbingan yang relevan dengan bidang pemilik dan sumber bibliografisnya. Periksa `history/excluded.json`: karya yang secara eksplisit dikonfirmasi bukan bimbingan pemilik harus dikeluarkan dari katalog, tidak diarsipkan sebagai karya bimbingan, dan tidak boleh diimpor kembali. Jangan menetapkan urutan pembimbing berdasarkan topik. Nama penulis publik dan tahun penelitian boleh dicantumkan sebagai metadata bibliografis; jangan mengunggah workbook atau data pribadi.
 
-Jika ide baru berkaitan langsung dengan judul lama, tambahkan arah pengembangan pada `extensions` dengan ID stabil dan status `open`. Judul lama secara otomatis menjadi **Peluang Lanjutan**; apabila semua arah ditutup atau belum tersedia, tampilkan **Selesai**. Jangan memaksakan pengembangan. Arah pengembangan harus mayor tetapi terjangkau (mengubah pertanyaan atau model, bukan sekadar mengganti data atau indeks) dan saling berbeda jenis; satu karya boleh memiliki hingga sekitar empat arah. Ikuti bagian Mutu Arah Pengembangan di HISTORY-GUIDELINES.md, dengan `RB-20942` sebagai contoh. Buat dan tautkan ide S1 lengkap hanya bila pemilik meminta atau arah tersebut memang hendak diajukan sebagai ide skripsi, bukan saat sekadar mencatat potensi. Pertahankan catatan arah yang ditutup dan jangan menghapus karya asli. Jalankan validator riwayat serta katalog saat melakukan perubahan terkait.
+Jika ide baru berkaitan langsung dengan judul lama, tambahkan arah pengembangan pada `extensions` dengan ID stabil dan status `open`. Judul lama secara otomatis menjadi **Peluang Lanjutan**; apabila semua arah ditutup atau belum tersedia, tampilkan **Selesai**. Jangan memaksakan pengembangan. Arah pengembangan harus mayor tetapi terjangkau (mengubah pertanyaan atau model, bukan sekadar mengganti data atau indeks) dan saling berbeda jenis; satu karya boleh memiliki hingga sekitar empat arah. Ikuti bagian Mutu Arah Pengembangan di HISTORY-GUIDELINES.md, dengan `RB-20942` sebagai contoh. Buat dan tautkan ide S1 lengkap hanya bila pemilik meminta atau arah tersebut memang hendak diajukan sebagai ide skripsi, bukan saat sekadar mencatat potensi. Pertahankan catatan arah yang ditutup dan jangan menghapus karya asli. Setiap arah yang ditambah, dipertajam, dialihkan, dikoreksi, atau ditutup dicatat pula pada `riwayat.json` menurut bagian 11. Jalankan validator riwayat, katalog, dan catatan kartu saat melakukan perubahan terkait.
 
 ## 9. Tampilan Publik dan Status
 
@@ -73,3 +73,31 @@ Nama publik situs adalah **Animathics Academy | Ide Riset S1**. Halaman utama ha
 ## 10. Hirarki dan Perawatan
 
 Instruksi terbaru pemilik yang eksplisit mengungguli aturan lokal. Pertahankan sejarah dan ID; arsipkan, jangan hapus ide semata-mata karena sulit atau tidak dipilih. Ide hanya dihapus bila pemilik memintanya secara eksplisit; ID yang dihapus (misalnya S1-0009) tidak dipakai ulang, dan ide baru melanjutkan dari nomor tertinggi. Tidak perlu melanjutkan riset tanpa permintaan. CoNexus hanya digunakan bila kolaborasi lintas agent diminta. Perubahan struktur katalog atau filter HTML harus tetap kompatibel dengan data yang ada dan dijelaskan di SITE.md.
+
+## 11. Catatan Riwayat Setiap Kartu
+
+Setiap kartu di situs memiliki tab **Riwayat** berisi linimasa pengembangannya sendiri, dibaca dari `riwayat.json`. Jangan membuat halaman riwayat gabungan. Setiap sesi yang mengubah isi suatu ide atau arah pengembangan menambah catatannya sendiri pada commit yang sama: satu catatan per kartu yang digarap, dua bila ada dua kemajuan yang benar-benar berbeda. Sesi tanpa kemajuan isi tidak menambah catatan. Perubahan tampilan situs, perapian bahasa, dan penyeragaman massal tidak dicatat.
+
+**Bagian atas kartu** (`cards`, satu objek per kartu; kartu baru didaftarkan lebih dulu). Bagian ini boleh diperbarui bila cakupannya berubah atau suatu pertanyaan terjawab.
+
+- `id`: ID kartu, yaitu `S1-xxxx` atau `RB-xxxxx`.
+- `problem`: masalah yang dikejar, atau `null` bila tidak tercatat. Untuk ide, sesuai baris Masalah pada Sekilas. Untuk karya terdahulu, sesuai `summary`.
+- `limits`: daftar pembatasan. `open`: daftar yang belum terjawab. Keduanya boleh kosong.
+
+**Linimasa** (`entries`, selalu ditambahkan di akhir larik):
+
+- `at`: waktu WIB, misalnya `2026-12-29T14:05`, berurutan dari yang terlama. Ambil dengan `TZ=Asia/Jakarta date +%Y-%m-%dT%H:%M` menjelang commit.
+- `card`: ID kartu.
+- `kind`: `buka` (kartu pertama dicatat), `arah` (arah baru), `dalami` (ide atau arah dipertajam atau dialihkan), `koreksi` (premis, rumus, atau klaim lama keliru), `literatur` (sumber ditelaah tanpa mengubah isi), `uraian` (isi uraian disusun ulang), atau `keputusan` (keputusan pengelola).
+- `title`: temuan pokoknya dalam satu kalimat pendek, paling banyak 100 karakter.
+- `text`: satu sampai tiga kalimat yang dapat dipahami tanpa membuka berkas lain, paling banyak 420 karakter.
+- `points`: rincian sebagai daftar `label` dan `text`, paling banyak 420 karakter per butir. Daftar kosong boleh. Label yang tersedia: Asal, Masalah, Arah, Pengalihan, Definisi, Cara, Temuan, Kontribusi, Eksplorasi, Pendahulu, Batasan, Tidak berhasil, Penyebab, Koreksi, Uji, Dugaan, Sumber, Keputusan, dan Berikutnya. Satu butir memuat satu hal; label yang sama boleh berulang. Sumber ditulis sebagai tautan Markdown `[judul](https://...)`, hanya untuk halaman yang benar-benar dibuka; tanda kurung di dalam alamat ditulis `%28` dan `%29`. Kartu lain dirujuk dengan `[RB-xxxxx](#RB-xxxxx)` atau `[S1-xxxx](#ide/S1-xxxx)`.
+
+Aturan isi:
+
+1. Isinya hanya dari pekerjaan yang benar-benar dilakukan dan tercatat. Jangan mengarang, menduga alasan, atau memanjangkan kalimat. Bahan yang sedikit ditulis pendek; bahan yang banyak ditulis lengkap.
+2. Utamakan perjalanan gagasannya: yang gagal, contoh penyangkal, batas berlakunya hasil, cakupan uji, dan yang masih terbuka. Bedakan yang terbukti (Temuan), yang hanya diperiksa secara komputasi (Uji), dan yang masih dugaan (Dugaan).
+3. Catatan lama tidak diubah, dihapus, atau disisipi. Bila ternyata keliru, tambahkan catatan baru berjenis `koreksi`. Hanya bila pengelola menghapus suatu kartu, catatannya ikut dihapus.
+4. Bahasa, LaTeX, dan privasi mengikuti bagian 5, 6, dan 9: tidak menyebut agent atau AI, dan tidak memuat data pribadi mahasiswa.
+
+`python scripts/validate_timeline.py` memeriksa bentuk data serta membandingkannya dengan commit terakhir, sehingga perlu dijalankan sebelum commit. JSON disimpan dengan indent 2, `ensure_ascii=False`, dan baris baru di akhir.

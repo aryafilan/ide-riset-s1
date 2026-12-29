@@ -341,3 +341,56 @@ body:has(dialog[open]) { overflow: hidden; }
 .reference-section { margin: 22px 0 14px; border-top: 1px solid var(--line); padding-top: 12px; }
 .reference-section > summary { cursor: pointer; font-size: 1.1rem; font-weight: 700; color: var(--green); }
 .reference-section[open] > summary { margin-bottom: 8px; }
+
+/* Tab Uraian dan Riwayat pada pembaca, serta linimasa satu judul. */
+.reader-tabs { display: flex; gap: 4px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.reader-tabs button { padding: 9px 10px 7px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: .9rem; font-weight: 650; }
+.reader-tabs button:hover { color: var(--ink); }
+.reader-tabs button[aria-selected="true"] { color: var(--green); border-bottom-color: var(--green); }
+.reader-tabs button:focus-visible { outline-offset: -3px; }
+.reader-timeline { flex: 1; min-height: 0; overflow: auto; padding: 14px 24px 28px; }
+.row-timeline { padding: 9px 14px 12px; border-top: 1px solid var(--line); }
+.row-timeline > summary { cursor: pointer; color: var(--green); font-size: .88rem; font-weight: 650; }
+:root { --k-buka: #42659a; --k-arah: #285a98; --k-dalami: #4c4aa8; --k-koreksi: #a05208; --k-keputusan: #2b7450; --k-netral: #5b6c82; }
+:root[data-theme="dark"] { --k-buka: #8fa9cc; --k-arah: #8db8ee; --k-dalami: #b9b8fa; --k-koreksi: #f0a24e; --k-keputusan: #6fcf97; --k-netral: #a0a8b4; }
+.timeline { max-width: 760px; }
+.row-timeline .tl-item::after { box-shadow: 0 0 0 3px var(--surface); }
+.tl-note { margin: 0; color: var(--muted); font-size: .84rem; }
+.tl-day { margin: 18px 0 2px; font-size: .95rem; font-weight: 700; }
+.tl-list { list-style: none; margin: 0; padding: 0; }
+.tl-item { --c: var(--k-netral); position: relative; display: grid; grid-template-columns: 48px minmax(0,1fr); column-gap: 32px; padding: 9px 0; }
+.tl-item::before { content: ""; position: absolute; left: 63px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.tl-item::after { content: ""; position: absolute; left: 58px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--paper); }
+.tl-item[data-kind="buka"] { --c: var(--k-buka); }
+.tl-item[data-kind="arah"] { --c: var(--k-arah); }
+.tl-item[data-kind="dalami"] { --c: var(--k-dalami); }
+.tl-item[data-kind="koreksi"] { --c: var(--k-koreksi); }
+.tl-item[data-kind="keputusan"] { --c: var(--k-keputusan); }
+.tl-item time { padding-top: 1px; text-align: right; color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.tl-item h4 { margin: 0; font-size: 1rem; line-height: 1.35; font-weight: 680; }
+.tl-item p { margin: 3px 0 0; font-size: .93rem; line-height: 1.5; max-width: 72ch; }
+.tl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 5px; font-size: .82rem; color: var(--muted); }
+.tl-kind { color: var(--c); font-weight: 700; }
+.tl-start { margin: 0 0 16px; padding: 12px 16px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.row-timeline .tl-start { margin-top: 10px; background: var(--soft); }
+.tl-start h3 { margin: 0 0 3px; font-size: .92rem; font-weight: 700; }
+.tl-start p, .tl-start ul { margin: 0 0 11px; font-size: .93rem; line-height: 1.55; }
+.tl-start ul { padding-left: 18px; }
+.tl-start li { margin: 3px 0; }
+.tl-item { padding: 11px 0 15px; }
+.tl-item .tl-meta { margin-top: 2px; }
+.tl-item p { margin-top: 5px; }
+.tl-points { display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 6px 12px; margin: 9px 0 0; font-size: .9rem; line-height: 1.5; }
+.tl-points dt { grid-column: 1; color: var(--muted); font-weight: 650; }
+.tl-points dd { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .reader-tabs { padding: 0 10px; }
+  .reader-tabs button { min-height: 42px; }
+  .reader-timeline { padding: 12px 14px 24px; }
+  .tl-item { grid-template-columns: 40px minmax(0,1fr); column-gap: 26px; }
+  .tl-points { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .tl-points dt, .tl-points dd { grid-column: 1; }
+  .tl-points dt { margin-top: 6px; }
+  .tl-item::before { left: 52px; }
+  .tl-item::after { left: 47px; }
+}

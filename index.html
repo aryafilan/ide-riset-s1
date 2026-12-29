@@ -6,10 +6,10 @@
   <meta name="description" content="Katalog terbuka ide skripsi dan riwayat penelitian matematika S1: graf, fuzzy, optimasi, dan kombinatorika.">
   <meta name="theme-color" content="#f9fbfe">
   <title>Animathics Academy | Ide Riset S1</title>
-  <script src="assets/preferences.js?v=20261223b"></script>
-  <link rel="stylesheet" href="assets/style.css?v=20261223b">
-  <link rel="stylesheet" href="assets/history.css?v=20261223b">
-  <script src="assets/app.js?v=20261223b" defer></script>
+  <script src="assets/preferences.js?v=20261229a"></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261229a">
+  <link rel="stylesheet" href="assets/history.css?v=20261229a">
+  <script src="assets/app.js?v=20261229a" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke katalog</a>
@@ -66,6 +66,11 @@
         </div>
       </div>
       <header class="reader-head" id="reader-head"></header>
+      <div class="reader-tabs" id="reader-tabs" role="tablist" aria-label="Isi kartu" hidden>
+        <button type="button" role="tab" id="tab-text" aria-controls="reader-layout" aria-selected="true">Uraian</button>
+        <button type="button" role="tab" id="tab-history" aria-controls="reader-timeline" aria-selected="false" tabindex="-1">Riwayat</button>
+      </div>
+      <div class="reader-timeline" id="reader-timeline" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden></div>
       <div class="reader-layout" id="reader-layout">
         <nav class="reader-toc" id="reader-toc" aria-label="Daftar isi uraian"></nav>
         <article class="reader-body prose" id="reader-body"></article>

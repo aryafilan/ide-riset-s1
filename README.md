@@ -34,6 +34,7 @@ Artikel untuk jurnal setara SINTA 4 merupakan **sasaran tambahan yang baik jika 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — prosedur memasukkan dan memutakhirkan ide.
 - [templates/IDEA.md](templates/IDEA.md) — format uraian baku.
 - [catalog.json](catalog.json) — indeks data yang dibaca halaman HTML.
+- [riwayat.json](riwayat.json) — catatan perjalanan setiap kartu, ditampilkan pada tab Riwayat.
 - [SITE.md](SITE.md) — cara menjalankan dan merawat situs, termasuk pembaca ide.
 - `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` — penunjuk singkat ke AGENTS.md untuk agent yang mencari nama berkas tersebut.
 
