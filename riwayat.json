@@ -542,9 +542,12 @@
       "id": "RB-36928",
       "problem": "Berapa panjang kabel minimum yang sebenarnya dibutuhkan jaringan listrik penyulang, dan apakah Kruskal dan Prim memberi hasil yang sama?",
       "limits": [
-        "Jari-jari kestabilan positif hanya bila pohon merentang minimumnya tunggal."
+        "Jari-jari kestabilan positif hanya bila pohon merentang minimumnya tunggal.",
+        "Beban padam pada Arah 2 mengandaikan jaringan radial tanpa pemindahan beban dan laju kerusakan sebanding panjang kabel."
       ],
-      "open": []
+      "open": [
+        "Kurva Pareto eksak antara panjang kabel dan beban padam pada jaringan penyulang belum dihitung."
+      ]
     },
     {
       "id": "RB-40827",
@@ -7674,6 +7677,55 @@
         {
           "label": "Sumber",
           "text": "[Alizadeh, Y., Klavžar, S. (2020). On the difference between the eccentric connectivity index and eccentric distance sum of graphs. arXiv:2005.02635.](https://arxiv.org/abs/2005.02635)"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T02:00",
+      "card": "RB-36928",
+      "kind": "dalami",
+      "title": "Keandalan jaringan pohon menjadi perbandingan pohon Prim dan pohon Dijkstra",
+      "text": "Arah 2 dialihkan dari pencarian kabel cadangan ke imbangan panjang kabel dan beban padam. Beban padam pohon radial sama dengan jumlah jarak berbobot pelanggan ke gardu, sehingga Prim dan Dijkstra menjadi dua ujung imbangan.",
+      "points": [
+        {
+          "label": "Pengalihan",
+          "text": "Rumusan lama menghitung beban terputus per kabel dan kabel cadangan termurah tanpa pertanyaan yang dapat dibuktikan."
+        },
+        {
+          "label": "Temuan",
+          "text": "Hitung ganda: $\\sum_{e} w(e)\\,c(S_e)=\\sum_v c_v d_T(r,v)$. Pohon lintasan terpendek meminimumkan beban padam untuk semua bobot pelanggan sekaligus."
+        },
+        {
+          "label": "Temuan",
+          "text": "$w(S)\\le(n-1)w(M)$ dan $C(M)\\le(n-1)C(S)$. Untuk bobot pelanggan seragam, $C(M)\\le\\frac{n}{2}C(S)$ melalui sifat minimaks dan pengirisan bobot menurut ambang."
+        },
+        {
+          "label": "Temuan",
+          "text": "Ketiga batas tajam sebagai supremum. Contohnya lintasan berbobot 1 dengan sisi langsung $1+\\delta$, dan sisi akar berbobot 1 dengan cabang $\\varepsilon$."
+        },
+        {
+          "label": "Uji",
+          "text": "16146 graf acak dengan 3 sampai 12 titik, separuhnya berbobot kembar: tidak ada pelanggaran. Contoh tajam diperiksa untuk $n=5,10,20$."
+        },
+        {
+          "label": "Uji",
+          "text": "Lemma hitung ganda cocok pada 2613 graf acak. Jaminan $d_T(r,v)\\le d_G(r,v)/\\alpha$ Prim-Dijkstra tidak dilanggar pada 10452 uji, juga tanpa ketaksamaan segitiga. Panjang kabelnya mencapai 2.86 kali pohon merentang minimum."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Pohon kompromi Khuller-Raghavachari-Young dan algoritma Prim-Dijkstra Alpert dkk. dipakai sebagai bekal."
+        },
+        {
+          "label": "Sumber",
+          "text": "[Khuller, S., Raghavachari, B., Young, N. E. (1995). Balancing minimum spanning trees and shortest-path trees. arXiv cs/0205045.](https://arxiv.org/abs/cs/0205045)"
+        },
+        {
+          "label": "Sumber",
+          "text": "[Alpert, C. J., Hu, T. C., Huang, J. H., Kahng, A. B. A direct combination of the Prim and Dijkstra constructions for improved performance-driven global routing.](https://vlsicad.ucsd.edu/Publications/Conferences/26/c26.pdf)"
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Kurva Pareto eksak pada bagian kecil jaringan penyulang dan perbandingannya dengan kedua algoritma kompromi."
         }
       ]
     }

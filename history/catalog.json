@@ -4158,15 +4158,25 @@
         },
         {
           "id": "RB-36928-P02",
-          "title": "Keandalan jaringan pohon dan penambahan kabel cadangan",
-          "proposal": "Pohon merentang minimum tidak memiliki cadangan: putusnya satu kabel memutus sebagian pelanggan. Untuk setiap kabel, hitung banyak pelanggan atau beban yang terputus bila kabel itu rusak. Lalu tentukan himpunan kabel tambahan dengan panjang total minimum agar tidak ada satu kabel pun yang memutus jaringan, dan bandingkan tambahan panjangnya dengan penghematan dari pohon merentang minimum.",
-          "importance": "Penghematan kabel sepanjang $1.416$ meter perlu ditimbang terhadap keandalan. Arah ini sejalan dengan usulan topik S1-0001 dan mengubah pertanyaan dari panjang minimum menjadi keseimbangan antara biaya dan ketahanan jaringan.",
-          "minimum_output": "Tabel beban terputus untuk setiap kabel, solusi penambahan kabel cadangan dengan panjang totalnya, dan perbandingan biaya terhadap jaringan awal.",
+          "title": "Panjang kabel dan frekuensi padam pelanggan pada jaringan pohon",
+          "proposal": "Jaringan penyulang dioperasikan secara radial, yaitu berbentuk pohon dengan akar di gardu $r$. Bila satu kabel rusak, semua pelanggan di sisi kabel yang jauh dari gardu padam. Misalkan setiap meter kabel rusak dengan laju $\\lambda$ per tahun dan titik $v$ melayani $c_v$ pelanggan. Lemma pertama menghitung ganda jumlah padam pelanggan per tahun pada pohon $T$: $$\\lambda \\sum_{e \\in T} w(e)\\, c(S_e) = \\lambda \\sum_{v} c_v\\, d_T(r,v),$$ dengan $S_e$ himpunan titik di bawah kabel $e$ dan $d_T(r,v)$ panjang kabel dari gardu ke $v$ di dalam $T$. Dibagi banyak pelanggan, besaran ini adalah indeks SAIFI. Akibatnya, beban padam $C(T) = \\sum_v c_v d_T(r,v)$ diminimumkan oleh pohon lintasan terpendek Dijkstra untuk semua nilai $c_v$ sekaligus, sedangkan panjang kabel $w(T)$ diminimumkan oleh pohon merentang minimum. Kedua tujuan itu bertentangan, dan arah ini mengukur seberapa jauh. Hasil yang ditargetkan ada tiga. Pertama, untuk pohon merentang minimum $M$ dan pohon lintasan terpendek $S$ berlaku $w(S) \\le (n-1)\\, w(M)$, karena setiap sisi $S$ yang masuk ke $v$ paling panjang $d_G(r,v) \\le d_M(r,v) \\le w(M)$. Kedua, $C(M) \\le (n-1)\\, C(S)$ untuk sebarang $c_v \\ge 0$, dan $C(M) \\le \\tfrac{n}{2}\\, C(S)$ bila setiap titik melayani pelanggan dalam jumlah sama. Bekal buktinya adalah sifat minimaks: sisi terberat pada lintasan di $M$ dari $r$ ke $v$ tidak melebihi $d_G(r,v)$. Bila bobot sisi diiris menurut ambang $t$, titik yang lintasannya memuat sisi lebih berat dari $t$ membentuk hutan tertutup ke bawah dengan $N \\le n-1$ titik. Jumlah banyak sisi berat atas titik-titik itu paling besar $N(N+1)/2 \\le Nn/2$, sehingga diperoleh batas $\\tfrac{n}{2}$. Ketiga, ketiga batas tajam sebagai supremum. Pada lintasan $r = v_0, v_1, \\dots, v_{n-1}$ berbobot 1 dengan sisi langsung $rv_i$ berbobot $1 + \\delta$, rasio $C(M)/C(S)$ mendekati $\\tfrac{n}{2}$. Bila semua pelanggan berada di $v_{n-1}$, rasionya mendekati $n-1$. Untuk panjang kabel, sisi $ra$ berbobot 1, sisi $av_i$ berbobot $\\varepsilon$, dan sisi $rv_i$ berbobot $1 + \\varepsilon/2$ memberi $w(S)/w(M)$ mendekati $n-1$. Di antara kedua ujung terdapat keluarga pohon kompromi. Algoritma Prim-Dijkstra memilih sisi $(j,i)$ dengan kunci $\\alpha\\, d_T(r,j) + w(j,i)$, dengan $0 \\le \\alpha \\le 1$. Nilai $\\alpha = 0$ memberi Prim, algoritma penelitian asal, dan $\\alpha = 1$ memberi Dijkstra. Jaminan $d_T(r,v) \\le d_G(r,v)/\\alpha$ untuk setiap titik sudah dikenal (Alpert dkk.) dan dipakai sebagai bekal, tetapi panjang kabelnya tidak terjamin. Teorema Khuller, Raghavachari, dan Young juga menjadi bekal: untuk setiap $\\varepsilon > 0$ terdapat pohon dengan $d_T(r,v) \\le (1+\\varepsilon)\\, d_G(r,v)$ dan $w(T) \\le (1 + 2/\\varepsilon)\\, w(M)$, dan imbangan itu terbaik yang mungkin. Pada jaringan penyulang Sunan Ampel, yang dibandingkan adalah beban padam jaringan awal sepanjang 16.833 meter, pohon merentang minimum sepanjang 15.417 meter, pohon lintasan terpendek, dan pohon kompromi. Bagi bagian jaringan yang kecil, kurva Pareto eksak antara panjang kabel dan beban padam dihitung dengan enumerasi atau pemrograman bilangan bulat, lalu dibandingkan dengan kedua algoritma kompromi.",
+          "importance": "Rumusan sebelumnya menghitung beban terputus per kabel lalu mencari kabel cadangan termurah, tetapi tidak memuat pertanyaan matematis yang dapat dibuktikan. Lemma hitung ganda mengubah keandalan menjadi besaran jarak, sehingga pertanyaan biaya melawan keandalan menjadi perbandingan dua pohon klasik. Penghematan kabel 1.416 meter dari pohon merentang minimum dapat dibayar dengan beban padam yang lebih besar, dan batas di atas menyatakan seberapa besar kerugian itu dapat terjadi. Kontribusi matematisnya adalah tiga ketaksamaan tajam beserta keluarga contoh yang mencapainya, serta perbandingan kurva Pareto eksak dengan dua algoritma kompromi yang jaminannya sudah dikenal. Pohon lintasan terpendek, sifat minimaks, algoritma Prim-Dijkstra, dan teorema Khuller-Raghavachari-Young adalah bekal, bukan temuan. Arah ini berbeda dari Arah 3, yang membatasi banyak ruas tanpa memperhatikan panjang dan banyak pelanggan. Pemeriksaan komputasi pada 16146 graf acak dengan 3 sampai 12 titik, separuhnya berbobot kembar, tidak menemukan pelanggaran sifat minimaks maupun ketiga batas. Lemma hitung ganda cocok pada 2613 graf acak dengan 4 sampai 9 titik, dan jaminan jarak Prim-Dijkstra tidak dilanggar pada 10452 uji dengan $\\alpha \\in \\{0.25, 0.5, 0.75, 1\\}$.",
+          "minimum_output": "Bukti lemma hitung ganda, bukti ketiga ketaksamaan beserta keluarga contoh yang mendekati batasnya, program Prim-Dijkstra yang diperiksa pada graf kecil, serta tabel panjang kabel dan beban padam untuk jaringan awal, pohon merentang minimum, pohon lintasan terpendek, dan beberapa nilai $\\alpha$ pada jaringan penyulang. Bila data banyak pelanggan per titik tidak tersedia, setiap titik diberi bobot 1 dan batas $\\tfrac{n}{2}$ yang dipakai.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-30",
+          "references": [
+            {
+              "title": "Khuller, S., Raghavachari, B., & Young, N. E. (1995). Balancing minimum spanning trees and shortest-path trees. Algorithmica. Versi arXiv cs/0205045.",
+              "url": "https://arxiv.org/abs/cs/0205045"
+            },
+            {
+              "title": "Alpert, C. J., Hu, T. C., Huang, J. H., & Kahng, A. B. A direct combination of the Prim and Dijkstra constructions for improved performance-driven global routing. Naskah UCSD VLSI CAD Laboratory (tahun tidak tercantum pada naskah).",
+              "url": "https://vlsicad.ucsd.edu/Publications/Conferences/26/c26.pdf"
+            }
+          ]
         },
         {
           "id": "RB-36928-P03",
@@ -4211,7 +4221,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-24"
+      "updated": "2026-12-30"
     },
     {
       "id": "RB-40827",
