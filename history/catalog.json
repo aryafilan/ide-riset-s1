@@ -149,15 +149,25 @@
         },
         {
           "id": "RB-87100-P03",
-          "title": "Pewarisan sisi pada crossover multi-induk",
-          "proposal": "Ukur berapa proporsi sisi anak yang berasal dari salah satu induk, berapa yang merupakan sisi baru, dan berapa yang termasuk sisi rute optimum. Pada gabungan sisi $k$ induk, setiap kota memiliki paling banyak $2k$ calon tetangga. Turunkan bagaimana peluang buntu, yaitu semua calon tetangga sudah dikunjungi, berubah terhadap $k$, lalu cocokkan dengan pengamatan untuk $k = 2$ dan $k = 3$.",
-          "importance": "Penelitian asal hanya melaporkan panjang rute. Pengukuran pewarisan sisi menjelaskan mengapa MPNNX lebih baik tetapi kurang konsisten: lebih banyak induk memberi lebih banyak pilihan sisi pendek, tetapi juga mengubah keseimbangan antara pewarisan dan sisi baru. Kontribusinya berupa penjelasan mekanisme, bukan sekadar peringkat operator.",
-          "minimum_output": "Definisi ukuran pewarisan sisi, tabel ukuran tersebut per generasi untuk NNX dan MPNNX, serta argumen atau perhitungan peluang buntu sebagai fungsi $k$.",
+          "title": "Batas banyak lompatan pada anak NNX dan jaminan pewarisan sisi induk",
+          "proposal": "Anak NNX dibangun dengan berjalan dari kota awal ke kota terdekat yang belum dikunjungi di antara tetangganya pada gabungan sisi $k$ induk. Bila semua tetangga itu sudah dikunjungi, terjadi buntu, dan anak melompat ke kota terdekat yang belum dikunjungi. Setiap lompatan menyumbang satu sisi baru yang tidak berasal dari induk mana pun. Misalkan $J$ adalah banyak lompatan pada anak dengan $n$ kota. Pertanyaannya adalah seberapa besar $J$ dapat terjadi dan apakah menambah induk mengecilkannya. Kuncinya adalah lemma busur. Kota yang belum dikunjungi pada siklus induk pertama $T_1$ membentuk beberapa busur, yaitu ruas kota berurutan pada $T_1$. Mengunjungi kota di bagian dalam busur menambah satu busur, mengunjungi ujung busur yang memuat paling sedikit dua kota tidak mengubah banyak busur, dan mengunjungi busur tunggal mengurangi satu busur. Buntu hanya terjadi pada busur tunggal, karena kedua tetangga kota itu pada $T_1$ sudah dikunjungi. Penghitungan ketiga jenis kejadian memberi $n \\ge 2J + 2$, sehingga $J \\le \\lfloor (n-2)/2 \\rfloor$. Batas ini berlaku untuk sembarang $k$ dan sembarang aturan pemilihan yang hanya melompat ketika buntu, termasuk MPNNX dan edge recombination. Akibatnya, paling sedikit $\\lceil n/2 \\rceil$ langkah anak memakai sisi induk. Batas itu hampir tajam. Setiap urutan pilihan dapat diwujudkan oleh jarak bernilai $1$ dan $2$, yang selalu memenuhi ketaksamaan segitiga: langkah yang diinginkan diberi jarak $1$ dan pasangan lain jarak $2$. Untuk $T_1 = (0, 1, \\dots, n-1)$ dan $T_2 = (0, 2, 1, 3, 4, \\dots, n-1)$, dua induk yang hanya berbeda satu langkah 2-opt, NNX dari kota $0$ menempuh $0, 1, 3, 2$ lalu buntu. Sesudah itu NNX mengupas pasangan $(n-2, n-1)$, $(n-4, n-3)$, dan seterusnya, dengan satu buntu per pasangan, sehingga $J = \\lfloor (n-3)/2 \\rfloor$. Untuk $n$ ganjil kedua batas sama, sehingga nilai terbesar $J$ ditentukan tuntas, dan menambah induk tidak memperbaiki kasus terburuk. Untuk $n$ genap tersisa selisih satu, dengan dugaan $J \\le (n-4)/2$. Pembuktiannya harus memakai sifat bahwa gabungan sisi tersusun atas siklus Hamilton. Tanpa sifat itu dugaan gagal: siklus $C_4$ dengan satu diagonal memberi $J = 1$, tetapi diagonal itu tidak terletak pada siklus Hamilton mana pun. Kasus terburuk jauh dari perilaku rata-rata. Pada 40 susunan 100 titik acak di persegi satuan, rata-rata $J$ adalah 10.5 untuk dua induk acak dan 7.1 untuk empat induk acak, sekitar 7 untuk induk hasil 2-opt, dan sekitar 2 untuk induk hasil nearest neighbor. Proporsi sisi anak yang diwarisi dan sisi baru per generasi pada pr1002 menjadi pembanding empiris bagi batas ini.",
+          "importance": "Rumusan sebelumnya meminta peluang buntu sebagai fungsi $k$ tanpa pertanyaan yang dapat dibuktikan. Lemma busur mengubahnya menjadi hasil ekstremal: sisi baru pada anak tidak pernah melebihi kira-kira separuh, apa pun banyak induk dan aturan pemilihannya. Konstruksi tajam menunjukkan bahwa dua induk yang hampir sama sudah mencapai kasus terburuk, sehingga keunggulan tiga induk pada penelitian asal tidak dapat dijelaskan oleh jaminan kasus terburuk. Penjelasannya harus dicari pada perilaku rata-rata, yang diukur pada bagian empiris. Hasilnya berupa batas, konstruksi untuk semua $n$, dan dugaan genap yang jelas syaratnya.",
+          "minimum_output": "Bukti lemma busur dan batas $J \\le \\lfloor (n-2)/2 \\rfloor$, bukti lemma perwujudan dengan jarak $1$ dan $2$, bukti konstruksi $J = \\lfloor (n-3)/2 \\rfloor$ untuk semua $n \\ge 5$, pemeriksaan komputasi dugaan genap untuk $n \\le 10$, serta tabel rata-rata $J$ dan proporsi sisi warisan untuk $k = 1, 2, 3, 4$ pada titik acak dan pr1002.",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2026-12-30",
+          "references": [
+            {
+              "title": "Süral, H., Özdemirel, N. E., Önder, İ., & Turan, M. S. (2010). An evolutionary approach for the TSP and the TSP with backhauls. Dalam Computational Intelligence in Expensive Optimization Problems, Springer.",
+              "url": "https://doi.org/10.1007/978-3-642-10701-6_15"
+            },
+            {
+              "title": "Larrañaga, P., Kuijpers, C. M. H., Murga, R. H., Inza, I., & Dizdarevic, S. (1999). Genetic algorithms for the travelling salesman problem: A review of representations and operators. Artificial Intelligence Review, 13, 129-170.",
+              "url": "https://www.dcs.gla.ac.uk/~pat/jchoco/gatsp/papers/aiRev99.pdf"
+            }
+          ]
         },
         {
           "id": "RB-87100-P04",
@@ -172,7 +182,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-30"
     },
     {
       "id": "RB-85511",

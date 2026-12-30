@@ -233,8 +233,12 @@
     {
       "id": "RB-87100",
       "problem": "Apakah crossover dengan tiga induk dapat memperbaiki algoritma genetika untuk TSP? Nearest Neighbor Crossover (NNX) dikembangkan menjadi versi multi-parent (MPNNX) lalu dibandingkan dengan versi standarnya.",
-      "limits": [],
-      "open": []
+      "limits": [
+        "Batas banyak lompatan pada Arah 3 hanya tuntas untuk $n$ ganjil; untuk $n$ genap tersisa selisih satu."
+      ],
+      "open": [
+        "Apakah anak NNX dengan $n$ genap selalu memiliki paling banyak $(n-4)/2$ lompatan bila gabungan sisi tersusun atas siklus Hamilton?"
+      ]
     },
     {
       "id": "RB-85511",
@@ -7726,6 +7730,59 @@
         {
           "label": "Berikutnya",
           "text": "Kurva Pareto eksak pada bagian kecil jaringan penyulang dan perbandingannya dengan kedua algoritma kompromi."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T14:04",
+      "card": "RB-87100",
+      "kind": "dalami",
+      "title": "Sisi baru pada anak NNX tidak pernah melebihi kira-kira separuh, berapa pun banyak induk",
+      "text": "Arah 3 dialihkan dari peluang buntu sebagai fungsi banyak induk ke batas kasus terburuk banyak lompatan. Lemma busur memberi $J \\le \\lfloor (n-2)/2 \\rfloor$, dan dua induk yang berbeda satu langkah 2-opt mencapai $\\lfloor (n-3)/2 \\rfloor$.",
+      "points": [
+        {
+          "label": "Pengalihan",
+          "text": "Rumusan lama meminta penurunan peluang buntu terhadap $k$ tanpa model peluang yang jelas dan tanpa pertanyaan yang dapat dibuktikan."
+        },
+        {
+          "label": "Cara",
+          "text": "Kota yang belum dikunjungi dipandang sebagai busur pada siklus induk pertama. Setiap kunjungan menambah, mempertahankan, atau mengurangi banyak busur, dan buntu hanya terjadi pada busur tunggal."
+        },
+        {
+          "label": "Temuan",
+          "text": "$J \\le \\lfloor (n-2)/2 \\rfloor$ untuk sembarang $k$ dan sembarang aturan yang hanya melompat ketika buntu. Paling sedikit $\\lceil n/2 \\rceil$ langkah anak memakai sisi induk."
+        },
+        {
+          "label": "Temuan",
+          "text": "Setiap urutan pilihan dapat diwujudkan oleh jarak $1$ dan $2$. Induk $(0,1,\\dots,n-1)$ dan $(0,2,1,3,\\dots,n-1)$ memberi $J=\\lfloor (n-3)/2 \\rfloor$, sehingga untuk $n$ ganjil nilai terbesar $J$ tuntas."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Bukti untuk $n$ genap belum diperoleh. Penghitungan busur saja tidak cukup: $C_4$ dengan satu diagonal memberi $J=1$, tetapi diagonal itu tidak terletak pada siklus Hamilton."
+        },
+        {
+          "label": "Dugaan",
+          "text": "Untuk $n$ genap dan gabungan siklus Hamilton, $J \\le (n-4)/2$."
+        },
+        {
+          "label": "Uji",
+          "text": "Semua gabungan siklus Hamilton yang memuat $C_n$ untuk $n=5,6,7$ (17, 304, 11995 graf) memberi maksimum 1, 1, 2. Untuk $n=8$ (22697 graf dengan paling banyak enam diagonal dan 16779 acak), $n=9$ (16833) dan $n=10$ (320) maksimumnya 2, 3, 3."
+        },
+        {
+          "label": "Uji",
+          "text": "Konstruksi diperiksa untuk $n=5$ sampai 41 tanpa jarak kembar. Pada 40 susunan 100 titik acak, rata-rata $J$ adalah 10.5 untuk dua induk acak, 7.1 untuk empat induk acak, sekitar 7 untuk induk 2-opt, dan sekitar 2 untuk induk nearest neighbor."
+        },
+        {
+          "label": "Sumber",
+          "text": "[Süral, H., Özdemirel, N. E., Önder, İ., Turan, M. S. (2010). An evolutionary approach for the TSP and the TSP with backhauls.](https://doi.org/10.1007/978-3-642-10701-6_15)"
+        },
+        {
+          "label": "Sumber",
+          "text": "[Larrañaga, P., dkk. (1999). Genetic algorithms for the travelling salesman problem: A review of representations and operators.](https://www.dcs.gla.ac.uk/~pat/jchoco/gatsp/papers/aiRev99.pdf)"
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Bukti dugaan genap dan pemeriksaan apakah edge recombination, yang mendahulukan kota dengan sedikit sisi tersisa, juga mencapai batas itu."
         }
       ]
     }
