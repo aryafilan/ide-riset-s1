@@ -841,15 +841,25 @@
       "extensions": [
         {
           "id": "RB-82297-P01",
-          "title": "Apakah bentuk fungsi keanggotaan memengaruhi klasifikasi FAM?",
-          "proposal": "Gunakan aturan dan pembagian data yang sama, lalu bandingkan dua bentuk fungsi keanggotaan pada data sintetis atau data terbuka tanpa identitas. Laporkan akurasi, balanced accuracy, dan kestabilan klasifikasinya.",
-          "importance": "Penulis asal menyarankan perbaikan fungsi keanggotaan untuk menaikkan akurasi. Pengujian terkontrol memastikan apakah bentuk fungsi keanggotaan memang berpengaruh.",
-          "minimum_output": "Perbandingan dua bentuk fungsi keanggotaan dengan aturan yang sama, dilaporkan dalam akurasi, balanced accuracy, dan kestabilan klasifikasi.",
+          "title": "Kapan bentuk fungsi keanggotaan mengubah klasifikasi FAM?",
+          "proposal": "Penulis asal menyarankan perbaikan fungsi keanggotaan untuk menaikkan akurasi. Pada defuzzifikasi winner-take-all, kelas ditentukan oleh urutan skor aturan, bukan oleh besar skornya. Karena itu pertanyaan yang tepat adalah perubahan bentuk mana yang dapat mengubah urutan itu. Setiap variabel memiliki tiga himpunan, yaitu rendah, sedang, dan tinggi. Skor aturan $k$ untuk masukan $x$ disusun dari derajat keanggotaan dengan t-norm $T$ berupa minimum atau perkalian, dalam salah satu dari dua bentuk. Pada bentuk gabungan, semua derajat keanggotaan dijajarkan menjadi satu vektor $a(x)$, dan skornya $s_k(x) = \\max_i T(a_i(x), p_{k,i})$ dengan $p_k$ vektor keanggotaan data ke-$k$. Bentuk ini dipakai pada naskah FAM curah hujan (RB-56152). Pada bentuk aturan DAN, skornya adalah $T$ atas semua variabel $j$ dari $\\mu_{j,\\ell_{kj}}(x_j)$, dengan $\\ell_{kj}$ himpunan variabel $j$ pada aturan $k$. Skor kelas diperoleh dengan maksimum (pemenang tunggal) atau dengan penjumlahan atas aturan berkelas sama. Bentuk yang dipakai penelitian asal perlu dipastikan dari naskahnya. Perubahan bentuk yang paling sederhana adalah mengganti setiap fungsi keanggotaan $\\mu$ dengan $\\varphi \\circ \\mu$, dengan $\\varphi$ naik tegas dan $\\varphi(0) = 0$. Hasil pertama berupa trikotomi. Dengan minimum dan pemenang tunggal, kelas tidak berubah untuk setiap $\\varphi$, karena $\\varphi$ dapat dipertukarkan dengan maksimum dan minimum. Dengan perkalian dan pemenang tunggal, kelas tidak berubah bila $\\varphi(t) = C t^{\\gamma}$, karena $\\varphi(a)\\varphi(b) = C^2 (ab)^{\\gamma}$. Dengan penjumlahan, hanya $\\varphi(t) = Ct$ yang aman. Arah sebaliknya bertumpu pada persamaan fungsional Cauchy. Bila urutan setiap pasangan hasil kali dipertahankan, fungsi $g(u) = -\\ln \\varphi(e^{-u})$ memenuhi $g(u+v) = g(u) + g(v) - g(0)$ dan monoton, sehingga $g$ affine dan $\\varphi(t) = \\varphi(1) t^{\\gamma}$. Dengan cara serupa, urutan jumlah memaksa $\\varphi(a+b) = \\varphi(a) + \\varphi(b)$. Akibatnya, pagar linguistik \"sangat\" ($\\mu^2$) dan \"agak\" ($\\sqrt{\\mu}$) tidak pernah mengubah klasifikasi pemenang tunggal. Hasil kedua membandingkan fungsi segitiga dengan fungsi Gauss. Misalkan fungsi segitiga membentuk partisi Ruspini: pada setiap titik, keanggotaan dua himpunan bertetangga berjumlah $1$. Fungsi Gauss memakai pusat yang sama dan simpangan $\\sigma = w/r$ pada setiap sisi, dengan $w$ jarak ke pusat tetangga dan $r$ sama untuk semua sisi. Pada pendukung segitiga berlaku $\\mu_G = \\varphi_r(\\mu_T)$ dengan $\\varphi_r(t) = e^{-r^2(1-t)^2/2}$. Di luar pendukung berlaku $\\mu_G \\le e^{-r^2/2} < \\varphi_r(t)$ untuk setiap $t > 0$. Akibatnya, dengan minimum dan pemenang tunggal, kedua bentuk memberi kelas yang sama pada setiap masukan yang skor terbaik segitiganya positif. Fungsi Gauss hanya menambah keputusan pada masukan yang semua skor segitiganya nol. Dengan perkalian pada bentuk aturan DAN, dua aturan berskor segitiga positif memilih, pada setiap variabel, salah satu dari dua himpunan bertetangga dengan keanggotaan $m_j$ atau $1 - m_j$. Misalkan $D$ himpunan variabel tempat kedua aturan berbeda. Urutan menurut segitiga ditentukan oleh tanda $\\sum_{j \\in D} \\ln(m_j/(1-m_j))$, sedangkan urutan menurut Gauss ditentukan oleh tanda $\\sum_{j \\in D} (2m_j - 1)$. Kedua tanda sama bila $|D| \\le 2$, tetapi dapat berbeda bila $|D| \\ge 3$. Contoh penyangkal memakai pusat 0, 5, dan 10 pada tiga variabel serta masukan $x = (0.2, 3.75, 3.75)$. Aturan (rendah, rendah, rendah) berskor segitiga $0.96 \\cdot 0.25 \\cdot 0.25 = 0.06$. Aturan (sedang, sedang, sedang) berskor $0.04 \\cdot 0.75 \\cdot 0.75 = 0.0225$. Skor Gauss keduanya $e^{-1.1266\\,r^2/2}$ dan $e^{-1.0466\\,r^2/2}$, sehingga urutannya terbalik untuk setiap $r$. Langkah pertama adalah menuliskan klasifikasi winner-take-all sebagai fungsi urutan skor, lalu membuktikan trikotomi itu. Pertanyaan yang masih terbuka adalah perubahan bentuk yang tidak berupa satu $\\varphi$ untuk semua himpunan, misalnya segitiga menjadi trapesium atau lebar yang berbeda antarvariabel.",
+          "importance": "Saran memperbaiki fungsi keanggotaan hanya bermakna bila perubahan itu dapat mengubah keputusan. Trikotomi memisahkan perubahan yang pasti tidak berpengaruh dari perubahan yang mungkin berpengaruh, sebelum data apa pun dihitung. Hasil segitiga dan Gauss menunjukkan bahwa pada t-norm minimum, satu-satunya sumbangan fungsi Gauss adalah menjangkau masukan yang tidak terjangkau aturan segitiga. Pada perkalian, perbedaan hanya dapat muncul bila dua aturan berbeda pada sedikitnya tiga variabel. Penelitian asal memakai empat variabel (berat badan, tinggi badan, berat lahir, dan panjang lahir), sehingga kasus itu memang mungkin. Kontribusi matematisnya berupa karakterisasi perubahan bentuk yang aman melalui persamaan fungsional dan kriteria eksak $|D| \\le 2$. Arah ini berbeda dari S1-0008, yang mengkaji keluaran numerik inferensi Mamdani dengan defuzzifikasi centroid, dan dari S1-0012, yang mengkaji galat rekonstruksi pola.",
+          "minimum_output": "Bukti trikotomi untuk kedua bentuk skor, dengan arah cukup lengkap dan arah perlu melalui persamaan Cauchy; bukti kesamaan kelas segitiga dan Gauss pada t-norm minimum serta kriteria $|D| \\le 2$ pada perkalian beserta contoh penyangkal; dan pemeriksaan komputasi pada data sintetis atau data antropometri terbuka tanpa identitas, berupa proporsi masukan yang kelasnya berubah dan proporsi masukan yang tidak terjangkau aturan segitiga.",
+          "references": [
+            {
+              "title": "Lestari, Q. G. D., & Jauhari, M. N. (2024). Implementasi Fuzzy Associative Memory (FAM) untuk Mengestimasi Curah Hujan di Kota Malang. Jurnal Riset Mahasiswa Matematika, 3(3), 139-148.",
+              "url": "https://ejournal.uin-malang.ac.id/index.php/jrmm/article/download/23302/pdf"
+            },
+            {
+              "title": "Ishibuchi, H., Morisawa, T., & Nakashima, T. (1997). Voting Schemes in Fuzzy Classification Systems. Journal of Japan Society for Fuzzy Theory and Systems, 9(2), 251-260.",
+              "url": "https://doi.org/10.3156/jfuzzy.9.2_251"
+            }
+          ],
           "origin": "abstrak",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-20",
-          "updated": "2026-12-20"
+          "updated": "2027-01-02"
         },
         {
           "id": "RB-82297-P02",
@@ -888,7 +898,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2027-01-02"
     },
     {
       "id": "RB-76088",

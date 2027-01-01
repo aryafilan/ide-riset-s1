@@ -299,8 +299,12 @@
     {
       "id": "RB-82297",
       "problem": "Dapatkah Fuzzy Associative Memory (FAM) dipakai sebagai cara alternatif untuk mendeteksi balita yang berisiko stunting?",
-      "limits": [],
-      "open": []
+      "limits": [
+        "Bentuk skor FAM (gabungan atau aturan DAN) dan cara agregasi pada penelitian asal belum dipastikan dari naskahnya."
+      ],
+      "open": [
+        "Perubahan bentuk fungsi keanggotaan yang tidak berupa satu $\\varphi$ untuk semua himpunan, misalnya segitiga menjadi trapesium atau lebar berbeda antarvariabel."
+      ]
     },
     {
       "id": "RB-76088",
@@ -7900,6 +7904,67 @@
         {
           "label": "Berikutnya",
           "text": "Ramalan tetap terbaik menurut sMAPE pada model gamma, lalu galat FAM dengan validasi silang pada 12 data bulanan."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T02:08",
+      "card": "RB-82297",
+      "kind": "dalami",
+      "title": "Bentuk keanggotaan mengubah kelas winner-take-all hanya melalui t-norm dan cara agregasi",
+      "text": "Arah 1 dialihkan dari perbandingan dua bentuk fungsi keanggotaan pada data ke pertanyaan perubahan bentuk mana yang dapat mengubah kelas winner-take-all. Jawabannya berupa trikotomi menurut t-norm dan cara agregasi, serta perbandingan eksak fungsi segitiga dengan fungsi Gauss.",
+      "points": [
+        {
+          "label": "Pengalihan",
+          "text": "Rumusan lama hanya membandingkan dua bentuk fungsi keanggotaan dengan akurasi dan balanced accuracy, tanpa pertanyaan yang dapat dibuktikan. Perbandingan pada data dipertahankan sebagai pemeriksaan komputasi."
+        },
+        {
+          "label": "Definisi",
+          "text": "Dua bentuk skor aturan: bentuk gabungan $\\max_i T(a_i(x), p_{k,i})$, seperti pada naskah FAM curah hujan [RB-56152](#RB-56152), dan bentuk aturan DAN berupa $T$ atas semua variabel. Skor kelas berupa maksimum (pemenang tunggal) atau penjumlahan. Perubahan bentuk dimodelkan sebagai $\\varphi \\circ \\mu$ dengan $\\varphi$ naik tegas dan $\\varphi(0) = 0$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Arah cukup trikotomi: minimum dengan pemenang tunggal aman untuk setiap $\\varphi$; perkalian dengan pemenang tunggal aman untuk $\\varphi(t) = Ct^{\\gamma}$; penjumlahan aman untuk $\\varphi(t) = Ct$. Akibatnya pagar \"sangat\" ($\\mu^2$) dan \"agak\" ($\\sqrt{\\mu}$) tidak mengubah kelas pemenang tunggal."
+        },
+        {
+          "label": "Temuan",
+          "text": "Arah perlu pada tingkat nilai keanggotaan: bila urutan setiap pasangan hasil kali dipertahankan, $g(u) = -\\ln\\varphi(e^{-u})$ memenuhi persamaan Cauchy dan monoton, sehingga $\\varphi(t) = \\varphi(1)t^{\\gamma}$; urutan jumlah memaksa $\\varphi$ linear. Realisasi pasangan itu di dalam FAM belum dibuktikan."
+        },
+        {
+          "label": "Temuan",
+          "text": "Segitiga berpartisi Ruspini dan Gauss berpusat sama dengan $\\sigma = w/r$ memenuhi $\\mu_G = \\varphi_r(\\mu_T)$ pada pendukung segitiga dan $\\mu_G \\le e^{-r^2/2}$ di luarnya. Dengan minimum dan pemenang tunggal, kelasnya sama pada setiap masukan yang skor terbaik segitiganya positif."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada aturan DAN dengan perkalian, urutan dua aturan berskor positif ditentukan tanda $\\sum_{j \\in D}\\ln(m_j/(1-m_j))$ untuk segitiga dan $\\sum_{j \\in D}(2m_j - 1)$ untuk Gauss, dengan $D$ variabel tempat keduanya berbeda. Tandanya sama bila $|D| \\le 2$. Contoh penyangkal $|D| = 3$: pusat 0, 5, 10, masukan $(0.2, 3.75, 3.75)$, skor segitiga 0.06 lawan 0.0225, urutan Gauss terbalik untuk setiap $r$."
+        },
+        {
+          "label": "Uji",
+          "text": "Basis aturan acak dengan empat variabel, 15 aturan, dan tiga kelas (20 basis aturan, 4000 masukan per kombinasi): pemenang tidak pernah berubah pada kombinasi yang dijamin trikotomi. Fungsi $t^2$, $\\sqrt{t}$, Gauss, dan smoothstep mengubah pemenang pada penjumlahan; Gauss dan smoothstep juga pada perkalian dengan pemenang tunggal."
+        },
+        {
+          "label": "Uji",
+          "text": "Segitiga lawan Gauss pada 18000 masukan untuk setiap $r = 1, 2, 3$: minimum tidak pernah berbeda bila skor segitiga positif. Bentuk DAN-minimum tidak memberi skor segitiga positif pada 31 sampai 37 persen masukan. Perkalian berbeda pada 0.14 sampai 0.27 persen masukan (bentuk gabungan) dan sekitar 0.6 persen masukan berskor positif (aturan DAN)."
+        },
+        {
+          "label": "Uji",
+          "text": "Pada 20000 susunan acak dengan dua sampai lima variabel, 5126 pasangan aturan dengan $|D| \\le 2$ tidak pernah terbalik, sedangkan 11 dari 133 pasangan dengan $|D| = 3$ dan 2 dari 11 pasangan dengan $|D| = 4$ terbalik."
+        },
+        {
+          "label": "Batasan",
+          "text": "Naskah lengkap penelitian asal tidak berhasil dibuka, sehingga bentuk skor dan cara agregasinya belum dipastikan. Bentuk gabungan dengan penjumlahan diketahui dari naskah FAM curah hujan."
+        },
+        {
+          "label": "Sumber",
+          "text": "[Lestari, Q. G. D., & Jauhari, M. N. (2024). Implementasi Fuzzy Associative Memory (FAM) untuk Mengestimasi Curah Hujan di Kota Malang. Jurnal Riset Mahasiswa Matematika.](https://ejournal.uin-malang.ac.id/index.php/jrmm/article/download/23302/pdf)"
+        },
+        {
+          "label": "Sumber",
+          "text": "[Ishibuchi, H., Morisawa, T., & Nakashima, T. (1997). Voting Schemes in Fuzzy Classification Systems. Journal of Japan Society for Fuzzy Theory and Systems.](https://doi.org/10.3156/jfuzzy.9.2_251)"
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Bukti realisasi pasangan hasil kali di dalam FAM untuk arah perlu, lalu perubahan bentuk yang tidak berupa satu $\\varphi$, misalnya segitiga menjadi trapesium."
         }
       ]
     }
