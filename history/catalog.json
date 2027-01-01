@@ -84,18 +84,24 @@
         },
         {
           "id": "RB-86496-P04",
-          "title": "Seberapa jauh dari optimum: batas bawah dan solusi eksak",
-          "proposal": "Optimum FT06 sudah diketahui, yaitu makespan $55$. Hitung batas bawah sederhana, yaitu beban mesin terbesar $\\max_m \\sum_j p_{jm}$ dan panjang pekerjaan terpanjang $\\max_j \\sum_m p_{jm}$. Untuk FT06 kedua batas itu bernilai $43$ dan $47$, sehingga batas bawah sederhana masih berjarak $8$ dari optimum. Periksa seberapa jauh batas satu mesin yang memperhitungkan waktu paling awal suatu operasi dapat dimulai dan sisa waktu pekerjaan setelahnya menutup jarak itu. Selesaikan FT06 dan beberapa instans kecil lain secara eksak dengan model pemrograman bilangan bulat disjungtif atau solver pemrograman kendala. Nyatakan setiap hasil SA sebagai selisih persentase terhadap optimum, bukan hanya perbandingan antara dua varian SA.",
-          "importance": "Perbandingan dua varian heuristik tidak menunjukkan seberapa baik keduanya. Dengan optimum dan batas bawah, kesimpulan dapat dinyatakan secara mutlak, misalnya varian SPT mencapai optimum pada sekian persen percobaan. Model disjungtif juga merupakan materi pemodelan yang baik dan terjangkau untuk instans kecil.",
-          "minimum_output": "Model disjungtif yang terdokumentasi, nilai optimum dan batas bawah setiap instans, serta tabel selisih hasil SA terhadap optimum untuk kedua jenis solusi awal.",
+          "title": "Jaminan mutu solusi awal SPT: seberapa jauh jadwal awal dari optimum",
+          "proposal": "Optimum FT06 sudah diketahui, yaitu makespan $55$. Misalkan $\\Pi_M$ beban mesin $M$ dan $P_j$ panjang pekerjaan $j$. Batas bawah sederhana $LB = \\max\\{\\max_M \\Pi_M, \\max_j P_j\\}$ pada FT06 bernilai $\\max\\{43, 47\\} = 47$. Arah ini menanyakan jaminan kasus terburuk bagi solusi awal SPT, yaitu bilangan $R$ terkecil yang memenuhi $C_{SPT} \\le R\\, C^{*}$ untuk semua instans dengan $m$ mesin. Jadwal SPT dapat dibangun dengan dua cara. Cara tempel memilih operasi terdepan yang waktu prosesnya terpendek, lalu menempatkannya di ujung jadwal mesinnya. Cara tanpa-tunda (skema non-delay Giffler-Thompson) memilih operasi terpendek di antara operasi yang dapat dimulai paling awal. Pada FT06 cara tempel memberi $109$, cara tanpa-tunda memberi $88$, dan skema aktif Giffler-Thompson dengan prioritas SPT memberi $94$. Karena itu, langkah pertama adalah memastikan cara yang dipakai penelitian asal. Bekal yang mudah dibuktikan: makespan jadwal semi-aktif sama dengan panjang suatu lintasan pada graf disjungtif, sehingga $C \\le \\sum_M \\Pi_M \\le m \\cdot LB \\le m\\, C^{*}$. Pertanyaan intinya adalah apakah aturan SPT memperbaiki batas $m$ ini. Untuk cara tempel jawabannya tidak. Tinjau pekerjaan $i = 0, \\dots, m-1$ dengan operasi pertama berdurasi $L + i$ pada mesin $M_i$, lalu operasi berdurasi $1$ pada $M_{i+1}, \\dots, M_{i+m-1}$ (indeks modulo $m$). SPT selalu memilih operasi pendek lebih dahulu, sehingga operasi panjang berjalan satu per satu dan $C_{SPT} \\ge mL + m(m-1)/2$. Sementara itu $C^{*} \\le L + 2(m-1)$, sehingga rasionya menuju $m$. Pada instans yang sama, cara tanpa-tunda hampir optimal. Untuk cara tanpa-tunda pada dua mesin jawabannya juga tidak. Tinjau $k$ pekerjaan pengisi dengan operasi $1$ pada $M_0$ lalu $a-1$ pada $M_1$, satu pekerjaan dengan operasi $a-2$ pada $M_1$ lalu $1$ pada $M_0$, dan pekerjaan utama dengan operasi $a$ pada $M_1$ lalu $(k+1)a$ pada $M_0$. Setiap kali $M_1$ kosong, SPT mendahulukan pengisi, sehingga $C_{SPT} = (2k+3)a - (k+2)$, sedangkan $C^{*} \\le (k+2)a + 1$. Rasionya menuju $2 - 1/n$ dengan $n = k+2$ banyak pekerjaan, sehingga supremumnya $2 = m$. Dua pertanyaan tersisa. Pertama, apakah untuk dua mesin dan $n$ pekerjaan selalu berlaku $C_{SPT} \\le (2 - 1/n)\\, C^{*}$ pada cara tanpa-tunda, dimulai dari kasus $n = 2$ dengan batas $3/2$. Pencarian lokal menemukan rasio terbesar 1.49, 1.66, 1.72, dan 1.78 untuk $n = 2, 3, 4, 5$, semuanya di bawah $2 - 1/n$. Kedua, apakah keluarga serupa mencapai $m$ untuk $m \\ge 3$; pencarian lokal sejauh ini baru menemukan 1.75 untuk $m = 3$ dan 1.88 untuk $m = 4$.",
+          "importance": "Penelitian asal menemukan bahwa SPT memperbaiki rata-rata dan kecepatan konvergensi, tetapi tidak mengubah kualitas akhir. Arah ini menjawab pertanyaan yang lebih mendasar, yaitu apakah SPT menjamin sesuatu. Hasil di atas menunjukkan bahwa dalam kasus terburuk SPT tidak lebih baik daripada jadwal semi-aktif sembarang. Mutunya juga bergantung pada cara jadwal dibangun, bukan hanya pada aturan prioritas: pada FT06 selisih kedua cara mencapai $21$ satuan. Kontribusi matematisnya berupa batas, dua keluarga instans yang tajam dengan buktinya, dan dugaan yang terukur. Batas bawah dan solusi eksak dari rumusan lama tetap dipakai untuk menyatakan hasil SA sebagai selisih terhadap optimum. Arah ini berbeda dari Arah 1 (pencampuran rantai Markov), Arah 2 (anggaran komputasi empiris), dan Arah 3 (lingkungan lintasan kritis).",
+          "minimum_output": "Kepastian cara SPT yang dipakai penelitian asal, bukti batas $C \\le \\sum_M \\Pi_M$, bukti kedua keluarga instans beserta verifikasi untuk beberapa nilai $m$, $k$, dan $a$, bukti atau contoh penyangkal dugaan untuk dua mesin dan dua pekerjaan, serta tabel $LB$, $C^{*}$ (model disjungtif atau pemrograman kendala), kedua jadwal SPT, dan selisih hasil SA terhadap optimum pada FT06 dan beberapa instans kecil.",
+          "references": [
+            {
+              "title": "Gonzalez, T., & Sahni, S. (1978). Flowshop and Jobshop Schedules: Complexity and Approximation. Operations Research, 26(1), 36-52.",
+              "url": "https://ideas.repec.org/a/inm/oropre/v26y1978i1p36-52.html"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-23"
+          "updated": "2027-01-01"
         }
       ],
-      "updated": "2026-12-23"
+      "updated": "2027-01-01"
     },
     {
       "id": "RB-87100",

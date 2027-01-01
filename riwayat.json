@@ -228,7 +228,9 @@
       "id": "RB-86496",
       "problem": "Seberapa besar sumbangan solusi awal yang “pintar” terhadap kinerja Simulated Annealing pada job shop scheduling? Solusi awal acak dibandingkan dengan solusi awal greedy berbasis aturan Shortest Processing Time (SPT), dengan tujuan meminimalkan makespan.",
       "limits": [],
-      "open": []
+      "open": [
+        "Arah 4: apakah SPT tanpa-tunda pada dua mesin dan $n$ pekerjaan selalu memenuhi $C_{SPT} \\le (2 - 1/n)\\, C^{*}$, dan apakah rasio $m$ juga tercapai untuk $m \\ge 3$?"
+      ]
     },
     {
       "id": "RB-87100",
@@ -7783,6 +7785,59 @@
         {
           "label": "Berikutnya",
           "text": "Bukti dugaan genap dan pemeriksaan apakah edge recombination, yang mendahulukan kota dengan sedikit sisi tersisa, juga mencapai batas itu."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T09:53",
+      "card": "RB-86496",
+      "kind": "dalami",
+      "title": "Solusi awal SPT tidak menjamin lebih dari batas trivial $m$ kali optimum",
+      "text": "Arah 4 dialihkan dari perhitungan batas bawah dan solusi eksak ke jaminan kasus terburuk SPT. Setiap jadwal semi-aktif memenuhi $C \\le m\\, C^{*}$, dan dua keluarga instans menunjukkan bahwa SPT tidak memperbaiki batas itu, baik dengan cara tempel maupun cara tanpa-tunda pada dua mesin.",
+      "points": [
+        {
+          "label": "Pengalihan",
+          "text": "Rumusan lama hanya meminta batas bawah, model eksak, dan selisih hasil SA terhadap optimum, tanpa pertanyaan yang dapat dibuktikan. Bagian itu dipertahankan sebagai langkah pertama."
+        },
+        {
+          "label": "Uji",
+          "text": "Angka lama diperiksa ulang pada FT06: beban mesin terbesar 43, pekerjaan terpanjang 47, optimum 55 (pemrograman kendala). SPT cara tempel memberi 109, cara tanpa-tunda 88, dan skema aktif 94."
+        },
+        {
+          "label": "Temuan",
+          "text": "Makespan jadwal semi-aktif sama dengan panjang suatu lintasan pada graf disjungtif, sehingga $C \\le \\sum_M \\Pi_M \\le m\\, C^{*}$. Batas ini berlaku untuk jadwal apa pun, jadi hanya menjadi bekal."
+        },
+        {
+          "label": "Temuan",
+          "text": "Cara tempel: pekerjaan $i$ dengan operasi $L+i$ pada $M_i$ lalu operasi $1$ pada mesin lain memberi $C_{SPT} \\ge mL + m(m-1)/2$ dan $C^{*} \\le L + 2(m-1)$, sehingga rasionya menuju $m$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Cara tanpa-tunda, dua mesin: $k$ pengisi $(1, a-1)$, satu pekerjaan $(a-2, 1)$, dan pekerjaan utama $(a, (k+1)a)$ memberi $C_{SPT} = (2k+3)a-(k+2)$ dan $C^{*} \\le (k+2)a+1$. Rasionya menuju $2 - 1/n$."
+        },
+        {
+          "label": "Uji",
+          "text": "Keluarga tempel: $C = mL + (m-1)(m+4)/2$ dan $C^{*} = L + 2(m-1)$ tepat untuk $m = 2, \\dots, 7$ dan $L = 10, 100, 1000$. Cara tanpa-tunda pada instans yang sama hampir optimal. Keluarga tanpa-tunda cocok untuk $k = 1, \\dots, 6$ dan $a = 100, 1000$."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Jadwal tanpa-tunda dengan pilihan sembarang sudah mencapai rasio mendekati $2$ pada dua pekerjaan $(\\varepsilon, L)$ dan $(L, \\varepsilon)$. Sifat tanpa-tunda saja tidak cukup; keunggulan yang mungkin ada harus datang dari prioritas SPT."
+        },
+        {
+          "label": "Dugaan",
+          "text": "Untuk dua mesin dan $n$ pekerjaan, cara tanpa-tunda memenuhi $C_{SPT} \\le (2 - 1/n)\\, C^{*}$. Pencarian lokal memberi 1.49, 1.66, 1.72, 1.78 untuk $n = 2, \\dots, 5$; pemeriksaan menyeluruh $n = 2$ dengan waktu proses paling besar 7 memberi $7/5$; 9000 instans acak tanpa pelanggaran."
+        },
+        {
+          "label": "Batasan",
+          "text": "Untuk $m \\ge 3$ cara tanpa-tunda belum memiliki keluarga yang mencapai $m$; pencarian lokal baru menemukan 1.75 ($m = 3$) dan 1.88 ($m = 4$)."
+        },
+        {
+          "label": "Sumber",
+          "text": "[Gonzalez, T., & Sahni, S. (1978). Flowshop and Jobshop Schedules: Complexity and Approximation. Operations Research, 26(1), 36-52.](https://ideas.repec.org/a/inm/oropre/v26y1978i1p36-52.html)"
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Bukti dugaan untuk $n = 2$ dengan batas $3/2$, lalu keluarga tanpa-tunda untuk tiga mesin."
         }
       ]
     }
