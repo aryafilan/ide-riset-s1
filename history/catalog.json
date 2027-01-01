@@ -2685,15 +2685,29 @@
         },
         {
           "id": "RB-56152-P02",
-          "title": "Ukuran galat yang tepat untuk curah hujan",
-          "proposal": "MAPE tidak terdefinisi ketika curah hujan aktual nol, padahal hari tanpa hujan sangat banyak. Jelaskan secara matematis masalah ini dan cara pengolahan data pada penelitian asal. Hitung ulang kinerja dengan MAE, RMSE, dan skor keterampilan relatif terhadap dua pembanding sederhana: persistensi (hujan hari ini sama dengan kemarin) dan klimatologi (rata-rata bulan yang sama).",
-          "importance": "Galat $15\\%$ tidak dapat ditafsirkan tanpa mengetahui bagaimana nilai nol diperlakukan dan tanpa pembanding. Jika FAM tidak lebih baik daripada persistensi, kesimpulan penelitian asal berubah. Arah ini memberi dasar evaluasi yang benar untuk semua penelitian peramalan curah hujan.",
-          "minimum_output": "Pembahasan matematis kelemahan MAPE pada data bernilai nol, tabel MAE, RMSE, dan skor keterampilan FAM terhadap kedua pembanding.",
+          "title": "Ramalan yang diunggulkan setiap ukuran galat dan kapan pembanding sederhana sulit dikalahkan",
+          "proposal": "Penelitian asal memakai 12 data curah hujan bulanan Kota Malang tahun 2021, dari 17 mm sampai 486.4 mm. Tidak ada nilai nol, sehingga MAPE terdefinisi. Masalahnya terletak di tempat lain. Banyak aturan FAM sama dengan banyak data, sehingga galat $15\\%$ diukur pada data latih. Selain itu, setiap ukuran galat diam-diam mengunggulkan ramalan tertentu. Arah ini menentukan ramalan yang diunggulkan MAE, RMSE, dan MAPE, lalu menurunkan syarat kapan pembanding sederhana sulit dikalahkan. Bekalnya sudah dikenal. Ramalan tetap terbaik menurut MAE adalah median, menurut RMSE adalah rata-rata, dan menurut MAPE adalah median dari sebaran yang densitasnya sebanding dengan $f(y)/y$ (median-$\\beta$ dengan $\\beta = -1$ pada kajian Gneiting). Hasil pertama menerapkan bekal itu pada model gamma. Misalkan curah hujan $Y$ berdistribusi gamma dengan bentuk $k$ dan skala $\\theta$. Nilai harapan MAPE suatu ramalan positif $f$ berhingga jika dan hanya jika $k > 1$. Untuk $k > 1$, ramalan tetap terbaik adalah median $m$ dari sebaran gamma berbentuk $k-1$ dan berskala $\\theta$. MAPE minimumnya sama dengan $2P(Y > m) - 1$ dan hanya bergantung pada $k$; sebagai contoh, $k = 2$ memberi $\\ln 2 \\approx 69\\%$. Ramalan $m$ lebih kecil daripada median dan rata-rata $Y$, sehingga MAPE mengunggulkan ramalan yang terlalu rendah. Pada 12 data penelitian asal, ramalan tetap terbaik menurut MAPE adalah 36.9 mm dengan MAPE $75\\%$. Ramalan tetap sebesar rata-rata, 204 mm, memberi $175\\%$, dan ramalan bulan lalu memberi $157\\%$. Hasil kedua menyangkut data harian. Misalkan kejadian hujan mengikuti rantai Markov stasioner dengan peluang hujan $p$ dan peluang hujan sesudah hari hujan $a$, sedangkan jumlah hujan pada hari hujan berdistribusi gamma. Untuk $k \\le 1$, yang lazim pada hujan harian, nilai harapan MAPE pada hari hujan tak berhingga untuk setiap ramalan positif. Bila hanya hari dengan hujan paling sedikit $c$ (resolusi alat ukur) yang dihitung, MAPE untuk $k = 1$ tumbuh seperti $(f/\\theta)\\ln(1/c)$. Hasil ketiga membandingkan ramalan persistensi (hujan hari ini sama dengan kemarin) dengan ramalan nol (selalu tidak hujan). MAE persistensi sama dengan $p\\theta\\,[a D_k + 2(1-a)k]$, dengan $D_k = 2\\Gamma(k+1/2)/(\\sqrt{\\pi}\\,\\Gamma(k))$ beda rata-rata Gini sebaran gamma berskala $1$. MAE ramalan nol sama dengan $pk\\theta$. Akibatnya, persistensi lebih baik daripada ramalan nol jika dan hanya jika $a > k/(2k - D_k)$. Ambang ini tidak bergantung pada $\\theta$ maupun pada peluang hujan sesudah hari kering. Karena $D_k/k = 2\\Gamma(k+1/2)/(\\sqrt{\\pi}\\,\\Gamma(k+1))$ turun dan bernilai $1$ di $k = 1$, untuk $k \\le 1$ persistensi tidak pernah lebih baik daripada ramalan nol. Untuk $k = 2$ ambangnya $0.8$, dan ambang itu menuju $1/2$ bila $k \\to \\infty$. Menurut RMSE, persistensi lebih baik daripada rata-rata klimatologi jika dan hanya jika korelasi lag-1 melebihi $1/2$. Pada model ini korelasinya $\\rho_1 = k(a-p)/(k+1-pk)$, sehingga syaratnya dapat dinyatakan dalam $a$, $p$, dan $k$. Langkah pertama adalah menghitung ulang galat FAM pada 12 data itu dengan validasi silang tinggalkan-satu dan membandingkannya dengan ramalan tetap terbaik. Pertanyaan yang masih terbuka adalah ramalan tetap terbaik menurut sMAPE pada model gamma dan pada data harian berpeluang nol.",
+          "importance": "Galat $15\\%$ tidak dapat ditafsirkan tanpa mengetahui ramalan mana yang diunggulkan ukurannya dan berapa galat pembanding sederhana. Arah ini mengubah pertanyaan dari menghitung angka galat menjadi menentukan ramalan optimal setiap ukuran dan syarat eksak kapan pembanding sederhana menang. Kontribusi matematisnya berupa rumus tertutup MAPE minimum yang hanya bergantung pada bentuk gamma, syarat berhingga $k > 1$ beserta laju pertumbuhan terhadap resolusi alat, dan ambang tajam $a > k/(2k - D_k)$ yang tidak bergantung pada skala. Hasil terakhir menunjukkan bahwa pada hujan harian dengan $k \\le 1$, ramalan persistensi tidak pernah mengalahkan ramalan selalu tidak hujan menurut MAE. Arah ini berbeda dari Arah 1 (pemisahan data menurut waktu), Arah 3 (pemadatan basis aturan), dan Arah 4 (model dua tahap).",
+          "minimum_output": "Bukti tiga hasil di atas untuk model gamma dan rantai Markov dua keadaan, termasuk beda rata-rata Gini sebaran gamma dan sifat turun $D_k/k$; tabel MAPE minimum dan ambang persistensi untuk beberapa nilai $k$ beserta pemeriksaan simulasi; serta galat FAM dengan validasi silang pada 12 data bulanan, dibandingkan dengan ramalan tetap terbaik menurut MAE, RMSE, dan MAPE serta ramalan bulan lalu.",
+          "references": [
+            {
+              "title": "Gneiting, T. (2011). Making and Evaluating Point Forecasts. Journal of the American Statistical Association (arXiv:0912.0902).",
+              "url": "https://arxiv.org/abs/0912.0902"
+            },
+            {
+              "title": "Hyndman, R. J., & Koehler, A. B. (2006). Another look at measures of forecast accuracy. International Journal of Forecasting, 22(4), 679-688.",
+              "url": "https://doi.org/10.1016/j.ijforecast.2006.03.001"
+            },
+            {
+              "title": "Coe, R., & Stern, R. D. (1982). Fitting Models to Daily Rainfall Data. Journal of Applied Meteorology, 21(7), 1024-1031.",
+              "url": "https://doi.org/10.1175/1520-0450(1982)021%3C1024:FMTDRD%3E2.0.CO;2"
+            }
+          ],
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-22"
+          "updated": "2027-01-01"
         },
         {
           "id": "RB-56152-P03",
@@ -2720,7 +2734,7 @@
           "updated": "2026-12-22"
         }
       ],
-      "updated": "2026-12-22"
+      "updated": "2027-01-01"
     },
     {
       "id": "RB-59456",

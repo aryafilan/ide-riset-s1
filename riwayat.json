@@ -441,8 +441,13 @@
     {
       "id": "RB-56152",
       "problem": "Seberapa akurat Fuzzy Associative Memory (FAM) untuk memperkirakan curah hujan di Kota Malang?",
-      "limits": [],
-      "open": []
+      "limits": [
+        "Data penelitian asal hanya 12 nilai curah hujan bulanan tahun 2021 tanpa nilai nol."
+      ],
+      "open": [
+        "Ramalan tetap terbaik menurut sMAPE pada model gamma dan pada data harian berpeluang nol.",
+        "Galat FAM pada 12 data bulanan bila diukur dengan validasi silang tinggalkan-satu."
+      ]
     },
     {
       "id": "RB-59456",
@@ -7838,6 +7843,63 @@
         {
           "label": "Berikutnya",
           "text": "Bukti dugaan untuk $n = 2$ dengan batas $3/2$, lalu keluarga tanpa-tunda untuk tiga mesin."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T14:04",
+      "card": "RB-56152",
+      "kind": "dalami",
+      "title": "MAPE mengunggulkan ramalan terlalu rendah, dan persistensi kalah dari ramalan nol bila $k \\le 1$",
+      "text": "Arah 2 dialihkan dari menghitung ulang galat ke ramalan optimal setiap ukuran galat dan syarat eksak kapan pembanding sederhana menang. Premis lama tentang nilai nol diperbaiki karena data penelitian asal berupa 12 nilai bulanan tanpa nol.",
+      "points": [
+        {
+          "label": "Koreksi",
+          "text": "Rumusan lama menganggap data asal memuat banyak hari tanpa hujan. Naskah jurnal penelitian asal memakai 12 data bulanan Kota Malang tahun 2021 (17 mm sampai 486.4 mm), sehingga MAPE terdefinisi. Galat $15\\%$ diukur pada data latih karena banyak aturan sama dengan banyak data."
+        },
+        {
+          "label": "Pengalihan",
+          "text": "Perhitungan ulang MAE, RMSE, dan skor keterampilan dipertahankan sebagai langkah terakhir. Inti arah kini berupa tiga hasil yang dapat dibuktikan."
+        },
+        {
+          "label": "Temuan",
+          "text": "Untuk $Y$ gamma berbentuk $k$, nilai harapan MAPE ramalan positif berhingga jika dan hanya jika $k > 1$. Ramalan tetap terbaik adalah median gamma berbentuk $k-1$ (akibat median-$\\beta$ Gneiting), dan MAPE minimumnya $2P(Y > m) - 1$, misalnya $\\ln 2$ untuk $k = 2$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada rantai Markov kejadian hujan dengan jumlah hujan gamma, MAE persistensi $p\\theta\\,[aD_k + 2(1-a)k]$ dan MAE ramalan nol $pk\\theta$. Persistensi lebih baik jika dan hanya jika $a > k/(2k - D_k)$; karena $D_k/k$ turun dan bernilai $1$ di $k = 1$, untuk $k \\le 1$ persistensi tidak pernah lebih baik."
+        },
+        {
+          "label": "Uji",
+          "text": "Minimisasi numerik MAPE untuk $k = 1.2, 1.5, 2, 3, 5, 8$ cocok dengan median gamma berbentuk $k-1$ dan dengan rumus nilai minimum sampai tujuh angka desimal. Untuk $k = 0.6$ dan $k = 1$, MAPE pada hari dengan hujan paling sedikit $c$ tumbuh sesuai suku utama $c^{k-1}$ dan $\\ln(1/c)$."
+        },
+        {
+          "label": "Uji",
+          "text": "Simulasi rantai Markov pada lima kombinasi $(a, b, k)$ cocok dengan rumus MAE persistensi dan arah perbandingannya; korelasi lag-1 $k(a-p)/(k+1-pk)$ cocok pada tiga kombinasi. Sifat turun $D_k/k$ diperiksa pada $0.05 \\le k \\le 20$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada 12 data asal, ramalan tetap terbaik menurut MAPE adalah 36.9 mm dengan MAPE $75\\%$; rata-rata 204 mm memberi $175\\%$ dan ramalan bulan lalu $157\\%$. Sebaran gamma hasil penaksiran memiliki $k \\approx 1.59$ dengan MAPE minimum teoretis $82\\%$."
+        },
+        {
+          "label": "Sumber",
+          "text": "[Gneiting, T. (2011). Making and Evaluating Point Forecasts. arXiv:0912.0902.](https://arxiv.org/abs/0912.0902)"
+        },
+        {
+          "label": "Sumber",
+          "text": "[Hyndman, R. J., & Koehler, A. B. (2006). Another look at measures of forecast accuracy. International Journal of Forecasting.](https://doi.org/10.1016/j.ijforecast.2006.03.001)"
+        },
+        {
+          "label": "Sumber",
+          "text": "[Coe, R., & Stern, R. D. (1982). Fitting Models to Daily Rainfall Data. Journal of Applied Meteorology.](https://doi.org/10.1175/1520-0450%281982%29021%3C1024:FMTDRD%3E2.0.CO;2)"
+        },
+        {
+          "label": "Sumber",
+          "text": "[Implementasi Fuzzy Associative Memory (FAM) untuk Mengestimasi Curah Hujan di Kota Malang (naskah jurnal UIN Malang).](https://ejournal.uin-malang.ac.id/index.php/jrmm/article/view/23302)"
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Ramalan tetap terbaik menurut sMAPE pada model gamma, lalu galat FAM dengan validasi silang pada 12 data bulanan."
         }
       ]
     }
