@@ -4997,10 +4997,10 @@
         },
         {
           "id": "RB-28991-P02",
-          "title": "Pelabelan harmonis genap sejati pada $GP(n,k)$ dengan $k \\ge 2$",
-          "proposal": "Menurut lemma pada Arah 1, $GP(n,k)$ harmonis genap sejati jika dan hanya jika $GP(n,k)$ harmonis. Survei Gallian mencatat klaim bahwa $GP(n,k)$ harmonis dalam semua kasus, padahal kubus $GP(4,1)$ tidak harmonis. Klaim itu perlu diperiksa ulang. Tulis program pencarian berbasis pemecah SAT untuk semua $n$ dan $1 \\le k < n/2$ yang terjangkau. Pakai sifat isomorfisme yang sudah dikenal, yaitu $GP(n,k) \\cong GP(n,l)$ bila $kl \\equiv \\pm 1 \\pmod{n}$, untuk mengurangi kasus. Pilih keluarga $k = 2$, lalu susun konstruksi eksplisit untuk semua $n \\ge 5$ beserta buktinya.",
-          "importance": "Penelitian asal hanya menangani $k = 1$. Untuk $k \\ge 2$, titik dalam membentuk segi banyak bintang atau beberapa siklus, sehingga konstruksi prisma tidak dapat dipakai langsung. Pemecah SAT untuk $3 \\le n \\le 14$ dan semua $1 \\le k < n/2$ menemukan pelabelan pada setiap kasus kecuali $GP(4,1)$. Data itu mendukung klaim literatur dengan satu pengecualian. Bukti eksplisit untuk keluarga tak hingga dengan $k \\ge 2$ tetap diperlukan, karena survei hanya merujuk klaim tanpa memuat konstruksinya.",
-          "minimum_output": "Program pencarian yang terdokumentasi, tabel keberadaan untuk semua $(n, k)$ yang terjangkau setelah reduksi isomorfisme, dan konstruksi eksplisit yang terbukti untuk $GP(n,2)$ pada semua $n \\ge 5$ atau pada satu kelas sisa $n$ modulo bilangan kecil.",
+          "title": "Pelabelan harmonis genap sejati $GP(n,k)$ berorde genap",
+          "proposal": "Menurut lemma pada Arah 1, $GP(n,k)$ harmonis genap sejati jika dan hanya jika $GP(n,k)$ harmonis. Pelabelan harmonis adalah pemberian label berbeda dari $\\mathbb{Z}_{3n}$ kepada setiap titik sehingga jumlah label kedua ujung setiap sisi, modulo $3n$, berbeda untuk semua sisi. Tulis titik luar $u_i$ dan titik dalam $v_i$ dengan $i \\in \\mathbb{Z}_n$, serta sisi luar $u_iu_{i+1}$, jari-jari $u_iv_i$, dan sisi dalam $v_iv_{i+k}$. Kasus $n$ ganjil selesai oleh satu lemma untuk semua $k$. Pelabelan $g(u_i) = 3i$ dan $g(v_i) = 3i + 1$ memberi jumlah $3(2i+1)$ pada sisi luar, $3 \\cdot 2i + 1$ pada jari-jari, dan $3(2i+k) + 2$ pada sisi dalam. Ketiga jenis sisi jatuh pada tiga kelas sisa modulo 3 yang berbeda. Di dalam setiap jenis, pemetaan $i \\mapsto 2i + c$ bijektif pada $\\mathbb{Z}_n$ karena $n$ ganjil. Dengan demikian hasil penelitian asal untuk $k = 1$ dan semua kasus $k \\ge 2$ dengan $n$ ganjil mengikuti sekaligus. Lemma yang sama berlaku untuk graf-I $I(n,j,k)$ dengan $n$ ganjil, yang sisi luarnya $u_iu_{i+j}$. Pertanyaan yang tersisa adalah $n$ genap. Survei Gallian mencatat klaim Gnanajothi bahwa $GP(n,k)$ harmonis dalam semua kasus, padahal kubus $GP(4,1)$ tidak harmonis, sehingga kasus genap memerlukan bukti tersendiri. Pola sederhana tidak dapat dipakai pada kasus genap, dan lemma pantulan menjelaskan sebabnya. Bila label titik luar memenuhi $g(u_i) + g(u_{n-1-i}) = C$ untuk semua $i$, sisi $u_{n-1}u_0$ dan sisi tengah $u_{n/2-1}u_{n/2}$ sama-sama berjumlah $C$. Syarat itu dipenuhi oleh setiap pelabelan luar berbentuk barisan aritmetika $g(u_i) = ai + b$, dan juga oleh pelabelan berperiode dua $g(u_{2j+e}) = g(u_e) + cj$ dengan $e \\in \\{0, 1\\}$. Maka pelabelan untuk $n$ genap harus memecah simetri pantulan ini. Sasaran utamanya adalah konstruksi eksplisit untuk $GP(n,2)$ dengan $n$ genap, dimulai dari satu kelas sisa, misalnya $n \\equiv 2 \\pmod 4$. Pola dicari dengan bantuan pemecah SAT, misalnya dengan menetapkan sebagian label lalu melihat apakah sisa label mengikuti rumus. Sifat isomorfisme $GP(n,k) \\cong GP(n,l)$ bila $kl \\equiv \\pm 1 \\pmod{n}$ dipakai untuk mengurangi kasus.",
+          "importance": "Kasus $n$ ganjil, termasuk hasil penelitian asal, hanya memerlukan satu pelabelan linear yang sudah menjadi bekal. Kontribusi yang sesungguhnya terletak pada $n$ genap, tempat klaim literatur tidak disertai konstruksi yang dapat diperiksa dan memuat pengecualian kubus. Lemma pantulan memberi alasan matematis mengapa pola linear gagal dan mempersempit ruang pencarian pola. Pemecah SAT menemukan pelabelan harmonis untuk semua $GP(n,k)$ dengan $n$ genap, $6 \\le n \\le 16$, dan untuk $GP(n,2)$ dengan $n$ genap sampai 20. Data itu membuat dugaan keberadaan untuk semua $n$ genap, $n \\ge 6$, beralasan, sedangkan konstruksi tak hingga pertama untuk $k = 2$ menjadi luaran yang jelas dan terukur.",
+          "minimum_output": "Bukti lemma $n$ ganjil untuk semua $k$ dan bukti lemma pantulan, program pencarian SAT yang terdokumentasi, tabel keberadaan untuk $n$ genap yang terjangkau setelah reduksi isomorfisme, dan konstruksi eksplisit yang terbukti untuk $GP(n,2)$ pada satu kelas sisa $n$ genap yang memuat tak hingga banyak nilai.",
           "references": [
             {
               "title": "Gallian, J. A. (2022). A Dynamic Survey of Graph Labeling, edisi ke-25. The Electronic Journal of Combinatorics, Dynamic Survey DS6.",
@@ -5011,7 +5011,7 @@
           "status": "open",
           "idea_id": null,
           "created": "2026-12-22",
-          "updated": "2026-12-24"
+          "updated": "2027-01-02"
         },
         {
           "id": "RB-28991-P03",
@@ -5050,7 +5050,7 @@
           "updated": "2026-12-24"
         }
       ],
-      "updated": "2026-12-24"
+      "updated": "2027-01-02"
     },
     {
       "id": "RB-25236",

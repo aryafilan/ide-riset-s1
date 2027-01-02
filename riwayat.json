@@ -618,9 +618,11 @@
     {
       "id": "RB-28991",
       "problem": "Apakah graf Petersen diperumum dapat diberi pelabelan harmonis genap sejati, dan bagaimana rumus umum pelabelannya?",
-      "limits": [],
+      "limits": [
+        "Kasus $n$ ganjil untuk semua $k$ sudah selesai oleh pelabelan linear; yang terbuka hanya $n$ genap."
+      ],
       "open": [
-        "Konstruksi eksplisit pelabelan $GP(n,2)$.",
+        "Konstruksi eksplisit pelabelan $GP(n,2)$ untuk $n$ genap.",
         "Pelabelan $C_n\\square P_4$ untuk semua $n$."
       ]
     },
@@ -7965,6 +7967,47 @@
         {
           "label": "Berikutnya",
           "text": "Bukti realisasi pasangan hasil kali di dalam FAM untuk arah perlu, lalu perubahan bentuk yang tidak berupa satu $\\varphi$, misalnya segitiga menjadi trapesium."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T14:09",
+      "card": "RB-28991",
+      "kind": "dalami",
+      "title": "Arah 2 dipusatkan pada $GP(n,k)$ berorde genap",
+      "text": "Kasus $n$ ganjil selesai untuk semua $k$ oleh pelabelan $g(u_i) = 3i$, $g(v_i) = 3i+1$. Arah 2 kini mengejar konstruksi $GP(n,2)$ dengan $n$ genap, dipandu lemma pantulan yang menjelaskan kegagalan pola linear.",
+      "points": [
+        {
+          "label": "Pengalihan",
+          "text": "Rumusan lama meminta konstruksi $GP(n,2)$ untuk semua $n \\ge 5$. Separuh kasusnya, yaitu $n$ ganjil, ternyata langsung selesai, sehingga sasaran dipersempit ke $n$ genap."
+        },
+        {
+          "label": "Temuan",
+          "text": "Untuk $n$ ganjil dan setiap $k$, pelabelan $g(u_i) = 3i$, $g(v_i) = 3i+1$ harmonis: sisi luar, jari-jari, dan sisi dalam jatuh pada kelas sisa 0, 1, dan 2 modulo 3, dan $i \\mapsto 2i + c$ bijektif pada $\\mathbb{Z}_n$. Hasil penelitian asal termasuk di dalamnya."
+        },
+        {
+          "label": "Temuan",
+          "text": "Lemma pantulan: bila $g(u_i) + g(u_{n-1-i}) = C$ untuk semua $i$ dan $n$ genap, sisi $u_{n-1}u_0$ dan $u_{n/2-1}u_{n/2}$ berjumlah sama. Pelabelan luar aritmetika dan berperiode dua memenuhi syarat ini, sehingga keduanya tidak pernah harmonis untuk $n$ genap."
+        },
+        {
+          "label": "Uji",
+          "text": "Pelabelan linear diperiksa pada 9455 graf-I $I(n,j,k)$ dengan $n$ ganjil sampai 61 tanpa kegagalan. Pencarian menyeluruh tidak menemukan pelabelan afin untuk $GP(n,2)$, $n = 6, 8, 10, 12$, dan tidak menemukan pelabelan berperiode dua untuk $n = 6$ sampai 14; keduanya sesuai lemma pantulan."
+        },
+        {
+          "label": "Uji",
+          "text": "Pemecah SAT menemukan pelabelan harmonis untuk semua $GP(n,k)$ dengan $n$ genap, $6 \\le n \\le 16$, $k < n/2$, serta untuk $GP(18,2)$ dan $GP(20,2)$; kubus $GP(4,1)$ tetap tanpa pelabelan. Pelabelan dengan $g(v_i) = g(u_i) + d$ tidak ada untuk $GP(6,2)$ dan $GP(8,2)$."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Survei Gallian mencatat klaim Gnanajothi bahwa $GP(n,k)$ harmonis dalam semua kasus, di samping hasil Graham dan Sloane bahwa kubus tidak harmonis."
+        },
+        {
+          "label": "Sumber",
+          "text": "[Gallian, J. A. (2022). A Dynamic Survey of Graph Labeling, edisi ke-25. The Electronic Journal of Combinatorics, Dynamic Survey DS6.](https://www.combinatorics.org/files/Surveys/ds6/ds6v25-2022.pdf)"
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Mencari pola pelabelan $GP(n,2)$ untuk $n \\equiv 2 \\pmod 4$ atau $n \\equiv 0 \\pmod 4$ yang memecah simetri pantulan, lalu membuktikannya."
         }
       ]
     }
